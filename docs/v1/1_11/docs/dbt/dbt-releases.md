@@ -220,11 +220,11 @@ Released by: **chayac**Nov 30, 2026, 05:29 PM
 
 Automated promotion
 
-[v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatest
+[v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extended
 
-Released by: **fa-assistant**Nov 24, 2026, 07:24 PM
+Released by: **johnchappelledbt**Nov 30, 2026, 06:23 PM
 
-Auto-mirror: stable promoted to v2.0.13 by aiguofer (https\://github.com/dbt-labs/fs/actions/runs/45469067367)
+Automated ST snapshot
 
 [v2.0.12](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2012 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableextendedST Wednesdayst-wednesday-stableST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extended
 
@@ -354,7 +354,7 @@ planned
 
 [v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#200-preview212 "View this release in the dbt v2 changelog")GoodDevNightlyCanaryStablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-Released by: **ddk-dbt**Nov 26, 2026, 10:05 PM
+Released by: **johnchappelledbt**Nov 30, 2026, 06:23 PM
 
 Automated ST snapshot
 
