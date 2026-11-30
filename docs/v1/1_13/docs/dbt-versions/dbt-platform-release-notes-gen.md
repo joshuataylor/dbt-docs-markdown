@@ -59,6 +59,8 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### APIs, Identity, and Administration
 
+* **Snowflake OAuth redirect URI migration banner restored**: Fixed an issue where the migration banner didn’t appear for some single-tenant Snowflake connections. If you see the banner, [follow these steps](../platform/about-platform/account-url-migration.md#update-redirect-uris-in-dbt-platform) to update your redirect URL.
+
 * **Clearer API error when the default license type is not on your plan**: Setting `default_license_type` to a license type that isn't on the account’s plan now returns HTTP 400 with a field error. SSO, SCIM (System for Cross-domain Identity Management), and JIT provisioning also return an error instead of failing silently.
 
 ### Behavior change
