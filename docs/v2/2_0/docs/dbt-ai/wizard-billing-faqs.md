@@ -196,6 +196,19 @@ Refer to the [Model Provider Rate Table](https://www.getdbt.com/legal/dbt-wizard
 
 You'll be able to set a monthly spend limit for dbt Wizard in dbt platform. You'll be alerted as you approach it, and usage pauses if you reach it until the limit is raised or the next billing period begins.
 
+ How do I make sure I only use my included credits?
+
+Set your monthly dbt Wizard spend limit to `$0` in the Wizard billing page. Your account keeps using its included usage credits and the spend limit stops any usage beyond them.
+
+An account admin or billing admin can set the limit in **Billing & Usage** > **Usage-based features** > **Wizard**.
+
+Refer to the following steps to set the limit:
+
+1. Navigate to [**Account settings**](../platform/account-settings.md).
+2. Select **Billing & Usage** under the Settings header.
+3. Open **Usage-based features > Wizard**.
+4. Set the monthly spend limit to `$0` and click **Save spend limit**.
+
 ### Bring Your Own Key (BYOK)
 
  Does bring your own key (BYOK) usage consume dbt Wizard consumption pools?

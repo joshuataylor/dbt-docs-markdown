@@ -51,6 +51,7 @@ Your spend limit caps how much dbt managed dbt Wizard usage your account can con
 * If you use up your consumption pool on a Developer, Starter, or self-hosted plan, usage pauses until you add paid usage or the next billing cycle starts.
 * Enterprise and Enterprise+ accounts should add a committed spend amount to their contract to keep using dbt Wizard. You may lose access to dbt Wizard without this commit in place. If you've set an optional monthly dbt Wizard spend limit, that still applies and pauses usage once reached.
 * Limits are set separately for dbt Wizard and [dbt State](../../deploy/dbt-state-about.md), but both draw from your account's overall usage-based spend.
+* To stay within your included credits, refer to the [Billing FAQs](../../dbt-ai/wizard-billing-faqs.md#how-do-i-make-sure-i-only-use-my-included-credits) for more information.
 
 ### View Wizard usage
 
