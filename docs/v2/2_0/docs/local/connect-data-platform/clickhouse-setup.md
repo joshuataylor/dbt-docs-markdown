@@ -1,6 +1,6 @@
 (Applies to dbt v2.0 and later)
 
-# Connect ClickHouse to dbt v2 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+# Connect ClickHouse to dbt v2 [Public Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 Local development
 
@@ -67,7 +67,7 @@ Conditional permissions for database management:
 
 ## Limitations
 
-The ClickHouse adapter for dbt v2 is in beta. It's at feature parity with version 1.10.3 of the `dbt-clickhouse` adapter for dbt v1, on ClickHouse Cloud and on self-managed ClickHouse, with a few exceptions:
+The ClickHouse adapter for dbt v2 is in public preview. It's at feature parity with version 1.10.3 of the `dbt-clickhouse` adapter for dbt v1, on ClickHouse Cloud and on self-managed ClickHouse, with a few exceptions:
 
 * The new SQL comprehension features (static analysis and the rest of dbt's SQL intelligence) aren't available yet.
 * Some dbt platform functionality, like the Semantic Layer, isn't supported yet.

@@ -45,8 +45,7 @@ dbt Labs has introduced the new [dbt v2](../introduction.md), a ground-up rebuil
 
   * Service Account / User Token
   * Native OAuth
-  * External OAuth
-    * [Workload Identity Federation](../platform/manage-access/set-up-bigquery-oauth.md#set-up-bigquery-workload-identity-federation) (Microsoft Entra)
+  * [Workload Identity Federation](../platform/manage-access/set-up-bigquery-oauth.md#set-up-bigquery-workload-identity-federation) (service-to-service OAuth with Microsoft Entra ID)
   * [Required permissions](../local/connect-data-platform/bigquery-setup.md#required-permissions)
 
    Databricks
@@ -57,17 +56,18 @@ dbt Labs has introduced the new [dbt v2](../introduction.md), a ground-up rebuil
    Redshift
 
   * Username / Password
+  * [External OAuth](../platform/manage-access/redshift-external-oauth.md)
   * IAM profile
 
    Snowflake
 
   * Username / Password
   * Native OAuth
-  * External OAuth
+  * [External OAuth](../platform/manage-access/snowflake-external-oauth.md)
   * Key pair using a modern PKCS#8 method
   * MFA
 
-   ClickHouse[Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+   ClickHouse[Public Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
   * Username / Password
 

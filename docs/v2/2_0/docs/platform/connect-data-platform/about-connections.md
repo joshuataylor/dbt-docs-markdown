@@ -14,7 +14,7 @@ For most supported data platforms, we recommend the v2 experience, which support
 | [Amazon Redshift](./connect-redshift.md) | ✅              |
 | [Databricks](./connect-databricks.md)    | ✅              |
 | [Google BigQuery](./connect-bigquery.md) | ✅              |
-| [ClickHouse](./connect-clickhouse.md)    | Beta            |
+| [ClickHouse](./connect-clickhouse.md)    | Public preview  |
 
 *Adapter lifecycle can differ between the dbt platform and local development — an adapter can reach GA in the dbt platform before it reaches GA for local use.*
 
@@ -40,9 +40,9 @@ The following tables show which authentication types are supported for each conn
 | Integration | User credentials/token | Service account credentials | Warehouse OAuth for users | External OAuth for users | Service-to-service OAuth | Key/Pair | MFA | SSH | Private connectivity support\*\* |
 | ----------- | ---------------------- | --------------------------- | ------------------------- | ------------------------ | ------------------------ | -------- | --- | --- | -------------------------------- |
 | Snowflake   | ✅                     | ✅                          | ✅                        | ✅                       | ❌                       | ✅       | ✅  | ❌  | ✅                               |
-| BigQuery    | ✅                     | ✅                          | ✅                        | ✅                       | ❌                       | ❌       | ❌  | ❌  | ✅                               |
+| BigQuery    | ✅                     | ✅                          | ✅                        | ❌                       | ✅                       | ❌       | ❌  | ❌  | ✅                               |
 | Databricks  | ✅                     | ✅                          | ✅                        | ❌                       | ❌                       | ❌       | ❌  | ❌  | ✅                               |
-| Redshift    | ✅                     | ❌                          | ❌                        | ❌                       | ❌                       | ❌       | ❌  | ❌  | ✅                               |
+| Redshift    | ✅                     | ❌                          | ❌                        | ✅                       | ❌                       | ❌       | ❌  | ❌  | ✅                               |
 | ClickHouse  | ✅                     | ❌                          | ❌                        | ❌                       | ❌                       | ❌       | ❌  | ❌  | ❌                               |
 
 \*\* Private connectivity is only supported for certain cloud providers and deployment types. See [Private connectivity documentation](../secure/private-connectivity/private-connectivity.md) for details.
