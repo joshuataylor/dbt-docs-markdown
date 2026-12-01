@@ -216,9 +216,9 @@ Automated promotion
 
 [v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanary
 
-Released by: **chayac**Nov 30, 2026, 10:23 PM
+Released by: **chayac**Dec 1, 2026, 06:18 AM
 
-Automated promotion
+Adapter driver upgrades and bug fixes
 
 [v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extended
 
