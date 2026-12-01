@@ -235,7 +235,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
 
 * **New:** [Unit tests](../build/unit-tests.md) are now GA in dbt. Unit tests enable you to test your SQL model logic against a set of static inputs.
 
-*  New: Native support for Azure Synapse Analytics[Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+*  New: Native support for Azure Synapse Analytics[Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
   Native support in dbt Cloud for Azure Synapse Analytics is now available as a [preview](./product-lifecycles.md)!
 

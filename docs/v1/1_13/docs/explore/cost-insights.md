@@ -43,7 +43,7 @@ To view cost data, ensure you have:
   * Snowflake
   * BigQuery
   * Databricks
-  * Amazon Redshift [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+  * Amazon Redshift [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 For setup instructions, see [Set up Cost Insights](./set-up-cost-insights.md).
 
@@ -152,7 +152,7 @@ DBUs_in_window * (query_runtime / total_query_runtime_in_window)
 
 dbt sums this across all overlapping windows to get `usage_per_query`.
 
- Amazon Redshift[Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+ Amazon Redshift[Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 Cost Insights supports both Amazon Redshift Serverless and provisioned cluster deployments. dbt detects your deployment type automatically when testing the connection.
 

@@ -1,4 +1,4 @@
-# Connect apps with OAuth [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+# Connect apps with OAuth
 
 dbt platform | Starter, Enterprise, Enterprise+
 

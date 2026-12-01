@@ -177,7 +177,7 @@ To maintain best practices, dbt enforces an input and, by default, writes your t
 
 (Applies to dbt v2.0 and later)
 
-## Lakehouse Runtime Catalog (LRC) [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+## Lakehouse Runtime Catalog (LRC) [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 dbt v2 only
 

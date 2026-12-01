@@ -21,7 +21,7 @@ To view cost data, ensure you have:
   * Snowflake
   * BigQuery
   * Databricks
-  * Amazon Redshift [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+  * Amazon Redshift [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 For more information, see [Set up Cost Insights](./set-up-cost-insights.md).
 

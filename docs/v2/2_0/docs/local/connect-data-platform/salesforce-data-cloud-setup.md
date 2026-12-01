@@ -1,4 +1,4 @@
-# Salesforce Data 360 setup [Community-maintained](https://docs.getdbt.com/docs/community-adapters?version=2#adapter-designations "Go to https://docs.getdbt.com/docs/community-adapters?version=2#adapter-designations")
+# Salesforce Data 360 setup [Private preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 Local development
 

@@ -1,6 +1,15 @@
-# Configuring AWS PrivateLink for single-tenant ingress
+# Configuring AWS PrivateLink for single-tenant ingress [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 dbt platform | Enterprise+
+
+Available to certain Enterprise tiers
+
+This feature is available on the following dbt Enterprise tiers:
+
+* Enterprise+
+* Virtual Private
+
+To learn more about these tiers, contact us at <sales@getdbt.com>.
 
 Inbound AWS PrivateLink lets your services reach a single-tenant dbt platform instance privately over your access URL, without traffic traversing the public internet. You create an interface VPC endpoint in your AWS account that connects to the PrivateLink endpoint service dbt publishes in front of your instance.
 

@@ -13,7 +13,7 @@ Leverage AI to develop dbt projects in the Studio IDE.
 
 AI features are enabled by default. Admins can [turn them off or back on anytime](../manage-dbt-ai.md).
 
-## dbt Wizard in Studio IDE [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+## dbt Wizard in Studio IDE [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 Use [dbt Wizard](../../dbt-ai/wizard-ide.md) for autonomous model generation, refactoring, and multi-step workflows in the Studio IDE. It's grounded in the [dbt Information Schema](../../build/dbt-information-schema.md) — a structured view of your project's lineage, tests, model health, and semantic definitions — so it knows your data, not just your code.
 

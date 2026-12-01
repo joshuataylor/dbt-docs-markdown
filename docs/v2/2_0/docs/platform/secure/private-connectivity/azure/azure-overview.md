@@ -47,15 +47,15 @@ Your services can connect to dbt over private connectivity using the dbt-provisi
 
 dbt can establish private connections to managed data platforms and cloud-native services.
 
-| Service                                                                                                                                                | MT | ST | Setup guide                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------ | -- | -- | --------------------------------------------------------------------------------------------------- |
-| Snowflake                                                                                                                                              | ✅ | ✅ | [View](./azure-snowflake.md)  |
-|   Snowflake Internal Stage                                                                                                                             | ✅ | ✅ | [View](./azure-snowflake.md)  |
-| Databricks                                                                                                                                             | ✅ | ✅ | [View](./azure-databricks.md) |
-| Azure Database for PostgreSQL Flexible Server                                                                                                          | ✅ | ✅ | [View](./azure-postgres.md)   |
-| Azure Synapse                                                                                                                                          | ✅ | ✅ | [View](./azure-synapse.md)    |
-| Azure Fabric [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles") | ✅ | ✅ | [View](./azure-fabric.md)     |
-| Teradata VantageCloud                                                                                                                                  | ✅ | ✅ | [View](./azure-teradata.md)   |
+| Service                                                                                                                                                          | MT | ST | Setup guide                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -- | -- | --------------------------------------------------------------------------------------------------- |
+| Snowflake                                                                                                                                                        | ✅ | ✅ | [View](./azure-snowflake.md)  |
+|   Snowflake Internal Stage                                                                                                                                       | ✅ | ✅ | [View](./azure-snowflake.md)  |
+| Databricks                                                                                                                                                       | ✅ | ✅ | [View](./azure-databricks.md) |
+| Azure Database for PostgreSQL Flexible Server                                                                                                                    | ✅ | ✅ | [View](./azure-postgres.md)   |
+| Azure Synapse                                                                                                                                                    | ✅ | ✅ | [View](./azure-synapse.md)    |
+| Azure Fabric [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles") | ✅ | ✅ | [View](./azure-fabric.md)     |
+| Teradata VantageCloud                                                                                                                                            | ✅ | ✅ | [View](./azure-teradata.md)   |
 
 ***
 

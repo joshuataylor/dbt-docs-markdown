@@ -1,44 +1,44 @@
 # Product lifecycles
 
-dbt Labs manages the lifecycle of features across the cloud-hosted dbt platform and self-hosted v1 and v2. Each feature is assigned a lifecycle status that describes its stability, support level, and availability. Use the tabs below to find the lifecycle stages for the product you're using.
+dbt Labs manages lifecycles for two things: features of the dbt platform, and releases of the dbt engine (v1 and v2). Each is assigned a lifecycle status that describes its stability, support level, and availability. Use the tabs below to find the stages that apply to the one you're using.
 
-Service level objective (SLO) support varies between products and lifecycles.
+Service level objective (SLO) support varies between lifecycles.
 
-## dbt platform
+## dbt platform features
 
-dbt platform features adhere to the following lifecycle path:
+Features of the cloud-hosted dbt platform move through the following lifecycle:
+
+**Private preview**
+
+Invite-only experimental stage. Free to use, with minimal documentation, no SLA, and limited support. Not for production workflows.
+
+**Public preview**
+
+Open broad selection of dbt customers. Free to use, with public documentation, limited support, and no SLA. Expected pricing may be shared. Not for production workflows.
 
 **Beta**
 
-In active development. May not be fully stable and breaking changes can occur. Documentation may be incomplete, technical support is limited, and SLOs may not apply. Download the [Beta Terms and Conditions](https://docs.getdbt.com/assets/files/beta-tc-740ff696113c89c38a96bb70b968775e.pdf) for details. If marked `Private`, access must be enabled by dbt Labs.
-
-**Preview**
-
-Stable and functionally ready for production. Planned additions or non-backward-compatible changes may still occur before GA. Includes documentation, technical support, and SLOs. If marked `Private`, access must be enabled by dbt Labs.
+Ready to prove in production. Billing may begin. Complete documentation and support apply, but uptime and delivery SLAs do not. Minor bugs may occur.
 
 **Generally available (GA)**
 
-Stable features available to all qualified dbt accounts. SLOs, documentation, and technical support apply. Pricing changes may change or apply. Feature availability may depend on your environment's dbt version. Use a supported [release track](./dbt-release-tracks.md) to receive the latest GA features.
+Validated and fully supported for all qualified dbt accounts. Full SLAs, documentation, and technical support apply. Use a supported [release track](./dbt-release-tracks.md) to receive the latest GA features.
+
+**No longer sold**
+
+These features are no longer available to new or existing customers or accounts that don't already have them enabled. Existing customers already using them can continue to do so until the retirement date.
 
 **Deprecated**
 
-No longer being actively developed or enhanced. Features continue to function as-is and documentation remains available until the removal date. Technical support no longer applies.
+No longer being actively developed or enhanced. Features continue to function as-is until the retirement date. Technical support no longer applies.
 
-**Removed**
+**Retired**
 
 No longer available on the platform in any capacity.
 
-## dbt v1 and v2
+## dbt engine (v1 and v2)
 
-Self-hosted dbt releases follow semantic versioning. Read more in [About dbt versions](../dbt-versions.md). Both v1 and v2 releases adhere to the following lifecycle path:
-
-**Undocumented**
-
-Open source dbt codebases may have visibility into internal, non-contracted, or intentionally undocumented functionality. Not considered part of the release's product surface area.
-
-**Unreleased**
-
-Planned for the next minor version prerelease. No commitments on behavior or implementation. Maintainers reserve the right to change or remove it entirely.
+dbt engine releases follow semantic versioning and use their own lifecycle stages, which differ from the platform feature stages. Read more in [About dbt versions](../dbt-versions.md). Both v1 and v2 releases adhere to the following lifecycle path:
 
 **Alpha**
 

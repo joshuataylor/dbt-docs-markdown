@@ -28,7 +28,7 @@ There are several ways to configure deferral in dbt, depending on how your proje
 * **Self-managed deployments (`defer_to_target`)**: If you have [dbt State](../deploy/dbt-state-about.md) enabled, set `defer_to_target` in `profiles.yml` to specify which environment dbt State defers to. Refer to [`defer_to_target`](../../reference/resource-configs/defer-to-target.md) and [Configuring deferral in dbt State](../deploy/dbt-state-deferral.md) for setup details.
 * **Manual defer (`--state`)**: Pass `--state` or `--defer-state` explicitly to point dbt to a specific `manifest.json`. Refer to [Defer](../../reference/node-selection/defer.md) for usage details.
 
-Use dbt State for smarter deferral [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+Use dbt State for smarter deferral
 
 In self-managed deployments with [dbt State](../deploy/dbt-state-about.md) enabled, `state:*` selectors can compare each node against its own last execution instead of a single `manifest.json` — no manifest management needed. Refer to [dbt State-powered `state:*` selectors](../deploy/dbt-state-deferral.md#dbt-state-powered-state-selectors).
 

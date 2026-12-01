@@ -1,4 +1,4 @@
-# Setting up state-aware orchestration [Private Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+# Setting up state-aware orchestration
 
 dbt platform | Enterprise, Enterprise+
 
