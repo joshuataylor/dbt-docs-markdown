@@ -160,6 +160,14 @@ From the team
 
 Deep dives, changelogs, best practices, and new feature highlights from dbt Labs.
 
+### [Find the Golden Jaffle: Advent of dbt starts today](https://docs.getdbt.com/blog/advent-of-dbt)
+
+Twelve weekday puzzles from December 1 to 16, on what's new in the dbt world, built on dbt v2. One growing dbt project on your laptop, and...
+
+[dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
+
+[Read more](https://docs.getdbt.com/blog/advent-of-dbt)
+
 ### [A checklist for getting the most out of dbt State](https://docs.getdbt.com/blog/checklist-get-the-most-from-dbt-state)
 
 A step-by-step checklist for teams adopting dbt State on a large dbt project, from baselining performance to consolidating jobs.
@@ -175,11 +183,3 @@ Models have improved a lot since we shipped dbt agent skills, so I ran Claude Op
 [ai](https://docs.getdbt.com/blog/tags/ai)
 
 [Read more](https://docs.getdbt.com/blog/do-coding-agents-still-need-dbt-skills)
-
-### [Inside the dbt Wizard harness: building an agent that thinks in DAGs](https://docs.getdbt.com/blog/wizard-agent-harness)
-
-Wizard works like an analytics engineer: it thinks in DAGs, tests and fixes its own work, and keeps you in flow, so you review a working...
-
-[ai](https://docs.getdbt.com/blog/tags/ai)
-
-[Read more](https://docs.getdbt.com/blog/wizard-agent-harness)

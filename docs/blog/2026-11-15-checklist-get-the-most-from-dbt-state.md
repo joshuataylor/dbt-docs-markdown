@@ -183,6 +183,10 @@ If you run into questions or have your own advice to share, feel free to leave a
 
 * [analytics craft](./tags/analytics-craft.md)
 
+[Newer post](./2026-12-01-advent-of-dbt.md)
+
+[Find the Golden Jaffle: Advent of dbt starts today](./2026-12-01-advent-of-dbt.md)
+
 [Older post](./2026-10-30-do-coding-agents-still-need-dbt-skills.md)
 
 [Have dbt skills been bitter lesson’d?](./2026-10-30-do-coding-agents-still-need-dbt-skills.md)
