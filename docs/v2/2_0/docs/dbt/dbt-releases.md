@@ -214,9 +214,9 @@ Released by: **github-merge-queue**Nov 28, 2026, 09:01 AM
 
 Automated promotion
 
-[v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDev
+[v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanary
 
-Released by: **chayac**Nov 30, 2026, 05:29 PM
+Released by: **chayac**Nov 30, 2026, 10:23 PM
 
 Automated promotion
 
