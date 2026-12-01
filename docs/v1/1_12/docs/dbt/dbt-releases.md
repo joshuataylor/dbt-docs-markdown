@@ -214,11 +214,11 @@ Released by: **github-merge-queue**Nov 28, 2026, 09:01 AM
 
 Automated promotion
 
-[v2.0.15](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2015 "View this release in the dbt v2 changelog")GoodDev
+[v2.0.15](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2015 "View this release in the dbt v2 changelog")GoodDevCanary
 
-Released by: **chayac**Dec 1, 2026, 07:59 PM
+Released by: **chayac**Dec 1, 2026, 08:36 PM
 
-Automated promotion
+Bug fixes for state:modified and S3 retries
 
 [v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanary
 
