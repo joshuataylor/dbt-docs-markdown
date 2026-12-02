@@ -14,9 +14,7 @@ Inspired by [Advent of Code](https://adventofcode.com/), Advent of dbt starts to
 
 > Jairko runs data at the Philly Jaffle Shop. One morning, he finds a note from the Old Toastmaster, the shop's founder, hidden in a toastie iron. It names a dbt project nobody ever built, and there is a Golden Jaffle recipe to piece together. Jairko's hands are covered in butter, so it's your turn at the keyboard. Can you find the Golden Jaffle, even if it takes a trip to Marseille?
 
-[![](/img/blog/2026-12-01-advent-of-dbt/golden-jaffle-still.png)](/img/blog/2026-12-01-advent-of-dbt/golden-jaffle.mp4)
-
-24 crumbs to find, one Golden Jaffle to toast.
+![24 crumbs to find, one Golden Jaffle to toast.](/img/blog/2026-12-01-advent-of-dbt/golden-jaffle.gif?v=2 "24 crumbs to find, one Golden Jaffle to toast.")24 crumbs to find, one Golden Jaffle to toast.
 
 ## How does it work?
 
