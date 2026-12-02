@@ -10,6 +10,40 @@ If `--defer-state` is not specified, deferral will use the artifacts supplied by
 
 If both the flag and env var are provided, the flag takes precedence.
 
+#### Path resolution
+
+Relative `--state` and `--defer-state` paths resolve differently depending on your engine. An absolute path works the same way on both, so use one if you aren't sure.
+
+You can set the project directory with [`--project-dir`](../dbt_project.yml.md) or the (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` environment variable.
+
+(Applies to dbt v1.13 and earlier)
+
+dbt v1 resolves relative paths against your project directory, not the directory you ran dbt from. The project directory is wherever dbt finds `dbt_project.yml`, or the location you set with `--project-dir`. When you set it, the two directories differ:
+
+```shell
+# Looks for projects/data_warehouse/tmp/state/manifest.json
+dbt ls --project-dir projects/data_warehouse --select "state:modified" --state tmp/state
+
+# Looks for /full/path/to/tmp/state/manifest.json
+dbt ls --project-dir projects/data_warehouse --select "state:modified" --state /full/path/to/tmp/state
+```
+
+When dbt finds no `manifest.json` at the resolved path, the error doesn't say the file is missing. With a `state:` selector, it reports the selection method failing instead:
+
+```text
+Encountered an error:
+Runtime Error
+  Got a state selector method, but no comparison manifest
+```
+
+With `--defer`, the error names `--state`, even when `--defer-state` is the path that failed:
+
+```text
+Encountered an error:
+Runtime Error
+  Could not find manifest in --state path: "tmp/state"
+```
+
 #### Notes
 
 * The `--state` artifacts must be of schema versions that are compatible with the currently running dbt version.

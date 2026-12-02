@@ -19,6 +19,19 @@ We've redesigned the release notes to make them easier to scan. Use the filters 
 
 This is a first version and we're still shaping it. Tell us what works and what doesn't by [opening a GitHub issue](https://github.com/dbt-labs/docs.getdbt.com/issues/new/choose) and we'll keep making changes as feedback comes in. Thank you for helping us shape the release notes!
 
+## December 2026
+
+#### Catalog
+
+* **New:** [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration
+
+* **New:** dbt platform emails the token owners seven days before a [personal access token (PAT)](../dbt-apis/user-tokens.md) or [service token](../dbt-apis/service-tokens.md) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+* **New:** The [audit logs API](../platform/manage-access/audit-log.md#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+* **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](../platform/git/connect-github.md#custom-github-application) with the [Administrative API](../dbt-apis/admin-api.md) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+* **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
 ## November 2026
 
 #### dbt AI and agents

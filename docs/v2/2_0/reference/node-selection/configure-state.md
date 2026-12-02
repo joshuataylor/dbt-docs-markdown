@@ -10,6 +10,32 @@ If `--defer-state` is not specified, deferral will use the artifacts supplied by
 
 If both the flag and env var are provided, the flag takes precedence.
 
+#### Path resolution
+
+Relative `--state` and `--defer-state` paths resolve differently depending on your engine. An absolute path works the same way on both, so use one if you aren't sure.
+
+You can set the project directory with [`--project-dir`](../dbt_project.yml.md) or the (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` environment variable.
+
+(Applies to dbt v2.0 and later)
+
+dbt v2 resolves relative `--state` paths against the directory you ran dbt from, even when you set `--project-dir`:
+
+```shell
+# Looks for ./tmp/state/manifest.json, relative to where you ran the command
+dbt ls --project-dir projects/data_warehouse --select "state:modified" --state tmp/state
+
+# Looks for /full/path/to/tmp/state/manifest.json
+dbt ls --project-dir projects/data_warehouse --select "state:modified" --state /full/path/to/tmp/state
+```
+
+With a `state:` selector, a missing `manifest.json` at the resolved path names the file:
+
+```text
+[ManifestLoadFailed (dbt1150)]: Failed to load manifest.json from state path 'tmp/state'
+```
+
+With `--defer`, a missing manifest doesn't raise an error. dbt skips deferral and the command still succeeds, so double-check your path.
+
 #### Notes
 
 * The `--state` artifacts must be of schema versions that are compatible with the currently running dbt version.

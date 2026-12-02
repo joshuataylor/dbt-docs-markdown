@@ -2,9 +2,19 @@
 
 The [dbt MCP server](https://github.com/dbt-labs/dbt-mcp) provides a standardized framework that lets you integrate AI applications with dbt‑managed data assets across different data platforms. This ensures consistent, governed access to models, metrics, lineage, and freshness across your AI tools.
 
-To help with dbt, assistants need your project metadata and, when you allow it, supported actions such as CLI runs, platform APIs, and Semantic Layer queries. The dbt MCP server exposes those to MCP clients and supports use cases such as conversational access to data, agentic automation for dbt workflows, and AI-assisted development. This page covers local and remote setups, available tools, and how to get started.
+The dbt MCP server lets AI tools, such as Claude or ChatGPT, work with your dbt project. Connected AI tools can read your project metadata and, when allowed, take actions like running dbt commands, calling dbt platform APIs, and querying the Semantic Layer. Use it to ask questions about your data in plain language, automate dbt workflows, or AI-assisted development.
 
-The MCP server provides access to [dbt Wizard](../platform/wizard-overview.md), dbt platform CLI, [API](../dbt-apis/overview.md), the [Discovery API](../dbt-apis/discovery-api.md), and [Semantic Layer](../use-dbt-semantic-layer/dbt-sl.md). It provides access to private APIs, text-to-SQL, and SQL execution.
+This page covers local and remote setups, available tools, and how to get started.
+
+The dbt MCP server gives MCP clients access to:
+
+* Project metadata through the [Discovery API](../dbt-apis/discovery-api.md)
+* Governed metrics through the [Semantic Layer](../use-dbt-semantic-layer/dbt-sl.md)
+* Jobs and runs through the [Administrative API](../dbt-apis/admin-api.md)
+* SQL execution and `text_to_sql`
+* dbt platform CLI commands
+
+MCP clients like [dbt Wizard](../platform/wizard-overview.md), Claude, and Cursor connect to the server and call its tools. To add MCP servers to dbt Wizard, refer to [Use MCP servers with dbt Wizard](./wizard-mcp.md).
 
 For more information on MCP, have a look at [Get started with the Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction).
 
@@ -84,7 +94,7 @@ Note that access to the [dbt APIs](../dbt-apis/overview.md) is limited depending
 
 ## Available tools
 
-The dbt MCP server has access to many tools related to development, deployment, and discovery — like CLI
+The dbt MCP server has access to many tools related to development, deployment, and discovery — from running dbt commands to querying metrics and managing jobs.
 
 A full list of tools is available for your MCP server and is auto-fetched from the [dbt MCP server README on GitHub](https://github.com/dbt-labs/dbt-mcp#tools) when the docs are built, so it stays in sync with each release.
 
