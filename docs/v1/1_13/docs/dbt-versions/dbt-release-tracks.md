@@ -6,20 +6,9 @@ New capabilities in the dbt framework are delivered continuously to dbt platform
 
 ## Which release tracks are available?
 
-The release tracks available for your project vary depending on the major version of dbt.
+The release tracks available for your project vary depending on the major version of dbt — The Python-based [dbt v1](./dbt-release-tracks.md?version=1#which-release-tracks-are-available) or the Rust-based [dbt v2](./dbt-release-tracks.md?version=2#which-release-tracks-are-available) (recommended)
 
-### dbt v2 release tracks
-
-The dbt platform has four dbt v2 release tracks available to give you control over stability vs. velocity.
-
-*`v2 Stable` is the default for all new dbt v2-powered projects.*
-
-| Release track           | Cadence | Description                                                                                                              | [Plan availability](https://www.getdbt.com/pricing) | API value         |
-| ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- | ----------------- |
-| **v2 Nightly**          | Nightly | The latest nightly build. Includes early access to new features.                                                         | All plans                                           | `fusion-nightly`  |
-| **v2 Stable** (default) | Weekly  | A weekly release that balances stability and feature access.<br />                                                       | All plans                                           | `fusion-stable`   |
-| **v2 Extended**         | Monthly | The previous month's final v2 Stable release. Designed for those who want maximum stability and additional testing time. | Enterprise, Enterprise+                             | `fusion-extended` |
-| **v2 Fallback**         | Monthly | The previous month's v2 Extended release. Emergency rollback option for account admins.                                  | Enterprise+                                         | `fusion-fallback` |
+(Applies to dbt v1.99 and earlier)
 
 ### dbt v1 release tracks
 
@@ -29,6 +18,13 @@ The dbt platform has four dbt v2 release tracks available to give you control ov
 | **v1 Compatible** | Provides a monthly release aligned with the most recent open source versions of dbt v1 and adapters, plus functionality exclusively available in the dbt platform.<br /><br />See [v1 Compatible track changelog](./compatible-track-changelog.md) for more information. | Starter, Enterprise, Enterprise+ | `compatible` |
 | **v1 Extended**   | The previous month's **v1 Compatible** release.                                                                                                                                                                                                                                                                  | Enterprise, Enterprise+          | `extended`   |
 | **v1 Fallback**   | The previous month's **v1 Extended** release.                                                                                                                                                                                                                                                                    | Enterprise+                      | `fallback`   |
+
+#### Choosing a v1 release track
+
+We recommend that all new projects run dbt v2. Projects still on v1 release tracks are eligible for upgrade to v2 and projects on legacy versions of v1.x should [migrate to release tracks](../../guides/migrate-off-legacy-dbt-versions.md).
+
+* **v1 Latest**: Choose this release track to continuously receive new features, fixes, performance improvements — latest & greatest dbt. This is the default for all customers on dbt.
+* **v1 Compatible** and **v1 Extended**: Choose one of these release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of dbt v1.
 
 ### API release tracks
 
@@ -48,63 +44,9 @@ To configure an environment in the [dbt Admin API](../dbt-apis/admin-api.md) or 
 * `compatible`
 * `extended`
 
-## Which release track should I choose?
+(Applies to dbt v1.99 and earlier)
 
-We recommend that all new projects run dbt v2. Projects still on v1 release tracks are eligible for upgrade to v2 and projects on legacy versions of v1.x should [migrate to release tracks](../../guides/migrate-off-legacy-dbt-versions.md).
-
-### Choosing a dbt v2 release track
-
-Choose **v2 Stable** (the default for new projects) for a weekly release cadence that balances stability and feature access. This is the recommended starting point for most customers migrating to dbt v2.
-
-Choose **v2 Nightly** if you want the latest features and are comfortable with a daily release cadence. This track ideal for teams prioritizing the most recent features.
-
-Choose **v2 Extended** if your team needs maximum stability and more time to test before updates roll out. This track generally lags v2 Stable by one month and is available for Enterprise and Enterprise+ accounts.
-
-Choose **v2 Fallback** as an emergency measure only. This is a temporary rollback option for Enterprise+ accounts, not for ongoing use.
-
-Account admins can set the org-wide default release track for new projects via a toggle in **Account Settings**. Individual project owners can then override that default per environment.
-
-### Choosing a dbt v1 release track
-
-Choose the **v1 Latest** release track to continuously receive new features, fixes, performance improvements — latest & greatest dbt. This is the default for all customers on dbt.
-
-Choose the **v1 Compatible** and **v1 Extended** release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of dbt v1.
-
-### Using the v2 Fallback release track
-
-The **v2 Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "v2 Extended" track. This is available only for dbt v2 in Enterprise+ accounts.
-
-1. Go to **Account settings**
-2. Click the **Revert to Fallback** release track button in the dbt platform interface. This is not accessible through environment settings.
-3. Fill in the details in the **Revert to Fallback** pop-up to confirm and share information with dbt Support.
-
-Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (dbt v2) / "v1 Compatible" (dbt v1) once the issue is resolved.
-
-![v2 Fallback release track button in dbt platform](/img/docs/dbt-versions/rollback.png?v=2 "v2 Fallback release track button in dbt platform")v2 Fallback release track button in dbt platform
-
-![v2 Fallback release track popup in dbt platform](/img/docs/dbt-versions/rollback-popup.png?v=2 "v2 Fallback release track popup in dbt platform")v2 Fallback release track popup in dbt platform
-
-### Common architectures
-
-#### dbt v2 track architectures
-
-**Default** — All plans
-
-* Prioritize a weekly release cadence that balances stability and new features
-* Leave all environments on the **v2 Stable** release track (default for new projects at GA)
-
-**Velocity-focused** — All plans
-
-* Prioritize immediate access to the latest v2 features and fixes
-* Configure all environments to use the **v2 Nightly** release track
-
-**Cautious** — Enterprise, Enterprise+
-
-* Prioritize maximum stability and additional testing time
-* Configure production environments to use **v2 Extended** (one month behind v2 Stable)
-* Configure development environments to use **v2 Stable** so developers get access to upcoming changes before they reach production
-
-#### dbt v1 track architectures
+### dbt v1 track architectures
 
 **Default** — Majority of customers on all plans
 

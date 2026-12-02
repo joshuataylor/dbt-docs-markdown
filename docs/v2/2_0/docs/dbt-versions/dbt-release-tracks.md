@@ -6,29 +6,49 @@ New capabilities in the dbt framework are delivered continuously to dbt platform
 
 ## Which release tracks are available?
 
-The release tracks available for your project vary depending on the major version of dbt.
+The release tracks available for your project vary depending on the major version of dbt — The Python-based [dbt v1](./dbt-release-tracks.md?version=1#which-release-tracks-are-available) or the Rust-based [dbt v2](./dbt-release-tracks.md?version=2#which-release-tracks-are-available) (recommended)
+
+(Applies to dbt v2.0 and later)
 
 ### dbt v2 release tracks
 
-The dbt platform has four dbt v2 release tracks available to give you control over stability vs. velocity.
+dbt platform has five v2 release tracks available to give you control over stability vs. velocity.
 
 *`v2 Stable` is the default for all new dbt v2-powered projects.*
 
-| Release track           | Cadence | Description                                                                                                              | [Plan availability](https://www.getdbt.com/pricing) | API value         |
-| ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- | ----------------- |
-| **v2 Nightly**          | Nightly | The latest nightly build. Includes early access to new features.                                                         | All plans                                           | `fusion-nightly`  |
-| **v2 Stable** (default) | Weekly  | A weekly release that balances stability and feature access.<br />                                                       | All plans                                           | `fusion-stable`   |
-| **v2 Extended**         | Monthly | The previous month's final v2 Stable release. Designed for those who want maximum stability and additional testing time. | Enterprise, Enterprise+                             | `fusion-extended` |
-| **v2 Fallback**         | Monthly | The previous month's v2 Extended release. Emergency rollback option for account admins.                                  | Enterprise+                                         | `fusion-fallback` |
+| Release track           | Updates                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | [Plan availability](https://www.getdbt.com/pricing)                                                  | API value         |
+| ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ----------------- |
+| **v2 Nightly**          | Nightly                   | A new build is created from `main` each night and includes early access to new features. Its version includes the build date (for example, `2.x.0.dev20261022`).                                                                                                                                                                                                                                                                                                                           | All plans. See [dbt releases](../dbt/dbt-releases.md) for current version. | `fusion-nightly`  |
+| **v2 Preview**          | Weekly                    | Gives you the latest prerelease (alpha, beta, or release candidate) of the next minor version so you can test changes before they reach Stable. Preview updates weekly (for example, from `2.1.0a1` to `2.1.0a2`). When that version reaches general availability (GA), Preview switches to the first alpha of the following minor version (for example, `2.2.0a1`). Check out what can change at each [prerelease stage](../dbt-versions.md#prerelease-stages). | All plans                                                                                            | `fusion-preview`  |
+| **v2 Stable** (default) | Each new minor version GA | The latest generally available minor version, including its patches. Balances stability and feature access.                                                                                                                                                                                                                                                                                                                                                                                | All plans                                                                                            | `fusion-stable`   |
+| **v2 Extended**         | Each new minor version GA | Gives you the previous minor version, including patches. For example, when `v2.2` reaches general availability, Extended moves to `v2.1`. Use it if your team needs more time to adopt changes and need to stay on a previous minor version for longer.                                                                                                                                                                                                                                    | Enterprise, Enterprise+                                                                              | `fusion-extended` |
+| **v2 Fallback**         | Each new minor version GA | Fallback stays two minor versions behind the current release and includes patches. For example, when v2.2 is released, Fallback starts at v2.0. Account admins can use it for emergency rollbacks, refer to [Using v2 Fallback](#using-the-v2-fallback-release-track) for more info.                                                                                                                                                                                                       | Enterprise+                                                                                          | `fusion-fallback` |
 
-### dbt v1 release tracks
+#### Choosing a dbt v2 release track
 
-| Release track     | Description                                                                                                                                                                                                                                                                                                      | Plan availability                | API value    |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------ |
-| **v1 Latest**     | Provides a continuous release of the latest functionality in the dbt platform .<br /><br />Includes early access to new features of the dbt framework before they're available in dbt v1.                                                                                                                        | All plans                        | `latest`     |
-| **v1 Compatible** | Provides a monthly release aligned with the most recent open source versions of dbt v1 and adapters, plus functionality exclusively available in the dbt platform.<br /><br />See [v1 Compatible track changelog](./compatible-track-changelog.md) for more information. | Starter, Enterprise, Enterprise+ | `compatible` |
-| **v1 Extended**   | The previous month's **v1 Compatible** release.                                                                                                                                                                                                                                                                  | Enterprise, Enterprise+          | `extended`   |
-| **v1 Fallback**   | The previous month's **v1 Extended** release.                                                                                                                                                                                                                                                                    | Enterprise+                      | `fallback`   |
+Choosing a release track can depend on a variety of factors. Keep the following in mind when determining which is right for your projects:
+
+* **v2 Stable** (the default for new projects): Choose for the latest generally available minor version, which balances stability and feature access. This is the recommended starting point for most customers migrating to dbt v2.
+* **v2 Nightly**: Choose if you want the latest features and are comfortable with a daily release cadence. This track is ideal for teams that want to detect potential breaking changes early or work at the cutting edge of feature development.
+* **v2 Preview**: Choose if you want the most recent features in a release that is mostly - stable. Preview tracks the next minor version before it reaches GA, including behavior change flags, so expect the occasional hiccup of alpha and beta software. It isn't recommended for production.
+* **v2 Extended**: Choose if your team adopts behavior changes more slowly and needs to stay on a previous minor version for a longer period. This track lags v2 Stable by one minor version (once dbt reaches v2.1) and is available for Enterprise and Enterprise+ accounts.
+* **v2 Fallback**: Choose as an emergency measure only. It runs the minor version two back (N-2, once dbt reaches v2.2), so expect more differences from Stable than with Extended. This is a temporary rollback option for Enterprise+ accounts, not for ongoing use.
+
+Account admins can set the org-wide default release track for new projects via a toggle in **Account Settings**. Individual project owners can then override that default per environment.
+
+### Using the v2 Fallback release track [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+
+The **v2 Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "v2 Extended" track.
+
+1. Go to **Account settings**
+2. Click the **Revert to Fallback** release track button in the dbt platform interface. This is not accessible through environment settings.
+3. Fill in the details in the **Revert to Fallback** pop-up to confirm and share information with dbt Support.
+
+Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (dbt v2) / "v1 Compatible" (dbt v1) once the issue is resolved.
+
+![v2 Fallback release track button in dbt platform](/img/docs/dbt-versions/rollback.png?v=2 "v2 Fallback release track button in dbt platform")v2 Fallback release track button in dbt platform
+
+![v2 Fallback release track popup in dbt platform](/img/docs/dbt-versions/rollback-popup.png?v=2 "v2 Fallback release track popup in dbt platform")v2 Fallback release track popup in dbt platform
 
 ### API release tracks
 
@@ -48,50 +68,20 @@ To configure an environment in the [dbt Admin API](../dbt-apis/admin-api.md) or 
 * `compatible`
 * `extended`
 
-## Which release track should I choose?
+(Applies to dbt v2.0 and later)
 
-We recommend that all new projects run dbt v2. Projects still on v1 release tracks are eligible for upgrade to v2 and projects on legacy versions of v1.x should [migrate to release tracks](../../guides/migrate-off-legacy-dbt-versions.md).
-
-### Choosing a dbt v2 release track
-
-Choose **v2 Stable** (the default for new projects) for a weekly release cadence that balances stability and feature access. This is the recommended starting point for most customers migrating to dbt v2.
-
-Choose **v2 Nightly** if you want the latest features and are comfortable with a daily release cadence. This track ideal for teams prioritizing the most recent features.
-
-Choose **v2 Extended** if your team needs maximum stability and more time to test before updates roll out. This track generally lags v2 Stable by one month and is available for Enterprise and Enterprise+ accounts.
-
-Choose **v2 Fallback** as an emergency measure only. This is a temporary rollback option for Enterprise+ accounts, not for ongoing use.
-
-Account admins can set the org-wide default release track for new projects via a toggle in **Account Settings**. Individual project owners can then override that default per environment.
-
-### Choosing a dbt v1 release track
-
-Choose the **v1 Latest** release track to continuously receive new features, fixes, performance improvements — latest & greatest dbt. This is the default for all customers on dbt.
-
-Choose the **v1 Compatible** and **v1 Extended** release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of dbt v1.
-
-### Using the v2 Fallback release track
-
-The **v2 Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "v2 Extended" track. This is available only for dbt v2 in Enterprise+ accounts.
-
-1. Go to **Account settings**
-2. Click the **Revert to Fallback** release track button in the dbt platform interface. This is not accessible through environment settings.
-3. Fill in the details in the **Revert to Fallback** pop-up to confirm and share information with dbt Support.
-
-Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (dbt v2) / "v1 Compatible" (dbt v1) once the issue is resolved.
-
-![v2 Fallback release track button in dbt platform](/img/docs/dbt-versions/rollback.png?v=2 "v2 Fallback release track button in dbt platform")v2 Fallback release track button in dbt platform
-
-![v2 Fallback release track popup in dbt platform](/img/docs/dbt-versions/rollback-popup.png?v=2 "v2 Fallback release track popup in dbt platform")v2 Fallback release track popup in dbt platform
-
-### Common architectures
-
-#### dbt v2 track architectures
+### dbt v2 track architectures
 
 **Default** — All plans
 
-* Prioritize a weekly release cadence that balances stability and new features
+* Prioritize the latest generally available minor version, which balances stability and new features
 * Leave all environments on the **v2 Stable** release track (default for new projects at GA)
+
+**Pre-GA testing** — All plans
+
+* Prioritize early visibility into upcoming changes, such as behavior change flags, before they reach production
+* Configure development or test environments to use **v2 Preview**
+* Leave production environments on **v2 Stable**
 
 **Velocity-focused** — All plans
 
@@ -100,33 +90,9 @@ Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to h
 
 **Cautious** — Enterprise, Enterprise+
 
-* Prioritize maximum stability and additional testing time
-* Configure production environments to use **v2 Extended** (one month behind v2 Stable)
+* Prioritize staying on a previous minor version while you test new behavior changes
+* Configure production environments to use **v2 Extended** (one minor version behind v2 Stable)
 * Configure development environments to use **v2 Stable** so developers get access to upcoming changes before they reach production
-
-#### dbt v1 track architectures
-
-**Default** — Majority of customers on all plans
-
-* Prioritize immediate access to fixes and features
-* Leave all environments on the **v1 Latest** release track (default configuration)
-
-**Hybrid** — Starter, Enterprise, Enterprise+
-
-* Prioritize ongoing compatibility between dbt and dbt v1 for development & deployment using both products in the same dbt projects
-* Configure all environments to use the **v1 Compatible** release track
-* Understand that new features will not be available until they are first released in dbt v1 OSS (several months after the **v1 Latest** release track)
-
-**Cautious** — Enterprise, Enterprise+, Business Critical
-
-* Prioritize "bake in" time for new features & fixes
-* Configure development & test environments to use the **v1 Compatible** release track
-* Configure pre-production & production environments to use the **v1 Extended** release track
-* Understand that new features will not be available until *a month after* they are first released in dbt v1 OSS and the v1 Compatible track. Developers (on **v1 Compatible**) will get access to new features before they can leverage those capabilities in production (on **v1 Extended**), and must be mindful of the additional delay.
-
-**Virtual Private dbt or Single Tenant**
-
-* Changes to all release tracks roll out as part of dbt instance upgrades once per week
 
 ## Upgrading from older versions
 
