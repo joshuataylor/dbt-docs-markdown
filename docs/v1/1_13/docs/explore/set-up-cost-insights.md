@@ -150,11 +150,7 @@ To change the default value:
 
 These custom values will apply to all future cost calculations for this connection. If you clear these values, they will reset to the default warehouse pricing.
 
-## Configure custom relation overrides (optional) [Private beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
-
-Private beta feature
-
-This feature is available only for Snowflake connections with Cost Insights enabled. To join the private beta, contact your account representative.
+## Configure custom relation overrides (optional) [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 If you're a Snowflake user whose credentials don't have access to the `SNOWFLAKE` system database, you can use your own tables or views in place of the default [Snowflake system tables](./set-up-cost-insights.md#snowflake) that Cost Insights queries. You don't need to override all three — any table you don't configure falls back to the Snowflake system default.
 

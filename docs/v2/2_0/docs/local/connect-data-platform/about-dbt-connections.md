@@ -16,7 +16,7 @@ dbt v2 includes built-in support for:
 * [Google BigQuery](./bigquery-setup.md)
 * [DuckDB](./duckdb-setup.md)
 * [Apache Spark](./spark-setup.md) [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
-* [ClickHouse](./clickhouse-setup.md) [Private preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+* [ClickHouse](./clickhouse-setup.md) [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 *Adapter lifecycle can differ between the dbt platform and local development. An adapter can reach GA in the dbt platform before it reaches GA for local use.*
 

@@ -121,12 +121,13 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### Cost Insights
 
+* **Public preview:** [Custom relation overrides](../explore/set-up-cost-insights.md#custom-relation-overrides) for Cost Insights are now in public preview for Snowflake connections. If your credentials can't access the `SNOWFLAKE` system database, you can point Cost Insights at your own tables or views instead.
 * **Fix:** Scheduled Cost Insights runs for Redshift now use the connection’s [platform metadata credentials](../explore/set-up-cost-insights.md#configure-platform-metadata-credentials), the same credentials a manual retest uses. Before, the connection badge could turn red every day and cost data was skipped without a clear warning.
 
 #### Integrations
 
 * **Beta:** Bringing your own [custom GitHub application](../platform/git/connect-github.md#custom-github-application) is now in beta and available to all Enterprise and Enterprise+ accounts. You no longer need to contact your account manager for access. Use it to natively connect GitHub Enterprise Server or GitHub with EU data residency, instead of a git URL and SSH.
-* **Public preview:** [ClickHouse](../platform/connect-data-platform/connect-clickhouse.md?version=2.0) connections for dbt v2 on dbt platform are now in public preview. Select **ClickHouse** as a warehouse connection option when managing a project in dbt platform.
+* **Beta:** [ClickHouse](../platform/connect-data-platform/connect-clickhouse.md?version=2.0) connections for dbt v2 on dbt platform are now in beta. Select **ClickHouse** as a warehouse connection option when managing a project in dbt platform.
 
 #### dbt v2
 
