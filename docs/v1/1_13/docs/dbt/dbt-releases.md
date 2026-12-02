@@ -58,9 +58,9 @@ dbt system update --version 2.0.0     # Install a specific version
 
 #### Stable
 
-[`v2.0.13`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this version in the dbt v2 changelog")
+[`v2.0.14`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this version in the dbt v2 changelog")
 
-2026-11-24
+2026-12-02
 
 #### Preview
 
@@ -220,11 +220,11 @@ Released by: **chayac**Dec 1, 2026, 08:36 PM
 
 Bug fixes for state:modified and S3 retries
 
-[v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanary
+[v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
-Released by: **chayac**Dec 1, 2026, 06:18 AM
+Released by: **fa-assistant**Dec 2, 2026, 07:38 AM
 
-Adapter driver upgrades and bug fixes
+Auto-mirror: stable promoted to v2.0.14 by akbog (https\://github.com/dbt-labs/fs/actions/runs/46834045424)
 
 [v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extended
 
