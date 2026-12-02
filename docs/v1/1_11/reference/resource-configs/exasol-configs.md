@@ -1,5 +1,13 @@
 # Exasol configurations
 
+This page covers configurations specific to the Exasol adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+`timestamp_format` is set in `profiles.yml`.
+
+Topics include: incremental strategies, model contracts, materialized views, and clones.
+
 ## Incremental materialization strategies
 
 In dbt-exasol, the following incremental materialization strategies are supported:

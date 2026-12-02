@@ -1,5 +1,13 @@
 # Snowflake configurations
 
+This page covers configurations specific to the Snowflake adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+The default warehouse is set in `profiles.yml`. Set `snowflake_warehouse` on a model to override it.
+
+Topics include: dynamic and interactive tables, transient and temporary tables, query tags, clustering, incremental merge behavior, Python models, virtual warehouses, grants and access policies, semantic views, table tags, and secure views.
+
 Snowflake column size change
 
 [Snowflake plans to increase](https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2118) the default column size for string and binary data types in September 2026. `dbt-snowflake` versions below v1.10.6 may fail to build certain incremental models when this change is deployed.

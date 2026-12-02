@@ -1,5 +1,11 @@
 # Microsoft Fabric Spark configurations
 
+This page covers configurations specific to the Microsoft Fabric Spark adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: file format, partitions, incremental strategies, and persisting model descriptions.
+
 ## Configuring tables
 
 When materializing a model as `table`, you may include several optional configs that are specific to the dbt-spark plugin, in addition to the standard [model configs](../model-configs.md).

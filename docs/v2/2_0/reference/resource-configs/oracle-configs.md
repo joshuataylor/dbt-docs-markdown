@@ -1,5 +1,13 @@
 # Oracle configurations
 
+This page covers configurations specific to the Oracle adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+`session_info` is set in `profiles.yml`.
+
+Topics include: parallel hints, table compression, partitioning, and session info.
+
 (Applies to dbt v1.3.2 and later)
 
 ## Use `parallel` hint

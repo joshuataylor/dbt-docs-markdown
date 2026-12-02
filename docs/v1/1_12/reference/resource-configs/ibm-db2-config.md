@@ -1,5 +1,11 @@
 # IBM Db2 configurations
 
+This page covers configurations specific to the IBM Db2 adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: instance requirements, materializations, snapshots, constraints, and grants.
+
 ## Instance requirements
 
 To use IBM Db2 with the `ibm-dbt-db2` adapter, ensure the instance has an attached database that supports creating, renaming, altering, and dropping objects such as tables and views. The user connecting to the instance via the `ibm-dbt-db2` adapter must have the necessary permissions for the target database and schema.

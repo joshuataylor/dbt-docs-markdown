@@ -1,5 +1,11 @@
 # Microsoft SQL Server configurations
 
+This page covers configurations specific to the Microsoft SQL Server adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: materializations, seeds, snapshots, indexes, and grants.
+
 ## Materializations
 
 Ephemeral materialization is not supported due to T-SQL not supporting nested CTEs. It may work in some cases when you're working with very simple ephemeral models.

@@ -1,5 +1,11 @@
 # Yellowbrick configurations
 
+This page covers configurations specific to the Yellowbrick adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: incremental strategies, distribution and sort keys, and cross-database materializations.
+
 ## Incremental materialization strategies
 
 The dbt-yellowbrick adapter supports the following incremental materialization strategies:

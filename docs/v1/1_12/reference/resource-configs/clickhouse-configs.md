@@ -1,5 +1,11 @@
 # ClickHouse configurations
 
+This page covers configurations specific to the ClickHouse adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: view, table, and incremental materializations, and snapshots.
+
 ## ClickHouse configurations
 
 ### View materialization

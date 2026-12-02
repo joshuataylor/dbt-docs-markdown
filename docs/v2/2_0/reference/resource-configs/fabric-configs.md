@@ -1,5 +1,11 @@
 # Microsoft Fabric Data Warehouse configurations
 
+This page covers configurations specific to the Microsoft Fabric Data Warehouse adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Warehouse snapshots need `workspace_id` in `profiles.yml`.
+
 This page describes configuration options specific to the `dbt-fabric` adapter for Microsoft Fabric Data Warehouse. It outlines supported materializations, incremental strategies (including [merge](#merge) and [microbatch](#microbatch)), [model contracts](#model-contracts), cross-warehouse references, warehouse snapshots, and profile setup.
 
 ## Materializations

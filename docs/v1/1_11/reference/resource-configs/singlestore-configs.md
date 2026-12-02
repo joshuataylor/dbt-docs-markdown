@@ -1,5 +1,11 @@
 # SingleStore configurations
 
+This page covers configurations specific to the SingleStore adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: incremental strategies, storage type, keys, indexes, and model contracts.
+
 ## Incremental materialization strategies
 
 The [`incremental_strategy` config](../../docs/build/incremental-models.md#about-incremental_strategy) controls how dbt builds incremental models. Currently, SingleStoreDB supports `delete+insert`, `append`, and `microbatch` configurations.

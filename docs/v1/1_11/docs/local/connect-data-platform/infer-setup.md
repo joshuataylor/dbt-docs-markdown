@@ -19,10 +19,6 @@ Certain core functionality may vary. If you would like to report a bug, request 
 
 Use \`pip\` to install the adapter. Use the following command for installation: `python -m pip install dbt-infer`
 
-## Configuring dbt-infer
-
-For Infer-specific configuration, please refer to [Infer configs.](../../../reference/resource-configs/infer-configs.md)
-
 ## Connecting to Infer with **dbt-infer**
 
 Infer allows you to perform advanced ML Analytics within SQL as if native to your data warehouse. To do this Infer uses a variant called SQL-inf, which defines as set of primitive ML commands from which you can build advanced analysis for any business use case. Read more about SQL-inf and Infer in the [Infer documentation](https://docs.getinfer.io/).

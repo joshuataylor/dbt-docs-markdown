@@ -1,5 +1,13 @@
 # Redshift configurations
 
+This page covers configurations specific to the Redshift adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+`query_group` can be set in `profiles.yml` and overridden on a model. `datasharing` is set in `profiles.yml`.
+
+Topics include: sort and dist keys, incremental strategies, query groups, datasharing, late-binding views, and materialized views.
+
 ## Incremental materialization strategies
 
 In dbt-redshift, the following incremental materialization strategies are supported:

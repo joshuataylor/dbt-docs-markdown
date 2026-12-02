@@ -1,5 +1,11 @@
 # IBM watsonx.data Presto configurations
 
+This page covers configurations specific to the IBM watsonx.data Presto adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: instance requirements, session and connector properties, file formats, seeds, and table and view materializations.
+
 ## Instance requirements
 
 To use IBM watsonx.data Presto(java) with `dbt-watsonx-presto` adapter, ensure the instance has an attached catalog that supports creating, renaming, altering, and dropping objects such as tables and views. The user connecting to the instance via the `dbt-watsonx-presto` adapter must have the necessary permissions for the target catalog.

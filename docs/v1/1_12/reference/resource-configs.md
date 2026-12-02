@@ -1,9 +1,14 @@
-*
-* Platform-specific configs
-
 # Platform-specific configs
 
-Platform-specific configs are used to configure the dbt project for a specific database platform.
+Platform-specific configs are configurations unique to a data platform. These configs may change how dbt builds models and other resources.
+
+Configurations applicable to every platform, such as `materialized` and `schema`, are documented in [Model configurations](./model-configs.md).
+
+Choose a platform for configs such as:
+
+* How new data is added
+* How tables are stored, partitioned, clustered, or indexed
+* How grants, seeds, and snapshots are created
 
 ## [Microsoft Azure Synapse DWH configurations](./resource-configs/azuresynapse-configs.md)
 
@@ -85,10 +90,6 @@ Platform-specific configs are used to configure the dbt project for a specific d
 
 [Configure IBM Netezza-specific settings for dbt models, including instance requirements and adapter permissions.](./resource-configs/ibm-netezza-config.md)
 
-## [Infer configurations](./resource-configs/infer-configs.md)
-
-[Read this guide to understand how to configure Infer with dbt.](./resource-configs/infer-configs.md)
-
 ## [Materialize configurations](./resource-configs/materialize-configs.md)
 
 [Materialize Configurations- Read this in-depth guide to learn about configurations in dbt.](./resource-configs/materialize-configs.md)
@@ -160,11 +161,3 @@ Platform-specific configs are used to configure the dbt project for a specific d
 ## [Yellowbrick configurations](./resource-configs/yellowbrick-configs.md)
 
 [Yellowbrick Configurations: Read this in-depth guide to learn about configurations in dbt.](./resource-configs/yellowbrick-configs.md)
-
-[Previous](./project-configs/version.md)
-
-[version](./project-configs/version.md)
-
-[Next](./resource-configs/azuresynapse-configs.md)
-
-[Microsoft Azure Synapse DWH configurations](./resource-configs/azuresynapse-configs.md)

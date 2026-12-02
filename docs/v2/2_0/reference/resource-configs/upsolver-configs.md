@@ -1,5 +1,11 @@
 # Upsolver configurations
 
+This page covers configurations specific to the Upsolver adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: connections, copy, insert, and merge jobs, materialized views, expectations, and connection, target, and transformation options.
+
 ## Supported Upsolver SQLake functionality
 
 | COMMAND                | STATE         | MATERIALIZED     |

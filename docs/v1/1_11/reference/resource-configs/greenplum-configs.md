@@ -1,5 +1,11 @@
 # Greenplum configurations
 
+This page covers configurations specific to the Greenplum adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: distribution, column orientation, compression, append-only tables, and partitions.
+
 ## Performance Optimizations
 
 Tables in Greenplum have powerful optimization configurations to improve query performance:

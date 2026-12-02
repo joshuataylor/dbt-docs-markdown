@@ -1,5 +1,13 @@
 # Starburst/Trino configurations
 
+This page covers configurations specific to the Starburst/Trino adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+`session_properties`, `client_tags`, and `http_headers` can be set in `profiles.yml`. Set `client_tags` or `http_headers` on a model to override them. Use a pre-hook to change session properties for one model.
+
+Topics include: cluster requirements, session and connector properties, file formats, seeds, materializations, snapshots, grants, persisting model descriptions, user-defined functions, model contracts, and query routing.
+
 ## Cluster requirements
 
 The designated cluster must have an attached catalog where objects such as tables and views can be created, renamed, altered, and dropped. Any user connecting to the cluster with dbt must also have these same permissions for the target catalog.

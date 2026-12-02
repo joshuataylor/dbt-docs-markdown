@@ -1,5 +1,11 @@
 # Amazon Athena configurations
 
+This page covers configurations specific to the Amazon Athena adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: table storage, partitions, Iceberg, snapshots, Lake Formation tags, Python models, and contracts.
+
 ## Models
 
 ### Table configuration

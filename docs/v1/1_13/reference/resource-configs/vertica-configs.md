@@ -1,5 +1,11 @@
 # Vertica configurations
 
+This page covers configurations specific to the Vertica adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: incremental strategies, segmentation, and partitioning.
+
 ## Configuration of Incremental Models
 
 ### Using the on\_schema\_change config parameter

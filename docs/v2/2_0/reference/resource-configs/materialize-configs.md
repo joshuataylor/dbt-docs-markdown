@@ -1,5 +1,13 @@
 # Materialize configurations
 
+This page covers configurations specific to the Materialize adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+The default cluster is set in `profiles.yml`. Set `cluster` on a model to override it.
+
+Topics include: clusters, incremental models, and indexes.
+
 ## Performance optimizations
 
 ### Clusters

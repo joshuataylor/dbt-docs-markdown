@@ -165,6 +165,8 @@ To add a snapshot to your project follow these steps. For users on versions 1.8 
 
 8. Snapshots are only useful if you run them frequently — schedule the `dbt snapshot` command to run regularly.
 
+   A snapshot captures the state of your data at the time it runs. If a record changes multiple times between snapshot runs, the snapshot records only the state observable at the next run and does not capture intermediate changes. Choose a schedule that matches the change rate you need to analyze.
+
 ### Configuration best practices
 
  Use the timestamp strategy where possible
@@ -237,6 +239,8 @@ Snapshot "strategies" define how dbt knows if a row has changed. There are two s
 
 The `timestamp` strategy uses an `updated_at` field to determine if a row has changed. If the configured `updated_at` column for a row is more recent than the last time the snapshot ran, then dbt will invalidate the old record and record the new one. If the timestamps are unchanged, then dbt will not take any action.
 
+Because the `timestamp` strategy relies on the value of `updated_at` at run time, it does not capture multiple changes that occur between snapshot runs. If a row changes several times between runs, the snapshot records at most one new version per run (the row's state at run time) and does not record each intermediate transition. A row that is deleted and re-inserted between runs is not detected as a deletion. [`hard_deletes`](../../reference/resource-configs/hard-deletes.md) only detects rows that are absent when the snapshot runs. For the `timestamp` strategy, dbt records a change only if the row's `updated_at` is more recent than the last snapshotted version. For the `check` strategy, dbt records a change only if the `check_cols` values differ from the last snapshotted version.
+
 Why timestamp is recommended?
 
 * Requires tracking only one column (`updated_at`)
@@ -269,6 +273,8 @@ snapshots:
 ### Check strategy
 
 The `check` strategy is useful for tables which do not have a reliable `updated_at` column. This strategy works by comparing a list of columns between their current and historical values. If any of these columns have changed, then dbt will invalidate the old record and record the new one. If the column values are identical, then dbt will not take any action.
+
+Like the `timestamp` strategy, `check` only compares the row state at run time, so it also does not capture intermediate changes between snapshot runs.
 
 The `check` strategy requires the following configurations:
 
@@ -498,6 +504,8 @@ Check out the [model selection syntax documentation](../../reference/node-select
 How often should I run the snapshot command?
 
 Snapshots are a batch-based approach to [change data capture](https://en.wikipedia.org/wiki/Change_data_capture). The `dbt snapshot` command must be run on a schedule to ensure that changes to tables are actually recorded! While individual use-cases may vary, snapshots are intended to be run between hourly and daily. If you find yourself snapshotting more frequently than that, consider if there isn't a more appropriate way to capture changes in your source data tables.
+
+A snapshot captures the state of your data at the time it runs. If a record changes multiple times between snapshot runs, the snapshot records only the state observable at the next run and does not capture intermediate changes. Choose a schedule that matches the change rate you need to analyze.
 
 For best practices on when to use snapshots vs incremental models, refer to [Choosing incremental models or snapshots](../../best-practices/how-we-handle-cdc/2-choosing-incremental-or-snapshots.md).
 

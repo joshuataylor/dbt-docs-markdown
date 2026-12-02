@@ -1,5 +1,13 @@
 # BigQuery configurations
 
+This page covers configurations specific to the BigQuery adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+`reservation` can be set in `profiles.yml`, in `dbt_project.yml`, or on a model.
+
+Topics include: using project and dataset instead of database and schema, partitioning and clustering, reservations, encryption keys, labels and tags, incremental merge behavior, table expiration, authorized views, materialized views, and Python models.
+
 ## Use `project` and `dataset` in configurations
 
 * `schema` is interchangeable with the BigQuery concept `dataset`

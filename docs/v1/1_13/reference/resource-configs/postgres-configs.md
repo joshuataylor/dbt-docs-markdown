@@ -1,5 +1,11 @@
 # Postgres configurations
 
+This page covers configurations specific to the Postgres adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: incremental strategies, unlogged tables, indexes, and materialized views.
+
 ## Incremental materialization strategies
 
 In dbt-postgres, the following incremental materialization strategies are supported:

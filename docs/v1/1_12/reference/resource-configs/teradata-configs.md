@@ -1,5 +1,13 @@
 # Teradata configurations
 
+This page covers configurations specific to the Teradata adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+`query_band` can be set in `profiles.yml`, in `dbt_project.yml`, or on a model.
+
+Topics include: models, seeds, snapshots, query bands, and the valid\_history incremental strategy.
+
 ## General
 
 * *Set `quote_columns`* - to prevent a warning, make sure to explicitly set a value for `quote_columns` in your `dbt_project.yml`. See the [doc on quote\_columns](./quote_columns.md) for more information.

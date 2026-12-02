@@ -1,5 +1,11 @@
 # DeltaStream resource configurations
 
+This page covers configurations specific to the DeltaStream adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: streaming materializations, stores, entities, compute pools, and seeds.
+
 ## Supported materializations
 
 DeltaStream supports several unique materialization types that align with its streaming processing capabilities:

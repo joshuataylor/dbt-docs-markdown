@@ -1,5 +1,11 @@
 # Firebolt configurations
 
+This page covers configurations specific to the Firebolt adapter. Settings shared across adapters are documented in [Model configurations](../model-configs.md).
+
+Most configurations can be set in `dbt_project.yml`, a properties file, or a model's `config()` block.
+
+Topics include: fact and dimension tables, aggregating indexes, external tables, incremental models, and seeds.
+
 ## Setting `quote_columns`
 
 To prevent a warning, make sure to explicitly set a value for `quote_columns` in your `dbt_project.yml`. See the [doc on quote\_columns](./quote_columns.md) for more information.
