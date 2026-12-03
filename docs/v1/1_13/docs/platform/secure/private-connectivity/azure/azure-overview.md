@@ -36,10 +36,10 @@ These tables indicate whether private connectivity can be established to specifi
 
 Your services can connect to dbt over private connectivity using the dbt-provisioned model. In this case, dbt is the service producer and you are the consumer.
 
-| Connectivity type              | MT | ST | Setup guide                                                                                      |
-| ------------------------------ | -- | -- | ------------------------------------------------------------------------------------------------ |
-| Private dbt access             | ❌ | ✅ | [View](./azure-ingress.md) |
-| Dual access (public + private) | ❌ | ✅ | [View](./azure-ingress.md) |
+| Connectivity type              | MT | ST | Setup guide                                                                                                   |
+| ------------------------------ | -- | -- | ------------------------------------------------------------------------------------------------------------- |
+| Private dbt access             | ❌ | ✅ | [View](./azure-ingress-private-only.md) |
+| Dual access (public + private) | ❌ | ✅ | [View](./azure-ingress.md)              |
 
 ***
 

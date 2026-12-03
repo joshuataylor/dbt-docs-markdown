@@ -1,4 +1,4 @@
-# 20 docs tagged with "dbt State"
+# 21 docs tagged with "dbt State"
 
 [View all tags](../tags.md)
 
@@ -49,6 +49,10 @@ Configure whether dbt State stores and compares the runtime results of volatile 
 ## [execute\_hooks\_on\_any\_reuse](../reference/resource-configs/execute-hooks-on-any-reuse.md)
 
 Configure whether pre- and post-hooks run when dbt State skips a node because it's still fresh.
+
+## [ignore\_external\_modifications](../reference/resource-configs/ignore-external-modifications.md)
+
+Configure whether dbt State forces a rebuild when it detects that a model was changed outside of dbt.
 
 ## [lag\_tolerance](../reference/resource-configs/lag-tolerance.md)
 

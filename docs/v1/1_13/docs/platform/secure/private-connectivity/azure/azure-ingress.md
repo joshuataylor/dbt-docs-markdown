@@ -19,7 +19,7 @@ Ingress Private Link is available only for single-tenant deployments. Multi-tena
 
 dbt Labs provisions it for your instance. To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
 
-This guide covers **dual-ingress** instances, where the same access URL works over the public internet and over Private Link. If your instance is private-only, the access URL and private DNS zone differ, so contact your account team for guidance.
+This guide covers **dual-ingress** instances, where the same access URL works over the public internet and over Private Link. If your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`), your instance is private-only: use [Azure Private Link for private-only single-tenant ingress](./azure-ingress-private-only.md) instead.
 
 ## Roles
 

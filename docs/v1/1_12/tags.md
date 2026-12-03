@@ -46,7 +46,7 @@
 * [dbt Insights2](./tags/dbt-insights.md)
 * [dbt MCP2](./tags/dbt-mcp.md)
 * [dbt platform25](./tags/dbt-platform.md)
-* [dbt State20](./tags/dbt-state.md)
+* [dbt State21](./tags/dbt-state.md)
 * [dbt v16](./tags/dbt-v-1.md)
 * [dbt v213](./tags/dbt-v-2.md)
 * [dbt Wizard5](./tags/dbt-wizard.md)
