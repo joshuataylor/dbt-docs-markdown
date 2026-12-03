@@ -19,11 +19,11 @@ To configure or disable specific tools, see the [Environment variables reference
 
 ### OAuth
 
-*MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.*
+*MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.*
 
 OAuth is the fastest setup for dbt platform accounts, no tokens to copy or manage. A browser window opens to authenticate the first time you connect.
 
-For OAuth *without* a self-hosted installation, use the [remote MCP server](./mcp-quickstart-remote.md). Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts. If your client does not support OAuth or you need token-based access, use [token-based authentication](./setup-remote-mcp.md#token-based-authentication).
+For OAuth *without* a self-hosted installation, use the [remote MCP server](./mcp-quickstart-remote.md). Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts. If your client does not support OAuth or you need token-based access, use [token-based authentication](./setup-remote-mcp.md#token-based-authentication).
 
 Static subdomains required
 

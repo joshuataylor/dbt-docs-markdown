@@ -16,7 +16,7 @@ Make sure the following are set up before connecting from Snowflake:
 
 * **Account setup**
 
-  * [Remote MCP OAuth enabled](./setup-remote-mcp.md). The remote MCP server is generally available, but the OAuth connection method is in public beta for Starter and Enterprise-tiered accounts.
+  * [Remote MCP OAuth enabled](./setup-remote-mcp.md). The remote MCP server and OAuth connection method are generally available for Starter, Enterprise, and Enterprise+ accounts.
   * A [static subdomain](../platform/about-platform/access-regions-ip-addresses.md) configured, for example `abc123` in `abc123.us1.dbt.com`. If your account doesn't have a subdomain, contact support.
 
 * **Access and permissions**

@@ -39,14 +39,14 @@ Obtain the following information from dbt platform:
 
 ### 3. Choose authentication: OAuth or tokens
 
-| Type                                                                                           | Info                                                                                                                                                                                      |
-| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[OAuth (remote)](./setup-remote-mcp.md#oauth-remote-mcp)** | No API tokens in your client config. Requires an OAuth-capable MCP client. Supports `execute_sql`.<br /><br />Available in public beta for Starter, Enterprise, and Enterprise+ accounts. |
-| **Token-based**                                                                                | PAT or service token in the `Authorization` header. Works with any client and is required for shared/CI setups. For `execute_sql`, you must use a PAT (service tokens do not work).       |
+| Type                                                                                           | Info                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[OAuth (remote)](./setup-remote-mcp.md#oauth-remote-mcp)** | No API tokens in your client config. Requires an OAuth-capable MCP client. Supports `execute_sql`.<br /><br />Available for Starter, Enterprise, and Enterprise+ accounts.          |
+| **Token-based**                                                                                | PAT or service token in the `Authorization` header. Works with any client and is required for shared/CI setups. For `execute_sql`, you must use a PAT (service tokens do not work). |
 
 info
 
-Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.
+Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
 Read-only users
 

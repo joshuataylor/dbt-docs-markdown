@@ -189,7 +189,7 @@ The remote dbt MCP server runs in dbt platform — no `uvx` or self-hosted insta
 
 info
 
-Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.
+Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
 1. Open the command palette (`Control/Command + Shift + P`) and select one of:
 
@@ -210,7 +210,7 @@ Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterp
 
    ### OAuth (remote)
 
-   *Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.*
+   *Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.*
 
    **Before you connect**
 

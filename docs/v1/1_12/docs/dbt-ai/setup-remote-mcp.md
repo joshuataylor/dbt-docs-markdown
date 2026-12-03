@@ -21,12 +21,12 @@ You don't need [AI features](../platform/manage-dbt-ai.md) enabled to use remote
 
 ## Choose your auth method
 
-| If you need...                                                                                         | Use...                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Fastest first-time setup and your MCP client supports OAuth for HTTP servers (including `execute_sql`) | **[OAuth (remote)](#oauth-remote-mcp)**<br />Available in public beta for Starter, Enterprise, and Enterprise+ accounts |
-| `execute_sql` with token-based auth, automation, shared setup, or clients without OAuth                | **Token-based** with a [personal access token (PAT)](../dbt-apis/user-tokens.md)              |
-| Shared or team setup                                                                                   | **Service token** (token-based)                                                                                         |
-| CI or automation                                                                                       | **Service token** (token-based)                                                                                         |
+| If you need...                                                                                         | Use...                                                                                                     |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Fastest first-time setup and your MCP client supports OAuth for HTTP servers (including `execute_sql`) | **[OAuth (remote)](#oauth-remote-mcp)**<br />Available for Starter, Enterprise, and Enterprise+ accounts   |
+| `execute_sql` with token-based auth, automation, shared setup, or clients without OAuth                | **Token-based** with a [personal access token (PAT)](../dbt-apis/user-tokens.md) |
+| Shared or team setup                                                                                   | **Service token** (token-based)                                                                            |
+| CI or automation                                                                                       | **Service token** (token-based)                                                                            |
 
 Service tokens do not work for `execute_sql`
 
@@ -172,7 +172,7 @@ By default, dbt v2 tools use the environment you set in `x-dbt-prod-environment-
 
 ## Examples
 
-The MCP protocol is programming language and framework agnostic, so use whatever helps you build agents. If you use [OAuth (remote MCP)](#oauth-remote-mcp) in Beta, you only need your MCP URL. If you use token-based authentication, add the headers in the examples below. Configuration varies by client — select your tool in the following tabs and replace the placeholder values with your own:
+The MCP protocol is programming language and framework agnostic, so use whatever helps you build agents. If you use [OAuth (remote MCP)](#oauth-remote-mcp), you only need your MCP URL. If you use token-based authentication, add the headers in the examples below. Configuration varies by client — select your tool in the following tabs and replace the placeholder values with your own:
 
 ### OAuth
 

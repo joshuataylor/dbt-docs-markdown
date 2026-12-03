@@ -188,7 +188,7 @@ The remote dbt MCP server runs in dbt platform. For OAuth, Claude Desktop connec
 
 info
 
-Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.
+Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
 Get your MCP URL first. You'll need it for both auth methods:
 
@@ -204,7 +204,7 @@ Then follow the tab that matches your auth method:
 
 #### OAuth (remote)
 
-*Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.*
+*Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.*
 
 **Before you connect**
 
@@ -436,7 +436,7 @@ Claude Code can connect to the remote dbt MCP server over HTTP using `"type": "h
 
 info
 
-Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.
+Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
 1. Open `.mcp.json` at the root of your project (create it if it doesn't exist).
 
@@ -454,7 +454,7 @@ Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterp
 
    #### OAuth (remote)
 
-   *Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.*
+   *Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.*
 
    **Before you connect**
 

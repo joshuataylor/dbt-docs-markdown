@@ -8,7 +8,7 @@ The connection uses OAuth. You register an app integration in the dbt platform, 
 
 info
 
-Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts.
+Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
 ## Prerequisites
 
