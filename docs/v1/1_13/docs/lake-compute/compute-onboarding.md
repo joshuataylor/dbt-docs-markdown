@@ -16,7 +16,6 @@ You can use Lake Compute in one of two ways:
 
   * [Lake Compute with Snowflake](./compute-onboarding-snowflake.md)
   * [Lake Compute with BigQuery](./compute-onboarding-bigquery.md)
-  * [Lake Compute with Databricks](./compute-onboarding-databricks.md)
 
 ## Set up MDLS
 
@@ -24,7 +23,7 @@ MDLS is Fivetran's managed data lake product, including a hosted Iceberg catalog
 
 BigQuery uses a GCS destination
 
-The steps below create an MDLS destination on AWS S3, which is what Lake Compute with Snowflake, Lake Compute with Databricks, and Lake Compute as the only adapter use. For BigQuery, create the destination on Google Cloud Storage (GCS) instead, as described in [Lake Compute with BigQuery](./compute-onboarding-bigquery.md#before-you-start).
+The steps below create an MDLS destination on AWS S3, which is what Lake Compute with Snowflake and Lake Compute as the only adapter use. For BigQuery, create the destination on Google Cloud Storage (GCS) instead, as described in [Lake Compute with BigQuery](./compute-onboarding-bigquery.md#before-you-start).
 
 ### 1. Create a Fivetran account (if you don't already have one)
 
@@ -170,7 +169,6 @@ This differs from running locally, where you set both `DBT_ENGINE_EXPERIMENTAL_M
 
 * [Lake Compute with Snowflake](./compute-onboarding-snowflake.md)
 * [Lake Compute with BigQuery](./compute-onboarding-bigquery.md)
-* [Lake Compute with Databricks](./compute-onboarding-databricks.md)
 * [Lake Compute FAQs](./compute-faq.md)
 
 ### Use Lake Compute as a "sidecar"
