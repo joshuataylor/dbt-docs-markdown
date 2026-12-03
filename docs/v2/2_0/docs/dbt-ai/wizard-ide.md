@@ -54,7 +54,7 @@ To use the dbt Wizard, follow these steps:
 
    * **Quick actions**: Use [quick-action resource generation](./wizard-ide.md#quick-action-resource-generation) at the top of the panel for quick action prompts.
    * **Plain text**: Type directly into the text field to describe what you want to build or change.
-   * **Model context**: Type `@` to select a model as context. This scopes the agent's changes to that resource.
+   * **File context**: Type `@` to select a file, such as a model, as context. It displays a chip with a file icon. Press `Tab` or `Enter` to pick a suggestion, and backspace into a chip to edit it as text. This scopes the agent's changes to that resource.
 
 3. Select the [**Agent mode** button](./wizard-ide.md#agent-modes) to specify the mode for the dbt Wizard. Available modes are **Explore only**, **Ask for approval** (default), and **Edit files automatically**.
 
@@ -84,7 +84,7 @@ The dbt Wizard panel contains:
 2. **Agent mode button** (bottom left): Switch between **Explore only**, **Ask for approval**, and **Edit files automatically** mode. Click the button to change modes.
 3. **Model picker** (bottom left): Select the dbt managed model to use for the session. Refer to [Choose a model](#choose-a-model) for the available models.
 4. **dbt model context** (bottom left): Shows the currently open file. Use `@` in the text field to reference a different dbt model. Click **x** to remove the dbt model context.
-5. **Text input field** (bottom left): Type your prompt in the text field to describe what you want to build or change. Type `@` to select a dbt model as context. This scopes the agent's changes to that resource.
+5. **Text input field** (bottom left): Type your prompt in the text field to describe what you want to build or change. Type `@` to select a file, such as a dbt model, as context. It displays as a chip with a file icon. Click a mention in a sent message to open the file in a new editor tab. This scopes the agent's changes to that resource.
 6. **Start new dbt Wizard chat** (top right): Starts a new chat session.
 7. **Stop** or **Enter** (bottom right): Press **Enter** to submit your prompt. Press **Stop** to stop the current session and agent processing. You cannot undo this action.
 
@@ -242,10 +242,11 @@ dbt Wizard chats keep running in the background. If you start a chat, then switc
 
 ## Choose a model
 
-With dbt managed inference, you can switch between the supported managed models at any using the model picker dropdown next to the **Agent mode** control (where you choose **Ask for approval** or **Edit files automatically**).
+With dbt managed inference, you can switch between the supported managed models at any time using the model picker dropdown next to the **Agent mode** control (where you choose **Ask for approval** or **Edit files automatically**).
 
 * In [Studio IDE](./wizard-ide.md) and the [dbt Wizard home tab](../platform/wizard-home.md), open the model picker dropdown next to the **Agent mode** control in the dbt Wizard panel, then select a model.
 * The picker lists the managed models available to you. Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the available models and their token rates.
+* In dbt platform, you only see models from the model families your admin turned on. If a model you used before disappears from the picker, your admin might have turned off its model family. Refer to [Manage AI providers and access](../platform/manage-dbt-ai.md#configure-ai-provider).
 * If you [bring your own key (BYOK)](./wizard-byok.md), dbt Wizard uses the provider and model you configured with your key rather than the managed model picker.
 
 ![The model picker dropdown next to the Agent mode control in the Wizard panel.](/img/docs/dbt-platform/wizard-model-picker.png?v=2 "The model picker dropdown next to the Agent mode control in the Wizard panel.")The model picker dropdown next to the Agent mode control in the Wizard panel.

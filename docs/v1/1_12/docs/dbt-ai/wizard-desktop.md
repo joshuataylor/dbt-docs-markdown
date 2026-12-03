@@ -62,7 +62,7 @@ On the **Scan for your dbt projects** screen, choose how dbt Wizard finds projec
 
 On the **Connect an AI model provider** screen, choose how dbt Wizard accesses an AI model:
 
-* **Start free trial with dbt-managed keys**: dbt Labs manages the keys and keeps you on current models from OpenAI, Anthropic, and open source. Usage is metered against your dbt usage credits.
+* **Start free trial with dbt-managed keys**: dbt Labs manages the keys and keeps you on current models from OpenAI, Anthropic, and open source. Usage is metered against your dbt usage credits. If you sign in with a dbt platform account, dbt Wizard Desktop shows only the dbt managed model families your admin enabled for that account. Refer to [Manage AI providers and access](../platform/manage-dbt-ai.md#configure-ai-provider).
 * **Use my own API key**: bring your own provider credentials with [BYOK](./wizard-desktop-byok.md) for OpenAI, Anthropic, AWS Bedrock, Azure, Snowflake Cortex, Google Gemini, Databricks, and more. Your provider bills you directly, and this option works without a dbt platform plan.
 * **Skip, I'll do this later**: continue without choosing a provider. To configure one later, go to **Settings** → **AI providers**.
 

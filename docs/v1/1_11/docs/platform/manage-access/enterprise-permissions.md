@@ -28,6 +28,7 @@ Notable features:
 * Unrestricted access to every feature.
 * The default permissions for every user who creates a new dbt account.
 * The default permissions assigned to the `Owner` group.
+* The only permission set that can turn AI features on or off and [manage AI providers and access](../manage-dbt-ai.md#configure-ai-provider) for the account.
 
  Admin
 

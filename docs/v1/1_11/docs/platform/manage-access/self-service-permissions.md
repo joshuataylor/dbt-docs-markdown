@@ -53,17 +53,18 @@ The following tables outline the access that users have if they are assigned a D
 
 #### Account permissions for account roles
 
-| Account-level permission | Owner | Member | Read-only license | IT license |
-| ------------------------ | ----- | ------ | ----------------- | ---------- |
-| Account settings         | W     | W      | -                 | W          |
-| Billing                  | W     | -      | -                 | W          |
-| Invitations              | W     | W      | -                 | W          |
-| Licenses                 | W     | R      | -                 | W          |
-| Users                    | W     | R      | -                 | W          |
-| Project (create)         | W     | W      | -                 | W          |
-| Connections              | W     | W      | -                 | W          |
-| Service tokens           | W     | -      | -                 | W          |
-| Webhooks                 | W     | W      | -                 | -          |
+| Account-level permission                                                                     | Owner | Member | Read-only license | IT license |
+| -------------------------------------------------------------------------------------------- | ----- | ------ | ----------------- | ---------- |
+| Account settings                                                                             | W     | W      | -                 | W          |
+| [AI providers](../manage-dbt-ai.md#configure-ai-provider) | W     | W      | -                 | R          |
+| Billing                                                                                      | W     | -      | -                 | W          |
+| Invitations                                                                                  | W     | W      | -                 | W          |
+| Licenses                                                                                     | W     | R      | -                 | W          |
+| Users                                                                                        | W     | R      | -                 | W          |
+| Project (create)                                                                             | W     | W      | -                 | W          |
+| Connections                                                                                  | W     | W      | -                 | W          |
+| Service tokens                                                                               | W     | -      | -                 | W          |
+| Webhooks                                                                                     | W     | W      | -                 | -          |
 
 #### Project permissions for account roles
 

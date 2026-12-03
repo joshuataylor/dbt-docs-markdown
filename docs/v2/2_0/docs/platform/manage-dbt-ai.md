@@ -2,7 +2,7 @@
 
 dbt platform
 
-Manage AI features in dbt platform by turning AI features on or off, choosing which AI provider to use, and controlling spend.
+Manage AI features in dbt platform by turning AI features on or off, choosing which AI providers to use, and controlling spend.
 
 The details on this page are generally for admin tasks. If you're looking for what dbt Wizard does and where you can use it, start with [About dbt Wizard in dbt platform](./wizard-platform.md).
 
@@ -16,10 +16,9 @@ Refer to [Trial and billing](../dbt-ai/pricing-billing/trial-and-billing.md) for
 
 * A [dbt platform account](https://www.getdbt.com/pricing) on Developer, Starter, Enterprise, or Enterprise+ plans
   * [Legacy team plans](./billing/plans-and-billing.md#legacy-plans) don't have access to dbt Wizard and we recommend moving to a [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing) to use it and other features.
-* dbt admin permissions to change account settings and configure providers.
 * A development environment on a supported [release track](../dbt-versions/dbt-release-tracks.md) to receive ongoing updates.
 
-## Manage account access to AI features
+## Manage access to AI features
 
 Eligible accounts, including new ones, have AI features on by default, so most users can open dbt Wizard without an admin changing anything first. Admins with governance or compliance requirements can turn AI off or back on anytime by following these steps:
 
@@ -65,91 +64,52 @@ You can also connect a personal OpenAI ChatGPT subscription instead of a key.
 
 †Anthropic enterprise and subscription licenses (such as Claude Enterprise) aren't supported per Anthropic's [terms of service](https://www.anthropic.com/legal/consumer-terms).
 
-## Configure AI provider
+## Manage AI providers and access
 
-A dbt platform account on any plan can use a dbt managed provider to get started right away. Accounts on Starter, Enterprise, and Enterprise+ plans can also configure a custom AI provider by BYOK. If you use BYOK, you will incur API calls and associated charges from that provider.
+Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
 
-The following instructions explain how to configure a dbt Labs managed or BYOK AI provider for dbt Wizard. dbt managed AI providers are administered by dbt Labs and don’t require a user-provided API key. The AI providers shown in **Account settings** may change as dbt Labs adds managed models. For the current list of models and providers, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
+The **AI model families** section has three settings:
 
-**To configure a provider:**
+* **Key management**: Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key).
+* **New model family availability**: Choose what happens when dbt Labs adds a new model family: **Enable new model families automatically** or **Enable new model families manually**.
+* **Enabled model families**: Choose which models users can see and use in dbt Wizard. You turn models on or off by model family. Your choices also apply in dbt Wizard Desktop when users sign in with their dbt platform account. This setting is available only with dbt-managed keys.
+
+![The AI model families section on the AI providers page](/img/docs/dbt-ai/wizard-ai-model-families.png?v=2 "The AI model families section on the AI providers page")The AI model families section on the AI providers page
+
+### Turn model families on or off
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Under **Settings**, click **AI features**.
-3. Under **AI providers**, click **Edit** to configure the AI integration.
-4. For each provider, select your **Key management** option from the dropdown, then follow these steps for your provider below.
 
-### Anthropic
+2. Click **AI providers** and under **Key management**, choose how keys are managed:
 
-**Managed by dbt Labs**
+   * **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](../dbt-ai/pricing-billing/trial-and-billing.md#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt Labs manages keys.
+   * **Your own keys**: Use bring-your-own-key (BYOK), and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](./wizard-byok-platform.md).
 
-Use this option as a managed alternative to the default OpenAI model.
+   ![The Key management dropdown with Managed by dbt Labs and Your own keys](/img/docs/dbt-ai/wizard-ai-key-management.png?v=2 "The Key management dropdown with Managed by dbt Labs and Your own keys")The Key management dropdown with Managed by dbt Labs and Your own keys
 
-1. Unless not selected, select **dbt Labs** from the list to use dbt Labs' managed Anthropic key.
-2. Click **Save**.
+3. Under **New model family availability**, choose what happens when dbt Labs adds a new model family:
 
-**Managed by you (BYOK)**
+   * **Enable new model families automatically**: New model families are available to users as soon as dbt Labs adds them.
+   * **Enable new model families manually**: New model families remain unavailable until an admin enables them.
 
-1. Select **Anthropic** from the options.
-2. Enter your Anthropic API key.
-3. Click **Save**.
+   ![The New model family availability dropdown](/img/docs/dbt-ai/wizard-ai-new-model-families.png?v=2 "The New model family availability dropdown")The New model family availability dropdown
 
-Embedding limitations
+4. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off based on your organization's requirements. These toggles apply only with dbt-managed keys, and you must turn on at least one model family.
 
-When using an Anthropic API key, dbt continues to use the dbt Labs-managed OpenAI key for embeddings in `text_to_sql` MCP tools, since Anthropic doesn't natively provide embeddings.
+5. Click **Save**. To discard your changes, click **Cancel**.
 
-### OpenAI
+A few things to know:
 
-**Managed by dbt Labs**
+* Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](../dbt-ai/pricing-billing/overview.md#choose-a-model).
+* If you switch to **Your own keys**, dbt Wizard uses your keys and the **Enabled model families** toggles are hidden because they only apply to **Managed by dbt Labs**. dbt platform keeps your toggle settings if you switch back. To switch back, keep at least one model family on.
+* These settings apply to dbt Wizard and dbt Copilot.
+* For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
-This is the default option and use it if you want to use dbt managed AI provider keys. Refer to [Models and pricing](../dbt-ai/pricing-billing/overview.md?version=2.0) for more information.
+#### dbt Wizard Desktop inherits settings
 
-1. Unless not selected, select the toggle for **dbt Labs** to use a dbt Labs' managed key.
-2. Click **Save**.
+If a user signs in to [dbt Wizard Desktop](../dbt-ai/wizard-desktop.md) with their dbt platform account, dbt Wizard Desktop uses the model families you set here for dbt Labs managed models. For example, if you turn on OpenAI and turn off open weight models, users can select OpenAI models in dbt Wizard Desktop but no open weight models. Refer to [dbt Wizard Desktop settings](../dbt-ai/wizard-desktop-settings.md#ai-providers).
 
-![Example of the dbt Labs integration page](/img/docs/dbt-platform/account-integration-dbtlabs.png?v=2 "Example of the dbt Labs integration page")Example of the dbt Labs integration page
-
-**Managed by you (BYOK)**
-
-1. Select **OpenAI** from the options.
-2. Enter your OpenAI API key.
-3. Click **Save**.
-
-![Example of the OpenAI integration page](/img/docs/dbt-platform/account-integration-openai.png?v=2 "Example of the OpenAI integration page")Example of the OpenAI integration page
-
-Data residency limitation
-
-OpenAI projects with [data residency controls](https://platform.openai.com/docs/guides/your-data#data-residency-controls) enabled and configured for the United States (project region set to US) don't currently support BYOK. These projects can only use the API key in the dbt platform configuration. Specifying custom endpoints required for data residency isn’t yet supported, and we’re evaluating a solution for this.
-
-To use BYOK, ensure your OpenAI project doesn’t have data residency controls enabled. Projects without project region settings will use the standard OpenAI endpoint (`https://api.openai.com`) and support BYOK.
-
-* For BYOK, enable the latest text generation models as well as the `text-embedding-3-small` model.
-* Ensure your project doesn't have data residency controls enabled. Projects without project region settings use the standard OpenAI endpoint (`https://api.openai.com`) and support BYOK.
-
-### Azure AI Foundry
-
-**Managed by you only (BYOK)**
-
-To learn about deploying models on Azure, refer to [Deploy models on Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-studio/how-to/deploy-models-openai) and [Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/).
-
-Configure credentials for your Azure AI Foundry deployment in dbt as follows:
-
-1. Locate your deployment details in the Azure portal, either in Azure AI Foundry or Azure OpenAI.
-2. Enter your Azure API key.
-3. Enter the **Endpoint**, **API Version**, and **Deployment / AI model name**.
-4. Click **Save**.
-
-Use the full Azure Target URI
-
-For the **Endpoint** field, enter the full Azure Target URI from Azure — not just the base endpoint. Entering only the base endpoint, for example `https://<resource>.openai.azure.com`, prevents credential validation and blocks setup.
-
-Supported formats include:
-
-* `https://<resource>.openai.azure.com/openai/deployments/<deployment>/chat/completions?api-version=<version>`
-* `https://<resource>.openai.azure.com/openai/responses?api-version=<version>`
-
-![Example of the Azure AI Foundry integration section](/img/docs/dbt-platform/account-integration-azure-manual.png?v=2 "Example of the Azure AI Foundry integration section")Example of the Azure AI Foundry integration section
-
-To bring your own key instead of using dbt Labs' managed infrastructure, refer to [Configure BYOK for dbt Wizard in dbt platform](./wizard-byok-platform.md). BYOK is available on Starter, Enterprise, and Enterprise+ plans.
+These settings apply only to dbt Labs managed models. Users can still bring their own key and add their own providers in dbt Wizard Desktop.
 
 ## Manage spend
 

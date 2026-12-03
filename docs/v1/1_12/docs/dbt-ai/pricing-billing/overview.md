@@ -96,10 +96,11 @@ You can also connect a personal OpenAI ChatGPT subscription instead of a key.
 
 ## Choose a model
 
-With dbt managed inference, you can switch between the supported managed models at any using the model picker dropdown next to the **Agent mode** control (where you choose **Ask for approval** or **Edit files automatically**).
+With dbt managed inference, you can switch between the supported managed models at any time using the model picker dropdown next to the **Agent mode** control (where you choose **Ask for approval** or **Edit files automatically**).
 
 * In [Studio IDE](../wizard-ide.md) and the [dbt Wizard home tab](../../platform/wizard-home.md), open the model picker dropdown next to the **Agent mode** control in the dbt Wizard panel, then select a model.
 * The picker lists the managed models available to you. Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the available models and their token rates.
+* In dbt platform, you only see models from the model families your admin turned on. If a model you used before disappears from the picker, your admin might have turned off its model family. Refer to [Manage AI providers and access](../../platform/manage-dbt-ai.md#configure-ai-provider).
 * If you [bring your own key (BYOK)](../wizard-byok.md), dbt Wizard uses the provider and model you configured with your key rather than the managed model picker.
 
 ![The model picker dropdown next to the Agent mode control in the Wizard panel.](/img/docs/dbt-platform/wizard-model-picker.png?v=2 "The model picker dropdown next to the Agent mode control in the Wizard panel.")The model picker dropdown next to the Agent mode control in the Wizard panel.
