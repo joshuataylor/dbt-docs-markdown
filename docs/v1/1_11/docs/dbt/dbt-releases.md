@@ -232,9 +232,9 @@ Released by: **fa-assistant**Dec 2, 2026, 07:38 AM
 
 Auto-mirror: stable promoted to v2.0.14 by akbog (https\://github.com/dbt-labs/fs/actions/runs/46834045424)
 
-[v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extended
+[v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extendedST Wednesdayst-wednesday-stablest-wednesday-extended
 
-Released by: **johnchappelledbt**Nov 30, 2026, 06:23 PM
+Released by: **ddk-dbt**Dec 2, 2026, 10:17 PM
 
 Automated ST snapshot
 
@@ -366,7 +366,7 @@ planned
 
 [v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#200-preview212 "View this release in the dbt v2 changelog")GoodDevNightlyCanaryStablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-Released by: **johnchappelledbt**Nov 30, 2026, 06:23 PM
+Released by: **ddk-dbt**Dec 2, 2026, 10:17 PM
 
 Automated ST snapshot
 
