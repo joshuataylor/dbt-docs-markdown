@@ -220,6 +220,12 @@ Released by: **github-merge-queue**Dec 2, 2026, 09:11 AM
 
 Automated promotion
 
+[v2.0.16](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2016 "View this release in the dbt v2 changelog")GoodDev
+
+Released by: **wizardxz**Dec 3, 2026, 03:58 AM
+
+Automated promotion
+
 [v2.0.15](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2015 "View this release in the dbt v2 changelog")GoodDevCanary
 
 Released by: **chayac**Dec 1, 2026, 08:36 PM
