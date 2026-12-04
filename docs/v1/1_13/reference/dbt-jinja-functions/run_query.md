@@ -12,6 +12,12 @@ warning
 
 Returns a [Table](https://agate.readthedocs.io/page/api/table.html) object with the result of the query. If the specified query does not return results (for example, a DDL, DML, or maintenance query), then the return value will be `none`.
 
+(Applies to dbt v1.12 to v1.99)
+
+Snowflake `BINARY` columns
+
+With dbt-snowflake v1.12.5 and later, `BINARY` values can look different in your results. Cast `BINARY` columns to text in your query to get the same result in all versions. Refer to [Binary values in query results](../../docs/local/connect-data-platform/snowflake-setup.md#binary-values-in-query-results).
+
 Using run\_query for the first time?
 
 Check out the section of the Getting Started guide on [using Jinja](../../guides/using-jinja.md#dynamically-retrieve-the-list-of-payment-methods) for an example of working with the results of the `run_query` macro!

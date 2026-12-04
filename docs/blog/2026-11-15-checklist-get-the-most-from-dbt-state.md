@@ -95,7 +95,7 @@ Before putting dbt State into production, test it in a development environment. 
 
 #### Self-hosted
 
-Install (dbt v1.7-1.12) or enable (dbt v1.13 and v2.0+) [dbt State locally](../docs/deploy/dbt-state-setup.md). Then, activate your dbt State trial by creating a new dbt platform account. The easiest way to enter this flow is to invoke a dbt command like `dbt run` (dbt v1.7-1.12) or `dbt login` (dbt v1.13+), which will trigger an authentication prompt.
+Install (dbt v1.9-1.12) or enable (dbt v1.13 and v2.0+) [dbt State locally](../docs/deploy/dbt-state-setup.md). Then, activate your dbt State trial by creating a new dbt platform account. The easiest way to enter this flow is to invoke a dbt command like `dbt run` (dbt v1.9-1.12) or `dbt login` (dbt v1.13+), which will trigger an authentication prompt.
 
 Remember
 

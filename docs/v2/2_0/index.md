@@ -160,6 +160,14 @@ From the team
 
 Deep dives, changelogs, best practices, and new feature highlights from dbt Labs.
 
+### [How to cost-effectively use warehouse AI functions in your dbt project](https://docs.getdbt.com/blog/ai-function-guardrails)
+
+AI functions in SQL are easy to write and equally easy to overspend on. Here are four strategies to keep the bill under control.
+
+[ai](https://docs.getdbt.com/blog/tags/ai)
+
+[Read more](https://docs.getdbt.com/blog/ai-function-guardrails)
+
 ### [Find the Golden Jaffle: Advent of dbt starts today](https://docs.getdbt.com/blog/advent-of-dbt)
 
 Twelve weekday puzzles from December 1 to 16, on what's new in the dbt world, built on dbt v2. One growing dbt project on your laptop, and...
@@ -175,11 +183,3 @@ A step-by-step checklist for teams adopting dbt State on a large dbt project, fr
 [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Read more](https://docs.getdbt.com/blog/checklist-get-the-most-from-dbt-state)
-
-### [Have dbt skills been bitter lesson’d?](https://docs.getdbt.com/blog/do-coding-agents-still-need-dbt-skills)
-
-Models have improved a lot since we shipped dbt agent skills, so I ran Claude Opus, Sonnet, and Haiku 5.5, and then Sonnet 4.5, through a...
-
-[ai](https://docs.getdbt.com/blog/tags/ai)
-
-[Read more](https://docs.getdbt.com/blog/do-coding-agents-still-need-dbt-skills)

@@ -66,6 +66,10 @@ Join #advent-of-dbt in the [dbt Community Slack](https://www.getdbt.com/communit
 
 * [dbt tutorials](./tags/dbt-tutorials.md)
 
+[Newer post](./2026-12-04-ai-function-guardrails.md)
+
+[How to cost-effectively use warehouse AI functions in your dbt project](./2026-12-04-ai-function-guardrails.md)
+
 [Older post](./2026-11-15-checklist-get-the-most-from-dbt-state.md)
 
 [A checklist for getting the most out of dbt State](./2026-11-15-checklist-get-the-most-from-dbt-state.md)

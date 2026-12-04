@@ -27,6 +27,10 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **Enhancement:** Files you @-mention in the dbt Wizard message box in dbt platform now show as chips with a file icon, both while you type and in sent messages. Press `Tab` or `Enter` to pick a suggestion, and backspace into a chip to edit it as text. In the Studio IDE, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](../dbt-ai/wizard-ide.md).
 
+#### dbt State
+
+* **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](./dbt-upgrade/upgrading-to-v1.9.md) to keep using dbt State.
+
 #### Catalog
 
 * **New:** [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.

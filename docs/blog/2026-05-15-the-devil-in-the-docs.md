@@ -8,7 +8,7 @@ May 15, 2026 · 12 min read
 
 [Mirna Wong](./authors/mirna-wong.md)
 
-Senior Technical Writer at dbt Labs
+Staff Technical Writer at dbt Labs
 
 > *"By all means, move at a glacial pace."* — Miranda Priestly, *[The Devil Wears Prada](https://en.wikipedia.org/wiki/The_Devil_Wears_Prada_\(film\))*
 

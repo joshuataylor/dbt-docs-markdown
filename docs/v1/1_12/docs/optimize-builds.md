@@ -14,7 +14,7 @@ Instead of rebuilding every node on every run, it compares each node's logic and
 
 To enable dbt State:
 
-* **dbt v1.7–1.12**:
+* **dbt v1.9–1.12**:
 
   ```bash
   cd path/to/your/project
