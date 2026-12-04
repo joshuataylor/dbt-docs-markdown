@@ -107,8 +107,8 @@ You stay signed in as long as you use dbt at least once every 7 days. If you're 
 
 If your access expires, run `dbt login` to sign back in.
 
-* No dbt account yet? Create a free one with `dbt login` — it's the best way to use the [full set of features](../../docs/dbt-extension-features.md#feature-availability) and get the most out of the extension.
-* Not ready to run `dbt login`? No worries — continue using the vast majority of features.
+* No dbt account yet? Create a free one with `dbt login` to use dbt platform-based capabilities, such as the **Catalog** tab. Refer to [feature availability](../../docs/dbt-extension-features.md#feature-availability) for details.
+* Not ready to run `dbt login`? No worries — LSP and other editor features work without a login.
 
 If you're not sure where you stand, run [`dbt license info`](#troubleshooting) to check your status.
 
@@ -250,7 +250,7 @@ If you just registered a new account
 
 If you created a new dbt platform account but haven't verified your email yet, dbt warns you on each run during a short grace period.
 
-After the grace period ends, dbt platform-based capabilities stop working until you verify. You can still use the vast majority of features like code error diagnostics and Jinja LSP go-to ref definition, [and more](../../docs/dbt-extension-features.md#feature-availability).
+After the grace period ends, dbt platform-based capabilities stop working until you verify. You can still use features that don't need a dbt platform account, including all LSP features and code error diagnostics. Refer to [feature availability](../../docs/dbt-extension-features.md#feature-availability) for details.
 
 Check your inbox for the verification email, or [contact dbt Support](../../docs/dbt-support.md) if you need it resent.
 
