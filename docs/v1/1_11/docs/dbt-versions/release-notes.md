@@ -25,6 +25,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ##### Wizard
 
+* **New:** Admins can now choose which models users see in dbt Wizard. In **Account settings** → **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in dbt Wizard Desktop when users sign in with their dbt platform account. For setup steps, refer to [Manage AI providers and access](../platform/manage-dbt-ai.md#configure-ai-provider).
 * **Enhancement:** Files you @-mention in the dbt Wizard message box in dbt platform now show as chips with a file icon, both while you type and in sent messages. Press `Tab` or `Enter` to pick a suggestion, and backspace into a chip to edit it as text. In the Studio IDE, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](../dbt-ai/wizard-ide.md).
 
 #### dbt State
@@ -41,12 +42,6 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **New:** The [audit logs API](../platform/manage-access/audit-log.md#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 * **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](../platform/git/connect-github.md#custom-github-application) with the [Administrative API](../dbt-apis/admin-api.md) v3 (`/api/v3/accounts/{account_id}/github-applications`).
 * **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
-
-#### dbt AI and agents
-
-##### Wizard
-
-* **New:** Admins can now choose which models users see in dbt Wizard. In **Account settings** → **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in dbt Wizard Desktop when users sign in with their dbt platform account. For setup steps, refer to [Manage AI providers and access](../platform/manage-dbt-ai.md#configure-ai-provider).
 
 ## November 2026
 
