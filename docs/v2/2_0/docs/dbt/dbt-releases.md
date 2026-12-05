@@ -238,6 +238,12 @@ Released by: **kczimm**Dec 5, 2026, 01:56 AM
 
 FS beta release 2.1.0b1
 
+[v2.0.17](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2017 "View this release in the dbt v2 changelog")GoodDevCanary
+
+Released by: **wizardxz**Dec 5, 2026, 05:08 AM
+
+Automated promotion
+
 [v2.0.16](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2016 "View this release in the dbt v2 changelog")GoodDevCanary
 
 Released by: **wizardxz**Dec 4, 2026, 06:24 PM
