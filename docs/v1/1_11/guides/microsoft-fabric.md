@@ -105,12 +105,16 @@ In this quickstart guide, you'll learn how to use dbt with [Microsoft Fabric](ht
 ## Connect dbt to Microsoft Fabric
 
 1. Create a new project in dbt. Navigate to **Account settings** (by clicking on your account name in the left side menu), and click **+ New Project**.
-
 2. Enter a project name and click **Continue**.
-
 3. Choose **Fabric** as your connection and click **Next**.
 
-4. In the **Configure your environment** section, enter the **Settings** for your new project:
+(Applies to dbt v1.99 and earlier)
+
+Choose how you want to connect:
+
+### Service principal
+
+4. In the **Configure your environment** section, enter the **Settings** for your new project:
 
    * **Server** — Use the service principal's **host** value for the Fabric test endpoint.
    * **Port** — 1433 (which is the default).
@@ -125,7 +129,35 @@ In this quickstart guide, you'll learn how to use dbt with [Microsoft Fabric](ht
 
 6. Click **Test connection**. This verifies that dbt can access your Microsoft Fabric account.
 
-7. Click **Next** when the test succeeds. If it failed, you might need to check your Microsoft service principal. Ensure that the principal has `CONNECT` privileges to the database in the warehouse.
+7. Click **Next** when the test succeeds. If it failed, you might need to check your Microsoft service principal. Ensure that the principal has `CONNECT` privileges to the database in the warehouse.
+
+### Microsoft Entra ID OAuth
+
+*Available on Enterprise and Enterprise+ plans*
+
+Sign in with your own Microsoft Entra account instead of a service principal. You get multi-factor authentication (MFA), and queries run with your own Fabric permissions.
+
+Before you start, an admin needs to [set up the Microsoft Entra ID OAuth integration](../docs/platform/connect-data-platform/connect-microsoft-fabric.md?version=1.12#microsoft-entra-id-oauth) in your dbt account. This is a one-time step. You also need access to the Fabric workspace and warehouse with your own Entra account.
+
+4. In the **Configure your environment** section, enter the **Settings** for your new project:
+
+   * **Server**: Use the **SQL connection string** of your Fabric warehouse.
+   * **Port**: 1433 (which is the default).
+   * **Database**: Use the name of your Fabric warehouse.
+   * **OAuth method**: Select the Entra ID integration your admin created.
+
+5. Enter the **User credentials** for your new project:
+
+   * **Authentication**: Choose **External OAuth** from the dropdown.
+   * **Schema**: Enter the schema where your dbt models are built.
+
+6. Follow the prompt to sign in with your Microsoft account and approve the access request. dbt checks the connection for you after you link your account, so **Test connection** isn't available.
+
+7. Click **Next** when the connection check succeeds.
+
+OAuth in development environments only
+
+OAuth works in development environments only. When you set up deployment jobs later, you need a service principal.
 
 ## Set up a dbt managed repository
 

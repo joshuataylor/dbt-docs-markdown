@@ -46,7 +46,7 @@ The following tables show which authentication types are supported for each conn
 | BigQuery    | ✅               | ✅                          | ✅                        | ❌                       | ✅                       | ❌  | ✅                               |
 | Databricks  | ✅               | ✅                          | ✅                        | ❌                       | ❌                       | ❌  | ✅                               |
 | Redshift    | ✅               | ❌                          | ❌                        | ✅                       | ❌                       | ✅  | ✅                               |
-| Fabric      | ✅               | ✅                          | ❌                        | ❌                       | ❌                       | ❌  | ❌                               |
+| Fabric      | ✅               | ✅                          | ❌                        | ✅                       | ❌                       | ❌  | ❌                               |
 | Synapse     | ✅               | ✅                          | ❌                        | ❌                       | ❌                       | ❌  | ✅                               |
 | Trino       | ✅               | ❌                          | ❌                        | ❌                       | ❌                       | ❌  | ❌                               |
 | Teradata    | ✅               | ❌                          | ❌                        | ❌                       | ❌                       | ❌  | ✅                               |

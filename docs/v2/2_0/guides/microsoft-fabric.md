@@ -105,12 +105,12 @@ In this quickstart guide, you'll learn how to use dbt with [Microsoft Fabric](ht
 ## Connect dbt to Microsoft Fabric
 
 1. Create a new project in dbt. Navigate to **Account settings** (by clicking on your account name in the left side menu), and click **+ New Project**.
-
 2. Enter a project name and click **Continue**.
-
 3. Choose **Fabric** as your connection and click **Next**.
 
-4. In the **Configure your environment** section, enter the **Settings** for your new project:
+(Applies to dbt v1.99 and later)
+
+4. In the **Configure your environment** section, enter the **Settings** for your new project:
 
    * **Server** — Use the service principal's **host** value for the Fabric test endpoint.
    * **Port** — 1433 (which is the default).
@@ -125,7 +125,7 @@ In this quickstart guide, you'll learn how to use dbt with [Microsoft Fabric](ht
 
 6. Click **Test connection**. This verifies that dbt can access your Microsoft Fabric account.
 
-7. Click **Next** when the test succeeds. If it failed, you might need to check your Microsoft service principal. Ensure that the principal has `CONNECT` privileges to the database in the warehouse.
+7. Click **Next** when the test succeeds. If it failed, you might need to check your Microsoft service principal. Ensure that the principal has `CONNECT` privileges to the database in the warehouse.
 
 ## Set up a dbt managed repository
 
