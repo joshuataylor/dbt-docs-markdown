@@ -31,9 +31,9 @@ The following table shows where dbt Wizard is available, the AI keys each surfac
 
 | Where                                                                               | Status         | AI access options                         |
 | ----------------------------------------------------------------------------------- | -------------- | ----------------------------------------- |
-| [dbt platform](./wizard-platform.md)            | Public preview | dbt managed or BYOK                       |
-| [Locally: Wizard Desktop](../dbt-ai/wizard-desktop.md)    | Public beta    | dbt managed, BYOK, or OpenAI subscription |
-| [Locally: Wizard terminal (CLI)](../dbt-ai/wizard-cli.md) | Public beta    | dbt managed, BYOK, or OpenAI subscription |
+| [dbt platform](./wizard-platform.md)            | Beta           | dbt managed or BYOK                       |
+| [Locally: Wizard Desktop](../dbt-ai/wizard-desktop.md)    | Public preview | dbt managed, BYOK, or OpenAI subscription |
+| [Locally: Wizard terminal (CLI)](../dbt-ai/wizard-cli.md) | Public preview | dbt managed, BYOK, or OpenAI subscription |
 
 Prefer to learn by video?
 

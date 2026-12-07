@@ -1,4 +1,4 @@
-# Configure BYOK for dbt Wizard in dbt platform
+# Configure BYOK for dbt Wizard in dbt platform [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
 dbt platform | Starter, Enterprise, Enterprise+
 

@@ -72,7 +72,7 @@ Learn how to monitor dbt State activity in dbt platform for better visibility in
 
 ## [pre\_clone](../reference/resource-configs/pre-clone.md)
 
-Configure when dbt State pre-populates incremental models and snapshots in dev by cloning their production counterparts.
+Configure when dbt State pre-populates incremental models and snapshots in your development schema or any other target schema.
 
 ## [require\_fresh\_data\_from](../reference/resource-configs/require-fresh-data-from.md)
 

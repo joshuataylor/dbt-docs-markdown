@@ -141,7 +141,7 @@ Refer to [the config reference](./wizard-config.md) for the configuration files 
 | Rendered tables, charts, and diffs | Yes                                                                     | Plain text in your terminal                              | Yes                                                                      |
 | Parallel work                      | Yes, each chat gets its own worktree                                    | One session per terminal                                 | Yes                                                                      |
 | Chat history                       | Kept in the app                                                         | Resume a past session with `wizard resume`               | Kept in your dbt account                                                 |
-| Availability                       | Public beta, download the app                                           | Public beta, install the CLI                             | Public preview, in your dbt account                                      |
+| Availability                       | Public preview, download the app                                        | Public preview, install the CLI                          | Beta, in your dbt account                                                |
 
 ## What's next
 
