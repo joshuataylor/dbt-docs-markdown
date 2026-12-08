@@ -12,9 +12,10 @@ dbt v2 uses semantic versioning starting with version 2.0. To install or update 
 
 ### Latest release
 
-| dbt v2                                                                               | Initial release | Support level and end date         |
-| ------------------------------------------------------------------------------------ | --------------- | ---------------------------------- |
-| [**v2.0**](./dbt-versions/dbt-upgrade/upgrading-to-v2.md) | Sept 14, 2026   | **Active support — Sept 13, 2027** |
+| dbt v2                                                                                 | Initial release | Support level and end date         |
+| -------------------------------------------------------------------------------------- | --------------- | ---------------------------------- |
+| [**v2.1**](./dbt-versions/dbt-upgrade/upgrading-to-v2.1.md) | (coming soon)   | Beta                               |
+| [**v2.0**](./dbt-versions/dbt-upgrade/upgrading-to-v2.md)   | Sept 14, 2026   | **Active support — Sept 13, 2027** |
 
 ### Semantic versioning
 

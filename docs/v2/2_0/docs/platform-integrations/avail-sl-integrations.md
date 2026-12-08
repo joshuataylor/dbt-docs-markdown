@@ -44,11 +44,11 @@ The following tools integrate with the dbt Semantic Layer:
 
 [Connect Dot to the dbt Semantic Layer to ask questions in Slack, Microsoft Teams, or the web and get answers built on your metrics.](https://docs.getdot.ai/integrations/semantic-layers/dbt-semantic-layer)
 
-[![](/img/icons/hex.svg)](https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration)
+[![](/img/icons/hex.svg)](https://learn.hex.tech/docs/connect-to-data/integrations/dbt)
 
-#### [Hex](https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration)
+#### [Hex](https://learn.hex.tech/docs/connect-to-data/integrations/dbt)
 
-[Check out how to connect, analyze metrics, collaborate, and discover more data possibilities.](https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration)
+[Check out how to connect, analyze metrics, collaborate, and discover more data possibilities.](https://learn.hex.tech/docs/connect-to-data/integrations/dbt)
 
 [![](/img/icons/klipfolio.svg)](https://support.klipfolio.com/hc/en-us/articles/18164546900759-PowerMetrics-Adding-dbt-Semantic-Layer-metrics)
 

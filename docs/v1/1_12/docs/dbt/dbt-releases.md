@@ -250,11 +250,11 @@ Released by: **github-merge-queue**Dec 8, 2026, 09:02 AM
 
 Automated promotion
 
-[v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDev
+[v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDevCanary
 
-Released by: **wizardxz**Dec 8, 2026, 04:02 AM
+Released by: **wizardxz**Dec 8, 2026, 05:53 PM
 
-Automated promotion
+Promote v2.0.18 to canary: includes the non-ASCII loaded\_at fix (dbt-labs/dbt#16771, Sony Bank)
 
 [v2.0.17](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2017 "View this release in the dbt v2 changelog")GoodDevCanary
 

@@ -1,0 +1,43 @@
+# About AI and dbt
+
+Analytics engineering requires more than code generation — it requires understanding your data, how it connects, and what breaks when something changes. dbt brings purpose-built AI to that workflow, grounded in your project's lineage, tests, contracts, and metric definitions.
+
+dbt Wizard is the recommended agent for dbt work
+
+dbt Wizard is the recommended AI agent for governed data development in dbt. It handles the full development lifecycle — investigation, building, validation, and shipping — grounded in your dbt project's lineage, tests, contracts, and metric definitions.
+
+Refer to [dbt AI FAQs](./dbt-ai-faqs.md#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](./wizard-billing-faqs.md), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
+
+## Explore dbt Wizard and AI
+
+[![](/img/icons/wizard.svg)](../platform/wizard-overview.md)
+
+#### [About dbt Wizard](../platform/wizard-overview.md)
+
+[Purpose-built AI for governed data development in dbt platform, Desktop, and CLI.](../platform/wizard-overview.md)
+
+[![](/img/icons/wizard.svg)](../platform/wizard-platform.md)
+
+#### [dbt Wizard in dbt platform](../platform/wizard-platform.md)
+
+[AI is on by default in your dbt platform account. Use dbt Wizard for governed dbt data development.](../platform/wizard-platform.md)
+
+[![](/img/icons/wizard.svg)](./wizard-desktop.md)
+
+#### [Wizard Desktop](./wizard-desktop.md)
+
+[A native app for data authors and analysts. View rich data visualizations, data diffs, lineage, and more to get to your results faster than ever before.](./wizard-desktop.md)
+
+[![](/img/icons/wizard.svg)](./wizard-cli.md)
+
+#### [dbt Wizard CLI](./wizard-cli.md)
+
+[Install the dbt Wizard CLI and start a terminal session.](./wizard-cli.md)
+
+## Explore the dbt MCP server
+
+[![](/img/icons/integration.svg)](./about-mcp.md)
+
+#### [dbt MCP server](./about-mcp.md)
+
+[Bring dbt structured context into any MCP-compatible AI tool.](./about-mcp.md)

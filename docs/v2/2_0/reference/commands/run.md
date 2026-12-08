@@ -53,7 +53,7 @@ For more information, see the [Model Selection Syntax Documentation](../node-sel
 
 For more information on running parents or children of specific models, see the [Graph Operators Documentation](../node-selection/graph-operators.md).
 
-(Applies to dbt v2.0 and later)
+(Applies to dbt v2.0 to v2.0)
 
 ## dbt Information Schema
 

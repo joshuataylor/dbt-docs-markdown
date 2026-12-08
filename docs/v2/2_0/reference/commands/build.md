@@ -14,7 +14,7 @@ In DAG order, for selected resources or an entire project.
 
 **Artifacts:** The `build` task will write a single [manifest](../artifacts/manifest-json.md) and a single [run results artifact](../artifacts/run-results-json.md). The run results will include information about all models, tests, seeds, and snapshots that were selected to build, combined into one file.
 
-(Applies to dbt v2.0 and later)
+(Applies to dbt v2.0 to v2.0)
 
 **dbt Information Schema:&#x20;**&#x55;se `--generate-info-schema` to write the [dbt Information Schema](../../docs/build/dbt-information-schema.md) to `target/info_schema/` in a versioned subdirectory (currently `v1/`). The Information Schema exposes your project's metadata as queryable SQL tables (similar to a database's `INFORMATION_SCHEMA`) so you can query models, sources, and more without parsing `manifest.json`.
 

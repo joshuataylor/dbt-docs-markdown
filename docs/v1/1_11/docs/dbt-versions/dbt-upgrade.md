@@ -6,6 +6,10 @@
 
 Learn what's new in the latest version of dbt.
 
+## [Upgrading to v2.1](./dbt-upgrade/upgrading-to-v2.1.md)
+
+[New features and changes in dbt v2.1](./dbt-upgrade/upgrading-to-v2.1.md)
+
 ## [Upgrading to v2](./dbt-upgrade/upgrading-to-v2.md)
 
 [New features and changes in v2](./dbt-upgrade/upgrading-to-v2.md)

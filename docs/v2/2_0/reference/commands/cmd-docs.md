@@ -40,6 +40,8 @@ dbt docs generate --no-compile
 
 #### Column lineage and richer metadata
 
+(Applies to dbt v2.0 to v2.0)
+
 To include model column types inferred from your SQL and column-level lineage, run `dbt build`, `dbt run`, or `dbt compile` with [`--generate-info-schema`](../../docs/build/dbt-information-schema.md) and [`--static-analysis strict`](../../docs/build/about-static-analysis.md), then export the site:
 
 ```shell
@@ -124,6 +126,8 @@ Each flag targets different metadata and addresses different use cases. Find the
 
 * To display inferred model column types and column-level lineage in [dbt Docs v2](#dbt-docs-v2):
 
+  (Applies to dbt v2.0 to v2.0)
+
   ```shell
   dbt build --generate-info-schema --static-analysis strict
   dbt docs generate --no-compile
@@ -131,17 +135,23 @@ Each flag targets different metadata and addresses different use cases. Find the
 
 * To generate the [dbt Information Schema](../../docs/build/dbt-information-schema.md) with inferred model column types and column-level lineage:
 
+  (Applies to dbt v2.0 to v2.0)
+
   ```shell
   dbt build --generate-info-schema --static-analysis strict
   ```
 
 * To generate the dbt Information Schema with inferred model column types and column-level lineage, plus warehouse types and all columns from sources used by the selected nodes:
 
+  (Applies to dbt v2.0 to v2.0)
+
   ```shell
   dbt build --generate-info-schema --static-analysis strict --write-catalog
   ```
 
 * To generate the dbt Information Schema with warehouse column types only:
+
+  (Applies to dbt v2.0 to v2.0)
 
   ```shell
   dbt build --generate-info-schema --write-catalog
@@ -156,6 +166,8 @@ Each flag targets different metadata and addresses different use cases. Find the
 #### Flag reference
 
 The following table explains what each flag generates and where the metadata is stored:
+
+(Applies to dbt v2.0 to v2.0)
 
 | Flag                                                                                      | Description                                                                                                                                                                                                                                                                                                     | Output location                                                                              |
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |

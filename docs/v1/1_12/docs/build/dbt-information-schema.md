@@ -8,8 +8,6 @@ The metadata is stored as [Parquet](https://parquet.apache.org/) files, which ar
 
 The Information Schema doesn't use warehouse compute to build or to query it. dbt writes the files from its internal project metadata, using an embedded DuckDB engine that runs inside the dbt process. You don't need to install, configure, or manage DuckDB to use the Information Schema.
 
-When you use the [`--generate-info-schema`](#generating-the-information-schema) flag, dbt writes these files to a versioned directory, such as `target/info_schema/v1/`. The available metadata grows as dbt processes your project:
-
 * Parsing provides basic project metadata
 * Compiling adds model column types and column-level lineage (with `--static-analysis strict`)
 * Running or building adds runtime results
@@ -22,26 +20,17 @@ dbt Wizard also uses the Information Schema to understand your project. Refer to
 
 ## Generating the Information Schema
 
-Use `--generate-info-schema` or `DBT_ENGINE_GENERATE_INFO_SCHEMA=true` with `dbt build`, `dbt run`, `dbt compile`, or `dbt parse`. By default, the `dbt.node_columns` table contains only YAML-declared columns for both models and sources.
+By default, the `dbt.node_columns` table contains only YAML-declared columns for both models and sources.
 
 * To include inferred model column types and column-level lineage, add `--static-analysis strict`:
-
-  ```shell
-  dbt build --generate-info-schema --static-analysis strict
-  ```
 
   With this flag, dbt infers column types from your model SQL. Source columns are still limited to what's declared in YAML.
 
 * To include warehouse column types and all columns from sources used by the selected nodes, add [`--write-catalog`](../../reference/commands/cmd-docs.md#--write-catalog-flag) on `dbt build` or `dbt run`:
 
-  ```shell
-  dbt build --generate-info-schema --write-catalog
-  dbt build --generate-info-schema --static-analysis strict --write-catalog # to get inferred model column types and column-level lineage
-  ```
-
 * For [`dbt parse`](../../reference/commands/parse.md), the Information Schema contains no column types, no lineage, and no runtime results, because `dbt parse` doesn't connect to your warehouse.
 
-* `dbt show` reads your project's metadata directly, so you don't need to generate anything before using the command. Use `--generate-info-schema` when you want to export the Parquet files to disk (for example, to read them with [external tools](#querying-with-external-tools)).
+* `dbt show` reads your project's metadata directly, so you don't need to generate anything before using the command.
 
 ### Schema directory
 
@@ -50,11 +39,6 @@ The Information Schema Parquet files live in a versioned subdirectory under your
 #### Overriding the output directory
 
 Use `--info-schema-dir` or `DBT_ENGINE_INFO_SCHEMA_DIR` to write the Information Schema to a custom directory. The versioned subdirectory (`v1/`) is still appended under whatever directory you set.
-
-```shell
-dbt build --generate-info-schema --info-schema-dir /tmp/my_schema
-# writes to /tmp/my_schema/v1/
-```
 
 ## Querying the Information Schema
 
