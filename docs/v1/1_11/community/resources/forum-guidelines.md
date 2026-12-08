@@ -23,7 +23,7 @@ The forum is broken down into three categories:
 
 * [Help](https://discourse.getdbt.com/c/help/19)
 
-  * This is a Q\&A style forum where you can ask the dbt Community for help with specific questions about dbt, dbt, data modeling, or anything else you want a definitive answer on.
+  * This is a Q\&A style forum where you can ask the dbt Community for help with specific questions about dbt tooling, data modeling, or anything else you want a definitive answer on.
 
   * This category is for questions which can plausibly have a *single correct answer*.
 
