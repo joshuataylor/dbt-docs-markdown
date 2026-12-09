@@ -35,12 +35,14 @@ This is a first version and we're still shaping it. Tell us what works and what 
 #### Catalog
 
 * **New:** [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+* **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
 #### APIs, Identity, and Administration
 
 * **New:** dbt platform emails the token owners seven days before a [personal access token (PAT)](../dbt-apis/user-tokens.md) or [service token](../dbt-apis/service-tokens.md) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
 * **New:** The [audit logs API](../platform/manage-access/audit-log.md#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 * **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](../platform/git/connect-github.md#custom-github-application) with the [Administrative API](../dbt-apis/admin-api.md) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+* **Fix:** A v2 or v3 API request with a body dbt can't read now returns HTTP 400 and points to each field that failed. It used to return a server error (HTTP 500). The response lists the field and the error, and it no longer repeats the values you sent.
 * **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
 
 #### Integrations
@@ -52,6 +54,8 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * `dbt build` and `dbt run` now write the [dbt Information Schema](../build/dbt-information-schema.md) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 
 * **Enhancement:** You can use the `--limit` flag with [`dbt check`](../../reference/commands/check.md#--limit) to control how many violation rows are shown per check.
+
+* **Fix:** dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
 
 * **Fix:** Resolved several gaps in the [columns available for checks](../../reference/info-schema.md#columns-available-for-checks).
 
