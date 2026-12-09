@@ -4,6 +4,11 @@
 
 Local development
 
+* **Slack channel**: [#db-databricks-and-spark](https://getdbt.slack.com/archives/CNGCW8HKL)
+* **Supported dbt version**: v2.0+
+* **dbt support**: Supported
+* **Minimum data platform version**: Databricks SQL or DBR 12+
+
 You can configure the Databricks adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
 The Databricks adapter for dbt v2 supports the following [authentication methods](#supported-authentication-types):

@@ -4,6 +4,11 @@
 
 Local development
 
+* **Slack channel**: [db-databricks-and-spark](https://getdbt.slack.com/archives/CNGCW8HKL)
+* **Supported dbt version**: v2.0+
+* **dbt support**: Supported
+* **Minimum data platform version**: n/a
+
 dbt v2 supports Apache Spark, enabling faster compilation and execution for your Spark-based dbt projects. Currently, dbt v2 only supports Apache Spark 3.0.
 
 ## dbt v2 and Spark

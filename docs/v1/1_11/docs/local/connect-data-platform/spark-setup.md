@@ -4,8 +4,6 @@
 
 Local development
 
-[dbt v2 compatible](./spark-setup.md?version=2 "dbt v2 compatible") connection also available.
-
 `profiles.yml` file is for dbt v1 and dbt v2 only
 
 If you're using dbt platform, you don't need to create a `profiles.yml` file. This file is only necessary when you use v1 or v2 locally. To learn more about v2 prerequisites, refer to [Supported features](../../dbt/supported-features.md). To connect your data platform to dbt, refer to [About data platforms](../../platform/connect-data-platform/about-connections.md).
@@ -16,6 +14,7 @@ If you're using Databricks, the `dbt-databricks` adapter is recommended over `db
 
 For the Databricks version of this page, refer to [Databricks setup](#databricks-setup).
 
+* **dbt v2**: [Compatible](./spark-setup.md?version=2 "Compatible")
 * **Maintained by**: dbt Labs
 * **Authors**: core dbt maintainers
 * **GitHub repo**: [dbt-labs/dbt-adapters](https://github.com/dbt-labs/dbt-adapters) [![](https://img.shields.io/github/stars/dbt-labs/dbt-adapters?style=for-the-badge)](https://github.com/dbt-labs/dbt-adapters)

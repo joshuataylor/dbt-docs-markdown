@@ -4,6 +4,11 @@
 
 Local development
 
+* **Slack channel**: [#db-snowflake](https://getdbt.slack.com/archives/C01DRQ178LQ)
+* **Supported dbt version**: v2.0+
+* **dbt support**: Supported
+* **Minimum data platform version**: n/a
+
 You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in dbt v2 in `strict` mode, refer to [Snowflake function support](../../../reference/resource-configs/snowflake-function-support.md).
 
 The Snowflake adapter for dbt v2 supports the following [authentication methods](#supported-authentication-types):

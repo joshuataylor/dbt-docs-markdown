@@ -4,8 +4,7 @@
 
 Local development
 
-[dbt v2 compatible](./redshift-setup.md?version=2 "dbt v2 compatible") connection also available.
-
+* **dbt v2**: [Compatible](./redshift-setup.md?version=2 "Compatible")
 * **Maintained by**: dbt Labs
 * **Authors**: dbt maintainers
 * **GitHub repo**: [dbt-labs/dbt-adapters](https://github.com/dbt-labs/dbt-adapters) [![](https://img.shields.io/github/stars/dbt-labs/dbt-adapters?style=for-the-badge)](https://github.com/dbt-labs/dbt-adapters)

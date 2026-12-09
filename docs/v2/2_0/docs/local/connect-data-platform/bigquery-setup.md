@@ -4,6 +4,11 @@
 
 Local development
 
+* **Slack channel**: [#db-bigquery](https://getdbt.slack.com/archives/C99SNSRTK)
+* **Supported dbt version**: v2.0+
+* **dbt support**: Supported
+* **Minimum data platform version**: n/a
+
 You can configure the BigQuery adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
 The BigQuery adapter for dbt v2 supports the following [authentication methods](#supported-authentication-types):

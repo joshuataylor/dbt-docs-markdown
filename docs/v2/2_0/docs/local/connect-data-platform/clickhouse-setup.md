@@ -4,6 +4,11 @@
 
 Local development
 
+* **Slack channel**: [#db-clickhouse](https://getdbt.slack.com/archives/C01DRQ178LQ)
+* **Supported dbt version**: v2.0+
+* **dbt support**: Supported
+* **Minimum data platform version**: n/a
+
 The ClickHouse adapter for the dbt v2 connects to [ClickHouse](https://clickhouse.com) over HTTP or HTTPS. It supports [ClickHouse Cloud](https://clickhouse.com/cloud) and self-managed ClickHouse.
 
 ## Installing dbt

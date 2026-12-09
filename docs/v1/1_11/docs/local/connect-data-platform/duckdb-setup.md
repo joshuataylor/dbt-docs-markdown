@@ -4,12 +4,11 @@
 
 Local development
 
-[dbt v2 compatible](./duckdb-setup.md?version=2 "dbt v2 compatible") connection also available.
-
 Community plugin
 
 Some functionality may be limited. If you're interested in contributing, check out the source code for each repository listed below.
 
+* **dbt v2**: [Compatible](./duckdb-setup.md?version=2 "Compatible")
 * **Maintained by**: Community
 * **Authors**: Josh Wills (https\://github.com/jwills)
 * **GitHub repo**: [duckdb/dbt-duckdb](https://github.com/duckdb/dbt-duckdb) [![](https://img.shields.io/github/stars/duckdb/dbt-duckdb?style=for-the-badge)](https://github.com/duckdb/dbt-duckdb)

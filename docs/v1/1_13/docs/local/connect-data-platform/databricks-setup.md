@@ -4,8 +4,7 @@
 
 Local development
 
-[dbt v2 compatible](./databricks-setup.md?version=2 "dbt v2 compatible") connection also available.
-
+* **dbt v2**: [Compatible](./databricks-setup.md?version=2 "Compatible")
 * **Maintained by**: Databricks
 * **Authors**: dbt loving Bricksters
 * **GitHub repo**: [databricks/dbt-databricks](https://github.com/databricks/dbt-databricks) [![](https://img.shields.io/github/stars/databricks/dbt-databricks?style=for-the-badge)](https://github.com/databricks/dbt-databricks)

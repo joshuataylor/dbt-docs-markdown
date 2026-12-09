@@ -2,14 +2,13 @@
 
 # Connect ClickHouse to dbt v1
 
-Local development[Fusion compatible](./clickhouse-setup.md?version=2 "Fusion compatible")
-
-A dbt v2 connection is also available.
+Local development
 
 Community plugin
 
 Some core functionality may be limited. If you're interested in contributing, check out the source code for each repository listed below.
 
+* **dbt v2**: [Compatible](./clickhouse-setup.md?version=2 "Compatible")
 * **Maintained by**: Community
 * **Authors**: Geoff Genz & Bentsi Leviav
 * **GitHub repo**: [ClickHouse/dbt-clickhouse](https://github.com/ClickHouse/dbt-clickhouse) [![](https://img.shields.io/github/stars/ClickHouse/dbt-clickhouse?style=for-the-badge)](https://github.com/ClickHouse/dbt-clickhouse)

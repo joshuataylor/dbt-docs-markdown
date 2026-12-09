@@ -4,6 +4,11 @@
 
 Local development
 
+* **Slack channel**: [#db-duckdb](https://getdbt.slack.com/archives/C039D1J1LA2)
+* **Supported dbt version**: v2.0+
+* **dbt support**: Supported
+* **Minimum data platform version**: DuckDB 0.3.2
+
 DuckDB with dbt v2 is the easiest way to get a dbt project running locally — no warehouse account or credentials required. [DuckDB](https://duckdb.org) is an embedded database that runs entirely in-process, so dbt connects directly to a local `.duckdb` file with no additional setup.
 
 DuckDB does not require authentication — it runs locally on your machine.
