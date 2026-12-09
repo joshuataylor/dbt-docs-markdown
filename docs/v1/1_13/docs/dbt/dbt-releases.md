@@ -52,15 +52,15 @@ dbt system update --version 2.0.0     # Install a specific version
 
 #### Nightly
 
-[`v2.1.0.dev20261208`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261208 "View this version in the dbt v2 changelog")
+[`v2.1.0.dev20261209`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261209 "View this version in the dbt v2 changelog")
 
-2026-12-08
+2026-12-09
 
 #### Stable
 
-[`v2.0.17`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2017 "View this version in the dbt v2 changelog")
+[`v2.0.18`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this version in the dbt v2 changelog")
 
-2026-12-08
+2026-12-09
 
 #### Preview
 
@@ -250,11 +250,17 @@ Released by: **github-merge-queue**Dec 8, 2026, 09:02 AM
 
 Automated promotion
 
-[v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDevCanary
+[v2.1.0.dev20261209](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261209 "View this release in the dbt v2 changelog")GoodDevNightly
 
-Released by: **wizardxz**Dec 8, 2026, 05:53 PM
+Released by: **madhav2302**Dec 9, 2026, 08:42 PM
 
-Promote v2.0.18 to canary: includes the non-ASCII loaded\_at fix (dbt-labs/dbt#16771, Sony Bank)
+Automated promotion
+
+[v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
+
+Released by: **fa-assistant**Dec 9, 2026, 09:40 PM
+
+Auto-mirror: stable rollout completed at v2.0.18 by kczimm (https\://github.com/dbt-labs/fs/actions/runs/48411127802)
 
 [v2.0.17](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2017 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
