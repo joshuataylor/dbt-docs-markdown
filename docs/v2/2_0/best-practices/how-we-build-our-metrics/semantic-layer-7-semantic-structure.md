@@ -8,7 +8,7 @@ To read more about the new spec, see [Creating metrics](../../docs/build/metrics
 
 ## Files and Folders
 
-The first thing you need to establish is how you’re going to consistently structure your code. There are two recommend best practices to choose from:
+The first thing you need to establish is how you’re going to consistently structure your code. There are two recommended best practices to choose from:
 
 * 🏡 **Co-locate your semantic layer code** in a one-YAML-file-per-marts-model system.
 
