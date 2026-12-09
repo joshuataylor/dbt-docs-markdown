@@ -26,15 +26,17 @@ dbt provides the functionality from new versions of dbt v2 via [release tracks](
 
 ## New and changed features and functionality
 
-### `--limit` flag for `dbt check` [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+### `--limit` flag for `dbt check`
 
 You can use the `--limit` flag with [`dbt check`](../../../reference/commands/check.md#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
 
-### `dbt build` and `dbt run` generate the Information Schema [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+### dbt Information Schema updates
 
-`dbt build` and `dbt run` now write the [dbt Information Schema](../../build/dbt-information-schema.md) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
+dbt v2.1 includes the following updates to the [dbt Information Schema](../../build/dbt-information-schema.md):
 
-### dbt Information Schema fixes [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+* The dbt Information Schema now has a full schema reference at [schemas.getdbt.com](https://schemas.getdbt.com/dbt/info-schema/v1/index.html), including an [entity relationship diagram (ERD)](https://schemas.getdbt.com/dbt/info-schema/erd/index.html).
+
+* `dbt build` and `dbt run` now write the dbt Information Schema by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 
 * Resolved gaps in the [columns available for checks](../../../reference/info-schema.md#columns-available-for-checks):
 
@@ -42,3 +44,11 @@ You can use the `--limit` flag with [`dbt check`](../../../reference/commands/ch
   * The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 
 * `models.config` in the [dbt Information Schema](../../../reference/info-schema.md) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](../../build/checks.md). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
+
+### Experimental features
+
+#### Test agents with dbt evals Experimental
+
+[dbt evals](../../dbt-ai/dbt-evals/overview.md) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI.
+
+dbt evals are off by default. To try them, set the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. Refer to [Core concepts](../../dbt-ai/dbt-evals/overview.md?version=2.1#core-concepts) and [Configure dbt evals](../../dbt-ai/dbt-evals/config.md) for more info.

@@ -283,6 +283,10 @@ Launch week also brings a new mission: the support inbox is filling up and the t
 
 * [ai](./tags/ai.md)
 
+[Newer post](./2026-12-09-dbt-lint.md)
+
+[dbt lint is here: up to 100x faster linting in dbt v2](./2026-12-09-dbt-lint.md)
+
 [Older post](./2026-12-01-advent-of-dbt.md)
 
 [Find the Golden Jaffle: Advent of dbt starts today](./2026-12-01-advent-of-dbt.md)

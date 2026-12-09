@@ -4,7 +4,7 @@
 
 * [Adapter creation2](./tags/adapter-creation.md)
 * [Agents6](./tags/agents.md)
-* [AI39](./tags/ai.md)
+* [AI41](./tags/ai.md)
 * [Amazon1](./tags/amazon.md)
 * [API2](./tags/api.md)
 * [APIs3](./tags/ap-is.md)
@@ -195,6 +195,6 @@
 ## W
 
 * [Webhooks6](./tags/webhooks.md)
-* [Wizard27](./tags/wizard.md)
+* [Wizard29](./tags/wizard.md)
 
 ***

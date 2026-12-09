@@ -1,4 +1,4 @@
-# 27 docs tagged with "Wizard"
+# 29 docs tagged with "Wizard"
 
 [View all tags](../tags.md)
 
@@ -21,6 +21,10 @@ Install, verify, update, and uninstall the dbt Wizard CLI on your local machine.
 ## [Configure BYOK for dbt Wizard](../docs/dbt-ai/wizard-byok.md)
 
 Bring your own API key to use dbt Wizard CLI. Supports OpenAI, Anthropic, AWS Bedrock, Google Gemini, Snowflake Cortex (preview), and Databricks.
+
+## [Configure dbt evals](../docs/dbt-ai/dbt-evals/config.md)
+
+Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt\_rt.eval\_trials results table.
 
 ## [dbt Wizard billing and AI access FAQs](../docs/dbt-ai/wizard-billing-faqs.md)
 
@@ -69,6 +73,10 @@ Invite business users to dbt Wizard with read-only licenses so they can ask ques
 ## [Models and pricing](../docs/dbt-ai/pricing-billing/overview.md)
 
 The AI models dbt Wizard supports in the dbt platform and CLI, plus how model pricing works.
+
+## [Testing agents with dbt evals](../docs/dbt-ai/dbt-evals/overview.md)
+
+Check that a data agent answers questions about your company's data reliably and consistently, and catch changes to your dbt project that make its answers less accurate.
 
 ## [Trial and billing](../docs/dbt-ai/pricing-billing/trial-and-billing.md)
 

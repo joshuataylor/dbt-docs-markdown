@@ -160,6 +160,14 @@ From the team
 
 Deep dives, changelogs, best practices, and new feature highlights from dbt Labs.
 
+### [dbt lint is here: up to 100x faster linting in dbt v2](https://docs.getdbt.com/blog/dbt-lint)
+
+dbt now has a built-in SQL linter that reads your existing .sqlfluff configuration and uses the same rule codes, so you don't have to...
+
+[dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
+
+[Read more](https://docs.getdbt.com/blog/dbt-lint)
+
 ### [How to cost-effectively use warehouse AI functions in your dbt project](https://docs.getdbt.com/blog/ai-function-guardrails)
 
 AI functions in SQL are easy to write and equally easy to overspend on. Here are four strategies to keep the bill under control.
@@ -175,11 +183,3 @@ Twelve weekday puzzles from December 1 to 16, on what's new in the dbt world, bu
 [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Read more](https://docs.getdbt.com/blog/advent-of-dbt)
-
-### [A checklist for getting the most out of dbt State](https://docs.getdbt.com/blog/checklist-get-the-most-from-dbt-state)
-
-A step-by-step checklist for teams adopting dbt State on a large dbt project, from baselining performance to consolidating jobs.
-
-[analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
-
-[Read more](https://docs.getdbt.com/blog/checklist-get-the-most-from-dbt-state)

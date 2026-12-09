@@ -1,4 +1,4 @@
-# 39 docs tagged with "AI"
+# 41 docs tagged with "AI"
 
 [View all tags](../tags.md)
 
@@ -29,6 +29,10 @@ Bring your own API key to use dbt Wizard CLI. Supports OpenAI, Anthropic, AWS Be
 ## [Configure BYOK in Wizard Desktop](../docs/dbt-ai/wizard-desktop-byok.md)
 
 Bring your own API key to use Wizard Desktop. Set up Amazon Bedrock, Anthropic, Azure OpenAI, Databricks, Google Gemini, OpenAI, and more from Settings.
+
+## [Configure dbt evals](../docs/dbt-ai/dbt-evals/config.md)
+
+Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt\_rt.eval\_trials results table.
 
 ## [Connect dbt MCP to dbt platform](../guides/qs-mcp-oauth.md)
 
@@ -105,6 +109,10 @@ Invite business users to dbt Wizard with read-only licenses so they can ask ques
 The AI models dbt Wizard supports in the dbt platform and CLI, plus how model pricing works.
 
 ## [Run dbt MCP locally](../guides/qs-mcp-local.md)
+
+## [Testing agents with dbt evals](../docs/dbt-ai/dbt-evals/overview.md)
+
+Check that a data agent answers questions about your company's data reliably and consistently, and catch changes to your dbt project that make its answers less accurate.
 
 ## [Trial and billing](../docs/dbt-ai/pricing-billing/trial-and-billing.md)
 
