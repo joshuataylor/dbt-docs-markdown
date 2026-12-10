@@ -16,23 +16,23 @@ The list of general properties available in dbt.
 
 ## [config](../reference/resource-properties/config.md)
 
-[Use the config property to set configs for a resource directly in its YAML file, instead of in dbt\_project.yml.](../reference/resource-properties/config.md)
+[Use the config property to set configs for a resource directly in its YAML file, instead of in dbt_project.yml.](../reference/resource-properties/config.md)
 
 ## [constraints](../reference/resource-properties/constraints.md)
 
 [Constraints are a feature of many data platforms. When specified, the platform will perform additional validation on data as it is being populated in a new table or inserted into a preexisting table. If the validation fails, the table creation or update fails, the operation is rolled back, and you will see a clear error message.](../reference/resource-properties/constraints.md)
 
-## [deprecation\_date](../reference/resource-properties/deprecation_date.md)
+## [deprecation_date](../reference/resource-properties/deprecation_date.md)
 
-[Set a deprecation\_date on a model to tell consumers when it will stop being supported.](../reference/resource-properties/deprecation_date.md)
+[Set a deprecation_date on a model to tell consumers when it will stop being supported.](../reference/resource-properties/deprecation_date.md)
 
 ## [description](../reference/resource-properties/description.md)
 
 [This guide explains how to use the description key to add YAML descriptions to dbt resources (models, sources, seeds) using markdown and Jinja for better documentation.](../reference/resource-properties/description.md)
 
-## [latest\_version](../reference/resource-properties/latest_version.md)
+## [latest_version](../reference/resource-properties/latest_version.md)
 
-[Use latest\_version to set which version of a versioned model unpinned ref() calls resolve to.](../reference/resource-properties/latest_version.md)
+[Use latest_version to set which version of a versioned model unpinned ref() calls resolve to.](../reference/resource-properties/latest_version.md)
 
 ## [Data tests](../reference/resource-properties/data-tests.md)
 

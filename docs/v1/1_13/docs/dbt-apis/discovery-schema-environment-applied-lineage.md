@@ -18,22 +18,39 @@ You can specify the `environmentId` and filter by "Model" as the resource type t
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       lineage(
+
         filter: {"types": ["Model"]} # Return results for the Model type
+
       ) {
+
         name
+
         resourceType
+
         filePath
+
         projectId
+
         materializationType
+
         parentIds
+
         tags
+
         uniqueId
+
       }
+
     }
+
   }
+
 }
 ```
 

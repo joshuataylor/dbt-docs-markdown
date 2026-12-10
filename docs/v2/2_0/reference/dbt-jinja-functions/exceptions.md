@@ -17,7 +17,7 @@ When calling these functions during `dbt run` or `dbt run-operation`, wrap them 
 
 Learn more about the [`execute`](./execute.md) variable.
 
-## raise\_compiler\_error
+## raise_compiler_error
 
 The `exceptions.raise_compiler_error` method raises a compilation error with the provided message. This is typically only useful in macros or materializations when invalid arguments are provided by the calling model. Throwing an exception causes a model to fail, so use this method with care.
 
@@ -27,13 +27,17 @@ exceptions.sql
 
 ```sql
 {% if execute %}
+
   {% if number < 0 or number > 100 %}
+
     {{ exceptions.raise_compiler_error("Invalid `number`. Got: " ~ number) }}
+
   {% endif %}
+
 {% endif %}
 ```
 
-## raise\_fail\_fast\_error
+## raise_fail_fast_error
 
 Use `exceptions.raise_fail_fast_error` to stop dbt immediately when it should not continue running.
 
@@ -43,17 +47,21 @@ The run fails with a `FailFast Error` and your custom message.
 
 **Example usage**:
 
-macros/materialized\_view\.sql
+macros/materialized_view\.sql
 
 ```sql
 {% if on_configuration_change == 'fail' %}
+
   {{ exceptions.raise_fail_fast_error(
+
     "Configuration changes were identified and `on_configuration_change` was set to `fail` for `" ~ target_relation.render() ~ "`"
+
   ) }}
+
 {% endif %}
 ```
 
-## raise\_not\_implemented
+## raise_not_implemented
 
 Use `exceptions.raise_not_implemented` to stop a dbt run when a macro or feature isn't supported by the current adapter.
 
@@ -63,12 +71,15 @@ The run fails with a `Runtime Error` and your custom message.
 
 **Example usage**:
 
-macros/get\_columns\_in\_relation.sql
+macros/get_columns_in_relation.sql
 
 ```sql
 {% macro default__get_columns_in_relation(relation) -%}
+
   {{ exceptions.raise_not_implemented(
+
     'get_columns_in_relation macro not implemented for adapter ' ~ adapter.type()) }}
+
 {% endmacro %}
 ```
 
@@ -87,8 +98,12 @@ warn.sql
 
 ```sql
 {% if execute %}
+
   {% if number < 0 or number > 100 %}
+
     {% do exceptions.warn("Invalid `number`. Got: " ~ number) %}
+
   {% endif %}
+
 {% endif %}
 ```

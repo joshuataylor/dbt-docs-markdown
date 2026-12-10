@@ -15,47 +15,50 @@ So far we’ve looked at tables and views, which map to the traditional objects 
 
 Let’s dig into how exactly we can do that in dbt. Let’s say we have an `orders` table that looks like the below:
 
-| order\_id | order\_status | customer\_id | order\_item\_id | ordered\_at | updated\_at |
-| --------- | ------------- | ------------ | --------------- | ----------- | ----------- |
-| 123       | shipped       | 7            | 5791            | 2022-01-30  | 2022-01-30  |
-| 234       | confirmed     | 15           | 1643            | 2022-01-31  | 2022-01-31  |
+| order_id | order_status | customer_id | order_item_id | ordered_at | updated_at |
+| -------- | ------------ | ----------- | ------------- | ---------- | ---------- |
+| 123      | shipped      | 7           | 5791          | 2022-01-30 | 2022-01-30 |
+| 234      | confirmed    | 15          | 1643          | 2022-01-31 | 2022-01-31 |
 
 We did our last `dbt build` job on `2022-01-31`, so any new orders since that run won’t appear in our table. When we do our next run (for simplicity let’s say the next day, although for an orders model we’d more realistically run this hourly), we have two options:
 
-* 🏔️ build the table from the **beginning of time again — a *table materialization***
+* 🏔️ build the table from the **beginning of time again — a _table materialization_**
   * Simple and solid, if we can afford to do it (in terms of time, compute, and money — which are all directly correlated in a cloud warehouse). It’s the easiest and most accurate option.
-* 🤏 find a way to run **just new and updated rows since our previous run — *an* *incremental materialization***
+* 🤏 find a way to run **just new and updated rows since our previous run — *an* _incremental materialization_**
   * If we *can’t* realistically afford to run the whole table — due to complex transformations or big source data, it takes too long — then we want to build incrementally. We want to just transform and add the row with id 567 below, *not* the previous two with ids 123 and 234 that are already in the table.
 
-| order\_id | order\_status | customer\_id | order\_item\_id | ordered\_at | updated\_at |
-| --------- | ------------- | ------------ | --------------- | ----------- | ----------- |
-| 123       | shipped       | 7            | 5791            | 2022-01-30  | 2022-01-30  |
-| 234       | confirmed     | 15           | 1643            | 2022-01-31  | 2022-01-31  |
-| 567       | shipped       | 61           | 28              | 2022-02-01  | 2022-02-01  |
+| order_id | order_status | customer_id | order_item_id | ordered_at | updated_at |
+| -------- | ------------ | ----------- | ------------- | ---------- | ---------- |
+| 123      | shipped      | 7           | 5791          | 2022-01-30 | 2022-01-30 |
+| 234      | confirmed    | 15          | 1643          | 2022-01-31 | 2022-01-31 |
+| 567      | shipped      | 61          | 28            | 2022-02-01 | 2022-02-01 |
 
 ### Writing incremental logic
 
 Let’s think through the information we’d need to build such a model that only processes new and updated data. We would need:
 
 * 🕜  **a timestamp indicating when a record was last updated**, let’s call it our `updated_at` timestamp, as that’s a typical convention and what we have in our example above.
-* ⌛ the **most recent timestamp from this table *in our warehouse*** *—* that is, the one created by the previous run — to act as a cutoff point. We’ll call the model we’re working in `this`, for ‘this model we’re working in’.
+* ⌛ the **most recent timestamp from this table _in our warehouse_** *—* that is, the one created by the previous run — to act as a cutoff point. We’ll call the model we’re working in `this`, for ‘this model we’re working in’.
 
 That would let us construct logic like this:
 
 ```sql
 select * from orders
 
+
+
 where
+
   updated_at > (select max(updated_at) from {{ this }})
 ```
 
-Let’s break down that `where` clause a bit, because this is where the action is with incremental models. Stepping through the code ***right-to-left*** we:
+Let’s break down that `where` clause a bit, because this is where the action is with incremental models. Stepping through the code **_right-to-left_** we:
 
 1. Get our **cutoff.**
 
    1. Select the `max(updated_at)` timestamp — the **most recent record**
    2. from `{{ this }}` — the table for this model as it exists in the warehouse, as **built in our last run**,
-   3. so `max(updated_at) from {{ this }}` the ***most recent record processed in our last run,***
+   3. so `max(updated_at) from {{ this }}` the **_most recent record processed in our last run,_**
    4. that’s exactly what we want as a **cutoff**!
 
 2. **Filter** the rows we’re selecting to add in this run.
@@ -70,7 +73,7 @@ This logic would let us isolate and apply our transformations to just the record
 
 So we’ve found a way to isolate the new rows we need to process. How then do we handle the rest? We still need to:
 
-* ➕  make sure dbt knows to ***add* new rows on top** of the existing table in the warehouse, **not replace** it.
+* ➕  make sure dbt knows to **_add_ new rows on top** of the existing table in the warehouse, **not replace** it.
 * 👉  If there are **updated rows**, we need a way for dbt to know **which rows to update**.
 * 🌍  Lastly, if we’re building into a new environment and there’s **no previous run to reference**, or we need to **build the model from scratch.** Put another way, we’ll want a means to skip the incremental logic and transform all of our input data like a regular table if needed.
 * 😎 **Visualized below**, we’ve figured out how to get the red ‘new records’ portion selected, but we need to sort out the step to the right, where we stick those on to our model.
@@ -87,11 +90,18 @@ First, let's look at a config block for incremental materialization:
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='order_id'
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -121,18 +131,32 @@ Let’s take a look at all these pieces together:
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='order_id'
+
     )
+
 }}
+
+
 
 select * from orders
 
+
+
 {% if is_incremental() %}
 
+
+
 where
+
   updated_at > (select max(updated_at) from {{ this }})
+
+
 
 {% endif %}
 ```
@@ -159,10 +183,15 @@ If you were using state-aware orchestration prior to June 1, 2026, you can conti
 
 ```yaml
 models:
+
   - name: fct_events
+
     config:
+
       state:
+
         lag_tolerance: 4h
+
         pre_clone: always
 ```
 
@@ -172,13 +201,21 @@ The default for `pre_clone` is `if_missing`, which clones production only if the
 
 ```yaml
 sources:
+
   - name: raw_orders
+
     tables:
+
       - name: orders
+
         config:
+
           loaded_at_query: |
+
             select max(ingested_at)
+
             from {{ this }}
+
             where ingested_at >= current_timestamp - interval '3 days'
 ```
 

@@ -22,25 +22,37 @@ models/example.sql
 
 ```sql
 {{
+
     config(
+
         as_columnstore=false
+
         )
+
 }}
 
+
+
 select *
+
 from ...
 ```
 
 #### Project config
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   your_project_name:
+
     materialized: view
+
     staging:
+
       materialized: table
+
       as_columnstore: False
 ```
 
@@ -50,10 +62,11 @@ By default, `dbt-sqlserver` will attempt to insert seed files in batches of 400 
 
 To set a different default seed value, you can set the variable `max_batch_size` in your project configuration.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 vars:
+
   max_batch_size: 200 # Any integer less than or equal to 2100 will do.
 ```
 
@@ -77,19 +90,33 @@ models/example.sql
 
 ```sql
 {{
+
     config({
+
         "as_columnstore": false,
+
         "materialized": 'table',
+
         "post-hook": [
+
             "{{ create_clustered_index(columns = ['row_id', 'row_id_complement'], unique=True) }}",
+
             "{{ create_nonclustered_index(columns = ['modified_date']) }}",
+
             "{{ create_nonclustered_index(columns = ['row_id'], includes = ['modified_date']) }}",
+
         ]
+
     })
+
+
 
 }}
 
+
+
 select *
+
 from ...
 ```
 
@@ -101,11 +128,13 @@ This will automatically create the Microsoft Entra ID principal inside your data
 
 Principals are not removed again when they are removed from the grants configuration.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   your_project_name:
+
     auto_provision_aad_principals: true
 ```
 

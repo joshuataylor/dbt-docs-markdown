@@ -2,7 +2,7 @@ On this page
 
 # How we reduced a 6-hour runtime in Alteryx to 9 minutes with dbt and Snowflake
 
-April 25, 2023 · 12 min read
+April 25, 2023 · 13 min read
 
 [![Arthur Marcon](/img/blog/authors/arthur-marcon.png)](./authors/arthur-marcon.md)
 
@@ -63,9 +63,9 @@ When it comes to handling complex data structures, dbt has several features that
 | Optimization           | Takes advantage of query optimization capabilities                | It does not reuse the same source that has already been executed by a model and runs it again |
 | Run logic              | Processes only changed data for large data sets (incremental run) | Processes all data every time it is run                                                       |
 
-**
 
-***Table 2** — High-level comparison between dbt and Alteryx*
+
+*__Table 2__ — High-level comparison between dbt and Alteryx*
 
 ## A step-by-step guide on how we moved Alteryx workflows into dbt models
 
@@ -87,7 +87,7 @@ Below we provide a high-level framework with the steps we followed to refactor t
 
 ![Figure 4 — Steps followed for Alteryx to dbt model refactoring](/img/blog/2023-04-24-framework-refactor-alteryx-dbt/Figure4.png?v=2 "Figure 4 — Steps followed for Alteryx to dbt model refactoring")Figure 4 — Steps followed for Alteryx to dbt model refactoring
 
-**
+
 
 *Figure 4 — Steps followed for Alteryx to dbt model refactoring*
 
@@ -115,9 +115,9 @@ We followed dbt Labs' guide on how to refactor legacy SQL queries in dbt and som
 
 Auditing large models, with sometimes dozens of columns and millions of rows, can be a really tough task to execute manually. It is humanly impossible to validate columns one by one, joining tables by their primary key and measuring compatibility through hand-made SQL. Fortunately, there are a couple of dbt packages built entirely for the purpose of automating this process!
 
-In this project, we used [the `audit_helper` package](https://github.com/dbt-labs/dbt-audit-helper), because it provides more robust auditing macros and offers more automation possibilities for our use case. To that end, we needed to have both the legacy Alteryx workflow output table and the refactored dbt model materialized in the project’s data warehouse. Then we used the macros available in `audit_helper` to compare query results, data types, column values, row numbers and many more things that are available within the package. For an in-depth explanation and tutorial on how to use the `audit_helper` package, check out [this blog post](https://docs.getdbt.com/blog/audit-helper-for-migration). **Figure 6** graphically illustrates the validation logic behind audit\_helper.
+In this project, we used [the `audit_helper` package](https://github.com/dbt-labs/dbt-audit-helper), because it provides more robust auditing macros and offers more automation possibilities for our use case. To that end, we needed to have both the legacy Alteryx workflow output table and the refactored dbt model materialized in the project’s data warehouse. Then we used the macros available in `audit_helper` to compare query results, data types, column values, row numbers and many more things that are available within the package. For an in-depth explanation and tutorial on how to use the `audit_helper` package, check out [this blog post](https://docs.getdbt.com/blog/audit-helper-for-migration). **Figure 6** graphically illustrates the validation logic behind audit_helper.
 
-![Figure 6 - Audit\_helper data validation logic](/img/blog/2023-04-24-framework-refactor-alteryx-dbt/Figure6.png?v=2 "Figure 6 - Audit_helper data validation logic")Figure 6 - Audit\_helper data validation logic
+![Figure 6 - Audit_helper data validation logic](/img/blog/2023-04-24-framework-refactor-alteryx-dbt/Figure6.png?v=2 "Figure 6 - Audit_helper data validation logic")Figure 6 - Audit_helper data validation logic
 
 #### Step 4: Duplicate reports and connect them to the dbt refactored models
 
@@ -143,7 +143,7 @@ As we can see, refactoring Alteryx to dbt was an important step in the direction
 
 > [Migrating from Stored Procedures to dbt](https://docs.getdbt.com/blog/migrating-from-stored-procs)
 >
-> [Audit\_helper in dbt: Bringing data auditing to a higher level](https://docs.getdbt.com/blog/audit-helper-for-migration)
+> [Audit_helper in dbt: Bringing data auditing to a higher level](https://docs.getdbt.com/blog/audit-helper-for-migration)
 >
 > [Refactoring legacy SQL to dbt](../guides/refactoring-legacy-sql.md)
 
@@ -153,7 +153,7 @@ As we can see, refactoring Alteryx to dbt was an important step in the direction
 
 [Newer post](./2023-04-26-deprecating-dbt-metrics.md)
 
-[Why we're deprecating the dbt\_metrics package](./2023-04-26-deprecating-dbt-metrics.md)
+[Why we're deprecating the dbt_metrics package](./2023-04-26-deprecating-dbt-metrics.md)
 
 [Older post](./2023-04-20-kimball-dimensional-model.md)
 

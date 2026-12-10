@@ -4,6 +4,7 @@ If you're unable to access the Studio IDE due to the below error message, we'll 
 
 ```shell
 NoneType object has no attribute 
+
 enumerate_fields'
 ```
 

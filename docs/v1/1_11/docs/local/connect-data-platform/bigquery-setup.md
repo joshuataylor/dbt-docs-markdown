@@ -79,15 +79,26 @@ This connection method requires [local OAuth via `gcloud`](#local-oauth-gcloud-s
 ```yaml
 # Note that only one of these targets is required
 
+
+
 my-bigquery-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: GCP_PROJECT_ID
+
       dataset: DBT_DATASET_NAME # You can also use "schema" here
+
       threads: 4 # Must be a value of 1 or greater 
+
       OPTIONAL_CONFIG: VALUE
 ```
 
@@ -107,18 +118,31 @@ Using the refresh token and client information, dbt will mint new access tokens 
 
 ```yaml
 my-bigquery-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth-secrets
+
       project: GCP_PROJECT_ID
+
       dataset: DBT_DATASET_NAME # You can also use "schema" here
+
       threads: 4 # Must be a value of 1 or greater
+
       refresh_token: TOKEN
+
       client_id: CLIENT_ID
+
       client_secret: CLIENT_SECRET
+
       token_uri: REDIRECT_URI
+
       OPTIONAL_CONFIG: VALUE
 ```
 
@@ -130,15 +154,25 @@ dbt will use the one-time access token, no questions asked. This approach makes 
 
 ```yaml
 my-bigquery-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth-secrets
+
       project: GCP_PROJECT_ID
+
       dataset: DBT_DATASET_NAME # You can also use "schema" here
+
       threads: 4 # Must be a value of 1 or greater
+
       token: TEMPORARY_ACCESS_TOKEN # refreshed + updated by external process
+
       OPTIONAL_CONFIG: VALUE
 ```
 
@@ -148,15 +182,25 @@ my-bigquery-db:
 
 ```yaml
 my-bigquery-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: service-account
+
       project: GCP_PROJECT_ID
+
       dataset: DBT_DATASET_NAME
+
       threads: 4 # Must be a value of 1 or greater
+
       keyfile: /PATH/TO/BIGQUERY/keyfile.json
+
       OPTIONAL_CONFIG: VALUE
 ```
 
@@ -170,27 +214,49 @@ This authentication method is only recommended for production environments where
 
 ```yaml
 my-bigquery-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: service-account-json
+
       project: GCP_PROJECT_ID
+
       dataset: DBT_DATASET_NAME
+
       threads: 4 # Must be a value of 1 or greater
+
       OPTIONAL_CONFIG: VALUE
 
+
+
       # These fields come from the service account JSON keyfile
+
       keyfile_json:
+
         type: xxx
+
         project_id: xxx
+
         private_key_id: xxx
+
         private_key: xxx
+
         client_email: xxx
+
         client_id: xxx
+
         auth_uri: xxx
+
         token_uri: xxx
+
         auth_provider_x509_cert_url: xxx
+
         client_x509_cert_url: xxx
 ```
 
@@ -202,13 +268,21 @@ The `priority` for the BigQuery jobs that dbt executes can be configured with th
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       priority: interactive
 ```
 
@@ -221,7 +295,7 @@ The `dbt-bigquery` plugin uses the BigQuery Python client library to submit quer
 
 Some queries inevitably fail, at different points in process. To handle these cases, dbt supports fine-grained configuration for query timeouts and retries.
 
-#### job\_execution\_timeout\_seconds
+#### job_execution_timeout_seconds
 
 In older versions of `dbt-bigquery`, this same config was called `timeout_seconds`.
 
@@ -235,13 +309,21 @@ For example:
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       job_execution_timeout_seconds: 600 # 10 minutes
 ```
 
@@ -257,7 +339,7 @@ The `job_execution_timeout_seconds` represents the number of seconds to wait for
 
 From dbt v1.10, the BigQuery adapter cancels BigQuery jobs that exceed their configured timeout by sending a cancellation request. If the request succeeds, dbt stops the job. If the request fails, the BigQuery job may keep running in the background until it finishes or you cancel it manually.
 
-#### job\_creation\_timeout\_seconds
+#### job_creation_timeout_seconds
 
 It is also possible for a query job to fail to submit in the first place. You can configure the maximum timeout for the job creation step by configuring `job_creation_timeout_seconds`. No timeout is set by default.
 
@@ -265,7 +347,7 @@ In the job creation step, dbt is simply submitting a query job to BigQuery's `Jo
 
 From dbt v1.10, the BigQuery adapter cancels BigQuery jobs that exceed their configured timeout by sending a cancellation request. If the request succeeds, dbt stops the job. If the request fails, the BigQuery job may keep running in the background until it finishes or you cancel it manually.
 
-#### job\_retries
+#### job_retries
 
 Google's BigQuery Python client has native support for retrying query jobs that time out, or queries that run into transient errors and are likely to succeed if run again. You can configure the maximum number of retries by configuring `job_retries`.
 
@@ -275,7 +357,7 @@ In older versions of `dbt-bigquery`, the `job_retries` config was just called `r
 
 The default value is 1, meaning that dbt will retry failing queries exactly once. You can set the configuration to 0 to disable retries entirely.
 
-#### job\_retry\_deadline\_seconds
+#### job_retry_deadline_seconds
 
 After a query job times out, or encounters a transient error, dbt will wait one second before retrying the same query. In cases where queries are repeatedly timing out, this can add up to a long wait. You can set the `job_retry_deadline_seconds` configuration to set the total number of seconds you're willing to wait ("deadline") while retrying the same query. If dbt hits the deadline, it will give up and return an error.
 
@@ -285,16 +367,27 @@ profiles.yml
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       job_creation_timeout_seconds: 30
+
       job_execution_timeout_seconds: 600
+
       job_retries: 5
+
       job_retry_deadline_seconds: 1200
 ```
 
@@ -304,13 +397,21 @@ The location of BigQuery datasets can be configured using the `location` configu
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       location: US # Optional, one of US or EU, or a regional location
 ```
 
@@ -320,15 +421,25 @@ When a `maximum_bytes_billed` value is configured for a BigQuery profile, querie
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       # If a query would bill more than a gigabyte of data, then
+
       # BigQuery will reject the query
+
       maximum_bytes_billed: 1000000000
 ```
 
@@ -336,7 +447,9 @@ my-profile:
 
 ```text
 Database Error in model debug_table (models/debug_table.sql)
+
   Query exceeded limit for bytes billed: 1000000000. 2000000000 or higher required.
+
   compiled SQL at target/run/bq_project/models/debug_table.sql
 ```
 
@@ -346,14 +459,23 @@ By default, the BigQuery connector requests three OAuth scopes, namely `https://
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       scopes:
+
         - https://www.googleapis.com/auth/bigquery
 ```
 
@@ -363,13 +485,21 @@ This feature allows users authenticating via local OAuth to access BigQuery reso
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       impersonate_service_account: dbt-runner@yourproject.iam.gserviceaccount.com
 ```
 
@@ -398,13 +528,21 @@ Optionally, you may specify an `execution_project` to bill for query execution, 
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       execution_project: buck-stops-here-456
 ```
 
@@ -420,13 +558,21 @@ If you choose to set a quota project, the account you use to authenticate must h
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       quota_project: my-bq-quota-project
 ```
 
@@ -436,19 +582,33 @@ To run dbt Python models on GCP, dbt uses BigQuery DataFrames running directly w
 
 ```text
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       compute_region: us-central1
+
       dataset: my_dataset
+
       gcs_bucket: dbt-python
+
       job_execution_timeout_seconds: 300
+
       job_retries: 1
+
       location: US
+
       method: oauth
+
       priority: interactive
+
       project: abc-123
+
       threads: 1
+
       type: bigquery
 ```
 
@@ -473,18 +633,31 @@ Add the bucket name, cluster name, and cluster region to your connection profile
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
 
+
+
       # for dbt Python models to be run on a Dataproc cluster
+
       submission_method: cluster
+
       gcs_bucket: dbt-python
+
       dataproc_cluster_name: dbt-python
+
       dataproc_region: us-central1
 ```
 
@@ -494,30 +667,55 @@ Dataproc Serverless is the default `submission_method`. It requires no cluster m
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
 
+
+
       # for dbt Python models to be run on Dataproc Serverless
+
       submission_method: serverless
+
       gcs_bucket: dbt-python
+
       dataproc_region: us-central1
+
       dataproc_batch:
+
         batch_id: MY_CUSTOM_BATCH_ID # Supported in v1.7+
+
         environment_config:
+
           execution_config:
+
             service_account: dbt@abc-123.iam.gserviceaccount.com
+
             subnetwork_uri: regions/us-central1/subnetworks/dataproc-dbt
+
         labels:
+
           project: my-project
+
           role: dev
+
         runtime_config:
+
           properties:
+
             spark.executor.instances: "3"
+
             spark.driver.memory: 1g
 ```
 
@@ -529,17 +727,29 @@ For a full list of possible configuration fields that can be passed in `dataproc
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
 
+
+
       # for dbt Python models to be run using BigQuery DataFrames
+
       submission_method: bigframes
+
       gcs_bucket: dbt-python
+
       dataproc_region: us-central1
 ```
 
@@ -551,13 +761,21 @@ This applies to all jobs for the target. To override it for a specific model or 
 
 ```yaml
 my-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       reservation: projects/abc-admin/locations/US/reservations/my-reservation
 ```
 
@@ -570,9 +788,13 @@ To connect to BigQuery using the `oauth` method, follow these steps:
 
 ```shell
 gcloud auth application-default login \
+
   --scopes=https://www.googleapis.com/auth/bigquery,\
+
 https://www.googleapis.com/auth/drive.readonly,\
+
 https://www.googleapis.com/auth/iam.test,\
+
 https://www.googleapis.com/auth/cloud-platform
 ```
 

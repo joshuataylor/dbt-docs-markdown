@@ -29,7 +29,9 @@ To install Python and other dependencies:
 
 ```shell
 
+
 sudo yum install redhat-rpm-config gcc libffi-devel \
+
   python-devel openssl-devel
 ```
 
@@ -40,6 +42,7 @@ The MacOS requires Python 3.8 or higher to successfully install and run dbt v1.
 To check the Python version:
 
 ```shell
+
 
 python --version
 ```
@@ -56,9 +59,13 @@ To install Python and other dependencies:
 
 ```shell
 
+
 sudo apt-get install git libpq-dev python-dev python3-pip
+
 sudo apt-get remove python-cffi
+
 sudo pip install --upgrade cffi
+
 pip install cryptography~=3.4
 ```
 
@@ -96,6 +103,7 @@ Note that this shouldn't be confused with [dbt Python models](../build/python-mo
 
 ```shell
 python3 -m venv .venv
+
 source .venv/bin/activate
 ```
 
@@ -103,6 +111,7 @@ source .venv/bin/activate
 
 ```shell
 py -m venv .venv
+
 .venv\Scripts\activate
 ```
 
@@ -130,9 +139,13 @@ python -m pip install dbt-core
 
 ```shell
 # Upgrade v1 pip installations
+
 python -m pip install --upgrade dbt-ADAPTER_NAME
 
+
+
 # Downgrade to a specific version
+
 python -m pip install --upgrade dbt-core==1.11
 ```
 
@@ -170,10 +183,15 @@ Bind-mount your project and profiles, then run any dbt command:
 
 ```shell
 docker run \
+
 --network=host \
+
 --mount type=bind,source=/absolute/path/to/project,target=/usr/app \
+
 --mount type=bind,source=/absolute/path/to/profiles.yml,target=/root/.dbt/profiles.yml \
+
 <dbt_image_name> \
+
 <dbt_command>
 ```
 
@@ -189,7 +207,9 @@ Install from source to get unreleased code or a specific commit. Clone the repo 
 
 ```shell
 git clone -b 1.latest https://github.com/dbt-labs/dbt.git
+
 cd dbt
+
 python -m pip install -r requirements.txt
 ```
 
@@ -205,7 +225,9 @@ Install `dbt-core` first, then clone and install your adapter. For example, for 
 
 ```shell
 git clone https://github.com/dbt-labs/dbt-redshift.git
+
 cd dbt-redshift
+
 python -m pip install .
 ```
 

@@ -12,8 +12,11 @@ Start with a run ID whenever possible. Otherwise, provide the job name and appro
 
 ```text
 Investigate dbt platform run 455966670. Start with read-only investigation.
+
 Identify the failed step and node, classify the failure, compare the run's git
+
 revision with my current branch, and show the evidence for the root cause before
+
 you propose any code or test changes.
 ```
 
@@ -21,7 +24,9 @@ You can also scope the prompt to a known job:
 
 ```text
 Find the most recent failed run of the Production job. Explain whether it is a
+
 code, data, permissions, connection, or infrastructure failure. Don't change a
+
 test just to make it pass.
 ```
 
@@ -69,8 +74,11 @@ After you agree with the diagnosis, ask for a scoped fix and a regression check:
 
 ```text
 Implement the smallest fix for the confirmed root cause. Add a regression test
+
 when the failure came from transformation logic. Then use medium validation on
+
 the affected node and its downstream dependents. Keep the original job revision
+
 and the evidence in the summary.
 ```
 

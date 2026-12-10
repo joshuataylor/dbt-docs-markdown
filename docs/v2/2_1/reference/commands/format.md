@@ -10,6 +10,7 @@ Available in v2
 
 ```shell
 dbt format [FILE] [flags]
+
 dbt fmt [FILE] [flags]
 ```
 
@@ -55,7 +56,9 @@ Use `--check` as a dry run to gate pull requests on formatting. If every file is
 
 ```shell
 dbt format --check                                # check all SQL files
+
 dbt format --check models/staging                 # check a directory
+
 dbt format --check models/staging/stg_orders.sql  # check a single file
 ```
 

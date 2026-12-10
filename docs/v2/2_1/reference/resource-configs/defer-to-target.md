@@ -1,4 +1,4 @@
-# defer\_to\_target
+# defer_to_target
 
 Self-managed deployments only
 
@@ -10,20 +10,35 @@ profiles.yml
 
 ```yaml
 my_project:
+
   outputs:
+
     dev:
+
       type: snowflake
+
       # ... dev connection settings
+
     staging:
+
       type: snowflake
+
       # ... staging connection settings
+
     uat:
+
       type: snowflake
+
       # ... uat connection settings
+
       defer_to_target: staging
+
     prod:
+
       type: snowflake
+
       # ... prod connection settings
+
   target: prod
 ```
 
@@ -47,28 +62,51 @@ profiles.yml
 
 ```yaml
 my_project:
+
   outputs:
+
     dev:
+
       type: snowflake
+
       account: abc12345
+
       database: ANALYTICS
+
       schema: DBT_DEV
+
     staging:
+
       type: snowflake
+
       account: abc12345
+
       database: ANALYTICS
+
       schema: DBT_STAGING
+
     uat:
+
       type: snowflake
+
       account: abc12345
+
       database: ANALYTICS
+
       schema: DBT_UAT
+
       defer_to_target: staging
+
     prod:
+
       type: snowflake
+
       account: abc12345
+
       database: ANALYTICS
+
       schema: DBT_PROD
+
   target: prod
 ```
 
@@ -89,7 +127,9 @@ If your schema name depends on an environment variable or a CLI var, dbt State m
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) %}
+
     {{ target.schema }}_{{ env_var('DBT_BRANCH', 'main') | replace('/', '_') }}
+
 {% endmacro %}
 ```
 
@@ -101,7 +141,9 @@ The same issue occurs with CLI vars:
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) %}
+
     {{ target.schema }}_{{ var('environment', 'dev') }}
+
 {% endmacro %}
 ```
 
@@ -115,7 +157,9 @@ A common pattern is to use a node's directory as its schema:
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) %}
+
     {{ target.schema }}_{{ node.fqn[-2] }}
+
 {% endmacro %}
 ```
 
@@ -129,11 +173,17 @@ Unlike database and schema, dbt State currently does not re-render aliases. An o
 
 ```sql
 {% macro generate_alias_name(custom_alias_name=none, node=none) %}
+
     {%- if custom_alias_name -%}
+
         {{ custom_alias_name | trim }}_{{ target.name }}
+
     {%- else -%}
+
         {{ node.name }}_{{ target.name }}
+
     {%- endif -%}
+
 {% endmacro %}
 ```
 

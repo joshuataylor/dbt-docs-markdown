@@ -71,6 +71,7 @@ Clone the [github repository](https://github.com/Data-Engineer-Camp/dbt-dimensio
 
 ```text
 git clone https://github.com/Data-Engineer-Camp/dbt-dimensional-modelling.git
+
 cd dbt-dimensional-modelling/adventureworks
 ```
 
@@ -80,11 +81,17 @@ Depending on which database you’ve chosen, install the relevant database adapt
 
 ```text
 # install adaptor for duckdb
+
 python -m pip install dbt-duckdb
+
+
 
 # OR 
 
+
+
 # install adaptor for postgresql
+
 python -m pip install dbt-postgres
 ```
 
@@ -94,29 +101,47 @@ The dbt profile (see `adventureworks/profiles.yml`) has already been pre-configu
 
 ```yaml
 adventureworks:
+
   target: duckdb # leave this as duckdb, or change this to your chosen database
 
+
+
   # supported databases: duckdb, postgres 
+
   outputs:
+
     duckdb: 
+
      type: duckdb
+
      path: target/adventureworks.duckdb
+
      threads: 12
 
+
+
     postgres:  
+
       type: postgres
+
       host: localhost
+
       user: postgres
+
       password: postgres
+
       port: 5432
+
       dbname: adventureworks # create this empty database beforehand 
+
       schema: dbo
+
       threads: 12
 ```
 
 ### Step 5: Install dbt dependencies
 
-We use packages like [dbt\_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) in this project, and we need to install the libraries for this package by running the command:
+We use packages like [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) in this project, and we need to install the libraries for this package by running the command:
 
 ```text
 dbt deps 
@@ -128,9 +153,13 @@ We are using [dbt seeds](https://docs.getdbt.com/docs/build/seeds) (see `adventu
 
 ```text
 # seed duckdb 
+
 dbt seed --target duckdb
 
+
+
 # seed postgres
+
 dbt seed --target postgres
 ```
 
@@ -160,21 +189,37 @@ Output:
 
 ```text
 ┌──────────────┬──────────────┬─────────────────┬───┬───────────────┬─────────────────────┬────────────────┐
+
 │ salesorderid │ shipmethodid │ billtoaddressid │ … │ salespersonid │      shipdate       │ accountnumber  │
+
 │    int32     │    int32     │      int32      │   │     int32     │      timestamp      │    varchar     │
+
 ├──────────────┼──────────────┼─────────────────┼───┼───────────────┼─────────────────────┼────────────────┤
+
 │        43659 │            5 │             985 │ … │           279 │ 2011-06-07 00:00:00 │ 10-4020-000676 │
+
 │        43660 │            5 │             921 │ … │           279 │ 2011-06-07 00:00:00 │ 10-4020-000117 │
+
 │        43661 │            5 │             517 │ … │           282 │ 2011-06-07 00:00:00 │ 10-4020-000442 │
+
 │        43662 │            5 │             482 │ … │           282 │ 2011-06-07 00:00:00 │ 10-4020-000227 │
+
 │        43663 │            5 │            1073 │ … │           276 │ 2011-06-07 00:00:00 │ 10-4020-000510 │
+
 │        43664 │            5 │             876 │ … │           280 │ 2011-06-07 00:00:00 │ 10-4020-000397 │
+
 │        43665 │            5 │             849 │ … │           283 │ 2011-06-07 00:00:00 │ 10-4020-000146 │
+
 │        43666 │            5 │            1074 │ … │           276 │ 2011-06-07 00:00:00 │ 10-4020-000511 │
+
 │        43667 │            5 │             629 │ … │           277 │ 2011-06-07 00:00:00 │ 10-4020-000646 │
+
 │        43668 │            5 │             529 │ … │           282 │ 2011-06-07 00:00:00 │ 10-4020-000514 │
+
 ├──────────────┴──────────────┴─────────────────┴───┴───────────────┴─────────────────────┴────────────────┤
+
 │ 10 rows                                                                             23 columns (6 shown) │
+
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -228,7 +273,7 @@ There are two tables in the sales schema that catch our attention. These two tab
 
 Let’s define a fact table called `fct_sales` which joins `sales.salesorderheader` and `sales.salesorderdetail` together. Each record in the fact table (also known as the [grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/)) is an order detail.
 
-![fct\_sales table](/img/blog/2023-04-18-building-a-kimball-dimensional-model-with-dbt/fct_sales.png?v=2 "fct_sales table")fct\_sales table
+![fct_sales table](/img/blog/2023-04-18-building-a-kimball-dimensional-model-with-dbt/fct_sales.png?v=2 "fct_sales table")fct_sales table
 
 ### Dimension tables
 
@@ -271,11 +316,11 @@ Using the star schema approach, we can identify 6 dimensions as shown below that
 * `dim_customer` : a dimension table that joins `customer` , `person` , `store`
 * `dim_credit_card` : a dimension table created from `creditcard`
 * `dim_order_status` : a dimension table created by taking distinct statuses from `salesorderheader`
-* `dim_date` : a specially generated dimension table containing date attributes using the [dbt\_date](https://hub.getdbt.com/calogica/dbt_date/latest/) package.
+* `dim_date` : a specially generated dimension table containing date attributes using the [dbt_date](https://hub.getdbt.com/calogica/dbt_date/latest/) package.
 
 note
 
-We have manually seeded the `dim_date` table since DuckDB is not supported by the dbt\_date package.
+We have manually seeded the `dim_date` table since DuckDB is not supported by the dbt_date package.
 
 In the next part, we use dbt to create the fact and dimension tables we have identified.
 
@@ -292,8 +337,11 @@ Let’s create the new dbt model files that will contain our transformation code
 
 ```text
 adventureworks/models/
+
 └── marts
+
     ├── dim_product.sql
+
     ├── dim_product.yml
 ```
 
@@ -303,19 +351,34 @@ In `dim_product.sql`, you can select data from the upstream tables using Common 
 
 ```sql
 with stg_product as (
+
     select *
+
     from {{ ref('product') }}
+
 ),
+
+
 
 stg_product_subcategory as (
+
     select *
+
     from {{ ref('productsubcategory') }}
+
 ),
 
+
+
 stg_product_category as (
+
     select *
+
     from {{ ref('productcategory') }}
+
 )
+
+
 
 ... 
 ```
@@ -329,10 +392,16 @@ Next, perform the joins between the CTE tables using the appropriate join keys.
 ```sql
 ...
 
+
+
 select
+
     ... 
+
 from stg_product
+
 left join stg_product_subcategory on stg_product.productsubcategoryid = stg_product_subcategory.productsubcategoryid
+
 left join stg_product_category on stg_product_subcategory.productcategoryid = stg_product_category.productcategoryid
 ```
 
@@ -350,16 +419,23 @@ There are several approaches to creating a surrogate key:
 
 We are using arguably the easiest approach which is to perform a hash on the unique key columns of the dimension table. This approach removes the hassle of performing a join with dimension tables when generating the surrogate key for the fact tables later.
 
-To generate the surrogate key, we use a dbt macro that is provided by the `dbt_utils` package called `generate_surrogate_key()` . The generate surrogate key macro uses the appropriate hashing function from your database to generate a surrogate key from a list of key columns (e.g. `md5()`, `hash()`). Read more about the [generate\_surrogate\_key macro](https://docs.getdbt.com/blog/sql-surrogate-keys).
+To generate the surrogate key, we use a dbt macro that is provided by the `dbt_utils` package called `generate_surrogate_key()` . The generate surrogate key macro uses the appropriate hashing function from your database to generate a surrogate key from a list of key columns (e.g. `md5()`, `hash()`). Read more about the [generate_surrogate_key macro](https://docs.getdbt.com/blog/sql-surrogate-keys).
 
 ```sql
 ...
 
+
+
 select
+
     {{ dbt_utils.generate_surrogate_key(['stg_product.productid']) }} as product_key, 
+
     ... 
+
 from stg_product
+
 left join stg_product_subcategory on stg_product.productsubcategoryid = stg_product_subcategory.productsubcategoryid
+
 left join stg_product_category on stg_product_subcategory.productcategoryid = stg_product_category.productcategoryid
 ```
 
@@ -370,17 +446,30 @@ You can now select the dimension table columns so that they can be used in conju
 ```sql
 ...
 
+
+
 select
+
     {{ dbt_utils.generate_surrogate_key(['stg_product.productid']) }} as product_key, 
+
     stg_product.productid,
+
     stg_product.name as product_name,
+
     stg_product.productnumber,
+
     stg_product.color,
+
     stg_product.class,
+
     stg_product_subcategory.name as product_subcategory_name,
+
     stg_product_category.name as product_category_name
+
 from stg_product
+
 left join stg_product_subcategory on stg_product.productsubcategoryid = stg_product_subcategory.productsubcategoryid
+
 left join stg_product_category on stg_product_subcategory.productcategoryid = stg_product_category.productcategoryid
 ```
 
@@ -396,9 +485,13 @@ It is common for dimension tables to be materialized as `table` or `view` since 
 
 ```sql
 models:
+
   adventureworks:
+
     marts:
+
       +materialized: table
+
       +schema: marts
 ```
 
@@ -409,22 +502,40 @@ Alongside our `dim_product.sql` model, we can populate the corresponding `dim_pr
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: dim_product
+
     columns:
+
       - name: product_key 
+
         description: The surrogate key of the product
+
         tests:
+
           - not_null
+
           - unique
+
       - name: productid 
+
         description: The natural key of the product
+
         tests:
+
           - not_null
+
           - unique
+
       - name: product_name 
+
         description: The product name
+
         tests:
+
           - not_null
 ```
 
@@ -451,8 +562,11 @@ Let’s create the new dbt model files that will contain our transformation code
 
 ```text
 adventureworks/models/
+
 └── marts
+
     ├── fct_sales.sql
+
     ├── fct_sales.yml
 ```
 
@@ -462,26 +576,48 @@ To answer the business questions, we need columns from both `salesorderheader` a
 
 ```sql
 with stg_salesorderheader as (
+
     select
+
         salesorderid,
+
         customerid,
+
         creditcardid,
+
         shiptoaddressid,
+
         status as order_status,
+
         cast(orderdate as date) as orderdate
+
     from {{ ref('salesorderheader') }}
+
 ),
 
+
+
 stg_salesorderdetail as (
+
     select
+
         salesorderid,
+
         salesorderdetailid,
+
         productid,
+
         orderqty,
+
         unitprice,
+
         unitprice * orderqty as revenue
+
     from {{ ref('salesorderdetail') }}
+
 )
+
+
 
 ... 
 ```
@@ -493,9 +629,14 @@ The grain of the `fct_sales` table is one record in the SalesOrderDetail table, 
 ```sql
 ... 
 
+
+
 select
+
     ... 
+
 from stg_salesorderdetail
+
 inner join stg_salesorderheader on stg_salesorderdetail.salesorderid = stg_salesorderheader.salesorderid
 ```
 
@@ -506,10 +647,16 @@ Next, we create the surrogate key to uniquely identify each row in the fact tabl
 ```sql
 ... 
 
+
+
 select
+
     {{ dbt_utils.generate_surrogate_key(['stg_salesorderdetail.salesorderid', 'salesorderdetailid']) }} as sales_key,
+
 		... 
+
 from stg_salesorderdetail
+
 inner join stg_salesorderheader on stg_salesorderdetail.salesorderid = stg_salesorderheader.salesorderid
 ```
 
@@ -520,14 +667,24 @@ You can now select the fact table columns that will help us answer the business 
 ```sql
 ...
 
+
+
 select
+
     {{ dbt_utils.generate_surrogate_key(['stg_salesorderdetail.salesorderid', 'salesorderdetailid']) }} as sales_key,
+
     stg_salesorderdetail.salesorderid,
+
     stg_salesorderdetail.salesorderdetailid,
+
     stg_salesorderdetail.unitprice,
+
     stg_salesorderdetail.orderqty,
+
     stg_salesorderdetail.revenue
+
 from stg_salesorderdetail
+
 inner join stg_salesorderheader on stg_salesorderdetail.salesorderid = stg_salesorderheader.salesorderid
 ```
 
@@ -540,20 +697,36 @@ We achieve this by applying the `generate_surrogate_key()` macro to the same uni
 ```sql
 ...
 
+
+
 select
+
     {{ dbt_utils.generate_surrogate_key(['stg_salesorderdetail.salesorderid', 'salesorderdetailid']) }} as sales_key,
+
     {{ dbt_utils.generate_surrogate_key(['productid']) }} as product_key,
+
     {{ dbt_utils.generate_surrogate_key(['customerid']) }} as customer_key,
+
     {{ dbt_utils.generate_surrogate_key(['creditcardid']) }} as creditcard_key,
+
     {{ dbt_utils.generate_surrogate_key(['shiptoaddressid']) }} as ship_address_key,
+
     {{ dbt_utils.generate_surrogate_key(['order_status']) }} as order_status_key,
+
     {{ dbt_utils.generate_surrogate_key(['orderdate']) }} as order_date_key,
+
     stg_salesorderdetail.salesorderid,
+
     stg_salesorderdetail.salesorderdetailid,
+
     stg_salesorderdetail.unitprice,
+
     stg_salesorderdetail.orderqty,
+
     stg_salesorderdetail.revenue
+
 from stg_salesorderdetail
+
 inner join stg_salesorderheader on stg_salesorderdetail.salesorderid = stg_salesorderheader.salesorderid
 ```
 
@@ -574,34 +747,64 @@ Alongside our `fct_sales.sql` model, we can populate the corresponding `fct_sale
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: fct_sales
+
     columns:
 
+
+
       - name: sales_key
+
         description: The surrogate key of the fct sales
+
         tests:
+
           - not_null
+
           - unique
 
+
+
       - name: product_key
+
         description: The foreign key of the product
+
         tests:
+
           - not_null
+
+
 
       - name: customer_key
+
         description: The foreign key of the customer
+
         tests:
+
           - not_null 
+
       
+
       ... 
 
+
+
       - name: orderqty
+
         description: The quantity of the product 
+
         tests:
+
           - not_null
 
+
+
       - name: revenue
+
         description: The revenue obtained by multiplying unitprice and orderqty
 ```
 
@@ -633,10 +836,15 @@ In Looker for example, we can define relationships using [LookML](https://cloud.
 
 ```text
 explore: fct_order {
+
   join: dim_user {
+
     sql_on: ${fct_order.user_key} = ${dim_user.user_key} ;;
+
     relationship: many_to_one
+
   }
+
 }
 ```
 
@@ -644,49 +852,93 @@ If your BI tool doesn’t have a semantic layer that supports relationships, the
 
 ```sql
 with f_sales as (
+
     select * from {{ ref('fct_sales') }}
+
 ),
+
+
 
 d_customer as (
+
     select * from {{ ref('dim_customer') }}
+
 ),
+
+
 
 d_credit_card as (
+
     select * from {{ ref('dim_credit_card') }}
+
 ),
+
+
 
 d_address as (
+
     select * from {{ ref('dim_address') }}
+
 ),
+
+
 
 d_order_status as (
+
     select * from {{ ref('dim_order_status') }}
+
 ),
+
+
 
 d_product as (
+
     select * from {{ ref('dim_product') }}
+
 ),
 
+
+
 d_date as (
+
     select * from {{ ref('dim_date') }}
+
 )
 
+
+
 select
+
     {{ dbt_utils.star(from=ref('fct_sales'), relation_alias='f_sales', except=[
+
         "product_key", "customer_key", "creditcard_key", "ship_address_key", "order_status_key", "order_date_key"
+
     ]) }},
+
     {{ dbt_utils.star(from=ref('dim_product'), relation_alias='d_product', except=["product_key"]) }},
+
     {{ dbt_utils.star(from=ref('dim_customer'), relation_alias='d_customer', except=["customer_key"]) }},
+
     {{ dbt_utils.star(from=ref('dim_credit_card'), relation_alias='d_credit_card', except=["creditcard_key"]) }},
+
     {{ dbt_utils.star(from=ref('dim_address'), relation_alias='d_address', except=["address_key"]) }},
+
     {{ dbt_utils.star(from=ref('dim_order_status'), relation_alias='d_order_status', except=["order_status_key"]) }},
+
     {{ dbt_utils.star(from=ref('dim_date'), relation_alias='d_date', except=["date_key"]) }}
+
 from f_sales
+
 left join d_product on f_sales.product_key = d_product.product_key
+
 left join d_customer on f_sales.customer_key = d_customer.customer_key
+
 left join d_credit_card on f_sales.creditcard_key = d_credit_card.creditcard_key
+
 left join d_address on f_sales.ship_address_key = d_address.address_key
+
 left join d_order_status on f_sales.order_status_key = d_order_status.order_status_key
+
 left join d_date on f_sales.order_date_key = d_date.date_key
 ```
 

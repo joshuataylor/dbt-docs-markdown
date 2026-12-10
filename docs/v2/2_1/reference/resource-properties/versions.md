@@ -1,31 +1,46 @@
 # versions
 
-Model versions, dbt\_project.yml versions, and .yml versions
+Model versions, dbt_project.yml versions, and .yml versions
 
 The word "version" appears in multiple places in docs site and with different meanings:
 
 * [Model versions](../../docs/mesh/govern/model-versions.md) — A dbt Mesh feature that enables better governance and data model management by allowing you to track changes and updates to models over time.
-* [dbt\_project.yml version](../project-configs/version.md#dbt_projectyml-versions)(optional) — `dbt_project.yml` version is unrelated to Mesh and refers to the compatibility of the dbt project with a specific version of dbt.
+* [dbt_project.yml version](../project-configs/version.md#dbt_projectyml-versions)(optional) — `dbt_project.yml` version is unrelated to Mesh and refers to the compatibility of the dbt project with a specific version of dbt.
 * [.yml property file version](../project-configs/version.md#yml-property-file-versions)(optional) — Version numbers within .yml property files inform how dbt parses those YAML files. Unrelated to Mesh.
 
 models/\<schema>.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
+
     versions:
+
       - v: <version_identifier> # required
+
         defined_in: <file_name> # optional -- default is <model_name>_v<v>
+
         columns:
+
           # specify all columns, or include/exclude columns from the top-level model YAML definition
+
           - include: <include_value>
+
             exclude: <exclude_list>
+
           # specify additional columns
+
           - name: <column_name> # required
+
       - v: ...
+
     
+
     # optional
+
     latest_version: <version_identifier> 
 ```
 
@@ -83,24 +98,43 @@ models/\<schema>.yml
 
 ```yml
 
+
 models:
+
   
+
   # top-level model properties
+
   - name: <model_name>
+
     columns:
+
       - name: <column_name> # required
+
     
+
     # versions of this model
+
     versions:
+
       - v: <version_identifier> # required
+
         columns:
+
           - include: '*' | 'all' | [<column_name>, ...]
+
             exclude:
+
               - <column_name>
+
               - ... # declare additional column names to exclude
+
           
+
           # declare more columns -- can be overrides from top-level, or in addition
+
           - name: <column_name>
+
             ...
 ```
 
@@ -112,41 +146,77 @@ models/customers.yml
 
 ```yml
 models:
+
   - name: customers
+
     columns:
+
       - name: customer_id
+
         description: Unique identifier for this table
+
         data_type: text
+
         constraints:
+
           - type: not_null
+
         data_tests:
+
           - unique
+
       - name: customer_country
+
         data_type: text
+
         description: "Country where the customer currently lives"
+
       - name: first_purchase_date
+
         data_type: date
+
     
+
     versions:
+
       - v: 4
+
       
+
       - v: 3
+
         columns:
+
           - include: "*"
+
           - name: customer_country
+
             data_type: text
+
             description: "Country where the customer first lived at time of first purchase"
+
       
+
       - v: 2
+
         columns:
+
           - include: "*"
+
             exclude:
+
               - customer_country
+
       
+
       - v: 1
+
         columns:
+
           - include: []
+
           - name: id
+
             data_type: int
 ```
 
@@ -173,7 +243,7 @@ When you use the `state:modified` selection method in Slim CI, dbt will detect c
 Breaking changes include:
 
 * Removing an existing column
-* Changing the data\_type of an existing column
+* Changing the data_type of an existing column
 * Removing or modifying one of the `constraints` on an existing column (dbt v1.6 or higher)
 * Changing unversioned, contracted models.
   * dbt also warns if a model has or had a contract but isn't versioned.
@@ -182,17 +252,29 @@ Breaking changes include:
 
 ```text
   Breaking Change to Unversioned Contract for contracted_model (models/contracted_models/contracted_model.sql)
+
   While comparing to previous project state, dbt detected a breaking change to an unversioned model.
+
     - Contract enforcement was removed: Previously, this model's configuration included contract: {enforced: true}. It is no longer configured to enforce its contract, and this is a breaking change.
+
     - Columns were removed:
+
       - color
+
       - date_day
+
     - Enforced column level constraints were removed:
+
       - id (ConstraintType.not_null)
+
       - id (ConstraintType.primary_key)
+
     - Enforced model level constraints were removed:
+
       - ConstraintType.check -> ['id']
+
     - Materialization changed with enforced constraints:
+
       - table -> view
 ```
 
@@ -200,17 +282,29 @@ Breaking changes include:
 
 ```text
 Breaking Change to Contract Error in model sometable (models/sometable.sql)
+
   While comparing to previous project state, dbt detected a breaking change to an enforced contract.
+
+
 
   The contract's enforcement has been disabled.
 
+
+
   Columns were removed:
+
    - order_name
 
+
+
   Columns with data_type changes:
+
    - order_id (number -> int)
 
+
+
   Consider making an additive (non-breaking) change instead, if possible.
+
   Otherwise, create a new model version: https://docs.getdbt.com/docs/mesh/govern/model-versions
 ```
 

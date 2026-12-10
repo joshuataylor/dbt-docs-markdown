@@ -1,10 +1,10 @@
 # Null-safe equality (equals macro)
 
-| enable\_truthy\_nulls\_equals\_macro | dbt **v1 Latest** | dbt v1 |
-| ------------------------------------ | ----------------- | ------ |
-| Introduced                           | 2025.02           | 1.9.0  |
-| Matured (default → `true`)           | —                 | —      |
-| Removed                              | —                 | —      |
+| enable_truthy_nulls_equals_macro | dbt **v1 Latest** | dbt v1 |
+| -------------------------------- | ----------------- | ------ |
+| Introduced                       | 2025.02           | 1.9.0  |
+| Matured (default → `true`)       | —                 | —      |
+| Removed                          | —                 | —      |
 
 The `enable_truthy_nulls_equals_macro` flag is `false` by default. Setting it to `true` in your `dbt_project.yml` enables null-safe equality in the dbt [equals](../../dbt-jinja-functions/cross-database-macros.md#equals) macro, which is used in incremental and snapshot materializations.
 
@@ -14,9 +14,10 @@ When the `enable_truthy_nulls_equals_macro` flag is enabled, the `equals()` macr
 
 To enable the flag, add it under `flags` in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 flags:
+
   enable_truthy_nulls_equals_macro: true
 ```

@@ -81,7 +81,9 @@ packages.yml
 
 ```yaml
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: [">0.6.5", "0.7.0"]
 ```
 
@@ -149,13 +151,14 @@ packages.yml
 
 ```yml
 packages:
+
     - local: ../ # this means "one directory above the current directory"
 ```
 
 4. Add resources to the package (seeds, models, tests) so that you can successfully run your project, and compare the output with what you expect. The exact approach here will vary depending on your packages. In general you will find that you need to:
 
    * Add mock data via a [seed](../docs/build/seeds.md) with a few sample (anonymized) records. Configure the `integration_tests` project to point to the seeds instead of raw data tables.
-   * Add more seeds that represent the expected output of your models, and use the [dbt\_utils.equality](https://github.com/dbt-labs/dbt-utils#equality-source) test to confirm the output of your package, and the expected output matches.
+   * Add more seeds that represent the expected output of your models, and use the [dbt_utils.equality](https://github.com/dbt-labs/dbt-utils#equality-source) test to confirm the output of your package, and the expected output matches.
 
 5. Confirm that you can run `dbt run` and `dbt test` from your command line successfully.
 
@@ -173,7 +176,7 @@ The easiest way we've found to do this is to use [GitHub Pages](https://pages.gi
 2. Move the following files into a directory named `docs` ([example](https://github.com/fivetran/dbt_ad_reporting/tree/HEAD/docs)): `catalog.json`, `index.html`, `manifest.json`, `run_results.json`.
 3. Merge these changes into the main branch
 4. Enable GitHub pages on the repo in the settings tab, and point it to the “docs” subdirectory
-5. GitHub should then deploy the docs at `<org-name>.github.io/<repo-name>`, like so: [fivetran.github.io/dbt\_ad\_reporting](https://fivetran.github.io/dbt_ad_reporting/)
+5. GitHub should then deploy the docs at `<org-name>.github.io/<repo-name>`, like so: [fivetran.github.io/dbt_ad_reporting](https://fivetran.github.io/dbt_ad_reporting/)
 
 ## Release your package
 

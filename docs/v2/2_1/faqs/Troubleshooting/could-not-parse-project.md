@@ -1,4 +1,4 @@
-# Receiving a 'Could not parse dbt\_project.yml' error in dbt job
+# Receiving a 'Could not parse dbt_project.yml' error in dbt job
 
 The error message `Could not parse dbt_project.yml: while scanning for...` in your dbt job run or development usually occurs for several reasons:
 

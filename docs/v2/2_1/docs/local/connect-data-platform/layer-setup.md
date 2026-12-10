@@ -40,17 +40,29 @@ profiles.yml
 
 ```yaml
 layer-profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       # Layer authentication
+
       type: layer_bigquery
+
       layer_api_key: [the API Key to access your Layer account (opt)]
+
       # Bigquery authentication
+
       method: service-account
+
       project: [GCP project id]
+
       dataset: [the name of your dbt dataset]
+
       threads: [1 or more]
+
       keyfile: [/path/to/bigquery/keyfile.json]
 ```
 
@@ -97,16 +109,27 @@ Check out [Order Review AutoML Project](https://github.com/layerai/dbt-layer/tre
 
 ```sql
 SELECT order_id,
+
        layer.automl(
+
            -- This is a regression problem
+
            'regressor',
+
            -- Data (input features) to train our model
+
            ARRAY[
+
            days_between_purchase_and_delivery, order_approved_late,
+
            actual_delivery_vs_expectation_bucket, total_order_price, total_order_freight, is_multiItems_order,seller_shipped_late],
+
            -- Target column we want to predict
+
            review_score
+
        )
+
 FROM {{ ref('training_data') }}
 ```
 
@@ -133,8 +156,12 @@ Check out [Cloth Detection Project](https://github.com/layerai/dbt-layer/tree/me
 
 ```sql
 SELECT
+
     id,
+
     layer.predict("layer/clothing/models/objectdetection", ARRAY[image])
+
 FROM
+
     {{ ref("products") }}
 ```

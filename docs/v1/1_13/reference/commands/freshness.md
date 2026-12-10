@@ -22,12 +22,19 @@ Use the flag to specify which resource type you want to include or exclude when 
 
 ```bash
 # Include sources only
+
 dbt freshness --resource-type source
 
+
+
 # Include models only
+
 dbt freshness --resource-type model
 
+
+
 # Exclude sources only
+
 dbt freshness --exclude-resource-type source
 ```
 
@@ -37,12 +44,19 @@ Use `--select` to specify which model or source you want to include when running
 
 ```bash
 # Select a specific model 
+
 dbt freshness --select stg_orders
 
+
+
 # Select all sources in a namespace
+
 dbt freshness --select "source:jaffle_shop"
 
+
+
 # Select a specific source table
+
 dbt freshness --select "source:jaffle_shop.orders"
 ```
 
@@ -70,35 +84,65 @@ For the full schema, refer to: [`freshness.json`](../artifacts/freshness-json.md
 
 ```json
 {
+
   "metadata": {
+
     "generated_at": "2026-08-28T00:00:00.000000Z"
+
   },
+
   "results": [
+
     {
+
       "unique_id": "model.jaffle_shop.stg_orders",
+
       "resource_type": "model",
+
       "max_loaded_at": "2026-08-27T22:00:00+00:00",
+
       "snapshotted_at": "2026-08-28T00:00:00+00:00",
+
       "max_loaded_at_time_ago_in_s": 7200,
+
       "status": "Pass",
+
       "criteria": {
+
         "warn_after": {"count": 24, "period": "hour"},
+
         "error_after": {"count": 48, "period": "hour"}
+
       }
+
     },
+
     {
+
       "unique_id": "source.jaffle_shop.jaffle_shop.orders",
+
       "resource_type": "source",
+
       "max_loaded_at": "2026-08-27T23:30:00+00:00",
+
       "snapshotted_at": "2026-08-28T00:00:00+00:00",
+
       "max_loaded_at_time_ago_in_s": 1800,
+
       "status": "Pass",
+
       "criteria": {
+
         "warn_after": {"count": 12, "period": "hour"},
+
         "error_after": {"count": 24, "period": "hour"}
+
       }
+
     }
+
   ]
+
 }
 ```
 

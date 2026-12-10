@@ -2,7 +2,7 @@ On this page
 
 # The Catalog Linked Database Diaries: On Freshness and Writes
 
-March 26, 2026 · 7 min read
+March 26, 2026 · 8 min read
 
 [![Anna Lee](/img/blog/authors/anna-lee.png)](./authors/anna-lee.md)
 

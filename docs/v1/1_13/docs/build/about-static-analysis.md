@@ -102,15 +102,25 @@ For example, consider this query using the `dbt_utils.unpivot` macro:
 
 ```sql
 select * from (
+
 {{
+
     dbt_utils.unpivot(
+
         relation=ref('example_model'),
+
         cast_to='integer',
+
         exclude=['order_id', 'customer_id'],
+
         field_name='product_type',
+
         value_name='quantity'
+
     )
+
 }}
+
 )
 ```
 
@@ -119,6 +129,8 @@ If the introspection query fails or returns no results, this renders to:
 ```sql
 select * from (
 
+
+
 )
 ```
 
@@ -126,8 +138,11 @@ This is invalid SQL. In `baseline` mode, dbt v2 displays a warning so your proje
 
 ```bash
 dbt0101: no viable alternative at input '(
+
     
+
 )'
+
   --> models/example_model.sql:17:1
 ```
 
@@ -181,18 +196,27 @@ The best place to configure `static_analysis` is as a config on an individual mo
 
 Once you're comfortable with dbt v2 in baseline mode, you can incrementally opt models or directories into `strict` mode:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     # Start with strict analysis on your cleanest models
+
     staging:
+
       +static_analysis: strict
+
     # Keep baseline for models that need more work
+
     marts:
+
       +static_analysis: baseline
 ```
 
@@ -238,13 +262,18 @@ dbt v2 infers your model’s columns from its SQL, without looking inside your m
 
 This mainly affects `strict`, which needs accurate upstream schemas for type checking, unlike `baseline`. If you use `strict`, set `static_analysis: off` on models that use a schema-changing materialization:
 
-models/my\_schema\_changing\_model.sql
+models/my_schema_changing_model.sql
 
 ```sql
 {{ config(
+
     materialized='my_custom_load',
+
     static_analysis='off'
+
 ) }}
+
+
 
 select ...
 ```
@@ -263,35 +292,61 @@ Keep in mind that `dbt ls --output json --output-keys config.static_analysis` re
 
 Many teams want to enable `strict` mode for the whole project and all packages. You can do this by setting `+static_analysis: strict` under each resource type in `dbt_project.yml` for your project name (and for any package names if you want those to be strict too):
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     +static_analysis: strict
+
+
 
 seeds:
+
   my_project:
+
     +static_analysis: strict
+
+
 
 snapshots:
+
   my_project:
+
     +static_analysis: strict
+
+
 
 tests:
+
   my_project:
+
     +static_analysis: strict
+
+
 
 unit_tests:
+
   my_project:
+
     +static_analysis: strict
+
+
 
 sources:
+
   my_project:
+
     +static_analysis: strict
 
+
+
 analyses:
+
   my_project:
+
     +static_analysis: strict
 ```
 
@@ -299,41 +354,57 @@ Use your project name in place of `my_project` — that's the same value as the 
 
 ##### Disable static analysis for all models in a package:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop: 
+
     marts:
+
       +materialized: table
+
   
+
   a_package_with_introspective_queries:
+
     +static_analysis: off
 ```
 
 ##### Disable static analysis in YAML:
 
-models/my\_udf\_using\_model.yml
+models/my_udf_using_model.yml
 
 ```yml
 models:
+
   - name: model_with_static_analysis_off
+
     config:
+
       static_analysis: off
 ```
 
 ##### Disable static analysis for a model using a custom UDF:
 
-models/my\_udf\_using\_model.sql
+models/my_udf_using_model.sql
 
 ```sql
 {{ config(static_analysis='off') }}
 
+
+
 select 
+
   user_id,
+
   my_cool_udf(ip_address) as cleaned_ip
+
 from {{ ref('my_model') }}
 ```
 

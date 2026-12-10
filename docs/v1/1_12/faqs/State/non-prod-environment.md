@@ -4,9 +4,13 @@ You can specify the defer-to environment using the [`defer_to_target`](../../ref
 
 ```yaml
 my_project:
+
   outputs:
+
     prod:
+
       type: snowflake
+
       defer_to_target: production
 ```
 

@@ -18,26 +18,47 @@ You can specify the `environmentId`, `first: 100`, and filter by model `uniqueId
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       exposures(
+
         filter: {
+
           uniqueIds: ["model.marketing.customers"] # Use this format for unique ID: RESOURCE_TYPE.PACKAGE_NAME.RESOURCE_NAME
+
         }, 
+
         first: 100
+
       ) {
+
         edges {
+
           node {
+
             accountId
+
             exposureType
+
             fqn
+
             projectId
+
             url
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

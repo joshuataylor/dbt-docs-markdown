@@ -1,4 +1,4 @@
-# sql\_header
+# sql_header
 
 `sql_header` does not support Jinja or macros like `ref` and `source`
 
@@ -16,19 +16,27 @@ models/\<modelname>.sql
 
 ```sql
 {{ config(
+
   sql_header="<sql-statement>"
+
 ) }}
+
+
 
 select ...
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 config-version: 2
 
+
+
 models:
+
   <resource-path>:
+
     +sql_header: <sql-statement>
 ```
 
@@ -43,20 +51,30 @@ snapshots/\<filename>.sql
 ```sql
 {% snapshot snapshot_name %}
 
+
+
 {{ config(
+
   sql_header="<sql-statement>"
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endsnapshot %}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +sql_header: <sql-statement>
 ```
 
@@ -70,13 +88,21 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: orders
+
     data_tests:
+
       - unique:
+
           name: unique_orders_order_id
+
           arguments:
+
             column_name: order_id
+
           config:
+
             sql_header: "-- SQL_HEADER_TEST_MARKER"
 ```
 
@@ -86,13 +112,21 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - not_null:
+
               name: not_null_orders_order_id
+
               config:
+
                 sql_header: "-- SQL_HEADER_TEST_MARKER"
 ```
 
@@ -120,24 +154,31 @@ As a result, this makes it more useful for [Snowflake session parameters](https:
 
 This uses the config block syntax:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
   sql_header="alter session set timezone = 'Australia/Sydney';"
+
 ) }}
+
+
 
 select * from {{ ref('other_model') }}
 ```
 
 ### Set Snowflake session parameters for all models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 config-version: 2
 
+
+
 models:
+
   +sql_header: "alter session set timezone = 'Australia/Sydney';"
 ```
 
@@ -145,22 +186,37 @@ models:
 
 This example calls the `set_sql_header` macro. This macro is a convenience wrapper which you may choose to use if you have a multi-line SQL statement to inject. You do not need to use the `sql_header` configuration key in this case.
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 -- Supply a SQL header:
+
 {% call set_sql_header(config) %}
+
   CREATE TEMPORARY FUNCTION yes_no_to_boolean(answer STRING)
+
   RETURNS BOOLEAN AS (
+
     CASE
+
     WHEN LOWER(answer) = 'yes' THEN True
+
     WHEN LOWER(answer) = 'no' THEN False
+
     ELSE NULL
+
     END
+
   );
+
 {%- endcall %}
 
+
+
 -- Supply your model code:
+
+
+
 
 
 select yes_no_to_boolean(yes_no) from {{ ref('other_model') }}
@@ -170,14 +226,20 @@ select yes_no_to_boolean(yes_no) from {{ ref('other_model') }}
 
 Use `set_sql_header` to declare a variable before the model query, then reference it in the query. `DECLARE`, in BigQuery's [procedural language](https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language), takes a name, a type, and an optional `DEFAULT` value:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {% call set_sql_header(config) %}
+
 DECLARE cutoff_date DATE DEFAULT DATE '2024-01-01';
+
 {% endcall %}
 
+
+
 select order_id, order_date
+
 from {{ ref('orders') }}
+
 where order_date >= cutoff_date
 ```

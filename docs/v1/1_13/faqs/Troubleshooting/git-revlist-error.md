@@ -4,8 +4,11 @@ If you're unable to access the Studio IDE due to the below error message, we'll 
 
 ```shell
 git rev-list master..origin/main --count
+
 fatal: ambiguous argument 'master..origin/main': unknown revision or path not in the working tree.
+
 Use '--' to separate paths from revisions, like this:
+
 'git <command> [<revision>...] -- [<file>...]'
 ```
 

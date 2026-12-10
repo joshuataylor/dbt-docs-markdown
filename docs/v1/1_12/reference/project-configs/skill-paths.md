@@ -1,6 +1,6 @@
 # skill-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skill-paths: [directorypath]
@@ -21,7 +21,6 @@ Paths specified in `skill-paths` must be relative to the location of your `dbt_p
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     skill-paths: ["skills"]
     ```
@@ -29,7 +28,6 @@ Paths specified in `skill-paths` must be relative to the location of your `dbt_p
 * ❌ **Don't**
 
   * Avoid absolute paths:
-
     ```yml
     skill-paths: ["/Users/username/project/skills"]
     ```
@@ -38,7 +36,7 @@ Paths specified in `skill-paths` must be relative to the location of your `dbt_p
 
 ### Use a subdirectory named `agent-skills` for skills
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skill-paths: ["agent-skills"]
@@ -46,7 +44,7 @@ skill-paths: ["agent-skills"]
 
 ### Use more than one directory for skills
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skill-paths: ["skills", "team-skills"]

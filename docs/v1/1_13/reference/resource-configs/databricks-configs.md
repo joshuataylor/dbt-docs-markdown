@@ -14,22 +14,22 @@ When materializing a model as `table`, you may include several optional configs 
 
 dbt-databricks v1.9 adds support for the `table_format: iceberg` config. Try it now on the [dbt **v1 Latest** release track](../../docs/dbt-versions/dbt-release-tracks.md). All other table configurations were also supported in 1.8.
 
-| Option                        | Description                                                                                                                                                                                                                                                                                                                                      | Required?                               | Model support    | Example                     |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ---------------- | --------------------------- |
-| table\_format                 | Whether or not to provision [Iceberg](https://docs.databricks.com/en/delta/uniform.html) compatibility for the materialization                                                                                                                                                                                                                   | Optional                                | SQL, Python      | `iceberg`                   |
-| use\_uniform 1                | Controls whether dbt creates a Unity Catalog managed Iceberg table (`false`) or a UniForm Delta table with Iceberg reads enabled (`true`) when `table_format` is `iceberg`. Refer to [Databricks Iceberg support](../../docs/build/iceberg/adapters/databricks-iceberg-support.md#choose-between-managed-iceberg-and-uniform). | Optional                                | SQL, Python      | `true`                      |
-| file\_format 2                | The file format to use when creating tables (`parquet`, `delta`, `hudi`, `csv`, `json`, `text`, `jdbc`, `orc`, `hive` or `libsvm`).                                                                                                                                                                                                              | Optional                                | SQL, Python      | `delta`                     |
-| location\_root                | The created table uses the specified directory to store its data. The table alias is appended to it.                                                                                                                                                                                                                                             | Optional                                | SQL, Python      | `/mnt/root`                 |
-| include\_full\_name\_in\_path | Whether to use the full table path to qualify the location root. If this is set, the database, schema, and table alias are all appended to the location root.                                                                                                                                                                                    | Optional                                | SQL, Python      | `true`                      |
-| partition\_by                 | Partition the created table by the specified columns. A directory is created for each partition.                                                                                                                                                                                                                                                 | Optional                                | SQL, Python      | `date_day`                  |
-| liquid\_clustered\_by3        | Cluster the created table by the specified columns. Clustering method is based on [Delta's Liquid Clustering feature](https://docs.databricks.com/en/delta/clustering.html). Available since dbt-databricks 1.6.2.                                                                                                                               | Optional                                | SQL, Python      | `date_day`                  |
-| auto\_liquid\_cluster4        | The created table is [automatically clustered by Databricks](https://docs.databricks.com/aws/en/delta/clustering#automatic-liquid-clustering). Available since dbt-databricks 1.10.0                                                                                                                                                             | Optional                                | SQL, Python      | `auto_liquid_cluster: true` |
-| clustered\_by                 | Each partition in the created table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                                                                       | Optional                                | SQL, Python      | `country_code`              |
-| buckets                       | The number of buckets to create while clustering                                                                                                                                                                                                                                                                                                 | Required if `clustered_by` is specified | SQL, Python      | `8`                         |
-| tblproperties                 | [Tblproperties](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html) to be set on the created table                                                                                                                                                                                                         | Optional                                | SQL, Python5     | `{'this.is.my.key': 12}`    |
-| databricks\_tags              | [Tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to be set on the created table                                                                                                                                                                                                                                    | Optional                                | SQL 6 , Python 6 | `{'my_tag': 'my_value'}`    |
-| compression                   | Set the compression algorithm.                                                                                                                                                                                                                                                                                                                   | Optional                                | SQL, Python      | `zstd`                      |
-| skip\_optimize7               | Skip the post-materialization `OPTIMIZE` operation for this model while keeping `zorder` / `liquid_clustered_by` / `auto_liquid_cluster` in the table definition. Available since dbt-databricks 1.12.2.                                                                                                                                         | Optional                                | SQL, Python      | `skip_optimize: true`       |
+| Option                    | Description                                                                                                                                                                                                                                                                                                                                      | Required?                               | Model support    | Example                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ---------------- | --------------------------- |
+| table_format              | Whether or not to provision [Iceberg](https://docs.databricks.com/en/delta/uniform.html) compatibility for the materialization                                                                                                                                                                                                                   | Optional                                | SQL, Python      | `iceberg`                   |
+| use_uniform 1             | Controls whether dbt creates a Unity Catalog managed Iceberg table (`false`) or a UniForm Delta table with Iceberg reads enabled (`true`) when `table_format` is `iceberg`. Refer to [Databricks Iceberg support](../../docs/build/iceberg/adapters/databricks-iceberg-support.md#choose-between-managed-iceberg-and-uniform). | Optional                                | SQL, Python      | `true`                      |
+| file_format 2             | The file format to use when creating tables (`parquet`, `delta`, `hudi`, `csv`, `json`, `text`, `jdbc`, `orc`, `hive` or `libsvm`).                                                                                                                                                                                                              | Optional                                | SQL, Python      | `delta`                     |
+| location_root             | The created table uses the specified directory to store its data. The table alias is appended to it.                                                                                                                                                                                                                                             | Optional                                | SQL, Python      | `/mnt/root`                 |
+| include_full_name_in_path | Whether to use the full table path to qualify the location root. If this is set, the database, schema, and table alias are all appended to the location root.                                                                                                                                                                                    | Optional                                | SQL, Python      | `true`                      |
+| partition_by              | Partition the created table by the specified columns. A directory is created for each partition.                                                                                                                                                                                                                                                 | Optional                                | SQL, Python      | `date_day`                  |
+| liquid_clustered_by3      | Cluster the created table by the specified columns. Clustering method is based on [Delta's Liquid Clustering feature](https://docs.databricks.com/en/delta/clustering.html). Available since dbt-databricks 1.6.2.                                                                                                                               | Optional                                | SQL, Python      | `date_day`                  |
+| auto_liquid_cluster4      | The created table is [automatically clustered by Databricks](https://docs.databricks.com/aws/en/delta/clustering#automatic-liquid-clustering). Available since dbt-databricks 1.10.0                                                                                                                                                             | Optional                                | SQL, Python      | `auto_liquid_cluster: true` |
+| clustered_by              | Each partition in the created table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                                                                       | Optional                                | SQL, Python      | `country_code`              |
+| buckets                   | The number of buckets to create while clustering                                                                                                                                                                                                                                                                                                 | Required if `clustered_by` is specified | SQL, Python      | `8`                         |
+| tblproperties             | [Tblproperties](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html) to be set on the created table                                                                                                                                                                                                         | Optional                                | SQL, Python5     | `{'this.is.my.key': 12}`    |
+| databricks_tags           | [Tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to be set on the created table                                                                                                                                                                                                                                    | Optional                                | SQL 6 , Python 6 | `{'my_tag': 'my_value'}`    |
+| compression               | Set the compression algorithm.                                                                                                                                                                                                                                                                                                                   | Optional                                | SQL, Python      | `zstd`                      |
+| skip_optimize7            | Skip the post-materialization `OPTIMIZE` operation for this model while keeping `zorder` / `liquid_clustered_by` / `auto_liquid_cluster` in the table definition. Available since dbt-databricks 1.12.2.                                                                                                                                         | Optional                                | SQL, Python      | `skip_optimize: true`       |
 
 1 `use_uniform` applies to dbt v2 only. `dbt-databricks` doesn't support this config yet — the adapter logs a warning and ignores the value. In `dbt-databricks`, use the [`use_managed_iceberg`](../global-configs/databricks-changes.md#use-managed-iceberg) behavior flag instead.
 
@@ -114,46 +114,87 @@ schema.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       submission_method: workflow_job
 
+
+
       # Define a job cluster to create for running this workflow
+
       # Alternately, could specify cluster_id to use an existing cluster, or provide neither to use a serverless cluster
+
       job_cluster_config:
+
         spark_version: "15.3.x-scala2.12"
+
         node_type_id: "rd-fleet.2xlarge"
+
         runtime_engine: "{{ var('job_cluster_defaults.runtime_engine') }}"
+
         data_security_mode: "{{ var('job_cluster_defaults.data_security_mode') }}"
+
         autoscale: { "min_workers": 1, "max_workers": 4 }
 
+
+
       python_job_config:
+
         # These settings are passed in, as is, to the request
+
         email_notifications: { on_failure: ["me@example.com"] }
+
         max_retries: 2
+
+
 
         name: my_workflow_name
 
+
+
         # Override settings for your model's dbt task. For instance, you can
+
         # change the task key
+
         additional_task_settings: { "task_key": "my_dbt_task" }
 
+
+
         # Define tasks to run before/after the model
+
         # This example assumes you have already uploaded a notebook to /my_notebook_path to perform optimize and vacuum
+
         post_hook_tasks:
+
           [
+
             {
+
               "depends_on": [{ "task_key": "my_dbt_task" }],
+
               "task_key": "OPTIMIZE_AND_VACUUM",
+
               "notebook_task":
+
                 { "notebook_path": "/my_notebook_path", "source": "WORKSPACE" },
+
             },
+
           ]
 
+
+
         # Simplified structure, rather than having to specify permission separately for each user
+
         grants:
+
           view: [{ "group_name": "marketing-team" }]
+
           run: [{ "user_name": "other_user@example.com" }]
+
           manage: []
 ```
 
@@ -163,10 +204,10 @@ models:
 
 When materializing models of various types, you may include several optional column-level configs that are specific to the dbt-databricks plugin, in addition to the standard [column configs](../resource-properties/columns.md). Support for column tags and column masks were added in dbt-databricks v1.10.4.
 
-| Option           | Description                                                                                                                                                                                               | Required? | Model support | Materialization support                                | Example                                           |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------- | ------------------------------------------------------ | ------------------------------------------------- |
-| databricks\_tags | [Tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to be set on individual columns                                                                                            | Optional  | SQL†, Python† | Table, Incremental, Materialized View, Streaming Table | `{'data_classification': 'pii'}`                  |
-| column\_mask     | [Column mask](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask) configuration for dynamic data masking. Accepts `function` and optional `using_columns` properties\* | Optional  | SQL, Python   | Table, Incremental, Streaming Table                    | `{'function': 'my_catalog.my_schema.mask_email'}` |
+| Option          | Description                                                                                                                                                                                               | Required? | Model support | Materialization support                                | Example                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| databricks_tags | [Tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to be set on individual columns                                                                                            | Optional  | SQL†, Python† | Table, Incremental, Materialized View, Streaming Table | `{'data_classification': 'pii'}`                  |
+| column_mask     | [Column mask](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask) configuration for dynamic data masking. Accepts `function` and optional `using_columns` properties\* | Optional  | SQL, Python   | Table, Incremental, Streaming Table                    | `{'function': 'my_catalog.my_schema.mask_email'}` |
 
 \* `using_columns` supports all parameter types listed in [Databricks column mask parameters](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask#parameters).
 
@@ -178,16 +219,27 @@ schema.yml
 
 ```yaml
 models:
+
   - name: customers
+
     columns:
+
       - name: customer_id
+
         databricks_tags:
+
           data_classification: "public"
+
       - name: email
+
         databricks_tags:
+
           data_classification: "pii"
+
         column_mask:
+
           function: my_catalog.my_schema.mask_email
+
           using_columns: "customer_id, 'literal string'"
 ```
 
@@ -212,10 +264,15 @@ schema.yml
 
 ```yaml
 models:
+
   - name: orders
+
     config:
+
       row_filter:
+
         function: my_catalog.my_schema.region_filter
+
         columns: [region]
 ```
 
@@ -255,36 +312,55 @@ Following the `append` strategy, dbt will perform an `insert into` statement wit
 
 #### Source code
 
-databricks\_incremental.sql
+databricks_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='append',
+
 ) }}
+
+
 
 --  All rows returned by this query will be appended to the existing table
 
+
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
   where event_ts > (select max(event_ts) from {{ this }})
+
 {% endif %}
 ```
 
 #### Run code
 
-databricks\_incremental.sql
+databricks_incremental.sql
 
 ```sql
 create temporary view databricks_incremental__dbt_tmp as
 
+
+
     select * from analytics.events
+
+
 
     where event_ts >= (select max(event_ts) from {{ this }})
 
+
+
 ;
 
+
+
 insert into table analytics.databricks_incremental
+
     select `date_day`, `users` from databricks_incremental__dbt_tmp
 ```
 
@@ -304,66 +380,115 @@ If you don't specify `partition_by` or `liquid_clustered_by`, then the `insert_o
 
 #### Source code
 
-databricks\_incremental.sql
+databricks_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     partition_by=['date_day'],
+
     file_format='parquet'
+
 ) }}
 
+
+
 /*
+
   Every partition returned by this query will be overwritten
+
   when this model runs
+
 */
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     date_day,
+
     count(*) as users
 
+
+
 from new_events
+
 group by 1
 ```
 
 #### Run code
 
-databricks\_incremental.sql
+databricks_incremental.sql
 
 ```sql
 create temporary view databricks_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         date_day,
+
         count(*) as users
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 insert overwrite table analytics.databricks_incremental
+
     partition (date_day)
+
     select `date_day`, `users` from databricks_incremental__dbt_tmp
 ```
 
@@ -381,64 +506,111 @@ Specifying `merge` as the incremental strategy is optional since it's the defaul
 
 #### Source code
 
-merge\_incremental.sql
+merge_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     file_format='delta', # or 'hudi'
+
     unique_key='user_id',
+
     incremental_strategy='merge'
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     max(date_day) as last_seen
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-target/run/merge\_incremental.sql
+target/run/merge_incremental.sql
 
 ```sql
 create temporary view merge_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         user_id,
+
         max(date_day) as last_seen
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 merge into analytics.merge_incremental as DBT_INTERNAL_DEST
+
     using merge_incremental__dbt_tmp as DBT_INTERNAL_SOURCE
+
     on DBT_INTERNAL_SOURCE.user_id = DBT_INTERNAL_DEST.user_id
+
     when matched then update set *
+
     when not matched then insert *
 ```
 
@@ -459,85 +631,153 @@ The following is an example demonstrating the use of these new options:
 
 ##### Source code
 
-merge\_incremental\_options.sql
+merge_incremental_options.sql
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     unique_key = 'id',
+
     incremental_strategy='merge',
+
     target_alias='t',
+
     source_alias='s',
+
     matched_condition='t.tech_change_ts < s.tech_change_ts',
+
     not_matched_condition='s.attr1 IS NOT NULL',
+
     not_matched_by_source_condition='t.tech_change_ts < current_timestamp()',
+
     not_matched_by_source_action='delete',
+
     merge_with_schema_evolution=true
+
 ) }}
 
+
+
 select
+
     id,
+
     attr1,
+
     attr2,
+
     tech_change_ts
+
 from
+
     {{ ref('source_table') }} as s
 ```
 
 ##### Run code
 
-target/run/merge\_incremental\_options.sql
+target/run/merge_incremental_options.sql
 
 ```sql
 create temporary view merge_incremental__dbt_tmp as
 
+
+
     select
+
         id,
+
         attr1,
+
         attr2,
+
         tech_change_ts
+
     from upstream.source_table
+
 ;
 
+
+
 merge 
+
     with schema evolution
+
 into
+
     target_table as t
+
 using (
+
     select
+
         id,
+
         attr1,
+
         attr2,
+
         tech_change_ts
+
     from
+
         source_table as s
+
 )
+
 on
+
     t.id <=> s.id
+
 when matched
+
     and t.tech_change_ts < s.tech_change_ts
+
     then update set
+
         id = s.id,
+
         attr1 = s.attr1,
+
         attr2 = s.attr2,
+
         tech_change_ts = s.tech_change_ts
 
+
+
 when not matched
+
     and s.attr1 IS NOT NULL
+
     then insert (
+
         id,
+
         attr1,
+
         attr2,
+
         tech_change_ts
+
     ) values (
+
         s.id,
+
         s.attr1,
+
         s.attr2,
+
         s.tech_change_ts
+
     )
+
     
+
 when not matched by source
+
     and t.tech_change_ts < current_timestamp()
+
     then delete
 ```
 
@@ -562,62 +802,107 @@ When `replace_where` inserts by position, if you reorder columns and the data is
 
 #### Source code
 
-replace\_where\_incremental.sql
+replace_where_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     file_format='delta',
+
     incremental_strategy = 'replace_where'
+
     incremental_predicates = 'user_id >= 10000' # Never replace users with ids < 10000
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     max(date_day) as last_seen
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-target/run/replace\_where\_incremental.sql
+target/run/replace_where_incremental.sql
 
 ```sql
 create temporary view replace_where__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         user_id,
+
         max(date_day) as last_seen
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 insert into analytics.replace_where_incremental
+
     replace where user_id >= 10000
+
     table `replace_where__dbt_tmp`
 ```
 
@@ -648,98 +933,171 @@ You can optionally use `incremental_predicates` to further filter which records 
 
 #### Source code
 
-delete\_insert\_incremental.sql
+delete_insert_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     file_format='delta',
+
     incremental_strategy='delete+insert',
+
     unique_key='user_id',
+
     incremental_predicates='user_id >= 10000' # Never delete/insert users with ids < 10000
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     max(date_day) as last_seen
 
+
+
 from new_events
+
 group by 1
 ```
 
 #### Run code (DBR 17.1+)
 
-target/run/delete\_insert\_incremental.sql
+target/run/delete_insert_incremental.sql
 
 ```sql
 create temporary view delete_insert_incremental__dbt_tmp as
 
+
+
     with new_events as (
+
+
 
         select * from analytics.events
 
+
+
         where date_day >= date_add(current_date, -1)
+
+
 
     )
 
+
+
     select
+
         user_id,
+
         max(date_day) as last_seen
 
+
+
     from new_events
+
     group by 1
+
+
 
 ;
 
+
+
 insert into table analytics.delete_insert_incremental as target
+
 replace on (target.user_id <=> temp.user_id)
+
 (select `user_id`, `last_seen`
+
    from delete_insert_incremental__dbt_tmp where user_id >= 10000) as temp
 ```
 
 #### Run code (DBR < 17.1)
 
-target/run/delete\_insert\_incremental.sql
+target/run/delete_insert_incremental.sql
 
 ```sql
 create temporary view delete_insert_incremental__dbt_tmp as
 
+
+
     with new_events as (
+
+
 
         select * from analytics.events
 
+
+
         where date_day >= date_add(current_date, -1)
+
+
 
     )
 
+
+
     select
+
         user_id,
+
         max(date_day) as last_seen
 
+
+
     from new_events
+
     group by 1
+
+
 
 ;
 
+
+
 -- Step 1: Delete matching rows
+
 delete from analytics.delete_insert_incremental
+
 where analytics.delete_insert_incremental.user_id IN (SELECT user_id FROM delete_insert_incremental__dbt_tmp)
+
   and user_id >= 10000;
 
+
+
 -- Step 2: Insert new rows
+
 insert into analytics.delete_insert_incremental by name
+
 select `user_id`, `last_seen`
+
 from delete_insert_incremental__dbt_tmp
+
 where user_id >= 10000
 ```
 
@@ -753,54 +1111,91 @@ In the following example, the upstream table `events` have been annotated with a
 
 #### Source code
 
-microbatch\_incremental.sql
+microbatch_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     file_format='delta',
+
     incremental_strategy = 'microbatch'
+
     event_time='date' # Use 'date' as the grain for this microbatch table
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     date,
+
     count(*) as visits
 
+
+
 from events
+
 group by 1, 2
 ```
 
 #### Run code
 
-target/run/replace\_where\_incremental.sql
+target/run/replace_where_incremental.sql
 
 ```sql
 create temporary view replace_where__dbt_tmp as
 
+
+
     with new_events as (
+
+
 
         select * from (select * from analytics.events where ts >= '2024-10-01' and ts < '2024-10-02')
 
+
+
     )
 
+
+
     select
+
         user_id,
+
         date,
+
         count(*) as visits
+
     from events
+
     group by 1, 2
+
 ;
 
+
+
 insert into analytics.replace_where_incremental
+
     replace where CAST(date as TIMESTAMP) >= '2024-10-01' and CAST(date as TIMESTAMP) < '2024-10-02'
+
     table `replace_where__dbt_tmp`
 ```
 
@@ -821,32 +1216,51 @@ You can configure each model's `submission_method` in all the standard ways you 
 
 ```python
 def model(dbt, session):
+
     dbt.config(
+
         submission_method="all_purpose_cluster",
+
         create_notebook=True,
+
         cluster_id="abcd-1234-wxyz"
+
     )
+
     ...
 ```
 
 ```yml
 models:
+
   - name: my_python_model
+
     config:
+
       submission_method: job_cluster
+
       job_cluster_config:
+
         spark_version: ...
+
         node_type_id: ...
 ```
 
 ```yml
 # dbt_project.yml
+
 models:
+
   project_name:
+
     subfolder:
+
       # set defaults for all .py models defined in this subfolder
+
       +submission_method: all_purpose_cluster
+
       +create_notebook: False
+
       +cluster_id: abcd-1234-wxyz
 ```
 
@@ -865,7 +1279,7 @@ Beginning in version 1.7.2, you can assign which compute resource to use on a pe
 
 note
 
-This is an optional setting. If you do not configure this as shown below, we will default to the compute specified by http\_path in the top level of the output section in your profile. This is also the compute that will be used for tasks not associated with a particular model, such as gathering metadata for all tables in a schema.
+This is an optional setting. If you do not configure this as shown below, we will default to the compute specified by http_path in the top level of the output section in your profile. This is also the compute that will be used for tasks not associated with a particular model, such as gathering metadata for all tables in a schema.
 
 To take advantage of this capability, you will need to add compute blocks to your profile:
 
@@ -873,60 +1287,103 @@ profiles.yml
 
 ```yaml
 
+
 profile-name:
+
   target: target-name # this is the default target
+
   outputs:
+
     target-name:
+
       type: databricks
+
       catalog: optional catalog name if you are using Unity Catalog
+
       schema: schema name # Required        
+
       host: yourorg.databrickshost.com # Required
 
+
+
       ### This path is used as the default compute
+
       http_path: /sql/your/http/path # Required        
+
       
+
       ### New compute section
+
       compute:
 
+
+
         ### Name that you will use to refer to an alternate compute
+
        Compute1:
+
           http_path: '/sql/your/http/path' # Required of each alternate compute
 
+
+
         ### A third named compute, use whatever name you like
+
         Compute2:
+
           http_path: '/some/other/path' # Required of each alternate compute
+
       ...
+
+
 
     target-name: # additional targets
+
       ...
+
       ### For each target, you need to define the same compute,
+
       ### but you can specify different paths
+
       compute:
 
+
+
         ### Name that you will use to refer to an alternate compute
+
         Compute1:
+
           http_path: '/sql/your/http/path' # Required of each alternate compute
 
+
+
         ### A third named compute, use whatever name you like
+
         Compute2:
+
           http_path: '/some/other/path' # Required of each alternate compute
+
       ...
 ```
 
-The new compute section is a map of user chosen names to objects with an http\_path property. Each compute is keyed by a name which is used in the model definition/configuration to indicate which compute you wish to use for that model/selection of models. We recommend choosing a name that is easily recognized as the compute resources you're using, such as the name of the compute resource inside the Databricks UI.
+The new compute section is a map of user chosen names to objects with an http_path property. Each compute is keyed by a name which is used in the model definition/configuration to indicate which compute you wish to use for that model/selection of models. We recommend choosing a name that is easily recognized as the compute resources you're using, such as the name of the compute resource inside the Databricks UI.
 
 note
 
-You need to use the same set of names for compute across your outputs, though you may supply different http\_paths, allowing you to use different computes in different deployment scenarios.
+You need to use the same set of names for compute across your outputs, though you may supply different http_paths, allowing you to use different computes in different deployment scenarios.
 
 To configure this inside of dbt, use the [extended attributes feature](../../docs/dbt-platform-environments.md#extended-attributes) on the desired environments:
 
 ```yaml
 
+
 compute:
+
   Compute1:
+
     http_path: /SOME/OTHER/PATH
+
   Compute2:
+
     http_path: /SOME/OTHER/PATH
 ```
 
@@ -934,19 +1391,29 @@ compute:
 
 As with many other configuration options, you can specify the compute for a model in multiple ways, using `databricks_compute`. In your `dbt_project.yml`, the selected compute can be specified for all the models in a given directory:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 ...
 
+
+
 models:
+
   +databricks_compute: "Compute1"     # use the `Compute1` warehouse/cluster for all models in the project...
+
   my_project:
+
     clickstream:
+
       +databricks_compute: "Compute2" # ...except for the models in the `clickstream` folder, which will use `Compute2`.
 
+
+
 snapshots:
+
   +databricks_compute: "Compute1"     # all Snapshot models are configured to use `Compute1`.
 ```
 
@@ -956,12 +1423,19 @@ schema.yml
 
 ```yaml
 
+
 models:
+
   - name: table_model
+
     config:
+
       databricks_compute: Compute1
+
     columns:
+
       - name: id
+
         data_type: int
 ```
 
@@ -971,12 +1445,19 @@ model.sql
 
 ```sql
 
+
 {{
+
   config(
+
     materialized='table',
+
     databricks_compute='Compute1'
+
   )
+
 }}
+
 select * from {{ ref('seed') }}
 ```
 
@@ -1002,9 +1483,13 @@ model.py
 
 ```python
 
+
 def model(dbt, session):
+
    dbt.config(
+
      http_path="sql/protocolv1/..."
+
    )
 ```
 
@@ -1053,15 +1538,25 @@ To set query tags for all queries in a connection, add the `query_tags` paramete
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       catalog: my_catalog
+
       schema: my_schema
+
       host: yourorg.databrickshost.com
+
       http_path: /sql/your/http/path
+
       token: dapiXXXXXXXXXXXXXXXXXXXXXXX
+
       query_tags: '{"team": "analytics", "project": "customer_360"}'
 ```
 
@@ -1069,26 +1564,35 @@ your_profile_name:
 
 To set query tags for a specific model, use the `query_tags` config:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     query_tags = {'cost_center': 'marketing', 'priority': 'high'}
+
 ) }}
+
+
 
 select * from {{ ref('upstream_model') }}
 ```
 
 You can also configure query tags in your `dbt_project.yml` for groups of models:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     marketing:
+
       +query_tags: {'department': 'marketing'}
+
     finance:
+
       +query_tags: {'department': 'finance'}
 ```
 
@@ -1130,16 +1634,23 @@ To access advanced incremental strategies features, such as [snapshots](../comma
 
 It's quite convenient to do this by setting a top-level configuration in your project file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +file_format: delta # or hudi
+
   
+
 seeds:
+
   +file_format: delta # or hudi
+
   
+
 snapshots:
+
   +file_format: delta # or hudi
 ```
 
@@ -1151,64 +1662,80 @@ Refer to [What are Delta Live Tables?](https://docs.databricks.com/en/delta-live
 
 In order to adopt these materialization strategies, you will need a workspace that is enabled for Unity Catalog and serverless SQL Warehouses.
 
-materialized\_view\.sql
+materialized_view\.sql
 
 ```sql
 {{ config(
+
    materialized = 'materialized_view'
+
  ) }}
 ```
 
 or
 
-streaming\_table.sql
+streaming_table.sql
 
 ```sql
 {{ config(
+
    materialized = 'streaming_table'
+
  ) }}
 ```
 
-We support [on\_configuration\_change](./on_configuration_change.md) for most available properties of these materializations. The following table summarizes our configuration support. Refer to [Configuration details](#configuration-details) for more details on each config:
+We support [on_configuration_change](./on_configuration_change.md) for most available properties of these materializations. The following table summarizes our configuration support. Refer to [Configuration details](#configuration-details) for more details on each config:
 
-| Databricks Concept                                                                                                                 | Config Name                                                                           | MV/ST support                         | Version |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------- | ------- |
-| [PARTITIONED BY](https://docs.databricks.com/en/sql/language-manual/sql-ref-partition.html#partitioned-by)                         | `partition_by`                                                                        | MV/ST                                 | All     |
-| [CLUSTER BY](https://docs.databricks.com/en/delta/clustering.html)                                                                 | `liquid_clustered_by`                                                                 | MV/ST                                 | v1.11+  |
-| COMMENT                                                                                                                            | [`description`](../resource-properties/description.md) | MV/ST                                 | All     |
-| [TBLPROPERTIES](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html#tblproperties)            | `tblproperties`                                                                       | MV/ST                                 | All     |
-| [TAGS](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html)                                                     | `databricks_tags`                                                                     | MV/ST                                 | v1.11+  |
-| [SCHEDULE CRON](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view.html#parameters)    | `schedule: { 'cron': '\<cron schedule\>', 'time_zone_value': '\<time zone value\>' }` | MV/ST                                 | All     |
-| [SCHEDULE EVERY](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view#parameters)    | `schedule: { 'every': '\<n\> \<unit\>' }`                                             | MV/ST                                 | v1.12+  |
-| [TRIGGER ON UPDATE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view#parameters) | `schedule: { 'on_update': true, 'at_most_every': '\<n\> \<unit\>' }`                  | MV/ST                                 | v1.12+  |
-| [WITH ROW FILTER](https://docs.databricks.com/aws/en/tables/row-and-column-filters)                                                | `row_filter`                                                                          | MV/ST                                 | v1.12+  |
-| query                                                                                                                              | defined by your model SQL                                                             | on\_configuration\_change for MV only | All     |
+| Databricks Concept                                                                                                                 | Config Name                                                                           | MV/ST support                       | Version |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------- | ------- |
+| [PARTITIONED BY](https://docs.databricks.com/en/sql/language-manual/sql-ref-partition.html#partitioned-by)                         | `partition_by`                                                                        | MV/ST                               | All     |
+| [CLUSTER BY](https://docs.databricks.com/en/delta/clustering.html)                                                                 | `liquid_clustered_by`                                                                 | MV/ST                               | v1.11+  |
+| COMMENT                                                                                                                            | [`description`](../resource-properties/description.md) | MV/ST                               | All     |
+| [TBLPROPERTIES](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html#tblproperties)            | `tblproperties`                                                                       | MV/ST                               | All     |
+| [TAGS](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html)                                                     | `databricks_tags`                                                                     | MV/ST                               | v1.11+  |
+| [SCHEDULE CRON](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view.html#parameters)    | `schedule: { 'cron': '\<cron schedule\>', 'time_zone_value': '\<time zone value\>' }` | MV/ST                               | All     |
+| [SCHEDULE EVERY](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view#parameters)    | `schedule: { 'every': '\<n\> \<unit\>' }`                                             | MV/ST                               | v1.12+  |
+| [TRIGGER ON UPDATE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view#parameters) | `schedule: { 'on_update': true, 'at_most_every': '\<n\> \<unit\>' }`                  | MV/ST                               | v1.12+  |
+| [WITH ROW FILTER](https://docs.databricks.com/aws/en/tables/row-and-column-filters)                                                | `row_filter`                                                                          | MV/ST                               | v1.12+  |
+| query                                                                                                                              | defined by your model SQL                                                             | on_configuration_change for MV only | All     |
 
-mv\_example.sql
+mv_example.sql
 
 ```sql
 
+
 {{ config(
+
     materialized='materialized_view',
+
     partition_by='id',
+
     schedule = {
+
         'cron': '0 0 * * * ? *',
+
         'time_zone_value': 'Etc/UTC'
+
     },
+
     tblproperties={
+
         'key': 'value'
+
     },
+
 ) }}
+
 select * from {{ ref('my_seed') }}
 ```
 
 ### Configuration details
 
-#### partition\_by
+#### partition_by
 
 `partition_by` works the same as for views and tables, i.e. can be a single column, or an array of columns to partition by.
 
-#### liquid\_clustered\_by
+#### liquid_clustered_by
 
 *Available in versions 1.11 or higher*
 
@@ -1216,7 +1743,7 @@ select * from {{ ref('my_seed') }}
 
 **Note:** You cannot use both `partition_by` and `liquid_clustered_by` on the same materialization, as Databricks doesn't allow combining these features.
 
-#### databricks\_tags
+#### databricks_tags
 
 *Available in versions 1.11 or higher*
 
@@ -1224,8 +1751,11 @@ select * from {{ ref('my_seed') }}
 
 ```sql
 {{ config(
+
     materialized='streaming_table',
+
     databricks_tags={'pii': 'contains_email', 'team': 'analytics'}
+
 ) }}
 ```
 
@@ -1233,8 +1763,11 @@ select * from {{ ref('my_seed') }}
 
 ```sql
 {{ config(
+
     materialized='streaming_table',
+
     databricks_tags={'sensitive': '', 'reviewed': None}
+
 ) }}
 ```
 
@@ -1252,21 +1785,27 @@ This behavior applies anywhere `databricks_tags` can be configured, including ta
 
 For example, with the following project-level and model-level configs:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     +databricks_tags:
+
       a: "b"
+
       c: "project_value"
 ```
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     databricks_tags={'c': 'model_value', 'k': 'v'}
+
 ) }}
 ```
 
@@ -1301,15 +1840,15 @@ Set the refresh schedule for the model using one of three mutually exclusive mod
 
 #### query
 
-For materialized views, if the compiled query differs from what's in the database, dbt takes the configured `on_configuration_change` action. Query changes aren't currently detectable for streaming tables. Refer to [on\_configuration\_change](#on_configuration_change) for details.
+For materialized views, if the compiled query differs from what's in the database, dbt takes the configured `on_configuration_change` action. Query changes aren't currently detectable for streaming tables. Refer to [on_configuration_change](#on_configuration_change) for details.
 
-#### row\_filter
+#### row_filter
 
 *Available in versions 1.12 or higher*
 
 `row_filter` applies a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model. It is supported on `table`, `incremental`, `materialized_view`, and `streaming_table` materializations. Refer to [Setting row filters](#setting-row-filters) for the full config reference and examples.
 
-### on\_configuration\_change
+### on_configuration_change
 
 | Materialization    | Drop and recreate required?                  | Notes                                                                                    |
 | ------------------ | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -1326,25 +1865,41 @@ To reprocess available source data with an updated query, run with `--full-refre
 
 Set `materialized='metric_view'` to manage a [Unity Catalog metric view](https://docs.databricks.com/aws/en/metric-views/) with dbt. Instead of SQL, the body of the model is the metric view's YAML definition: a `version`, a `source`, `dimensions`, `measures`, and an optional `filter`. dbt creates the metric view with `CREATE OR REPLACE VIEW ... WITH METRICS LANGUAGE YAML`.
 
-order\_metrics.sql
+order_metrics.sql
 
 ```sql
 {{ config(materialized='metric_view') }}
 
+
+
 version: 1.1
+
 source: "{{ ref('source_orders') }}"
+
 filter: status = 'completed'
+
 dimensions:
+
   - name: order_date
+
     expr: order_date
+
   - name: status
+
     expr: status
+
     synonyms: [state, order_state]
+
 measures:
+
   - name: total_orders
+
     expr: count(1)
+
   - name: total_revenue
+
     expr: sum(revenue)
+
     synonyms: [revenue, sales]
 ```
 
@@ -1369,14 +1924,19 @@ If neither the definition nor the tags or properties have changed, dbt skips the
 
 [Table properties](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html) can be set with your configuration for tables or views using `tblproperties`:
 
-with\_table\_properties.sql
+with_table_properties.sql
 
 ```sql
 {{ config(
+
     tblproperties={
+
       'delta.autoOptimize.optimizeWrite' : 'true',
+
       'delta.autoOptimize.autoCompact' : 'true'
+
     }
+
  ) }}
 ```
 
@@ -1388,10 +1948,15 @@ One use case is making `delta` tables compatible with `iceberg` readers using th
 
 ```sql
 {{ config(
+
     tblproperties={
+
       'delta.enableIcebergCompatV2' = 'true'
+
       'delta.universalFormat.enabledFormats' = 'iceberg'
+
     }
+
  ) }}
 ```
 

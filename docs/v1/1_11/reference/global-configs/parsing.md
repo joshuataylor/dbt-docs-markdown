@@ -4,11 +4,13 @@
 
 The `PARTIAL_PARSE` flag can turn partial parsing on or off in your project. See [the docs on parsing](../parsing.md#partial-parsing) for more details.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 flags:
+
   partial_parse: true
 ```
 
@@ -26,7 +28,9 @@ profiles.yml
 
 ```yaml
 
+
 config:
+
   static_parser: true
 ```
 

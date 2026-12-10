@@ -113,16 +113,16 @@ The YAML extension by Red Hat may erroneously flag some keys (such as `static_an
 To solve this issue, do one of the following:
 
 * (Recommended) Disable the Red Hat YAML extension while working with the dbt extension.
-
 * Add the following configuration to your VS Code `settings.json` file:
-
   ```json
   "yaml.schemas": {
+
       "Core/dbtschema.json": "data/dbt/models/**/schema.yml",
+
       "": "data/dbt/dbt_project.yml"
+
   },
   ```
-
   This could disable *all* use of the schema store, resulting in unintended consequences.
 
 ## dbt Wizard

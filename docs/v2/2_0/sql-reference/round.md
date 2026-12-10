@@ -20,20 +20,25 @@ You can round some of the numeric fields of the [Jaffle Shop’s](https://github
 
 ```sql
 select 
+
 	cast(order_id as string) as order_id,
+
 	order_date,
+
 	amount,
+
 	round(amount, 1) as rounded_amount
+
 from {{ ref('orders') }}
 ```
 
 After running this query, the resulting `orders` table will look a little something like this:
 
-| order\_id | order\_date | amount    | rounded\_amount |
-| --------- | ----------- | --------- | --------------- |
-| 1         | 2018-01-01  | 10.000000 | 10.0            |
-| 2         | 2018-01-02  | 20.000000 | 20.0            |
-| 3         | 2018-01-04  | 1.000000  | 1.0             |
+| order_id | order_date | amount    | rounded_amount |
+| -------- | ---------- | --------- | -------------- |
+| 1        | 2018-01-01 | 10.000000 | 10.0           |
+| 2        | 2018-01-02 | 20.000000 | 20.0           |
+| 3        | 2018-01-04 | 1.000000  | 1.0            |
 
 The new `rounded_amount` column is the `amount` fielded rounded to 1 decimal place.
 

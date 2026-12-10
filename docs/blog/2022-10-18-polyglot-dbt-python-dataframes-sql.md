@@ -2,7 +2,7 @@ On this page
 
 # Stronger together: Python, dataframes, and SQL
 
-October 18, 2022 · 13 min read
+October 18, 2022 · 14 min read
 
 [![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
 
@@ -112,17 +112,32 @@ This dbt project has only two main pieces (besides our seed data to mimic source
 import dateutil
 
 
+
+
+
 def try_dateutil_parse(x):
+
     try:
+
         return dateutil.parser.parse(x)
+
     except:
+
         return
 
 
+
+
+
 def model(dbt, session):
+
     df = dbt.ref("source_data")
 
+
+
     df['parsed_transaction_time'] = df['transaction_time'].apply(try_dateutil_parse)
+
+
 
     return df
 ```
@@ -138,11 +153,18 @@ Our initial recommendation for testing Python models is to use [generic](https:/
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: transactions
+
     columns:
+
       - name: parsed_transaction_time
+
         tests:
+
           - not_null
 ```
 
@@ -156,6 +178,7 @@ The only prerequisites for this demo are `python3` and `git`. You can verify bot
 
 ```shell
 python3 --version
+
 git --version
 ```
 
@@ -165,6 +188,7 @@ HTTPS
 
 ```shell
 git clone https://github.com/dbt-labs/demo-python-blog.git
+
 cd demo-python-blog
 ```
 
@@ -172,6 +196,7 @@ SSH
 
 ```shell
 git clone git@github.com:dbt-labs/demo-python-blog.git
+
 cd demo-python-blog
 ```
 
@@ -179,6 +204,7 @@ GitHub CLI
 
 ```shell
 gh repo clone dbt-labs/demo-python-blog
+
 cd demo-python-blog
 ```
 
@@ -188,9 +214,13 @@ POSIX bash/zsh
 
 ```shell
 python3 -m venv env
+
 source env/bin/activate
+
 python3 -m pip install --upgrade pip
+
 python3 -m pip install -r requirements.txt
+
 source env/bin/activate
 ```
 
@@ -198,9 +228,13 @@ POSIX fish
 
 ```shell
 python3 -m venv env
+
 source env/bin/activate.fish
+
 python3 -m pip install --upgrade pip
+
 python3 -m pip install -r requirements.txt
+
 source env/bin/activate.fish
 ```
 
@@ -208,9 +242,13 @@ POSIX csh/tcsh
 
 ```shell
 python3 -m venv env
+
 source env/bin/activate.csh
+
 python3 -m pip install --upgrade pip
+
 python3 -m pip install -r requirements.txt
+
 source env/bin/activate.csh
 ```
 
@@ -218,9 +256,13 @@ POSIX PowerShell Core
 
 ```shell
 python3 -m venv env
+
 env/bin/Activate.ps1
+
 python3 -m pip install --upgrade pip
+
 python3 -m pip install -r requirements.txt
+
 env/bin/Activate.ps1
 ```
 
@@ -228,9 +270,13 @@ Windows cmd.exe
 
 ```shell
 python -m venv env
+
 env\Scripts\activate.bat
+
 python -m pip install --upgrade pip
+
 python -m pip install -r requirements.txt
+
 env\Scripts\activate.bat
 ```
 
@@ -238,9 +284,13 @@ Windows PowerShell
 
 ```shell
 python -m venv env
+
 env\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
+
 python -m pip install -r requirements.txt
+
 env\Scripts\Activate.ps1
 ```
 
@@ -262,21 +312,21 @@ duckcli demo.duckdb --table --execute "select id, transaction_time, parsed_trans
 
 As you can see, each of the various input formats were successfully parsed into a uniform and standardized format.
 
-| id | transaction\_time                | parsed\_transaction\_time |
-| -- | -------------------------------- | ------------------------- |
-| 1  | Fri, 16 Dec 2022 02:59:36 +0000  | 2022-12-16 02:59:36       |
-| 2  | Sun, 25 Dec 22 02:59:36 +0000    | 2022-12-25 02:59:36       |
-| 3  | Thursday, 31-Mar-22 02:59:36 UTC | 2022-03-31 02:59:36       |
-| 4  | Thu, 02 Jun 22 02:59:36 +0000    | 2022-06-02 02:59:36       |
-| 5  | Thu, 17 Feb 2022 02:59:36 +0000  | 2022-02-17 02:59:36       |
-| 6  | 2022-03-28 02:59:36+00:00        | 2022-03-28 02:59:36       |
-| 7  | 2022-10-22 02:59:36+00:00        | 2022-10-22 02:59:36       |
-| 8  | 2022-10-02 02:59:36+00:00        | 2022-10-02 02:59:36       |
-| 9  | Monday, 03-Jan-2022 02:59:36 UTC | 2022-01-03 02:59:36       |
-| 10 | Thu, 25 Aug 2022 02:59:36 +0000  | 2022-08-25 02:59:36       |
-| 11 | 2022-05-29T02:59:36+00:00        | 2022-05-29 02:59:36       |
-| 12 | 2022-08-02 02:59:36+00:00        | 2022-08-02 02:59:36       |
-| 13 | 2022-10-18 02:59:36+00:00        | 2022-10-18 02:59:36       |
+| id | transaction_time                 | parsed_transaction_time |
+| -- | -------------------------------- | ----------------------- |
+| 1  | Fri, 16 Dec 2022 02:59:36 +0000  | 2022-12-16 02:59:36     |
+| 2  | Sun, 25 Dec 22 02:59:36 +0000    | 2022-12-25 02:59:36     |
+| 3  | Thursday, 31-Mar-22 02:59:36 UTC | 2022-03-31 02:59:36     |
+| 4  | Thu, 02 Jun 22 02:59:36 +0000    | 2022-06-02 02:59:36     |
+| 5  | Thu, 17 Feb 2022 02:59:36 +0000  | 2022-02-17 02:59:36     |
+| 6  | 2022-03-28 02:59:36+00:00        | 2022-03-28 02:59:36     |
+| 7  | 2022-10-22 02:59:36+00:00        | 2022-10-22 02:59:36     |
+| 8  | 2022-10-02 02:59:36+00:00        | 2022-10-02 02:59:36     |
+| 9  | Monday, 03-Jan-2022 02:59:36 UTC | 2022-01-03 02:59:36     |
+| 10 | Thu, 25 Aug 2022 02:59:36 +0000  | 2022-08-25 02:59:36     |
+| 11 | 2022-05-29T02:59:36+00:00        | 2022-05-29 02:59:36     |
+| 12 | 2022-08-02 02:59:36+00:00        | 2022-08-02 02:59:36     |
+| 13 | 2022-10-18 02:59:36+00:00        | 2022-10-18 02:59:36     |
 
 ⚠️ Remember to deactivate the environment as a final step:
 

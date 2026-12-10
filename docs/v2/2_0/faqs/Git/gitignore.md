@@ -16,10 +16,15 @@ To resolve issues with your `gitignore` file, adding the correct entries won't a
 
 ```bash
 # ✅ Correct 
+
 target/
+
 dbt_packages/
+
 logs/
+
 # legacy -- renamed to dbt_packages in dbt v1
+
 dbt_modules/
 ```
 
@@ -71,9 +76,13 @@ When permissions allow it, it's possible to edit the `.gitignore` directly on th
 
 ```bash
 target/
+
 dbt_packages/
+
 logs/
+
 # legacy -- renamed to dbt_packages in dbt v1
+
 dbt_modules/
 ```
 
@@ -99,9 +108,13 @@ If you can't edit the `.gitignore` directly on the main branch of your repo, fol
 
 ```bash
 target/
+
 dbt_packages/
+
 logs/
+
 # legacy -- renamed to dbt_packages in dbt v1
+
 dbt_modules/
 ```
 

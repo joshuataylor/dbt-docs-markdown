@@ -13,13 +13,22 @@ The output shows all nodes from the last run with a summary of the State decisio
 ```shell
 Last run: 2 minutes ago
 
+
+
 customers
+
 └── [No-op] model was a no-op because its query is up to date and its upstream data is within freshness tolerance
 
+
+
 locations
+
 └── [Execute] model was executed because either its query didn't match or its upstream data is out of date
 
+
+
 not_null_stg_locations_location_id
+
 └── [Execute] data test was executed because it has no prior execution or its query changed
 ```
 
@@ -50,34 +59,64 @@ The verbose output shows the full step-by-step analysis and adds a run configura
 ```shell
 Last run: 2026-08-19 20:19:00 PST (10 minutes ago)
 
+
+
   Run configuration:
+
   ├── dbt State:
+
   │   ├── defer to target: prod
+
   │   ├── freshness tolerance: 45 minutes (2700 seconds)
+
   │   ├── tolerate non-determinism: True
+
   │   ├── clone incremental in dev: IF_TABLE_MISSING
+
   │   └── metadata cache ttl: infinite (cache never expires)
+
   └── dbt:
+
       ├── profile: jaffle_shop
+
       └── target: dev
 
+
+
   customers
+
   ├── table analysis ("ANALYTICS"."DBT_SCHEMA"."CUSTOMERS")
+
   │   └── ✓ the model table exists already in 'dev'
+
   ├── query analysis
+
   │   ├── ✓ the model query has not changed
+
   │   └── ✓ upstream model queries have not changed
+
   └── data freshness analysis
+
       ├── upstream dependencies
+
       │   ├── [fresh] "ANALYTICS"."RAW"."RAW_CUSTOMERS"
+
       │   │   ├── no updates since "ANALYTICS"."DBT_SCHEMA"."CUSTOMERS" last
+
       │   │   │   executed
+
       │   │   └── last updated: a month ago, 2026-07-31 13:22:30 UTC
+
       │   └── [within tolerance] "ANALYTICS"."DBT_SCHEMA"."ORDERS"
+
       │       ├── updated a moment after "ANALYTICS"."DBT_SCHEMA"."CUSTOMERS" last
+
       │       │   executed (tolerance: 45 minutes)
+
       │       └── last updated: 39 seconds ago, 2026-08-19 12:18:40 UTC
+
       └── ✓ upstream data is outdated (within tolerance)
+
   decision: [No-op] model was a no-op because its query is up to date and its upstream data is within freshness tolerance
 ```
 

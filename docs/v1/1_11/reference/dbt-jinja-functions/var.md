@@ -12,7 +12,7 @@ You can use `var()` anywhere dbt renders Jinja during compilation, including mos
 
 To add a variable to a model, use the `var()` function:
 
-my\_model.sql
+my_model.sql
 
 ```sql
 select * from events where event_type = '{{ var("event_type") }}'
@@ -22,9 +22,13 @@ If you try to run this model without supplying an `event_type` variable, you'll 
 
 ```text
 Encountered an error:
+
 ! Compilation error while compiling model package_name.my_model:
+
 ! Required var 'event_type' not found in config:
+
 Vars supplied to package_name.my_model = {
+
 }
 ```
 
@@ -32,16 +36,23 @@ Vars supplied to package_name.my_model = {
 
 To define a variable in your project, add the `vars:` config to your `dbt_project.yml` file. See the docs on [Project variables](../../docs/build/project-variables.md) for more information on defining variables in your dbt project.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_dbt_project
+
 version: 1.0.0
+
+
 
 config-version: 2
 
+
+
 # Define variables here
+
 vars:
+
   event_type: activation
 ```
 
@@ -49,10 +60,11 @@ vars:
 
 The `var()` function takes an optional second argument, `default`. If this argument is provided, then it will be the default value for the variable if one is not explicitly defined.
 
-my\_model.sql
+my_model.sql
 
 ```sql
 -- Use 'activation' as the event_type if the variable is not defined.
+
 select * from events where event_type = '{{ var("event_type", "activation") }}'
 ```
 
@@ -102,6 +114,7 @@ Both of the following are valid and equivalent:
 
 ```shell
 $ dbt run --vars '{"key": "value", "date": 20180101}'
+
 $ dbt run --vars '{key: value, date: 20180101}'
 ```
 

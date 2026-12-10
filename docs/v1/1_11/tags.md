@@ -128,7 +128,7 @@
 * [Semantic Layer43](./tags/semantic-layer.md)
 * [Snowflake5](./tags/snowflake.md)
 * [SQL1](./tags/sql.md)
-* [static\_analysis2](./tags/static-analysis.md)
+* [static_analysis2](./tags/static-analysis.md)
 * [Studio1](./tags/studio.md)
 
 ***

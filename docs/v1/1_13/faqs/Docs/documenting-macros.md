@@ -8,14 +8,23 @@ macros/properties.yml
 
 ```yml
 macros:
+
   - name: cents_to_dollars
+
     description: A macro to convert cents to dollars
+
     arguments:
+
       - name: column_name
+
         type: column
+
         description: The name of the column you want to convert
+
       - name: precision
+
         type: integer
+
         description: Number of decimal places. Defaults to 2.
 ```
 
@@ -43,8 +52,12 @@ macros/properties.yml
 
 ```yaml
 macros:
+
   - name: materialization_my_materialization_name_default
+
     description: A custom materialization to insert records into an append-only table and track when they were added.
+
   - name: materialization_my_materialization_name_xyz
+
     description: A custom materialization to insert records into an append-only table and track when they were added.
 ```

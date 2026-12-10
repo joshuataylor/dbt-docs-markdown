@@ -4,14 +4,14 @@ The following context methods and variables are available when configuring a `pa
 
 **Available context methods:**
 
-* [env\_var](./env_var.md)
+* [env_var](./env_var.md)
   * Use `env_var()` in any dbt YAML file that supports Jinja. Only `packages.yml` and `profiles.yml` support environment variables for [secure values](../../docs/build/dbt-tips.md#yaml-tips) (using the `DBT_ENV_SECRET_` prefix).
 * [var](./var.md) (Note: only variables defined with `--vars` are available. Refer to [YAML tips](../../docs/build/dbt-tips.md#yaml-tips) for more information)
 
 **Available context variables:**
 
 * [builtins](./builtins.md)
-* [dbt\_version](./dbt_version.md)
+* [dbt_version](./dbt_version.md)
 * [target](./target.md)
 
 ## Example usage
@@ -22,7 +22,9 @@ Use `builtins` in your `packages.yml`:
 
 ```text
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: "{% if builtins is defined %}0.14.0{% else %}0.13.1{% endif %}"
 ```
 
@@ -30,7 +32,9 @@ Use `env_var` in your `packages.yml`:
 
 ```text
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: "{{ env_var('DBT_UTILS_VERSION') }}"
 ```
 
@@ -38,7 +42,9 @@ Use `dbt_version` in your `packages.yml`:
 
 ```text
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: "{% if dbt_version is defined %}0.14.0{% else %}0.13.1{% endif %}"
 ```
 
@@ -46,8 +52,11 @@ Use `target` in your `packages.yml`:
 
 ```text
 
+
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: "{% if target.name == 'prod' %}0.14.0{% else %}0.13.1{% endif %}"
 ```
 

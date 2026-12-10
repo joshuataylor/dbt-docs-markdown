@@ -60,18 +60,32 @@ I need a query using customers, subscriptions, and activity tables to see weekly
 ```text
 Context: I run a café loyalty program where customers earn a free drink after 10 visits.
 
+
+
 Tables and relationships:
 
+
+
 - customers (customer_id INT or integer, name STRING, email STRING, signup_date TIMESTAMP)
+
 - subscriptions (subscription_id INT, customer_id INT, plan_type STRING, start_date DATE, end_date DATE)
+
   - Joins to customers on customer_id
+
   - plan_type values: "monthly", "annual", null for non-subscribers
+
 - activity (activity_id INT, customer_id INT, visit_date DATE, visit_count INT)
+
   - Joins to customers on customer_id
+
   - visit_count tracks cumulative visits (resets after redemption)
 
+
+
 Business question: Show me which customers visit weekly (3+ times per week for 4+ weeks) 
+
 and compare conversion rates: do high-frequency punch-card users convert to our 
+
 'beans of the month' subscription at a higher rate than casual visitors?
 ```
 
@@ -89,7 +103,9 @@ For multi-part tasks, write them as a sequence of clear instructions. dbt Wizard
 
 ```text
 1. Filter the dataset to active users in the last 90 days.
+
 2. Calculate their average session duration.
+
 3. Join to subscription data and group by plan tier.
 ```
 
@@ -105,11 +121,17 @@ Let's say you run an online sneaker shop and just launched a new feature: custom
 
 ```text
 We launched a 3D preview feature with our latest limited-edition sneaker drop. 
+
 Did customers who used the 3D preview convert to buyers at a higher rate than 
+
 those who only saw photos?
 
+
+
 Show me weekly conversion rates: browsers who became buyers, segmented by whether 
+
 they used the 3D preview. If preview users convert 20%+ higher, we'll add 3D 
+
 to all products. If not, we'll improve the feature before expanding.
 ```
 
@@ -131,10 +153,15 @@ In this example, you run a fitness app with a 2-week challenge, Kimiko's kettleb
 
 ```text
 Give me a weekly trend with the date, active folks, and a simple 'engagement per person.' 
+
 Then a summary by launch week with 'trial starts,' 'upgrades in 30 days,' 
+
 and an 'upgrade rate' as a percentage.
 
+
+
 Each week, show active challengers and total workouts. By challenge start week, 
+
 show how many upgraded to paid within 30 days and what their average workouts looked like.
 ```
 
@@ -146,20 +173,36 @@ Let's say you want to build a query to find top-spending customers.
 
 ```text
 Context:
+
 I have two tables:
+
 - customers (customer_id, name, email)
+
 - orders (order_id, customer_id, order_total, order_date)
+
+
 
 Relationship: orders.customer_id connects to customers.customer_id
 
+
+
 Business question:
+
 Show me the top 10 customers by total spending in 2024.
 
+
+
 Output:
+
 - customer_id
+
 - customer_name
+
 - total_spent
+
 - order_count
+
+
 
 Sort by total_spent descending, limit to 10 rows.
 ```
@@ -168,16 +211,27 @@ Sort by total_spent descending, limit to 10 rows.
 
 ```sql
 select
+
     c.customer_id,
+
     c.name as customer_name,
+
     sum(o.order_total) as total_spent,
+
     count(o.order_id) as order_count
+
 from {{ ref('customers') }} c
+
 inner join {{ ref('orders') }} o
+
     on c.customer_id = o.customer_id
+
 where year(o.order_date) = 2024
+
 group by c.customer_id, c.name
+
 order by total_spent desc
+
 limit 10
 ```
 
@@ -199,6 +253,7 @@ Instead of just saying "active customer," explain the rule:
 
 ```text
 Active customer = at least one paid purchase in the last 90 days, excluding refunds
+
 Net revenue = gross sales minus discounts and returns
 ```
 
@@ -210,8 +265,11 @@ Give dbt Wizard examples of what the data actually looks like, especially edge c
 
 ```text
 Order statuses:
+
 - `customer_id: C-12, created_at: 2025-05-03T09:07:00Z, status: 'completed'`
+
 - `customer_id: C-14, created_at: 2025-05-03T09:02:00Z, status: 'cancelled'`
+
 - `customer_id: C-13, created_at: 2020-01-02T06:40:00Z, status: 'pending'`
 ```
 
@@ -223,7 +281,9 @@ Frame your model first, then iterate. Start with a clean outline that gets the b
 
 ```text
 From stg_orders and dim_customers, draft a minimal model with order_id, customer_id, 
+
 order_date, net_revenue = gross - coalesce(discount, 0), and join to dim_customers 
+
 on customer_id. Filter to the last 30 days for preview only.
 ```
 
@@ -273,16 +333,28 @@ A junior analyst keeps copy-pasting CASE statements across models.
 ```text
 Turn this CASE pattern into a reusable macro:
 
+
+
 CASE 
+
   WHEN amount >= 1000 THEN 'high'
+
   WHEN amount >= 500 THEN 'medium'
+
   ELSE 'low'
+
 END
 
+
+
 Macro requirements:
+
 - Name: categorize_amount
+
 - Parameters: column name, high threshold (default 1000), medium threshold (default 500)
+
 - Include docstring with usage example
+
 - Handle null values by returning 'unknown'
 ```
 
@@ -296,11 +368,18 @@ You need a macro but don't know Jinja syntax well.
 
 ```text
 I need a macro that calculates the number of days between two date columns, 
+
 excluding weekends.
 
+
+
 Parameters:
+
 - start_date_column (required)
+
 - end_date_column (required)
+
+
 
 Include a docstring explaining how to use it.
 ```
@@ -316,13 +395,22 @@ This is best for advanced users who are comfortable with Jinja.
 ```text
 I need a macro that builds a grouped aggregation with optional filters.
 
+
+
 Parameters:
+
 - relation (the model/table to query)
+
 - group_by (list of columns to group by)
+
 - metrics (list of columns to aggregate)
+
 - where (optional filter condition)
 
+
+
 Include defaults and guardrails for empty lists.
+
 Add a docstring with parameter descriptions and usage example.
 ```
 
@@ -345,15 +433,26 @@ When something breaks, give dbt Wizard the error message, your code, and what yo
 ```text
 Error: "SQL compilation error: Column 'product_name' must appear in GROUP BY"
 
+
+
 Query:
+
 SELECT 
+
   product_id,
+
   product_name,
+
   SUM(quantity) as total_quantity
+
 FROM inventory
+
 GROUP BY product_id
 
+
+
 Warehouse: Snowflake
+
 Expected: Group by product and show product name. What's wrong and how do I fix it?
 ```
 
@@ -362,11 +461,18 @@ Expected: Group by product and show product name. What's wrong and how do I fix 
 ```text
 This macro should calculate discount but returns wrong values:
 
+
+
 {% macro calculate_discount(amount, rate) %}
+
   {{ amount }} * {{ rate }}
+
 {% endmacro %}
 
+
+
 When I call {{ calculate_discount(100, 0.1) }} I expect 10 but get an error.
+
 Show me the rendered SQL from target/compiled and explain what's wrong.
 ```
 

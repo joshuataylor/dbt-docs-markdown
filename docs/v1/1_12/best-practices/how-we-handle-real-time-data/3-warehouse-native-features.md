@@ -35,23 +35,37 @@ For example, the following SQL model uses a dynamic table to keep a table up to 
 
 ```sql
 {{ config(
+
     materialized = 'dynamic_table',
+
     target_lag = '5 minutes',
+
     snowflake_warehouse = 'TRANSFORM_WH'  -- Snowflake syntax
+
 ) }}
 
+
+
 select
+
     event_id,
+
     event_ts::timestamp_ntz as event_ts,
+
     to_date(event_ts) as event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from {{ source('raw', 'events') }}
+
 where event_ts >= current_timestamp() - interval '7 days';
 ```
 
-#### target\_lag config
+#### target_lag config
 
 The [`target_lag` parameter](../../reference/resource-configs/snowflake-configs.md#target-lag) tells the warehouse the maximum acceptable staleness of the dynamic table relative to its sources, and helps determine when the table should be refreshed.
 
@@ -99,14 +113,23 @@ For example, the following sql model uses a materialized view to keep a table up
 
 ```sql
 {{ config(
+
     materialized = 'materialized_view'
+
 ) }}
 
+
+
 select
+
     user_id,
+
     date_trunc('hour', event_ts) as event_hour,
+
     count(*) as event_count
+
 from {{ source('raw', 'events') }}
+
 group by 1, 2;
 ```
 

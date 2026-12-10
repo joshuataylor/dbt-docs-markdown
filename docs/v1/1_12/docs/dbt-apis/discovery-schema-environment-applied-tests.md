@@ -36,29 +36,53 @@ You can return tests whose last-known result is `error` or `fail`:
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       tests(
+
         filter: {
+
           lastKnownResults: [error, fail]
+
         },
+
         first: 100
+
       ) {
+
         edges {
+
           node {
+
             name
+
             model
+
             description
+
             expect
+
             resourceType
+
             testType
+
             given
+
             lastKnownResult
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -66,30 +90,55 @@ You can combine `lastKnownResults` with other filters on `TestAppliedFilter`, su
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       tests(
+
         filter: {
+
           testTypes: [GENERIC_DATA_TEST, SINGULAR_DATA_TEST],
+
           lastKnownResults: [fail]
+
         },
+
         first: 100
+
       ) {
+
         edges {
+
           node {
+
             name
+
             model
+
             description
+
             expect
+
             resourceType
+
             testType
+
             given
+
             lastKnownResult
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

@@ -4,11 +4,17 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: <source_name>
+
     database: <database_name>
+
     tables:
+
       - name: <table_name>
+
         identifier: <table_identifier>
 ```
 
@@ -30,10 +36,15 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: jaffle_shop
+
     tables:
+
       - name: orders
+
         identifier: api_orders
 ```
 
@@ -55,10 +66,15 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: ga
+
     tables:
+
       - name: events
+
         identifier: "events_*"
 ```
 
@@ -67,7 +83,10 @@ In a downstream model:
 ```sql
 select * from {{ source('ga', 'events') }}
 
+
+
 -- filter on shards by suffix
+
 where _table_suffix > '20200101'
 ```
 
@@ -76,6 +95,9 @@ Will get compiled to:
 ```sql
 select * from `my_project`.`ga`.`events_*`
 
+
+
 -- filter on shards by suffix
+
 where _table_suffix > '20200101'
 ```

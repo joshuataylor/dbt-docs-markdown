@@ -35,14 +35,23 @@ profiles.yml
 
 ```yaml
 dbt-databend-cloud:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databend
+
       host: databend-cloud-host
+
       port: 443
+
       schema: database_name
+
       user: username
+
       pass: password
 ```
 

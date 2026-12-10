@@ -29,12 +29,19 @@ models/\<filename>.yml
 
 ```yaml
 
+
 sources:
+
   - name: jaffle_shop # this is the source_name
+
     database: raw
 
+
+
     tables:
+
       - name: customers # this is the table_name
+
       - name: orders
 ```
 
@@ -44,9 +51,14 @@ models/orders.sql
 
 ```sql
 select
+
   ...
 
+
+
 from {{ source('jaffle_shop', 'customers') }}
+
+
 
 left join {{ source('jaffle_shop', 'orders') }} using (customer_id)
 ```

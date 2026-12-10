@@ -36,8 +36,11 @@ For more information, refer to [Deprecated flags](../docs/dbt-versions/dbt-upgra
 
 ```bash
 
+
 19:15:13 [WARNING]: Deprecated functionality
+
 Summary of encountered deprecations:
+
 - MFTimespineWithoutYamlConfigurationDeprecation: 1 occurrence
 ```
 
@@ -96,10 +99,15 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
       - my_custom_generic_test:
+
           arguments: [1,2,3]
+
           expression: "order_items_subtotal = subtotal"
 ```
 
@@ -109,11 +117,17 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
       - my_custom_generic_test:
+
           arguments: 
+
             arguments: [1,2,3]
+
             expression: "order_items_subtotal = subtotal"
 ```
 
@@ -123,11 +137,17 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
       - my_custom_generic_test:
+
           arguments:
+
             renamed_arguments: [1,2,3]
+
             expression: "order_items_subtotal = subtotal"
 ```
 
@@ -141,7 +161,9 @@ CLI
 
 ```bash
 23:14:58  [WARNING]: Deprecated functionality
+
 The `data-paths` config has been renamed to `seed-paths`. Please update your
+
 `dbt_project.yml` configuration to reflect this change.
 ```
 
@@ -161,9 +183,13 @@ CLI
 
 ```bash
 23:39:18  [WARNING]: Deprecated functionality
+
 The `log-path` config in `dbt_project.yml` has been deprecated and will no
+
 longer be supported in a future version of dbt-core. If you wish to write dbt
+
 logs to a custom directory, please use the --log-path CLI flag or DBT_ENGINE_LOG_PATH
+
 env var instead.
 ```
 
@@ -181,8 +207,11 @@ CLI
 
 ```bash
 23:03:47  [WARNING]: Deprecated functionality
+
 The `source-paths` config has been renamed to `model-paths`. Please update your
+
 `dbt_project.yml` configuration to reflect this change.
+
 23:03:47  Registered adapter: postgres=1.9.0
 ```
 
@@ -202,9 +231,13 @@ CLI
 
 ```bash
 23:22:01  [WARNING]: Deprecated functionality
+
 The `target-path` config in `dbt_project.yml` has been deprecated and will no
+
 longer be supported in a future version of dbt-core. If you wish to write dbt
+
 artifacts to a custom directory, please use the --target-path CLI flag or
+
 DBT_ENGINE_TARGET_PATH env var instead.
 ```
 
@@ -220,8 +253,11 @@ Example that results in the warning:
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       custom_config_key: value
 ```
 
@@ -231,9 +267,13 @@ Nest custom keys under `meta` and ensure `meta` is nested under `config` (simila
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       meta:
+
         custom_config_key: value
 ```
 
@@ -264,12 +304,19 @@ Example that results in the warning:
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       custom_config_key: value
+
     columns:
+
       - name: my_column
+
         meta:
+
           some_key: some_value
 ```
 
@@ -277,14 +324,23 @@ Example of the resolution:
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       meta:
+
         custom_config_key: value
+
     columns:
+
       - name: my_column
+
         config:
+
           meta:
+
             some_key: some_value
 ```
 
@@ -296,11 +352,17 @@ Example that results in the warning:
 
 ```yaml
 tests:
+
   - name: custom_generic_test
+
     description: My custom generic test
+
     arguments:
+
       - name: active_timestamp
+
         type: timestamp
+
         description: The active timestamp for the model
 ```
 
@@ -308,13 +370,21 @@ Example of the resolution:
 
 ```yaml
 tests:
+
   - name: custom_generic_test
+
     description: My custom generic test
+
     config:
+
       meta:
+
         arguments:
+
           - name: active_timestamp
+
             type: timestamp
+
             description: The active timestamp for the model
 ```
 
@@ -359,39 +429,61 @@ Move custom top-level keys in your YAML files under `config.meta`.
 
 For example, when you use a custom top-level key such as `custom_metdata`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     staging:
+
       +materialized: view
+
     marts:
+
       +materialized: table
 
+
+
 custom_metadata:
+
   owner: "data_team"
+
   description: "This project contains models for our analytics platform"
+
   last_updated: "2025-07-01"
 ```
 
 You should move the key under `config.meta`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     staging:
+
       +materialized: view
+
     marts:
+
       +materialized: table
 
+
+
 config:
+
   meta:
+
     custom_metadata:
+
       owner: "data_team"
+
       description: "This project contains models for our analytics platform"
+
       last_updated: "2025-07-01"
 ```
 
@@ -415,14 +507,23 @@ profiles.yml
 
 ```yml
 
+
 my_profile:
+
   target: 
+
   outputs:
+
 ...
 
+
+
 my_profile: # dbt would use this profile key
+
   target: 
+
   outputs:
+
 ...
 ```
 
@@ -452,11 +553,17 @@ CLI
 
 ```bash
 23:55:00  [WARNING]: Deprecated functionality
+
 Starting in v1.3, the 'name' of an exposure should contain only letters,
+
 numbers, and underscores. Exposures support a new property, 'label', which may
+
 contain spaces, capital letters, and special characters. stg_&customers does not
+
 follow this pattern. Please update the 'name', and use the 'label' property for
+
 a human-friendly title. This will raise an error in a future version of
+
 dbt-core.
 ```
 
@@ -474,15 +581,21 @@ This deprecation warning is raised when the [`require_valid_schema_from_generate
 
 If your project defines a `generate_schema_name` macro, update the macro to return a valid schema name. For example:
 
-macros/get\_custom\_schema.sql
+macros/get_custom_schema.sql
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
+
     {%- if custom_schema_name is none -%}
+
         {{ return(target.schema) }}
+
     {%- else -%}
+
         {{ custom_schema_name | trim }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```
 
@@ -504,10 +617,15 @@ CLI
 
 ```bash
 15:36:22  [WARNING]: Cumulative fields `type_params.window` and
+
 `type_params.grain_to_date` has been moved and will soon be deprecated. Please
+
 nest those values under `type_params.cumulative_type_params.window` and
+
 `type_params.cumulative_type_params.grain_to_date`. See documentation on
+
 behavior changes:
+
 https://docs.getdbt.com/reference/global-configs/behavior-changes.
 ```
 
@@ -525,10 +643,15 @@ CLI
 
 ```bash
 19:56:41  [WARNING]: Time spines without YAML configuration are in the process of
+
 deprecation. Please add YAML configuration for your 'metricflow_time_spine'
+
 model. See documentation on MetricFlow time spines:
+
 https://docs.getdbt.com/docs/build/metricflow-time-spine and behavior change
+
 documentation:
+
 https://docs.getdbt.com/reference/global-configs/behavior-changes
 ```
 
@@ -550,9 +673,13 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
       - dbt_utils.expression_is_true:
+
           expression: "order_items_subtotal = subtotal"
 ```
 
@@ -562,11 +689,17 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
     - name: arbitrary_name
+
       test_name: dbt_utils.expression_is_true
+
       expression: "order_items_subtotal = subtotal"
+
       where: "1=1"
 ```
 
@@ -576,10 +709,15 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
       - dbt_utils.expression_is_true:
+
           arguments: 
+
             expression: "order_items_subtotal = subtotal"
 ```
 
@@ -589,13 +727,21 @@ model.yml
 
 ```yaml
 models:
+
   - name: my_model_with_generic_test
+
     data_tests:
+
     - name: arbitrary_name
+
       test_name: dbt_utils.expression_is_true
+
       arguments:
+
          expression: "order_items_subtotal = subtotal"
+
       config:
+
         where: "1=1"
 ```
 
@@ -609,8 +755,11 @@ CLI
 
 ```bash
 18:16:06  [WARNING][MissingPlusPrefixDeprecation]: Deprecated functionality
+
 Missing '+' prefix on `tags` found at `my_path.sub_path.another_path.tags` in
+
 file `dbt_project.yml`. Hierarchical config
+
 values without a '+' prefix are deprecated in dbt_project.yml.
 ```
 
@@ -625,21 +774,25 @@ This deprecation warning is only raised for the following adapters:
 
 If you previously set one of the impacted configurations without a `+`, such as `materialized`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models: 
+
   marts:
+
     materialized: table
 ```
 
 You should now set it with the `+` prefix to disambiguate between paths:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models: 
+
   marts:
+
     +materialized: table
 ```
 
@@ -661,7 +814,9 @@ CLI
 
 ```bash
 15:49:33  [WARNING]: Deprecated functionality
+
 Usage of itertools modules is deprecated. Please use the built-in functions
+
 instead.
 ```
 
@@ -671,43 +826,63 @@ If you are currently using functions from the `itertools` module within Jinja SQ
 
 For example, the following SQL file:
 
-models/itertools\_usage.sql
+models/itertools_usage.sql
 
 ```sql
 {%- set A = [1, 2] -%}
+
 {%- set B = ['x', 'y', 'z'] -%}
+
 {%- set AB_cartesian = modules.itertools.product(A, B) -%}
 
+
+
 {%- for item in AB_cartesian %}
+
   {{ item }}
+
 {%- endfor -%}
 ```
 
 Should be converted to use alternative built-in dbt Jinja methods. For example:
 
-macros/cartesian\_product.sql
+macros/cartesian_product.sql
 
 ```sql
 {%- macro cartesian_product(list1, list2) -%}
+
   {%- set result = [] -%}
+
   {%- for item1 in list1 -%}
+
     {%- for item2 in list2 -%}
+
       {%- set _ = result.append((item1, item2)) -%}
+
     {%- endfor -%}
+
   {%- endfor -%}
+
   {{ return(result) }}
+
 {%- endmacro -%}
 ```
 
-models/itertools\_usage.sql
+models/itertools_usage.sql
 
 ```sql
 {%- set A = [1, 2] -%}
+
 {%- set B = ['x', 'y', 'z'] -%}
+
 {%- set AB_cartesian = cartesian_product(A, B) -%}
 
+
+
 {%- for item in AB_cartesian %}
+
   {{ item }}
+
 {%- endfor -%}
 ```
 
@@ -721,9 +896,13 @@ CLI
 
 ```bash
 22:48:01  [WARNING]: Deprecated functionality
+
 The default package install path has changed from `dbt_modules` to
+
 `dbt_packages`. Please update `clean-targets` in `dbt_project.yml` and
+
 check `.gitignore`. Or, set `packages-install-path: dbt_modules`
+
 If you'd like to keep the current value.
 ```
 
@@ -746,8 +925,11 @@ For example:
 
 ```jinja
 
+
 {% materialization table, snowflake %}
+
     {{ return (package_name.materialization_table_snowflake()) }}
+
 {% endmaterialization %}
 ```
 
@@ -761,8 +943,11 @@ CLI
 
 ```bash
 22:31:38  [WARNING]: Deprecated functionality
+
 The `fishtown-analytics/dbt_utils` package is deprecated in favor of
+
 `dbt-labs/dbt_utils`. Please update your `packages.yml` configuration to use
+
 `dbt-labs/dbt_utils` instead.
 ```
 
@@ -780,6 +965,7 @@ CLI
 
 ```bash
 00:08:12  [WARNING]: Deprecated functionality
+
 User config should be moved from the 'config' key in profiles.yml to the 'flags' key in dbt_project.yml.
 ```
 
@@ -801,13 +987,21 @@ If you previously set one of the impacted properties, such as `freshness`:
 
 ```yaml
 
+
 sources: 
+
   - name: ecom
+
     schema: raw
+
     description: E-commerce data for the Jaffle Shop
+
     freshness:
+
       warn_after:
+
         count: 24
+
         period: hour
 ```
 
@@ -815,14 +1009,23 @@ You should now set it under `config`:
 
 ```yaml
 
+
 sources: 
+
   - name: ecom
+
     schema: raw
+
     description: E-commerce data for the Jaffle Shop
+
     config:
+
       freshness:
+
         warn_after:
+
           count: 24
+
           period: hour
 ```
 
@@ -852,7 +1055,9 @@ CLI
 
 ```bash
 19:51:56  [WARNING]: In a future version of dbt, the `source freshness` command
+
 will start running `on-run-start` and `on-run-end` hooks by default. For more
+
 information: https://docs.getdbt.com/reference/global-configs/legacy-behaviors
 ```
 
@@ -879,14 +1084,19 @@ Remove the `overrides` property and [enable or disable a source](./source-config
 
 If you have an unexpected Jinja block - an orphaned Jinja block or a Jinja block outside of a macro context - you will receive a warning, and in a future version, dbt will stop supporting unexpected Jinja blocks. Previously, these unexpected Jinja blocks were silently ignored.
 
-macros/my\_macro.sql
+macros/my_macro.sql
 
 ```sql
 
+
 {% endmacro %} # orphaned endmacro jinja block
 
+
+
 {% macro hello() %}
+
 hello!
+
 {% endmacro %}
 ```
 
@@ -909,9 +1119,13 @@ For example:
 
 ```yaml
 ...
+
   flags:
+
     warn_error_options:
+
       include:
+
         - NoNodesForSelectionCriteria
 ```
 
@@ -919,8 +1133,12 @@ Should now be configured as:
 
 ```yaml
 ...
+
   flags:
+
     warn_error_options:
+
       error:
+
         - NoNodesForSelectionCriteria
 ```

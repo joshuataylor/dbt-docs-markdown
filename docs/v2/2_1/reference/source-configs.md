@@ -12,20 +12,29 @@ General configurations provide broader operational settings applicable across mu
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yaml
 sources:
+
   <resource-path>:
+
     +enabled: true | false
+
     +event_time: my_time_field
+
     +freshness:
+
       warn_after:  
+
         count: <positive_integer>
+
         period: minute | hour | day
+
     +meta:
+
       key: value
 ```
 
@@ -37,24 +46,43 @@ models/properties.yml
 
 ```yaml
 
+
 sources:
+
   - name: [<source-name>]
+
     database: <database-name>
+
     schema: <schema-name>
+
     config:
+
       enabled: true | false
+
       event_time: my_time_field
+
       meta: {<dictionary>}
+
       freshness:
+
         warn_after:  
+
           count: <positive_integer>
+
           period: minute | hour | day
 
+
+
     tables:
+
       - name: [<source-table-name>]
+
         config:
+
           enabled: true | false
+
           event_time: my_time_field
+
           meta: {<dictionary>}
 ```
 
@@ -66,17 +94,23 @@ You can disable sources imported from a package to prevent them from rendering i
 
 * **Note**: To disable a source table nested in a properties YAML file in a subfolder, you will need to supply the subfolder(s) within the path to that properties YAML file, as well as the source name and the table name in the project YAML file (`dbt_project.yml`). The following example shows how to disable a source table nested in a properties YAML file in a subfolder:
 
-  dbt\_project.yml
+  dbt_project.yml
 
   (Applies to dbt v1.9 and later)
 
   ```yaml
   sources:
+
     your_project_name:
+
       subdirectory_name:
+
         source_name:
+
           source_table_name:
+
             +enabled: false
+
             +event_time: my_time_field
   ```
 
@@ -90,11 +124,13 @@ The following examples show how to configure sources in your dbt project.
 
 To apply a configuration to all sources included from a [package](../docs/build/packages.md), state your configuration under the [project name](./project-configs/name.md) in the `sources:` config as a part of the resource path.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 sources:
+
   events:
+
     +enabled: false
 ```
 
@@ -106,16 +142,27 @@ models/sources.yml
 
 ```yml
 
+
 sources:
+
   - name: my_source
+
     database: raw
+
     schema: my_schema
+
     config:
+
       enabled: true
+
     tables:
+
       - name: my_source_table  # enabled
+
       - name: ignore_this_one  # not enabled
+
         config:
+
           enabled: false
 ```
 
@@ -125,11 +172,17 @@ models/sources.yml
 
 ```yml
 
+
 sources:
+
   - name: my_source
+
     tables:
+
       - name: my_source_table
+
         config:
+
           enabled: "{{ var('my_source_table_enabled', false) }}"
 ```
 
@@ -137,24 +190,31 @@ sources:
 
 To disable a specific source from another package, qualify the resource path for your configuration with both a package name and a source name. In this case, we're disabling the `clickstream` source from the `events` package.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 sources:
+
   events:
+
     clickstream:
+
       +enabled: false
 ```
 
 Similarly, you can disable a specific table from a source by qualifying the resource path with a package name, source name, and table name:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 sources:
+
   events:
+
     clickstream:
+
       pageviews:
+
         +enabled: false
 ```
 
@@ -166,12 +226,15 @@ To configure a source with an `event_time`, specify the `event_time` field in th
 
 For example, if you had a source table called `clickstream` in the `events` source, you can use the timestamp for each event in the `event_timestamp` column as follows:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 sources:
+
   events:
+
     clickstream:
+
       +event_time: event_timestamp
 ```
 
@@ -183,14 +246,19 @@ Use the `meta` field to assign metadata information to sources. This is useful f
 
 For example, you can add `meta` information to a `clickstream` source to include information about the data source system:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 sources:
+
   events:
+
     clickstream:
+
       +meta:
+
         source_system: "Google analytics"
+
         data_owner: "marketing_team"
 ```
 
@@ -204,14 +272,19 @@ You can provide one or both of the `warn_after` and `error_after` parameters. If
 
 See the following example of a `dbt_project.yml` file using the `freshness` config:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 sources:
+
   <resource-path>:
+
     +freshness:
+
       warn_after:  
+
         count: 4
+
         period: hour
 ```
 
@@ -222,23 +295,38 @@ The following is a valid source configuration for a project with:
 * `name: jaffle_shop`
 * A package called `events` containing multiple source tables
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 config-version: 2
+
 ...
+
 sources:
+
   # project names
+
   jaffle_shop:
+
     +enabled: true
 
+
+
   events:
+
     # source names
+
     clickstream:
+
       # table names
+
       pageviews:
+
         +enabled: false
+
       link_clicks:
+
         +enabled: true
 ```

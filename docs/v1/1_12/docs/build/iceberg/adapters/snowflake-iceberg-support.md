@@ -21,16 +21,24 @@ Snowflake supports writing Iceberg tables to Snowflake Horizon (its managed cata
 
 #### Simplest: Create a single Iceberg table
 
-models/MODEL\_NAME.sql
+models/MODEL_NAME.sql
 
 ```sql
 
+
 {{
+
   config(
+
     materialized = "table",
+
     table_format="iceberg",
+
   )
+
 }}
+
+
 
 select * from {{ ref('raw_orders') }}
 ```
@@ -70,14 +78,23 @@ catalogs.yml
 
 ```yaml
 
+
 catalogs:
+
   - name: my_horizon_catalog
+
     type: horizon
+
     table_format: iceberg
+
     config:
+
       snowflake:
+
         # optional - specify additional Snowflake-specific configurations
+
         change_tracking: true
+
         iceberg_version: 3  # available in v1.12+
 ```
 
@@ -87,31 +104,50 @@ catalogs.yml
 
 ```yml
 catalogs:
+
   - name: my_horizon_catalog
+
     active_write_integration: snowflake_write_integration
+
     write_integrations:
+
       - name: snowflake_write_integration
+
         external_volume: dbt_external_volume
+
         table_format: iceberg
+
         catalog_type: built_in
+
         adapter_properties:
+
           change_tracking: True
+
           iceberg_version: 3  # available in v1.12+
 ```
 
 Next, configure a dbt model with the name of your Horizon catalog.
 
-models/my\_iceberg\_model.sql
+models/my_iceberg_model.sql
 
 ```sql
 
+
 {{
+
     config(
+
         materialized='table',
+
         catalog_name='my_horizon_catalog',
+
         iceberg_version=3,  # available in v1.12+
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -146,12 +182,19 @@ catalogs.yml
 
 ```yaml
 
+
 catalogs:
+
   - name: my_glue_catalog
+
     type: glue
+
     table_format: iceberg
+
     config:
+
       snowflake:
+
         catalog_database: catalog_linked_db_glue  # name of catalog-linked database in Snowflake
 ```
 
@@ -161,14 +204,23 @@ catalogs.yml
 
 ```yml
 catalogs:
+
   - name: my_glue_catalog
+
     active_write_integration: glue_rest
+
     write_integrations:
+
       - name: glue_rest
+
         catalog_type: iceberg_rest
+
         table_format: iceberg
+
         adapter_properties:
+
           catalog_linked_database: catalog_linked_db_glue  # name of catalog-linked database in Snowflake
+
           catalog_linked_database_type: glue
 ```
 
@@ -203,20 +255,20 @@ These are the additional configurations, specific to Snowflake, that can be supp
 | `target_file_size`                | Optional                                  | Values like `'AUTO'`, `'16MB'`, `'32MB'`, `'64MB'`, `'128MB'`. Case-insensitive |
 | `iceberg_version` (v1.12+)        | Optional                                  | `2` (default) or `3`                                                            |
 
-* **storage\_serialization\_policy:** The serialization policy tells Snowflake what kind of encoding and compression to perform on the table data files. If not specified at table creation, the table inherits the value set at the schema, database, or account level. If the value isn’t specified at any level, the table uses the default value. You can’t change the value of this parameter after table creation.
-* **max\_data\_extension\_time\_in\_days:** The maximum number of days Snowflake can extend the data retention period for tables to prevent streams on the tables from becoming stale. The `MAX_DATA_EXTENSION_TIME_IN_DAYS` parameter enables you to limit this automatic extension period to control storage costs for data retention, or for compliance reasons.
-* **data\_retention\_time\_in\_days:** For managed Iceberg tables, you can set a retention period for Snowflake Time Travel and undropping the table over the default account values. For tables that use an external catalog, Snowflake uses the value of the DATA\_RETENTION\_TIME\_IN\_DAYS parameter to set a retention period for Snowflake Time Travel and undropping the table. When the retention period expires, Snowflake doesn't delete the Iceberg metadata or snapshots from your external cloud storage.
-* **change\_tracking:** Specifies whether to enable change tracking on the table.
-* **catalog\_linked\_database:** [Catalog-linked databases](https://docs.snowflake.com/en/user-guide/tables-iceberg-catalog-linked-database) (CLD) in Snowflake ensure that Snowflake can automatically sync metadata (including namespaces and Iceberg tables) from the external Iceberg catalog and registers them as remote tables in the catalog-linked database. The reason we require the usage of Catalog-linked databases for building Iceberg tables with external catalogs is that without it, dbt is unable to truly manage the table end-to-end. Snowflake doesn't support dropping the Iceberg table on non-CLDs in the external catalog; instead, it only allows unlinking the Snowflake table, which creates a discrepancy with how dbt expects to manage the materialized object.
-* **auto\_refresh:** Specifies whether Snowflake should automatically poll the external Iceberg catalog for metadata updates. If `REFRESH_INTERVAL_SECONDS` isn’t set on the catalog integration, the default refresh interval is 30 seconds.
-* **target\_file\_size:** Specifies a target Parquet file size. Default is `AUTO`.
+* **storage_serialization_policy:** The serialization policy tells Snowflake what kind of encoding and compression to perform on the table data files. If not specified at table creation, the table inherits the value set at the schema, database, or account level. If the value isn’t specified at any level, the table uses the default value. You can’t change the value of this parameter after table creation.
+* **max_data_extension_time_in_days:** The maximum number of days Snowflake can extend the data retention period for tables to prevent streams on the tables from becoming stale. The `MAX_DATA_EXTENSION_TIME_IN_DAYS` parameter enables you to limit this automatic extension period to control storage costs for data retention, or for compliance reasons.
+* **data_retention_time_in_days:** For managed Iceberg tables, you can set a retention period for Snowflake Time Travel and undropping the table over the default account values. For tables that use an external catalog, Snowflake uses the value of the DATA_RETENTION_TIME_IN_DAYS parameter to set a retention period for Snowflake Time Travel and undropping the table. When the retention period expires, Snowflake doesn't delete the Iceberg metadata or snapshots from your external cloud storage.
+* **change_tracking:** Specifies whether to enable change tracking on the table.
+* **catalog_linked_database:** [Catalog-linked databases](https://docs.snowflake.com/en/user-guide/tables-iceberg-catalog-linked-database) (CLD) in Snowflake ensure that Snowflake can automatically sync metadata (including namespaces and Iceberg tables) from the external Iceberg catalog and registers them as remote tables in the catalog-linked database. The reason we require the usage of Catalog-linked databases for building Iceberg tables with external catalogs is that without it, dbt is unable to truly manage the table end-to-end. Snowflake doesn't support dropping the Iceberg table on non-CLDs in the external catalog; instead, it only allows unlinking the Snowflake table, which creates a discrepancy with how dbt expects to manage the materialized object.
+* **auto_refresh:** Specifies whether Snowflake should automatically poll the external Iceberg catalog for metadata updates. If `REFRESH_INTERVAL_SECONDS` isn’t set on the catalog integration, the default refresh interval is 30 seconds.
+* **target_file_size:** Specifies a target Parquet file size. Default is `AUTO`.
 
 (Applies to dbt v1.12 and later)
 
-* **iceberg\_version:** Specifies the Iceberg format version for the table. Default value is `2`. Set to `3` for improved support for `VARIANT` data types and faster incremental operations. Version 3 uses [deletion vectors](https://docs.snowflake.com/en/user-guide/tables-iceberg-manage#tables-iceberg-deletion-vectors), which let Snowflake mark rows as deleted without rewriting the underlying data files, making incremental runs faster. Note that you can't change the Iceberg version after table creation. As an alternative, you can [configure the default Iceberg version](https://docs.snowflake.com/en/user-guide/tables-iceberg-v3-specification-support#configure-the-default-iceberg-version) at the account, database, or schema level in Snowflake.
+* **iceberg_version:** Specifies the Iceberg format version for the table. Default value is `2`. Set to `3` for improved support for `VARIANT` data types and faster incremental operations. Version 3 uses [deletion vectors](https://docs.snowflake.com/en/user-guide/tables-iceberg-manage#tables-iceberg-deletion-vectors), which let Snowflake mark rows as deleted without rewriting the underlying data files, making incremental runs faster. Note that you can't change the Iceberg version after table creation. As an alternative, you can [configure the default Iceberg version](https://docs.snowflake.com/en/user-guide/tables-iceberg-v3-specification-support#configure-the-default-iceberg-version) at the account, database, or schema level in Snowflake.
 
-- **base\_location\_root:** Specifies the prefix of the [`BASE_LOCATION`](https://docs.snowflake.com/en/sql-reference/sql/create-iceberg-table-snowflake#optional-parameters), the write path for the Iceberg table.
-- **base\_location\_subpath:** Specifies the suffix of the [`BASE_LOCATION`](https://docs.snowflake.com/en/sql-reference/sql/create-iceberg-table-snowflake#optional-parameters), the write path for the Iceberg table. This property can only be set in model configurations, not in `catalogs.yml`.
+- **base_location_root:** Specifies the prefix of the [`BASE_LOCATION`](https://docs.snowflake.com/en/sql-reference/sql/create-iceberg-table-snowflake#optional-parameters), the write path for the Iceberg table.
+- **base_location_subpath:** Specifies the suffix of the [`BASE_LOCATION`](https://docs.snowflake.com/en/sql-reference/sql/create-iceberg-table-snowflake#optional-parameters), the write path for the Iceberg table. This property can only be set in model configurations, not in `catalogs.yml`.
 
 ### Base location
 
@@ -226,28 +278,39 @@ Snowflake rejects `BASE_LOCATION` for Iceberg tables that use Snowflake-managed 
 
 We recommend using the default behavior, but if you need to customize the resulting `base_location`, you can configure the `base_location` with the model configuration fields `base_location_root` and `base_location_subpath`.
 
-* If no inputs are provided, dbt outputs for base\_location `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}`
-* If base\_location\_root = `foo`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}`
-* If base\_location\_subpath = `bar`, dbt outputs `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}/bar`
-* If base\_location\_root = `foo` and base\_location\_subpath = `bar`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}/bar`
+* If no inputs are provided, dbt outputs for base_location `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}`
+* If base_location_root = `foo`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}`
+* If base_location_subpath = `bar`, dbt outputs `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}/bar`
+* If base_location_root = `foo` and base_location_subpath = `bar`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}/bar`
 
 While you can customize paths with `base_location_root` and `base_location_subpath`, we don't recommend you rely on these for environment isolation (such as separating development and production environments). These configuration values can be easily modified by anyone with repository access. For true environment isolation, use separate `EXTERNAL VOLUME`s with infrastructure-level access controls.
 
 An example model with a customized `base_location`:
 
-iceberg\_model.sql
+iceberg_model.sql
 
 ```sql
 
+
 {{
+
     config(
+
         materialized='table',
+
         catalog_name='my_horizon_catalog',
+
         base_location_root='foo',
+
         base_location_subpath='bar',
 
+
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -277,10 +340,15 @@ To maintain best practices, dbt enforces an input and, by default, writes your t
 
   ```sql
   select all_objects.*, is_iceberg
+
   from table(result_scan(last_query_id(-1))) all_objects
+
   left join INFORMATION_SCHEMA.tables as all_tables
+
   on all_tables.table_name = all_objects."name"
+
   and all_tables.table_schema = all_objects."schema_name"
+
   and all_tables.table_catalog = all_objects."database_name"
   ```
 

@@ -10,9 +10,13 @@ To remove duplicate rows from a query, you add DISTINCT immediately after SELECT
 
 ```sql
 select
+
 	distinct
+
 	row_1,
+
 	row_2
+
 from my_data_source
 ```
 
@@ -22,16 +26,19 @@ Let’s take a look at a practical example using DISTINCT below.
 
 ```sql
 select
+
 	count(customer_id) as cnt_all_orders,
+
 	count(distinct customer_id) as cnt_distinct_customers
+
 from {{ ref('orders') }}
 ```
 
 This simple query is something you may do while doing initial exploration of your data; it will return the count of `customer_ids` and count of distinct `customer_ids` that appear in the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table:
 
-| cnt\_all\_orders | cnt\_distinct\_customers |
-| ---------------- | ------------------------ |
-| 99               | 62                       |
+| cnt_all_orders | cnt_distinct_customers |
+| -------------- | ---------------------- |
+| 99             | 62                     |
 
 As you can see from the query results, there are 99 orders placed by customers, but only 62 distinct customers in the table.
 

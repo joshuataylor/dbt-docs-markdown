@@ -1,4 +1,4 @@
-# dbt\_cloud.yml file
+# dbt_cloud.yml file
 
 dbt platform
 
@@ -15,7 +15,7 @@ Keep this file safe
 
 The `dbt_cloud.yml` file contains API keys. Store it securely and make sure you *do not* commit it to version control.
 
-## Download dbt\_cloud.yml
+## Download dbt_cloud.yml
 
 How you download the file depends on whether you're configuring the [dbt platform CLI](../docs/platform/dbt-cli-installation.md) or the [dbt VS Code extension](../docs/about-dbt-extension.md). The downloaded `dbt_cloud.yml` includes your [personal access token (PAT)](../docs/dbt-apis/user-tokens.md).
 
@@ -56,7 +56,7 @@ How you download the file depends on whether you're configuring the [dbt platfor
      * macOS: `mkdir ~/.dbt`
      * Windows: `mkdir %USERPROFILE%\.dbt`
 
-   #### Move the dbt\_cloud.yml file
+   #### Move the dbt_cloud.yml file
 
    You can move the `dbt_cloud.yml` file into the `.dbt` directory using the `mv` command or by dragging and dropping the file into the `.dbt` directory by opening the Downloads folder using the "Go to Folder" dialog and then using drag-and-drop in the UI.
 
@@ -99,61 +99,105 @@ If you work in multiple dbt platform accounts, keep a separate `dbt_cloud.yml` f
 
 Your `dbt_cloud.yml` file has the following structure:
 
-dbt\_cloud.yml
+dbt_cloud.yml
 
 ```yaml
 version: "1"
+
 context:
+
   active-host: your_active_host       # for example, "abc123.us1.dbt.com"
+
   active-project: your_project_id     # for example, "123456"
+
 projects:
-  - project-name: your_project_name
-    project-id: your_project_id
-    account-name: your_account_name
-    account-id: your_account_id
-    account-host: your_account_host   # for example, "abc123.us1.dbt.com"
-    token-name: your_token_name       # for example, "cloud-cli-1234"
-    token-value: your_token_value
 
   - project-name: your_project_name
+
     project-id: your_project_id
+
     account-name: your_account_name
+
     account-id: your_account_id
+
+    account-host: your_account_host   # for example, "abc123.us1.dbt.com"
+
+    token-name: your_token_name       # for example, "cloud-cli-1234"
+
+    token-value: your_token_value
+
+
+
+  - project-name: your_project_name
+
+    project-id: your_project_id
+
+    account-name: your_account_name
+
+    account-id: your_account_id
+
     account-host: your_account_host
+
     token-name: your_token_name
+
     token-value: your_token_value
 ```
 
 For example, if you have a Jaffle and wizard shop account, here's what your `dbt_cloud.yml` file would look like:
 
-dbt\_cloud.yml
+dbt_cloud.yml
 
 ```yaml
 version: "1"
+
 context:
+
   active-host: "abc123.us1.dbt.com"
+
   active-project: "123456"
+
 projects:
+
   - project-name: "Project 1"
+
     project-id: "123"
+
     account-name: "Jaffle and wizard shop" 
+
     account-id: "1"
+
     account-host: "abc123.us1.dbt.com"
+
     token-name: "cloud-cli-1091"
+
     token-value: "dbtu_token_value"            # this would be a longer token value
+
   - project-name: "Project 2"
+
     project-id: "456"
+
     account-name: "Jaffle and wizard shop"
+
     account-id: "1"
+
     account-host: "abc123.us1.dbt.com"
+
     token-name: "cloud-cli-1091"
+
     token-value: "dbtu_token_value"
+
   - project-name: "Project 3"
+
     project-id: "789"
+
     account-name: "Jaffle and wizard shop"
+
     account-id: "1"
+
     account-host: "abc123.us1.dbt.com"
+
     token-name: "cloud-cli-1091"
+
     token-value: "dbtu_token_value"
 ```
 
@@ -173,19 +217,25 @@ projects:
 | `projects.token-name`    | Yes      | A name for the [Personal access token (PAT)](../docs/dbt-apis/user-tokens.md).                                                                                                                                                                |
 | `projects.token-value`   | Yes      | The PAT value. Treat this as a secret.                                                                                                                                                                                                                             |
 
-## The dbt-cloud block in dbt\_project.yml
+## The dbt-cloud block in dbt_project.yml
 
 The `dbt-cloud` block is a companion config that lives in your project's `dbt_project.yml` file (not in `dbt_cloud.yml`). It tells the dbt platform CLI, the Studio IDE, and dbt v2 which dbt platform project your local project corresponds to.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name:
+
 version:
+
 # Your project configs...
 
+
+
 dbt-cloud:
+
   project-id: your_project_id
+
   defer-env-id: '123456'  # optional
 ```
 

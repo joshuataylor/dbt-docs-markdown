@@ -31,20 +31,35 @@ Once you have set up a [Materialize account](https://materialize.com/register/),
 
 ```yaml
 materialize:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: materialize
+
       host: [host]
+
       port: [port]
+
       user: [user@domain.com]
+
       pass: [password]
+
       dbname: [database]
+
       cluster: [cluster] # default 'default'
+
       schema: [dbt schema]
+
       sslmode: require
+
       keepalives_idle: 0 # default: 0, indicating the system default
+
       connect_timeout: 10 # default: 10 seconds
+
       retries: 1 # default: 1, retry on error/timeout when opening connections
 ```
 
@@ -52,7 +67,7 @@ materialize:
 
 `cluster`: The default [cluster](https://materialize.com/docs/overview/key-concepts/#clusters) is used to maintain materialized views or indexes. A [`default` cluster](https://materialize.com/docs/sql/show-clusters/#default-cluster) is pre-installed in every environment, but we recommend creating dedicated clusters to isolate the workloads in your dbt project (for example, `staging` and `data_mart`).
 
-`keepalives_idle`: The number of seconds before sending a ping to keep the Materialize connection active. If you are encountering `SSL SYSCALL error: EOF detected`, you may want to lower the [keepalives\_idle](./postgres-setup.md#keepalives_idle) value to prevent the database from closing its connection.
+`keepalives_idle`: The number of seconds before sending a ping to keep the Materialize connection active. If you are encountering `SSL SYSCALL error: EOF detected`, you may want to lower the [keepalives_idle](./postgres-setup.md#keepalives_idle) value to prevent the database from closing its connection.
 
 To test the connection to Materialize, run:
 

@@ -12,17 +12,29 @@ The marts layer in our example project contains one model per core business enti
 
 ```shell
 models/marts
+
 ├── customers.sql
+
 ├── customers.yml
+
 ├── locations.sql
+
 ├── locations.yml
+
 ├── order_items.sql
+
 ├── order_items.yml
+
 ├── orders.sql
+
 ├── orders.yml
+
 ├── products.sql
+
 ├── products.yml
+
 ├── supplies.sql
+
 └── supplies.yml
 ```
 
@@ -39,67 +51,131 @@ Finally we'll take a look at the best practices for models within the marts dire
 ```sql
 -- orders.sql
 
+
+
 with
+
+
 
 orders as (
 
+
+
     select * from {{ ref('stg_orders') }}
 
+
+
 ),
+
+
 
 order_items as (
 
+
+
     select * from {{ ref('order_items') }}
 
+
+
 ),
+
+
 
 order_items_summary as (
 
+
+
     select
+
         order_id,
 
+
+
         sum(supply_cost) as order_cost,
+
         sum(product_price) as order_items_subtotal,
+
         count(order_item_id) as count_order_items,
+
         sum(
+
             case
+
                 when is_food_item then 1
+
                 else 0
+
             end
+
         ) as count_food_items,
+
         sum(
+
             case
+
                 when is_drink_item then 1
+
                 else 0
+
             end
+
         ) as count_drink_items
+
+
 
     from order_items
 
+
+
     group by 1
+
+
 
 ),
 
+
+
 compute_booleans as (
 
+
+
     select
+
         orders.*,
 
+
+
         order_items_summary.order_cost,
+
         order_items_summary.order_items_subtotal,
+
         order_items_summary.count_food_items,
+
         order_items_summary.count_drink_items,
+
         order_items_summary.count_order_items,
+
         order_items_summary.count_food_items > 0 as is_food_order,
+
         order_items_summary.count_drink_items > 0 as is_drink_order
+
+
 
     from orders
 
+
+
     left join
+
         order_items_summary
+
         on orders.order_id = order_items_summary.order_id
 
+
+
 )
+
+
 
 select * from compute_booleans
 ```
@@ -107,62 +183,121 @@ select * from compute_booleans
 ```sql
 -- customers.sql
 
+
+
 with
+
+
 
 customers as (
 
+
+
     select * from {{ ref('stg_customers') }}
 
+
+
 ),
+
+
 
 orders as (
 
+
+
     select * from {{ ref('orders') }}
 
+
+
 ),
+
+
 
 customer_orders_summary as (
 
+
+
     select
+
         orders.customer_id,
 
+
+
         count(distinct orders.order_id) as count_lifetime_orders,
+
         count(distinct orders.order_id) > 1 as is_repeat_buyer,
+
         min(orders.ordered_at) as first_ordered_at,
+
         max(orders.ordered_at) as last_ordered_at,
+
         sum(orders.subtotal) as lifetime_spend_pretax,
+
         sum(orders.tax_paid) as lifetime_tax_paid,
+
         sum(orders.order_total) as lifetime_spend
+
+
 
     from orders
 
+
+
     group by 1
+
+
 
 ),
 
+
+
 joined as (
 
+
+
     select
+
         customers.*,
 
+
+
         customer_orders_summary.count_lifetime_orders,
+
         customer_orders_summary.first_ordered_at,
+
         customer_orders_summary.last_ordered_at,
+
         customer_orders_summary.lifetime_spend_pretax,
+
         customer_orders_summary.lifetime_tax_paid,
+
         customer_orders_summary.lifetime_spend,
 
+
+
         case
+
             when customer_orders_summary.is_repeat_buyer then 'returning'
+
             else 'new'
+
         end as customer_type
+
+
 
     from customers
 
+
+
     left join customer_orders_summary
+
         on customers.customer_id = customer_orders_summary.customer_id
 
+
+
 )
+
+
 
 select * from joined
 ```

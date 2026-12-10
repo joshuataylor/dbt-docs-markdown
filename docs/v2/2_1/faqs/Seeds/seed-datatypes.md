@@ -8,12 +8,16 @@ Inference for dates and timestamps differs between v1 and v2. Refer to [Column t
 
 You can also explicitly set a datatype using the `column_types` [configuration](../../reference/resource-configs/column_types.md) like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop: # you must include the project name
+
     warehouse_locations:
+
       +column_types:
+
         zipcode: varchar(5)
 ```

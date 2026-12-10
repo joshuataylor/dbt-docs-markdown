@@ -31,32 +31,53 @@ Postgres targets should be set up using the following configuration in your `pro
 
 ```yaml
 company-name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: postgres
+
       host: [hostname]
+
       user: [username]
+
       password: [password]
+
       port: [port]
+
       dbname: [database name] # or database instead of dbname
+
       schema: [dbt schema]
+
       threads: [optional, 1 or more]
+
       keepalives_idle: 0 # default 0, indicating the system default. See below
+
       connect_timeout: 10 # default 10 seconds
+
       retries: 1  # default 1 retry on error/timeout when opening connections
+
       search_path: [optional, override the default postgres search_path]
+
       role: [optional, set the role dbt assumes when executing queries]
+
       sslmode: [optional, set the sslmode used to connect to the database]
+
       sslcert: [optional, set the sslcert to control the certificate file location]
+
       sslkey: [optional, set the sslkey to control the location of the private key]
+
       sslrootcert: [optional, set the sslrootcert config value to a new file path in order to customize the file location that contain root certificates]
+
   
 ```
 
 ### Configurations
 
-#### search\_path
+#### search_path
 
 The `search_path` config controls the Postgres "search path" that dbt configures when opening new connections to the database. By default, the Postgres search path is `"$user, public"`, meaning that unqualified table names will be searched for in the `public` schema, or a schema with the same name as the logged-in user. **Note:** Setting the `search_path` to a custom value is not necessary or recommended for typical usage of dbt.
 
@@ -102,9 +123,13 @@ To use `psycopg2`:
 
 ```bash
 pip install dbt-postgres
+
 if [[ $(pip show psycopg2-binary) ]]; then
+
     PSYCOPG2_VERSION=$(pip show psycopg2-binary | grep Version | cut -d " " -f 2)
+
     pip uninstall -y psycopg2-binary && pip install psycopg2==$PSYCOPG2_VERSION
+
 fi
 ```
 
@@ -114,6 +139,7 @@ For example, on Ubuntu, you need to install `libpq-dev` and `python-dev`:
 
 ```bash
 sudo apt-get update
+
 sudo apt-get install libpq-dev python-dev
 ```
 
@@ -121,6 +147,7 @@ whereas on Mac, you need to install `postgresql`:
 
 ```bash
 brew install postgresql
+
 pip install psycopg2
 ```
 

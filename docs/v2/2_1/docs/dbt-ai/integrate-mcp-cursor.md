@@ -104,6 +104,7 @@ The deeplink below configures **token-based** authentication (URL and headers). 
 
    ```bash
    DBT_HOST=https://ab123.us1.dbt.com
+
    DBT_HOST=ab123.us1.dbt.com
    ```
 

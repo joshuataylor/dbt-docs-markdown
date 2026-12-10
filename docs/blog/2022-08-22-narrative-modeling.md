@@ -241,7 +241,7 @@ And so, in the face of battalions of business questions, we can become a host un
 
 ## Footnotes
 
-1. However, in terms of the upstream commerce data, it’s conceivable for items to be added to an order as discrete events first before a final order placement event. An API endpoint for an order being placed might not need to know what’s in the cart, but rather just the who and the when. At that point, it’s dealer’s choice whether to join in items for order\_placed or order\_details [↩](#user-content-fnref-1-3ece23)
+1. However, in terms of the upstream commerce data, it’s conceivable for items to be added to an order as discrete events first before a final order placement event. An API endpoint for an order being placed might not need to know what’s in the cart, but rather just the who and the when. At that point, it’s dealer’s choice whether to join in items for order_placed or order_details [↩](#user-content-fnref-1-3ece23)
 
 2. Ask me how I know! [↩](#user-content-fnref-2-3ece23)
 

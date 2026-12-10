@@ -18,14 +18,23 @@ You can specify the `environmentId` and "exposure" as the `OwnerResourceType` to
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       owners(resource: exposure) {
+
         email
+
         name
+
       }
+
     }
+
   }
+
 }
 ```
 

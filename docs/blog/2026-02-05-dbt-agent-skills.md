@@ -2,7 +2,7 @@ On this page
 
 # Make your AI better at data work with dbt's agent skills
 
-February 5, 2026 · 14 min read
+February 5, 2026 · 15 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 
@@ -16,7 +16,7 @@ Staff Developer Experience Advocate at dbt Labs
 
 Director of Community, Developer Experience & AI at dbt Labs
 
-Community-driven creation and curation of best practices is perhaps *the* driving factor behind dbt and analytics engineering’s rise - transferable workflows and processes enable everyone to create and disseminate organizational knowledge. In the early days, ~~dbt Labs’~~ Fishtown Analytics’ [dbt\_style\_guide.md](https://github.com/dbt-labs/corp/blob/773079cc140e8636403771e0c9f56ab9be528597/dbt_style_guide.md) contained foundational guidelines for anyone adopting the dbt viewpoint for the first time.
+Community-driven creation and curation of best practices is perhaps *the* driving factor behind dbt and analytics engineering’s rise - transferable workflows and processes enable everyone to create and disseminate organizational knowledge. In the early days, ~~dbt Labs’~~ Fishtown Analytics’ [dbt_style_guide.md](https://github.com/dbt-labs/corp/blob/773079cc140e8636403771e0c9f56ab9be528597/dbt_style_guide.md) contained foundational guidelines for anyone adopting the dbt viewpoint for the first time.
 
 Today we released a collection of [dbt agent skills](https://github.com/dbt-labs/dbt-agent-skills) so that AI agents (like Claude Code, OpenAI's Codex, Cursor, Factory or Kilo Code) can follow the same dbt best practices you would expect of any collaborator in your codebase. This matters because by extending their baseline capabilities, **skills can transform generalist coding agents into highly capable data agents**.
 
@@ -239,7 +239,7 @@ The best way to stay involved is to share what you're discovering in [#topic-age
 **Tags:**
 
 * [ai](./tags/ai.md)
-* [data\_ecosystem](./tags/data-ecosystem.md)
+* [data_ecosystem](./tags/data-ecosystem.md)
 
 [Newer post](./2026-03-26-catalog-linked-databases.md)
 

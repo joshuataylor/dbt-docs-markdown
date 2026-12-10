@@ -4,10 +4,15 @@ If you're unable to access the Studio IDE due to the below error message, we'll 
 
 ```shell
 Running with dbt=1.9.0
+
 Encountered an error while reading the project:
+
   ERROR: Runtime Error
+
   Could not find profile named 'user'
+
 Runtime Error
+
   Could not run dbt'
 ```
 

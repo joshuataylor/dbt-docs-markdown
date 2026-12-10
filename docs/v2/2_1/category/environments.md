@@ -16,9 +16,9 @@
 
 [Separate projects for different environments workaround](../faqs/Environments/diff-database-environment.md)
 
-## [Use env\_var in your profile](../faqs/Environments/profile-env-vars.md)
+## [Use env_var in your profile](../faqs/Environments/profile-env-vars.md)
 
-[Use env\_var in your profile](../faqs/Environments/profile-env-vars.md)
+[Use env_var in your profile](../faqs/Environments/profile-env-vars.md)
 
 ## [Naming your profile](../faqs/Environments/profile-name.md)
 

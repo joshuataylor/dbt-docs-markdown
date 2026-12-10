@@ -18,17 +18,29 @@ The example query below outputs information about a test including the state of 
 
 ```graphql
 {
+
   job(id: 123) {
+
     test(uniqueId: "test.internal_analytics.not_null_metrics_id") {
+
       runId
+
       accountId
+
       projectId
+
       uniqueId
+
       name
+
       columnName
+
       state
+
     }
+
   }
+
 }
 ```
 

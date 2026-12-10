@@ -18,20 +18,35 @@ You can specify the `environmentId` and filter by a model's `uniqueId` to unders
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       exposureTile(
+
         filter: {uniqueId: "model.marketing.customers"} # Use this format for unique ID: RESOURCE_TYPE.PACKAGE_NAME.RESOURCE_NAME
+
       ) {
+
         accountId # The account ID of this node
+
         environmentId
+
         projectId
+
         exposureType
+
         filePath
+
         quality
+
       }
+
     }
+
   }
+
 }
 ```
 

@@ -35,17 +35,29 @@ profiles.yml
 
 ```yaml
 dbt-tidb:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: tidb
+
       server: 127.0.0.1
+
       port: 4000
+
       schema: database_name
+
       username: tidb_username
+
       password: tidb_password
 
+
+
       # optional
+
       retries: 3 # default 1
 ```
 

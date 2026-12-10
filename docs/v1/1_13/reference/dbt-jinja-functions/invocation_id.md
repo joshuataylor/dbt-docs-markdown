@@ -1,4 +1,4 @@
-# About invocation\_id
+# About invocation_id
 
 The `invocation_id` outputs a UUID generated for this dbt command. This value is useful when auditing or analyzing dbt invocation metadata.
 

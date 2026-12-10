@@ -22,6 +22,7 @@ profiles.yml
 
 ```yaml
 config:
+
   printer_width: 120
 ```
 
@@ -33,11 +34,13 @@ profiles.yml
 
 ```yaml
 config:
+
   use_colors: False
 ```
 
 ```text
 dbt run --use-colors
+
 dbt run --no-use-colors
 ```
 
@@ -47,10 +50,12 @@ profiles.yml
 
 ```yaml
 config:
+
   use_colors_file: False
 ```
 
 ```text
 dbt run --use-colors-file
+
 dbt run --no-use-colors-file
 ```

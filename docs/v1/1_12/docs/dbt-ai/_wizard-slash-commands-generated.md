@@ -15,7 +15,7 @@ Type `/` in the composer to open the command picker. Use arrow keys to navigate 
 | [`/keymap`](#customization)                         | —        | Remap TUI shortcuts                                                    | ✗                     |
 | [`/vim`](#customization)                            | —        | Toggle Vim mode for the composer                                       | ✗                     |
 | [`/setup-default-sandbox`](#permissions-and-safety) | —        | Set up elevated agent sandbox                                          | ✗                     |
-| [`/sandbox-add-read-dir`](#permissions-and-safety)  | —        | Let sandbox read a directory: /sandbox-add-read-dir \<absolute\_path>  | ✗                     |
+| [`/sandbox-add-read-dir`](#permissions-and-safety)  | —        | Let sandbox read a directory: /sandbox-add-read-dir \<absolute_path>   | ✗                     |
 | [`/experimental`](#customization)                   | —        | Toggle experimental features                                           | ✗                     |
 | [`/approve`](#customization)                        | —        | Approve one retry of a recent auto-review denial                       | ✓                     |
 | [`/memories`](#memory)                              | —        | Configure memory use and generation                                    | ✗                     |
@@ -109,11 +109,11 @@ Pull information into the session or trigger a code review.
 
 Control what Wizard is allowed to execute.
 
-| Command                  | Inline args | Description                                                           |
-| ------------------------ | ----------- | --------------------------------------------------------------------- |
-| `/permissions`           | —           | Choose what Wizard is allowed to do                                   |
-| `/setup-default-sandbox` | —           | Set up elevated agent sandbox                                         |
-| `/sandbox-add-read-dir`  | Yes         | Let sandbox read a directory: /sandbox-add-read-dir \<absolute\_path> |
+| Command                  | Inline args | Description                                                          |
+| ------------------------ | ----------- | -------------------------------------------------------------------- |
+| `/permissions`           | —           | Choose what Wizard is allowed to do                                  |
+| `/setup-default-sandbox` | —           | Set up elevated agent sandbox                                        |
+| `/sandbox-add-read-dir`  | Yes         | Let sandbox read a directory: /sandbox-add-read-dir \<absolute_path> |
 
 ***
 

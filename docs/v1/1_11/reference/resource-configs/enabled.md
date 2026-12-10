@@ -2,11 +2,13 @@
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -14,9 +16,14 @@ models/\<modelname>.sql
 
 ```sql
 
+
 {{ config(
+
   enabled=true | false
+
 ) }}
+
+
 
 select ...
 ```
@@ -27,18 +34,23 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: <model_name>
+
     config:
+
       enabled: true | false
 ```
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -48,18 +60,23 @@ seeds/properties.yml
 
 ```yaml
 seeds:
+
   - name: <seed_name>
+
     config:
+
       enabled: true | false
 ```
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -69,9 +86,13 @@ snapshots/properties.yml
 
 ```yaml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       enabled: true | false
 ```
 
@@ -80,24 +101,36 @@ snapshots/\<filename>.sql
 ```sql
 # Configuring in a SQL file is a legacy method and not recommended. Use the property file instead.
 
+
+
 {% snapshot snapshot_name %}
 
+
+
 {{ config(
+
   enabled=true | false
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endsnapshot %}
 ```
 
 ## Tests
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -106,11 +139,19 @@ tests/\<filename>.sql
 ```sql
 {% test <testname>() %}
 
+
+
 {{ config(
+
   enabled=true | false
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
@@ -119,7 +160,9 @@ tests/\<filename>.sql
 
 ```sql
 {{ config(
+
   enabled=true | false
+
 ) }}
 ```
 
@@ -127,12 +170,19 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: <model_name>
+
     columns:
+
       - name: <column_name>
+
         data_tests:
+
           - <test_name>:
+
               config:
+
                 enabled: true | false
 ```
 
@@ -142,11 +192,13 @@ Did you know\...
 
 Available from dbt v1.8 or with the [dbt "v1 Latest" release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 unit_tests:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -154,18 +206,23 @@ models/properties.yml
 
 ```yaml
 unit_tests:
+
   - name: [<test-name>]
+
     config:
+
       enabled: true | false
 ```
 
 ## Sources
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 sources:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -173,13 +230,21 @@ models/properties.yml
 
 ```yaml
 
+
 sources:
+
   - name: [<source-name>]
+
     config:
+
       enabled: true | false
+
     tables:
+
       - name: [<source-table-name>]
+
         config:
+
           enabled: true | false
 ```
 
@@ -189,30 +254,39 @@ analyses/properties.yml
 
 ```yaml
 analyses:
+
   - name: <analysis_name>
+
     config:
+
       enabled: true | false
 ```
 
 To configure analyses at the project level, set the [`require_corrected_analysis_fqns`](../global-configs/behavior-flags/require_corrected_analysis_fqns.md) flag to `true` in your `dbt_project.yml`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   require_corrected_analysis_fqns: true
 
+
+
 analyses:
+
   +enabled: true | false
 ```
 
 ## Metrics
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 metrics:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -220,19 +294,25 @@ models/properties.yml
 
 ```yaml
 
+
 metrics:
+
   - name: [<metric-name>]
+
     config:
+
       enabled: true | false
 ```
 
 ## Exposures
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 exposures:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -240,19 +320,25 @@ models/properties.yml
 
 ```yaml
 
+
 exposures:
+
   - name: [<exposure-name>]
+
     config:
+
       enabled: true | false
 ```
 
 ## Semantic models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 semantic-models:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -262,18 +348,23 @@ models/properties.yml
 
 ```yaml
 semantic_models:
+
   - name: [<semantic_model_name>]
+
     config:
+
       enabled: true | false
 ```
 
 ## Saved queries
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 saved-queries:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -281,18 +372,23 @@ models/properties.yml
 
 ```yaml
 saved_queries:
+
   - name: [<saved_query_name>]
+
     config:
+
       enabled: true | false
 ```
 
 ## Functions
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 functions:
+
   <resource-path>:
+
     +enabled: true | false
 ```
 
@@ -300,8 +396,11 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: [<function-name>]
+
     config:
+
       enabled: true | false
 ```
 
@@ -328,12 +427,16 @@ This could be useful if you want to change the logic of a model in a package. Fo
 1. Add a model named `segment_web_page_views` (the same name) to your own project.
 2. To avoid a compilation error due to duplicate models, disable the segment package's version of the model like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   segment:
+
     base:
+
       segment_web_page_views:
+
         +enabled: false
 ```

@@ -21,24 +21,43 @@ For example:
 
 ```yml
 sources:
+
   - name: default
+
     tables:
+
       - name: raw_customers__dll
+
         description: "Customers raw table stored in default dataspace"   
+
         columns:
+
           - name: id__c 
+
             description: "Customer ID"
+
             data_tests:
+
               - not_null
+
               - unique
+
           - name: first_name__c
+
             description: "Customer first name"
+
           - name: last_name__c
+
             description: "Customer last name"
+
           - name: email__c
+
             description: "Customer email address"
+
             data_tests:
+
               - not_null
+
               - unique
 ```
 
@@ -50,17 +69,30 @@ Currently, only the `profile` type DLO is supported. Support for `engagement` DL
 
 ```sql
 {{ config(
+
     materialized='table',
+
     primary_key='customer_id__c',
+
     category='Profile'
+
 ) }}
+
+
 
    select
 
+
+
         id__c as customer_id__c,
+
         first_name__c,
+
         last_name__c,
+
         email__c as customer_email__c
+
+
 
     from {{ source('default', 'raw_customers__dll') }}
 ```

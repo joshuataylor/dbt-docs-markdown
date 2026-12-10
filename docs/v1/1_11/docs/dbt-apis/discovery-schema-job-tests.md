@@ -18,18 +18,31 @@ The example query below finds all tests in this job and includes information abo
 
 ```graphql
 {
+
   job(id: 123) {
+
     tests(first: 10, after: "{somePaginationCursorValue}") {
+
       runId
+
       accountId
+
       projectId
+
       uniqueId
+
       name
+
       columnName
+
       state
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 

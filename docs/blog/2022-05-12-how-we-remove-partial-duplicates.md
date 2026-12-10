@@ -18,12 +18,12 @@ You’re here because your duplicates are *special* duplicates. These special du
 
 Here’s your raw table:
 
-| entity\_id | unimportant\_value | important\_status | updated\_date |
-| ---------- | ------------------ | ----------------- | ------------- |
-| 1          | cool               | pending           | 2022-02-24    |
-| 1          | lame               | submitted         | 2022-03-01    |
-| 1          | cool               | submitted         | 2022-03-03    |
-| 2          | cool               | pending           | 2022-02-27    |
+| entity_id | unimportant_value | important_status | updated_date |
+| --------- | ----------------- | ---------------- | ------------ |
+| 1         | cool              | pending          | 2022-02-24   |
+| 1         | lame              | submitted        | 2022-03-01   |
+| 1         | cool              | submitted        | 2022-03-03   |
+| 2         | cool              | pending          | 2022-02-27   |
 
 You have this historical record that captures all the changes made to the entities. Fine so far, but here's the rub: you don’t actually care about the changes that happen in the `unimportant_value` column, and a thus a fresh `updated_date` column value and a new row doesn’t always indicate a *real change* (real here is defined in terms of what matters to you modeling the data for our stakeholders). As discussed, the grain of the dataset you want to capture is the combination of the columns we deem important that make each row unique. So in this case, the grain is `entity_id` + `important_status`, not just `entity_id`. As a result, rows 2 and 3 are what we’ll call *partial duplicates*. If you were to ignore the two columns whose values you don’t want to track, you’d find the dupes that need to be banished!
 
@@ -38,20 +38,20 @@ First, let’s look a little closer at identifying the desired grain of the mode
 
 The combination of `entity_id` + \[changing column(s)] you want to capture becomes the grain of your model. In our example, we are looking to capture data at the grain of `entity_important_status` which we'll call our `entity_grain` for now.
 
-| entity\_grain | entity\_id | unimportant\_value | important\_status | updated\_date |
-| ------------- | ---------- | ------------------ | ----------------- | ------------- |
-| 1\_pending    | 1          | cool               | pending           | 2022-02-24    |
-| 1\_submitted  | 1          | lame               | submitted         | 2022-03-01    |
-| 1\_submitted  | 1          | cool               | submitted         | 2022-03-03    |
-| 2\_pending    | 2          | cool               | pending           | 2022-02-27    |
+| entity_grain | entity_id | unimportant_value | important_status | updated_date |
+| ------------ | --------- | ----------------- | ---------------- | ------------ |
+| 1_pending    | 1         | cool              | pending          | 2022-02-24   |
+| 1_submitted  | 1         | lame              | submitted        | 2022-03-01   |
+| 1_submitted  | 1         | cool              | submitted        | 2022-03-03   |
+| 2_pending    | 2         | cool              | pending          | 2022-02-27   |
 
 Now the `entity_grain` clearly shows us which rows are duplicates! We only need to keep the most recent one, so row 2 above can be removed from the cleaned dataset, giving us the output below. In our full process below, we’ll make this concatenated key into a proper id, but this is fundamentally what's happening under the hood.
 
-| entity\_grain | entity\_id | unimportant\_value | important\_status | updated\_date |
-| ------------- | ---------- | ------------------ | ----------------- | ------------- |
-| 1\_pending    | 1          | cool               | pending           | 2022-02-24    |
-| 1\_submitted  | 1          | cool               | submitted         | 2022-03-03    |
-| 2\_pending    | 2          | cool               | pending           | 2022-02-27    |
+| entity_grain | entity_id | unimportant_value | important_status | updated_date |
+| ------------ | --------- | ----------------- | ---------------- | ------------ |
+| 1_pending    | 1         | cool              | pending          | 2022-02-24   |
+| 1_submitted  | 1         | cool              | submitted        | 2022-03-03   |
+| 2_pending    | 2         | cool              | pending          | 2022-02-27   |
 
 Hopefully this is making a bit more sense. The TL;DR is that you need to think about the grain of your data, and the entity you want to capture as you are tracking changes. Only then can you find the more complex partial duplicates you want to eliminate.
 
@@ -67,29 +67,35 @@ Here’s a brief overview of the steps we’ll take:
 
 > Step 1 walks you through how to build a hashed entity id from column values using a macro. You’ll use this key in Step 2 to find the true duplicates and clean them out.
 
-The idea in this step is to enable checking for duplicates in the data by attaching a unique key to the hashed values of the columns that make up the entity grain you want to track. It’s important to note here that the *[dbt\_utils.generate\_surrogate\_key](https://github.com/dbt-labs/dbt-utils/blob/main/macros/sql/generate_surrogate_key.sql)* will not create a unique key yet! Instead, it will create a key that will be the same as the key of another row, as long as the column values we’ve selected for our entity grain are the same. *This is intentional and critical!*  The specific non-uniqueness is how we’ll catch our sneaky duplicates.
+The idea in this step is to enable checking for duplicates in the data by attaching a unique key to the hashed values of the columns that make up the entity grain you want to track. It’s important to note here that the *[dbt_utils.generate_surrogate_key](https://github.com/dbt-labs/dbt-utils/blob/main/macros/sql/generate_surrogate_key.sql)* will not create a unique key yet! Instead, it will create a key that will be the same as the key of another row, as long as the column values we’ve selected for our entity grain are the same. *This is intentional and critical!*  The specific non-uniqueness is how we’ll catch our sneaky duplicates.
 
 In our example, you can see that the `surrogate_key` function builds the same `grain_id` or the two rows we know are duplicates, rows 2 and 3, with row 3 being the most recent row.
 
-| grain\_id                        | entity\_grain | entity\_id | unimportant\_value | important\_status | updated\_at\_date |
-| -------------------------------- | ------------- | ---------- | ------------------ | ----------------- | ----------------- |
-| 8e0bd4a0e4a6e3a4ad3f28f13a3d5e51 | 1\_pending    | 1          | cool               | pending           | 2022-02-24        |
-| c8b91b84808caaf5870d707866b59c   | 1\_submitted  | 1          | boring             | submitted         | 2022-03-01        |
-| c8b91b84808caaf5870d707866b59c   | 1\_submitted  | 1          | cool               | submitted         | 2022-03-03        |
-| 283ff22afb622dcc6a7da373ae1a0fb  | 2\_pending    | 2          | cool               | pending           | 2022-02-27        |
+| grain_id                         | entity_grain | entity_id | unimportant_value | important_status | updated_at_date |
+| -------------------------------- | ------------ | --------- | ----------------- | ---------------- | --------------- |
+| 8e0bd4a0e4a6e3a4ad3f28f13a3d5e51 | 1_pending    | 1         | cool              | pending          | 2022-02-24      |
+| c8b91b84808caaf5870d707866b59c   | 1_submitted  | 1         | boring            | submitted        | 2022-03-01      |
+| c8b91b84808caaf5870d707866b59c   | 1_submitted  | 1         | cool              | submitted        | 2022-03-03      |
+| 283ff22afb622dcc6a7da373ae1a0fb  | 2_pending    | 2         | cool              | pending          | 2022-02-27      |
 
 Remember, it’s important to only look for duplicate rows for the values that indicate a *true* difference between the rows of data the data; e.g., in type-two data, `updated_at_date` doesn’t mean that the other columns that we’ve decided we’re concerned with have changed since the previous time it was loaded, so that column doesn’t necessarily indicate a true difference between rows (though it usually indicates that something has changed, but that change may be outside our scope of concern in this case). But a change in `important_status`, for our purposes, would indicate a change in the data that you’d probably want to track. If you aren’t applying this technique to type-two data, but instead wanting to remove everything except the most recent data, you may have just a few columns that indicate a true difference between rows (an id at the right grain, and/or an id at a larger grain + timestamp).
 
-To build our `grain_id` key, we use the pure gold of the *[dbt\_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)*. If you’re unsure of what this package is, stop reading right now and make sure this is installed in your dbt project. It will bring joy to your life and ease to your struggling!
+To build our `grain_id` key, we use the pure gold of the *[dbt_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)*. If you’re unsure of what this package is, stop reading right now and make sure this is installed in your dbt project. It will bring joy to your life and ease to your struggling!
 
 `dbt_utils.get_filtered_columns_in_relation` is the star of the show here, which allows you to grab all the columns from a [relation](../reference/dbt-classes.md#relation) (reference/source), *except* the ones you specify, and put them into a list. If you only have a couple columns, it may be easier just to list them for the `cols` variable instead of using the this function.
 
 ```sql
 {%- macro build_key_from_columns(dbt_relation, exclude=[]) -%}
 
+
+
 {% set cols = dbt_utils.get_filtered_columns_in_relation(dbt_relation, exclude)  %}
 
+
+
 {{ return(dbt_utils.surrogate_key(cols)) }}
+
+
 
 {%- endmacro -%} 
 ```
@@ -109,18 +115,33 @@ To get rid of dupes, find the previous `grain_id` (remember this is a hash-key o
 ```sql
 mark_real_diffs as (
 
+
+
   select
+
       *,
+
       coalesce(
+
           lag(grain_id) over (partition by entity_id order by updated_at_date),
+
           'first_record'
+
       ) as previous_grain_id,
+
       case
+
           when grain_id != previous_grain_id then true 
+
           else false
+
       end as is_real_diff
 
+
+
   from base_product
+
+
 
 ),
 ```
@@ -130,13 +151,23 @@ Filter out everything that isn’t marked as a real difference, and now you’re
 ```sql
 filter_real_diffs as (
 
+
+
     select *
+
   
+
     from mark_real_diffs
+
   
+
     where is_real_diff = true
 
+
+
 )
+
+
 
 select * from filter_real_diffs
 ```
@@ -149,11 +180,17 @@ Good thing dbt has already built this for you. Add a [unique test](../docs/build
 
 ```yaml
 models:
+
   - name: my_model
+
     columns:
+
       - name: grain_id
+
         tests:
+
           - unique
+
           - not_null
 ```
 

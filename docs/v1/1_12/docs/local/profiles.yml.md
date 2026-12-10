@@ -91,39 +91,67 @@ The following example highlights the format of the `profiles.yml` file. Note tha
 
 ```yml
 my_project_profile:  # Profile name (matches dbt_project.yml)
+
   target: dev  # Default target to use
+
   outputs:
+
     dev: # Development environment
+
       type: adapter_type # Required: snowflake, bigquery, databricks, redshift, postgres, etc
+
       # Connection identifiers (placeholder examples, see adapter-specific pages for supported configs)
+
       account: abc123  
+
       database: docs_team 
+
       schema: dev_schema       
+
       # Authentication (adapter-specific)
+
       auth_method: username_password  
+
       username: username
+
       password_credentials: password
+
       # Execution settings (common across adapters)
+
       threads: 4   # Number of parallel threads
 
+
+
 # Multiple profiles (for multiple projects)
+
 my_second_project_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake  # Example adapter
+
       account: account
+
       user: user
+
       password: password
+
       database: database
+
       schema: schema
+
       warehouse: warehouse
+
       threads: 4
 ```
 
 ### Environment variables
 
-Use environment variables to keep sensitive credentials out of your `profiles.yml` file. Check out the [env\_var](../../reference/dbt-jinja-functions/env_var.md) reference for more information.
+Use environment variables to keep sensitive credentials out of your `profiles.yml` file. Check out the [env_var](../../reference/dbt-jinja-functions/env_var.md) reference for more information.
 
 Example:
 
@@ -131,21 +159,33 @@ Example:
 
 ```yml
 my_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: ADAPTER_NAME
+
       account: "{{ env_var('ADAPTER_ACCOUNT') }}"
+
       user: "{{ env_var('ADAPTER_USER') }}"
+
       password: "{{ env_var('ADAPTER_PASSWORD') }}"
+
       database: "{{ env_var('ADAPTER_DATABASE') }}"
+
       schema: "{{ env_var('ADAPTER_SCHEMA') }}"
+
       warehouse: "{{ env_var('ADAPTER_WAREHOUSE') }}"
+
       role: "{{ env_var('ADAPTER_ROLE') }}"
+
       threads: 4
 ```
 
-When using dbt locally, you can also store environment variables in a `.env` file in your project root instead of setting them directly in your shell. dbt, the dbt VS Code extension, and dbt v1.12+ automatically load the `.env` file from your current working directory. Environment variables set in your shell take precedence over values in the `.env` file. For more information, refer to [About env\_var function](../../reference/dbt-jinja-functions/env_var.md#using-the-env-file).
+When using dbt locally, you can also store environment variables in a `.env` file in your project root instead of setting them directly in your shell. dbt, the dbt VS Code extension, and dbt v1.12+ automatically load the `.env` file from your current working directory. Environment variables set in your shell take precedence over values in the `.env` file. For more information, refer to [About env_var function](../../reference/dbt-jinja-functions/env_var.md#using-the-env-file).
 
 To keep credentials out of version control, add `.env` to your `.gitignore` file — new projects on v1.12 and higher created with `dbt init` include this by default.
 
@@ -173,7 +213,9 @@ You can use the `--target` flag with any dbt command, such as:
 
 ```bash
 dbt build --target prod
+
 dbt test --target dev
+
 dbt compile --target qa
 ```
 

@@ -6,12 +6,19 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
+
     description: markdown_string
 
+
+
     columns:
+
       - name: column_name
+
         description: markdown_string
 ```
 
@@ -21,16 +28,27 @@ models/schema.yml
 
 ```yml
 
+
 sources:
+
   - name: source_name
+
     description: markdown_string
 
+
+
     tables:
+
       - name: table_name
+
         description: markdown_string
 
+
+
         columns:
+
           - name: column_name
+
             description: markdown_string
 ```
 
@@ -40,12 +58,19 @@ seeds/schema.yml
 
 ```yml
 
+
 seeds:
+
   - name: seed_name
+
     description: markdown_string
 
+
+
     columns:
+
       - name: column_name
+
         description: markdown_string
 ```
 
@@ -55,12 +80,19 @@ snapshots/schema.yml
 
 ```yml
 
+
 snapshots:
+
   - name: snapshot_name
+
     description: markdown_string
 
+
+
     columns:
+
       - name: column_name
+
         description: markdown_string
 ```
 
@@ -70,12 +102,19 @@ analysis/schema.yml
 
 ```yml
 
+
 analyses:
+
   - name: analysis_name
+
     description: markdown_string
 
+
+
     columns:
+
       - name: column_name
+
         description: markdown_string
 ```
 
@@ -85,12 +124,19 @@ macros/schema.yml
 
 ```yml
 
+
 macros:
+
   - name: macro_name
+
     description: markdown_string
 
+
+
     arguments:
+
       - name: argument_name
+
         description: markdown_string
 ```
 
@@ -105,10 +151,16 @@ tests/schema.yml
 ```yml
 # Singular data test example
 
+
+
 version: 2
 
+
+
 data_tests:
+
   - name: data_test_name
+
     description: markdown_string
 ```
 
@@ -117,14 +169,24 @@ tests/schema.yml
 ```yml
 # Generic data test example
 
+
+
 version: 2
 
+
+
 models:
+
   - name: model_name
+
     columns:
+
       - name: column_name
+
         data_tests:
+
           - unique:
+
               description: markdown_string
 ```
 
@@ -134,21 +196,37 @@ models/schema.yml
 
 ```yml
 unit_tests:
+
   - name: unit_test_name
+
     description: "markdown_string"
+
     model: model_name 
+
     given: ts
+
       - input: ref_or_source_call
+
         rows:
+
          - {column_name: column_value}
+
          - {column_name: column_value}
+
          - {column_name: column_value}
+
          - {column_name: column_value}
+
       - input: ref_or_source_call
+
         format: csv
+
         rows: dictionary | string
+
     expect: 
+
       format: dict | csv | sql
+
       fixture: fixture_name
 ```
 
@@ -158,10 +236,15 @@ models/schema.yml
 
 ```yml
 
+
 groups:
+
   - name: group_name
+
     description: markdown_string  # Supported in v1.10 and later
+
     owner:
+
       email: owner@example.com
 ```
 
@@ -208,12 +291,20 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: dim_customers
+
     description: One record per customer
 
+
+
     columns:
+
       - name: customer_id
+
         description: Primary key
 ```
 
@@ -226,15 +317,26 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: dim_customers
+
     description: >
+
       One record per customer. Note that a customer must have made a purchase to
+
       be included in this table — customer accounts that were created but never
+
       used have been filtered out.
 
+
+
     columns:
+
       - name: customer_id
+
         description: Primary key.
 ```
 
@@ -247,12 +349,20 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: dim_customers
+
     description: "**[Read more](https://www.google.com/)**"
 
+
+
     columns:
+
       - name: customer_id
+
         description: Primary key.
 ```
 
@@ -265,12 +375,20 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: fct_orders
+
     description: This table has basic information about orders, as well as some derived facts based on payments
 
+
+
     columns:
+
       - name: status
+
         description: '{{ doc("orders_status") }}'
 ```
 
@@ -278,16 +396,29 @@ models/docs.md
 
 ```text
 
+
 {% docs orders_status %}
+
+
 
 Orders can be one of the following statuses:
 
+
+
 | status         | description                                                               |
+
 |----------------|---------------------------------------------------------------------------|
+
 | placed         | The order has been placed but has not yet left the warehouse              |
+
 | shipped        | The order has been shipped to the customer and is currently in transit     |
+
 | completed      | The order has been received by the customer                               |
+
 | returned       | The order has been returned by the customer and received at the warehouse |
+
+
+
 
 
 {% enddocs %}
@@ -299,7 +430,7 @@ You can use relative links to link to another model. It's a little hacky — but
 
 1. Serve your docs site.
 2. Navigate to the model you want to link to, e.g. `http://127.0.0.1:8080/#!/model/model.jaffle_shop.stg_stripe__payments`
-3. Copy the url\_path, i.e. everything after `http://127.0.0.1:8080/`, so in this case `#!/model/model.jaffle_shop.stg_stripe__payments`
+3. Copy the url_path, i.e. everything after `http://127.0.0.1:8080/`, so in this case `#!/model/model.jaffle_shop.stg_stripe__payments`
 4. Paste it as the link
 
 models/schema.yml
@@ -307,12 +438,20 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: customers
+
     description: "Filtering done based on [stg_stripe__payments](#!/model/model.jaffle_shop.stg_stripe__payments)"
 
+
+
     columns:
+
       - name: customer_id
+
         description: Primary key
 ```
 
@@ -327,7 +466,7 @@ To include an image in your model's `description` field:
 1. Add the file in a subdirectory, e.g. `assets/dbt-logo.svg`
 2. Set the [`asset-paths` config](../project-configs/asset-paths.md) in your `dbt_project.yml` file so that this directory gets copied to the `target/` directory as part of `dbt docs generate`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 asset-paths: ["assets"]
@@ -340,12 +479,20 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: customers
+
     description: "![dbt Logo](assets/dbt-logo.svg)"
 
+
+
     columns:
+
       - name: customer_id
+
         description: Primary key
 ```
 
@@ -366,12 +513,20 @@ models/schema.yml
 ```yml
 version: 2
 
+
+
 models:
+
   - name: customers
+
     description: "![dbt Logo](https://raw.githubusercontent.com/dbt-labs/dbt/refs/heads/1.latest/docs/images/dbt-core.svg)"
 
+
+
     columns:
+
       - name: customer_id
+
         description: Primary key
 ```
 
@@ -390,12 +545,20 @@ models/\<filename>.yml
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique:
+
               description: "The order_id is unique for every row in the orders model"
 ```
 
@@ -409,9 +572,13 @@ tests/\<filename>.yml
 
 ```yaml
 data_tests:
+
   - name: assert_total_payment_amount_is_positive
+
     description: >
+
       Refunds have a negative amount, so the total amount should always be >= 0.
+
       Therefore return records where total amount < 0 to make the test fail.
 ```
 
@@ -425,16 +592,28 @@ models/\<filename>.yml
 
 ```yaml
 unit_tests:
+
   - name: test_does_location_opened_at_trunc_to_date
+
     description: "Check that opened_at timestamp is properly truncated to a date."
+
     model: stg_locations
+
     given:
+
       - input: source('ecom', 'raw_stores')
+
         rows:
+
           - {id: 1, name: "Rego Park", tax_rate: 0.2, opened_at: "2016-09-01T00:00:00"}
+
           - {id: 2, name: "Jamaica", tax_rate: 0.1, opened_at: "2079-10-27T23:59:59.9999"}
+
     expect:
+
       rows:
+
         - {location_id: 1, location_name: "Rego Park", tax_rate: 0.2, opened_date: "2016-09-01"}
+
         - {location_id: 2, location_name: "Jamaica", tax_rate: 0.1, opened_date: "2079-10-27"}
 ```

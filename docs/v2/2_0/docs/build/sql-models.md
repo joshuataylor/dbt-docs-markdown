@@ -33,26 +33,48 @@ models/customers.sql
 
 ```sql
 with customer_orders as (
+
     select
+
         customer_id,
+
         min(order_date) as first_order_date,
+
         max(order_date) as most_recent_order_date,
+
         count(order_id) as number_of_orders
+
+
 
     from jaffle_shop.orders
 
+
+
     group by 1
+
 )
 
+
+
 select
+
     customers.customer_id,
+
     customers.first_name,
+
     customers.last_name,
+
     customer_orders.first_order_date,
+
     customer_orders.most_recent_order_date,
+
     coalesce(customer_orders.number_of_orders, 0) as number_of_orders
 
+
+
 from jaffle_shop.customers
+
+
 
 left join customer_orders using (customer_id)
 ```
@@ -61,29 +83,53 @@ When you execute `dbt run`, dbt will build this as a *view* named `customers` in
 
 ```sql
 create view dbt_alice.customers as (
+
     with customer_orders as (
+
         select
+
             customer_id,
+
             min(order_date) as first_order_date,
+
             max(order_date) as most_recent_order_date,
+
             count(order_id) as number_of_orders
+
+
 
         from jaffle_shop.orders
 
+
+
         group by 1
+
     )
 
+
+
     select
+
         customers.customer_id,
+
         customers.first_name,
+
         customers.last_name,
+
         customer_orders.first_order_date,
+
         customer_orders.most_recent_order_date,
+
         coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
     from jaffle_shop.customers
 
+
+
     left join customer_orders using (customer_id)
+
 )
 ```
 
@@ -126,21 +172,38 @@ If there's a mistake in your SQL, dbt will return the error that your database r
 
 ```shell
 $ dbt run --select customers
+
 Running with dbt=1.9.0
+
 Found 3 models, 9 tests, 0 snapshots, 0 analyses, 133 macros, 0 operations, 0 seed files, 0 sources
 
+
+
 14:04:12 | Concurrency: 1 threads (target='dev')
+
 14:04:12 |
+
 14:04:12 | 1 of 1 START view model dbt_alice.customers.......................... [RUN]
+
 14:04:13 | 1 of 1 ERROR creating view model dbt_alice.customers................. [ERROR in 0.81s]
+
 14:04:13 |
+
 14:04:13 | Finished running 1 view model in 1.68s.
+
+
 
 Completed with 1 error and 0 warnings:
 
+
+
 Database Error in model customers (models/customers.sql)
+
   Syntax error: Expected ")" but got identifier `your-info-12345` at [13:15]
+
   compiled SQL at target/run/jaffle_shop/customers.sql
+
+
 
 Done. PASS=0 WARN=0 ERROR=1 SKIP=0 TOTAL=1
 ```
@@ -157,7 +220,7 @@ You can find more information about the databases, platforms, and query engines 
 
 Want to go a little deeper on how this works? Consider a snippet of SQL that works on each warehouse:
 
-models/test\_model.sql
+models/test_model.sql
 
 ```sql
 select 1 as my_column
@@ -170,21 +233,39 @@ To replace an existing table, here's an *illustrative* example of the SQL dbt wi
 ```sql
 -- you can't create or replace on redshift, so use a transaction to do this in an atomic way
 
+
+
 begin;
 
+
+
 create table "dbt_alice"."test_model__dbt_tmp" as (
+
     select 1 as my_column
+
 );
+
+
 
 alter table "dbt_alice"."test_model" rename to "test_model__dbt_backup";
 
+
+
 alter table "dbt_alice"."test_model__dbt_tmp" rename to "test_model"
+
+
 
 commit;
 
+
+
 begin;
 
+
+
 drop table if exists "dbt_alice"."test_model__dbt_backup" cascade;
+
+
 
 commit;
 ```
@@ -193,10 +274,15 @@ commit;
 
 ```sql
 
+
 -- Make an API call to create a dataset (no DDL interface for this)!!;
 
+
+
 create or replace table `dbt-dev-87681`.`dbt_alice`.`test_model` as (
+
   select 1 as my_column
+
 );
 ```
 
@@ -205,8 +291,12 @@ create or replace table `dbt-dev-87681`.`dbt_alice`.`test_model` as (
 ```sql
 create schema if not exists analytics.dbt_alice;
 
+
+
 create or replace table analytics.dbt_alice.test_model as (
+
     select 1 as my_column
+
 );
 ```
 
@@ -222,26 +312,39 @@ The following diagram shows an example directory structure of a models folder:
 
 ```text
 models
+
 ├── staging
+
 └── marts
+
     └── marketing
 ```
 
 Here's an example of a model configuration:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: jaffle_shop
+
 config-version: 2
+
 ...
 
+
+
 models:
+
   jaffle_shop: # this matches the `name:` config
+
     +materialized: view # this applies to all models in the current project
+
     marts:
+
       +materialized: table # this applies to all models in the `marts/` directory
+
       marketing:
+
         +schema: marketing # this applies to all models in the `marts/marketing/` directory
 ```
 
@@ -249,10 +352,16 @@ models/customers.sql
 
 ```sql
 
+
 {{ config(
+
     materialized="view",
+
     schema="marketing"
+
 ) }}
+
+
 
 with customer_orders as ...
 ```
@@ -292,15 +401,27 @@ models/customers.sql
 ```sql
 with customers as (
 
+
+
     select * from {{ ref('stg_customers') }}
 
+
+
 ),
+
+
 
 orders as (
 
+
+
     select * from {{ ref('stg_orders') }}
 
+
+
 ),
+
+
 
 ...
 ```
@@ -309,20 +430,36 @@ orders as (
 
 ```sql
 create view dbt_alice.customers as (
+
   with customers as (
+
+
 
       select * from dbt_alice.stg_customers
 
+
+
   ),
+
+
 
   orders as (
 
+
+
       select * from dbt_alice.stg_orders
+
+
 
   ),
 
+
+
   ...
+
 )
+
+
 
 ...
 ```
@@ -331,20 +468,36 @@ create view dbt_alice.customers as (
 
 ```sql
 create view analytics.customers as (
+
   with customers as (
+
+
 
       select * from analytics.stg_customers
 
+
+
   ),
+
+
 
   orders as (
 
+
+
       select * from analytics.stg_orders
+
+
 
   ),
 
+
+
   ...
+
 )
+
+
 
 ...
 ```
@@ -384,7 +537,7 @@ By default, dbt expects the files defining your models to be located in the `mod
 
 To change this, update the [model-paths](../../reference/project-configs/model-paths.md) configuration in your `dbt_project.yml` file, like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 model-paths: ["transformations"]
@@ -394,15 +547,21 @@ Can I build my models in a schema other than my target schema or split my models
 
 Yes! Use the [schema](../../reference/resource-configs/schema.md) configuration in your `dbt_project.yml` file, or using a `config` block:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 ...
 
+
+
 models:
+
   jaffle_shop:
+
     marketing:
+
       +schema: marketing # models in the `models/marketing/` subdirectory will use the marketing schema
 ```
 
@@ -410,9 +569,13 @@ models/customers.sql
 
 ```sql
 {{
+
   config(
+
     schema='core'
+
   )
+
 }}
 ```
 
@@ -479,8 +642,11 @@ Simply cast the column to the correct type in your model:
 
 ```sql
 select
+
     id,
+
     created::timestamp as created
+
 from some_other_table
 ```
 
@@ -488,11 +654,17 @@ You might have this question if you're used to running statements like this:
 
 ```sql
 create table dbt_alice.my_table
+
   id integer,
+
   created timestamp;
 
+
+
 insert into dbt_alice.my_table (
+
   select id, created from some_other_table
+
 )
 ```
 
@@ -500,7 +672,9 @@ In comparison, dbt would build this table using a `create table as` statement:
 
 ```sql
 create table dbt_alice.my_table as (
+
   select id, created from some_other_table
+
 )
 ```
 

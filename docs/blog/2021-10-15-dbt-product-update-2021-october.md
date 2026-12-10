@@ -2,7 +2,7 @@ On this page
 
 # October 2021 dbt Update: Metrics and Hat Tricks 🎩
 
-October 15, 2021 · 5 min read
+October 15, 2021 · 7 min read
 
 [![Lauren Craigie](/img/blog/authors/craigie.png)](./authors/lauren-craigie.md)
 

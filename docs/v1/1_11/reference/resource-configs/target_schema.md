@@ -1,4 +1,4 @@
-# target\_schema
+# target_schema
 
 note
 
@@ -6,11 +6,13 @@ Starting in dbt v1.9+, this functionality is no longer utilized. Use the [schema
 
 Try it now in the [dbt **v1 Latest** release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +target_schema: string
 ```
 
@@ -18,7 +20,9 @@ snapshots/\<filename>.sql
 
 ```jinja2
 {{ config(
+
       target_schema="string"
+
 ) }}
 ```
 
@@ -36,9 +40,10 @@ On **BigQuery**, this is analogous to a `dataset`.
 
 ### Build all snapshots in a schema named `snapshots`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   +target_schema: snapshots
 ```

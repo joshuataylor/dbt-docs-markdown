@@ -28,41 +28,77 @@ There are three major updates to the structure of semantic modeling in dbt:
 
 ```yaml
 models:
+
   - name: customers
+
     description: Customer overview data mart, offering key details for each unique customer. One row per customer.
+
     columns:
+
       - name: customer_id
+
         description: The unique key of the orders mart.
+
       - name: first_ordered_at
+
         description: The timestamp when a customer placed their first order.
 
+
+
 semantic_models: 
+
   - name: customers: 
+
     model: ref('customers')
+
     description: Semantic Model for Customers
+
     defaults: 
+
       agg_time_dimension: first_ordered_at
+
     entities: 
+
       - name: customer
+
         type: primary
+
         expr: customer_id
+
      dimensions: 
+
        - name: first_ordered_at
+
          type: time
+
          type_params:
+
            time_granularity: day
+
      measures:
+
        - name: lifetime_spend_pretax
+
          agg: sum
+
  
+
  metrics: 
+
    - name: lifetime_spend_pretax
+
      type: simple
+
      description: Customer's lifetime spend before tax
+
      label: LTV Pre-tax
+
      type_params:
+
         measure: 
+
           name: lifetime_spend_pretax
+
  
 ```
 
@@ -70,42 +106,79 @@ semantic_models:
 
 ```yaml
 models:
+
   - name: customers
+
     
+
     # enable semantic modeling on this model
+
     semantic_model:
+
       enabled: true 
+
     
+
     # set default aggregation time dimension as a model property
+
     agg_time_dimension: first_ordered_at
+
     
+
     description: Customer overview data mart, offering key details for each unique customer. One row per customer.
+
     
+
     columns:
+
       - name: customer_id
+
         description: The unique key of the orders mart.
 
+
+
         # annotate column as a primary entity
+
         entity:
+
           name: customer
+
           type: primary
+
           
+
       - name: first_ordered_at
+
         description: The timestamp when a customer placed their first order.
 
+
+
         # annotate column as a time dimension
+
         granularity: day
+
         dimension:
+
           type: time
+
           
 
+
+
     # define simple metric directly within the model's YAML
+
     metrics:
 
+
+
       - name: lifetime_spend_pretax
+
         type: simple
+
         description: Customer's lifetime spend before tax
+
         label: LTV Pre-tax
+
         agg: sum
 ```
 

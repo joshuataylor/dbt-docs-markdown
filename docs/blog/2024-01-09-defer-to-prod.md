@@ -2,7 +2,7 @@ On this page
 
 # More time coding, less time waiting: Mastering defer in dbt
 
-January 9, 2024 · 9 min read
+January 9, 2024 · 10 min read
 
 [![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
 
@@ -26,6 +26,7 @@ Here's how a simple `{{ ref() }}` would compile in different environments:
 
 ```sql
 -- in models/my_model.sql
+
 select * from {{ ref('model_a') }}
 ```
 
@@ -33,6 +34,7 @@ select * from {{ ref('model_a') }}
 
 ```sql
 -- in target/compiled/models/my_model.sql
+
 select * from analytics.dbt_dconnors.model_a
 ```
 
@@ -40,6 +42,7 @@ select * from analytics.dbt_dconnors.model_a
 
 ```sql
 -- in target/compiled/models/my_model.sql
+
 select * from analytics.analytics.model_a
 ```
 
@@ -77,7 +80,9 @@ The cloud CLI has this setting *on by default* — there’s nothing else you ne
 
 ```yaml
 dbt-cloud:
+
   project-id: <Your project id>
+
   defer-env-id: <An environment id>
 ```
 
@@ -91,27 +96,38 @@ One of the major gotchas in the defer workflow is that when you’re in defer mo
 
 Let’s take a look at that example above again, and pretend that some time before we went to make this edit, we did some work on `model_c`, and we have a local copy of `model_c` hanging out in our development schema:
 
-![Hypothetical starting point, with a development copy of model\_c in the development schema at the start of the development cycle.](/img/blog/2024-01-09-defer-in-development/prod-and-dev-model-c.png?v=2 "Hypothetical starting point, with a development copy of model_c in the development schema at the start of the development cycle.")Hypothetical starting point, with a development copy of model\_c in the development schema at the start of the development cycle.
+![Hypothetical starting point, with a development copy of model_c in the development schema at the start of the development cycle.](/img/blog/2024-01-09-defer-in-development/prod-and-dev-model-c.png?v=2 "Hypothetical starting point, with a development copy of model_c in the development schema at the start of the development cycle.")Hypothetical starting point, with a development copy of model_c in the development schema at the start of the development cycle.
 
 When you run `dbt run -s model_f --defer` , dbt will detect the development copy of `model_c` and say “Hey, y’know, I bet Dave is working on that model too, and he probably wants to make sure his changes to `model_c` work together with his changes to `model_f` . Because I am a kind and benevolent data transformation tool, i’ll make sure his `{{ ref('model_c') }]` function compiles to his development changes!” Thanks dbt!
 
 As a result, we’ll effectively see this behavior when we run our command:
 
-![With a development version of model\_a in our dev schema, dbt will preferentially use that version instead of deferring](/img/blog/2024-01-09-defer-in-development/prod-and-dev-mixed.png?v=2 "With a development version of model_a in our dev schema, dbt will preferentially use that version instead of deferring")With a development version of model\_a in our dev schema, dbt will preferentially use that version instead of deferring
+![With a development version of model_a in our dev schema, dbt will preferentially use that version instead of deferring](/img/blog/2024-01-09-defer-in-development/prod-and-dev-mixed.png?v=2 "With a development version of model_a in our dev schema, dbt will preferentially use that version instead of deferring")With a development version of model_a in our dev schema, dbt will preferentially use that version instead of deferring
 
 Where our code would compile from
 
 ```sql
 # in models/model_f.sql
+
 with 
 
+
+
 model_b as (
+
  select * from {{ ref('model_b') }}
+
 ),
 
+
+
 model_c as (
+
  select * from {{ ref('model_c') }}
+
 ),
+
+
 
 ...
 ```
@@ -120,15 +136,26 @@ to
 
 ```sql
 # in target/compiled/models/model_f.sql
+
 with 
 
+
+
 model_b as (
+
  select * from analytics.analytics.model_b
+
 ),
 
+
+
 model_c as (
+
  select * from analytics.dbt_dconnors.model_b
+
 ),
+
+
 
 ...
 ```

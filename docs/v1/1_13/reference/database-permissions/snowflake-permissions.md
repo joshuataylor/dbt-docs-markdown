@@ -10,7 +10,9 @@ This section explains how to set up permissions and roles within Snowflake. In S
 
 ```text
 use role sysadmin;
+
 create database raw;
+
 create database analytics;
 ```
 
@@ -18,21 +20,37 @@ create database analytics;
 
 ```text
 create warehouse loading
+
     warehouse_size = xsmall
+
     auto_suspend = 3600
+
     auto_resume = false
+
     initially_suspended = true;
+
+
 
 create warehouse transforming
+
     warehouse_size = xsmall
+
     auto_suspend = 60
+
     auto_resume = true
+
     initially_suspended = true;
 
+
+
 create warehouse reporting
+
     warehouse_size = xsmall
+
     auto_suspend = 60
+
     auto_resume = true
+
     initially_suspended = true;
 ```
 
@@ -41,13 +59,22 @@ create warehouse reporting
 ```text
 use role securityadmin;
 
+
+
 create role loader;
+
 grant all on warehouse loading to role loader; 
 
+
+
 create role transformer;
+
 grant all on warehouse transforming to role transformer;
 
+
+
 create role reporter;
+
 grant all on warehouse reporting to role reporter;
 ```
 
@@ -57,30 +84,55 @@ Every person and application gets a separate user and is assigned to the correct
 
 ```text
 create user stitch_user -- or fivetran_user
+
     password = '_generate_this_'
+
     default_warehouse = loading
+
     default_role = loader; 
 
+
+
 create user claire -- or amy, jeremy, etc.
+
     password = '_generate_this_'
+
     default_warehouse = transforming
+
     default_role = transformer
+
     must_change_password = true;
 
+
+
 create user dbt_cloud_user
+
     password = '_generate_this_'
+
     default_warehouse = transforming
+
     default_role = transformer;
 
+
+
 create user looker_user -- or mode_user etc.
+
     password = '_generate_this_'
+
     default_warehouse = reporting
+
     default_role = reporter;
 
+
+
 -- then grant these roles to each user
+
 grant role loader to user stitch_user; -- or fivetran_user
+
 grant role transformer to user dbt_cloud_user;
+
 grant role transformer to user claire; -- or amy, jeremy
+
 grant role reporter to user looker_user; -- or mode_user, periscope_user
 ```
 
@@ -90,6 +142,7 @@ Give the role unilateral permission to operate on the raw database
 
 ```text
 use role sysadmin;
+
 grant all on database raw to role loader;
 ```
 
@@ -101,8 +154,11 @@ If you do this before you have any data loaded, you can run:
 
 ```text
 grant usage on database raw to role transformer;
+
 grant usage on future schemas in database raw to role transformer;
+
 grant select on future tables in database raw to role transformer;
+
 grant select on future views in database raw to role transformer;
 ```
 
@@ -110,7 +166,9 @@ If you already have data loaded in the raw database, make sure also you run the 
 
 ```text
 grant usage on all schemas in database raw to role transformer;
+
 grant select on all tables in database raw to role transformer;
+
 grant select on all views in database raw to role transformer;
 ```
 
@@ -126,8 +184,11 @@ A previous version of this article recommended this be implemented through hooks
 
 ```text
 grant usage on database analytics to role reporter;
+
 grant usage on future schemas in database analytics to role reporter;
+
 grant select on future tables in database analytics to role reporter;
+
 grant select on future views in database analytics to role reporter;
 ```
 
@@ -135,7 +196,9 @@ Again, if you already have data in your analytics database, make sure you run:
 
 ```text
 grant usage on all schemas in database analytics to role reporter;
+
 grant select on all tables in database analytics to role reporter;
+
 grant select on all views in database analytics to role reporter;
 ```
 
@@ -153,18 +216,32 @@ The following example provides you with the SQL statements you can use to manage
 
 ```text
 
+
 grant all on warehouse warehouse_name to role role_name;
+
 grant usage on database database_name to role role_name;
+
 grant create schema on database database_name to role role_name; 
+
 grant usage on schema database.an_existing_schema to role role_name;
+
 grant create table on schema database.an_existing_schema to role role_name;
+
 grant create view on schema database.an_existing_schema to role role_name;
+
 grant usage on future schemas in database database_name to role role_name;
+
 grant monitor on future schemas in database database_name to role role_name;
+
 grant select on future tables in database database_name to role role_name;
+
 grant select on future views in database database_name to role role_name;
+
 grant usage on all schemas in database database_name to role role_name;
+
 grant monitor on all schemas in database database_name to role role_name;
+
 grant select on all tables in database database_name to role role_name;
+
 grant select on all views in database database_name to role role_name;
 ```

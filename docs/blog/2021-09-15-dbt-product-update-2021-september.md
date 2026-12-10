@@ -2,7 +2,7 @@ On this page
 
 # September 2021 dbt Update: DAG in the IDE + Metadata API in GA
 
-September 15, 2021 · 4 min read
+September 15, 2021 · 7 min read
 
 [![Lauren Craigie](/img/blog/authors/craigie.png)](./authors/lauren-craigie.md)
 

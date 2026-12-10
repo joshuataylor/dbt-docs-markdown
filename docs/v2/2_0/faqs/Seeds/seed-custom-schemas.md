@@ -2,15 +2,22 @@
 
 Yes! Use the [schema](../../reference/resource-configs/schema.md) configuration in your `dbt_project.yml` file.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 ...
 
+
+
 seeds:
+
   jaffle_shop:
+
     +schema: mappings # all seeds in this project will use the schema "mappings" by default
+
     marketing:
+
       +schema: marketing # seeds in the "seeds/marketing/" subdirectory will use the schema "marketing"
 ```

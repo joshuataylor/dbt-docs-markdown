@@ -10,8 +10,11 @@ The following example provides you with the SQL statements you can use to manage
 
 ```text
 
+
 grant all privileges on schema schema_name to principal;
+
 grant create table on schema schema_name to principal;
+
 grant create view on schema schema_name to principal;
 ```
 

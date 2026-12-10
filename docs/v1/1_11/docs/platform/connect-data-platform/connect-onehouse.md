@@ -37,7 +37,7 @@ Fill in the following fields when creating an **Apache Spark** warehouse connect
 | Connection Timeout    | Number of seconds after which to timeout a connection           | 10                          |
 | Connection Retries    | Number of times to attempt connecting to cluster before failing | 0                           |
 | Organization          | Onehouse does not use this field                                |                             |
-| User                  | Optional. Not enabled by default.                               | dbt\_cloud\_user            |
+| User                  | Optional. Not enabled by default.                               | dbt_cloud_user              |
 | Auth                  | Optional, supply if using Kerberos. Not enabled by default.     | `KERBEROS`                  |
 | Kerberos Service Name | Optional, supply if using Kerberos. Not enabled by default.     | `hive`                      |
 
@@ -45,36 +45,49 @@ Fill in the following fields when creating an **Apache Spark** warehouse connect
 
 ## dbt project
 
-We recommend that you set default configurations on the dbt\_project.yml to ensure that the adapter executes with Onehouse compatible sql
+We recommend that you set default configurations on the dbt_project.yml to ensure that the adapter executes with Onehouse compatible sql
 
 | Field             | Description                                           | Required | Default               | Recommended                    |
 | ----------------- | ----------------------------------------------------- | -------- | --------------------- | ------------------------------ |
 | materialized      | materialization the project/directory will default to | Yes      | without input, `view` | `table`                        |
-| file\_format      | table format the project will default to              | Yes      | N/A                   | hudi                           |
-| location\_root    | Location of the database in DFS                       | Yes      | N/A                   | `<your_database_location_dfs>` |
+| file_format       | table format the project will default to              | Yes      | N/A                   | hudi                           |
+| location_root     | Location of the database in DFS                       | Yes      | N/A                   | `<your_database_location_dfs>` |
 | hoodie.table.type | Merge on Read or Copy on Write                        | No       | cow                   | mor                            |
 
-dbt\_project.yml template
+dbt_project.yml template
 
 ```yml
       +materialized: table | incremental
+
       +file_format: hudi
+
       +location_root: <storage_uri>
+
       +tblproperties:
+
          hoodie.table.type: mor | cow
 ```
 
-A dbt\_project.yml example if using jaffle shop would be
+A dbt_project.yml example if using jaffle shop would be
 
 ```sql
 models:
+
   jaffle_shop:
+
     +file_format: hudi
+
     +location_root: s3://lakehouse/demolake/dbt_ecomm/
+
     +tblproperties:
+
       hoodie.table.type: mor
+
     staging:
+
       +materialized: incremental
+
     marts:
+
       +materialized: table
 ```

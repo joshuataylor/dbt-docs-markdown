@@ -49,15 +49,25 @@ The default OAuth app for dbt-databricks is auto-enabled in every account with e
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       catalog: CATALOG_NAME #optional catalog name if you are using Unity Catalog]
+
       schema: SCHEMA_NAME # Required
+
       host: YOURORG.databrickshost.com # Required
+
       http_path: /SQL/YOUR/HTTP/PATH # Required
+
       token: dapiXXXXXXXXXXXXXXXXXXXXXXX # Required Personal Access Token (PAT) if using token-based authentication
+
       threads: 1_OR_MORE  # Optional, default 1
 ```
 
@@ -67,17 +77,29 @@ your_profile_name:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       catalog: CATALOG_NAME #optional catalog name if you are using Unity Catalog
+
       schema: SCHEMA_NAME # Required
+
       host: YOUR_ORG.databrickshost.com # Required
+
       http_path: /SQL/YOUR/HTTP/PATH # Required
+
       auth_type: oauth # Required if using OAuth-based authentication
+
       client_id: OAUTH_CLIENT_ID # The ID of your OAuth application. Required if using OAuth-based authentication. Key should be azure_client_id for Azure Databricks.
+
       client_secret: XXXXXXXXXXXXXXXXXXXXXXXXXXX # OAuth client secret. Required if using OAuth-based authentication. Key should be azure_client_secret for Azure Databricks.
+
       threads: 1_OR_MORE  # Optional, default 1
 ```
 
@@ -87,15 +109,25 @@ your_profile_name:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       catalog: CATALOG_NAME #optional catalog name if you are using Unity Catalog
+
       schema: SCHEMA_NAME # Required
+
       host: YOUR_ORG.databrickshost.com # Required
+
       http_path: /SQL/YOUR/HTTP/PATH # Required
+
       auth_type: oauth # Required if using OAuth-based authentication
+
       threads: 1_OR_MORE  # Optional, default 1
 ```
 
@@ -111,16 +143,27 @@ To provide the OIDC token using an environment variable, set `auth_type: env-oid
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       catalog: CATALOG_NAME # optional catalog name if you are using Unity Catalog
+
       schema: SCHEMA_NAME # Required
+
       host: YOUR_ORG.databrickshost.com # Required
+
       http_path: /SQL/YOUR/HTTP/PATH # Required
+
       auth_type: env-oidc # Required if using environment variable OIDC authentication
+
       client_id: CLIENT_ID # The client ID of your service principal. Required if using OIDC authentication.
+
       threads: 1_OR_MORE  # Optional, default 1
 ```
 
@@ -134,17 +177,29 @@ You can instead leave `oidc_token_filepath` out of `profiles.yml` and set the pa
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       catalog: CATALOG_NAME #optional catalog name if you are using Unity Catalog
+
       schema: SCHEMA_NAME # Required
+
       host: YOUR_ORG.databrickshost.com # Required
+
       http_path: /SQL/YOUR/HTTP/PATH # Required
+
       auth_type: file-oidc # Required if using file OIDC authentication
+
       client_id: CLIENT_ID # The client ID of your service principal. Required if using OIDC authentication.
+
       oidc_token_filepath: /PATH/TO/TOKEN/FILE # Path to the file that contains the OIDC token
+
       threads: 1_OR_MORE  # Optional, default 1
 ```
 

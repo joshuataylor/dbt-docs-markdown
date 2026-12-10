@@ -1,10 +1,10 @@
 # Project-level configuration for analyses
 
-| require\_corrected\_analysis\_fqns | dbt **v1 Latest** | dbt v1 |
-| ---------------------------------- | ----------------- | ------ |
-| Introduced                         | 2026.3            | 1.12.0 |
-| Matured (default → `true`)         | —                 | —      |
-| Removed                            | —                 | —      |
+| require_corrected_analysis_fqns | dbt **v1 Latest** | dbt v1 |
+| ------------------------------- | ----------------- | ------ |
+| Introduced                      | 2026.3            | 1.12.0 |
+| Matured (default → `true`)      | —                 | —      |
+| Removed                         | —                 | —      |
 
 Previously, project-level configuration for [analyses](../../../docs/build/analyses.md) in `dbt_project.yml` was silently ignored. Fully qualified names (FQNs) for analyses also contained an extra `analyses` path segment that was inconsistent with other resource types.
 
@@ -15,13 +15,17 @@ When `require_corrected_analysis_fqns` is set to `true`, dbt:
 
 To configure analyses at the project level, set the [`require_corrected_analysis_fqns`](./require_corrected_analysis_fqns.md) flag to `true` and add an `analyses` block in your `dbt_project.yml`. The project-level configuration applies to existing analyses in the `analyses/` folder — for example, setting `+enabled: false` disables them all.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   require_corrected_analysis_fqns: true
 
+
+
 analyses:
+
   +enabled: true | false
 ```
 

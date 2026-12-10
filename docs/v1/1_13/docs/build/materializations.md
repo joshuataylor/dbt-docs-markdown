@@ -24,30 +24,51 @@ By default, dbt models are materialized as "views". Models can be configured wit
 
 ### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 # The following dbt_project.yml configures a project that looks like this:
+
 # .
+
 # └── models
+
 #     ├── csvs
+
 #     │   ├── employees.sql
+
 #     │   └── goals.sql
+
 #     └── events
+
 #         ├── stg_event_log.sql
+
 #         └── stg_event_sessions.sql
 
+
+
 name: my_project
+
 version: 1.0.0
+
 config-version: 2
 
+
+
 models:
+
   my_project:
+
     events:
+
       # materialize all models in models/events as tables
+
       +materialized: table
+
     csvs:
+
       # this is redundant, and does not need to be set
+
       +materialized: view
 ```
 
@@ -55,13 +76,17 @@ models:
 
 Alternatively, materializations can be configured directly inside of the model SQL files. This can be useful if you are also setting \[Performance Optimization] configs for specific models (for example, [Redshift specific configurations](../../reference/resource-configs/redshift-configs.md) or [BigQuery specific configurations](../../reference/resource-configs/bigquery-configs.md)).
 
-models/events/stg\_event\_log.sql
+models/events/stg_event_log.sql
 
 ```sql
 
+
 {{ config(materialized='table', sort='timestamp', dist='user_id') }}
 
+
+
 select *
+
 from ...
 ```
 
@@ -73,9 +98,13 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: events
+
     config:
+
       materialized: table
 ```
 
@@ -192,50 +221,84 @@ For incremental models, like SQL models, you will need to filter incoming tables
 
 ### Snowpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import snowflake.snowpark.functions as F
 
+
+
 def model(dbt, session):
+
     dbt.config(materialized = "incremental")
+
     df = dbt.ref("upstream_table")
+
+
 
     if dbt.is_incremental:
 
+
+
         # only new rows compared to max in current table
+
         max_from_this = f"select max(updated_at) from {dbt.this}"
+
         df = df.filter(df.updated_at >= session.sql(max_from_this).collect()[0][0])
 
+
+
         # or only rows from the past 3 days
+
         df = df.filter(df.updated_at >= F.dateadd("day", F.lit(-3), F.current_timestamp()))
 
+
+
     ...
+
+
 
     return df
 ```
 
 ### PySpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import pyspark.sql.functions as F
 
+
+
 def model(dbt, session):
+
     dbt.config(materialized = "incremental")
+
     df = dbt.ref("upstream_table")
+
+
 
     if dbt.is_incremental:
 
+
+
         # only new rows compared to max in current table
+
         max_from_this = f"select max(updated_at) from {dbt.this}"
+
         df = df.filter(df.updated_at >= session.sql(max_from_this).collect()[0][0])
 
+
+
         # or only rows from the past 3 days
+
         df = df.filter(df.updated_at >= F.date_add(F.current_timestamp(), F.lit(-3)))
 
+
+
     ...
+
+
 
     return df
 ```

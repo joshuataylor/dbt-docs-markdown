@@ -63,14 +63,23 @@ To connect dbt to Salesforce Data 360, set up your `profiles.yml`. Refer to the 
 
 ```yaml
 company-name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: salesforce
+
       method: jwt_bearer
+
       client_id: [Consumer Key of your Data 360 app]
+
       private_key_path: [local file path of your server key]
+
       login_url: "https://login.salesforce.com"
+
       username: [username on the Data 360 Instance]
 ```
 

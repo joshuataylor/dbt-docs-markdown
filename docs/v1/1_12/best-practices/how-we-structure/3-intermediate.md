@@ -12,8 +12,11 @@ In a project that uses an intermediate layer, models typically live in an `inter
 
 ```shell
 models/intermediate
+
 └── finance
+
     ├── _int_finance__models.yml
+
     └── int_orders_summed_to_customer.sql
 ```
 

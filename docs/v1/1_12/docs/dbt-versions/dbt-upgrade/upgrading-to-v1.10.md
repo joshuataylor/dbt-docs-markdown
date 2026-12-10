@@ -32,21 +32,37 @@ models/\_models.yml
 
 ```yml
 id_column: &id_column_alias
+
   name: id
+
   description: This is a unique identifier.
+
   data_type: int
+
   data_tests:
+
     - not_null
+
     - unique
 
+
+
 models:
+
   - name: my_first_model
+
     columns: 
+
       - *id_column_alias
+
       - name: unrelated_column_a
+
         description: This column is not repeated in other models.
+
   - name: my_second_model
+
     columns: 
+
       - *id_column_alias
 ```
 
@@ -56,22 +72,39 @@ models/\_models.yml
 
 ```yml
 anchors: 
+
   - &id_column_alias
+
       name: id
+
       description: This is a unique identifier.
+
       data_type: int
+
       data_tests:
+
         - not_null
+
         - unique
 
+
+
 models:
+
   - name: my_first_model
+
     columns: 
+
       - *id_column_alias
+
       - name: unrelated_column_a
+
         description: This column is not repeated in other models
+
   - name: my_second_model
+
     columns: 
+
       - *id_column_alias
 ```
 
@@ -85,13 +118,21 @@ For example:
 
 ```yml
 
+
 catalogs:
+
   - name: catalog_dave
+
     # materializing the data to an external location, and metadata to that data catalog
+
     write_integrations: 
+
       - name: databricks_glue_write_integration
+
           external_volume: databricks_external_volume_prod
+
           table_format: iceberg
+
           catalog_type: unity 
 ```
 
@@ -101,9 +142,13 @@ models/schemas.yml
 
 ```yaml
 
+
 models:
+
   - name: my_second_public_model
+
     config:
+
       catalog_name: catalog_dave
 ```
 
@@ -152,9 +197,13 @@ Historically, dbt has allowed you to configure inputs largely unconstrained. A c
 
 ```yml
 
+
 models:
+
   - name: my_model
+
     description: A model in my project.
+
     dbt_is_awesome: true # a custom property
 ```
 
@@ -167,11 +216,17 @@ If you have an unrecognized custom property, you will receive a warning, and in 
 
 ```yml
 
+
 models:
+
   - name: my_model
+
     description: A model in my project.
+
     config:
+
       meta:
+
         dbt_is_awesome: true 
 ```
 
@@ -183,14 +238,23 @@ In the future, the `meta` config will be the sole location for custom user-defin
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       meta:
+
         custom_config_key: value
+
     columns:
+
       - name: my_column
+
         config:
+
           meta:
+
             some_key: some_value
 ```
 
@@ -202,14 +266,23 @@ profiles.yml
 
 ```yml
 
+
 my_profile:
+
   target: my_target
+
   outputs:
+
 ...
 
+
+
 my_profile: # dbt would use only this profile key
+
   target: my_other_target
+
   outputs:
+
 ...
 ```
 
@@ -219,14 +292,19 @@ Moving forward, you should delete unused keys or move them to a separate propert
 
 If you have an orphaned Jinja block, you will receive a warning, and in a future version, dbt will stop supporting unexpected Jinja blocks. Previously, these orphaned Jinja blocks were silently ignored.
 
-macros/my\_macro.sql
+macros/my_macro.sql
 
 ```sql
 
+
 {% endmacro %} # orphaned endmacro jinja block
 
+
+
 {% macro hello() %}
+
 hello!
+
 {% endmacro %}
 ```
 
@@ -242,13 +320,21 @@ If you previously set one of the impacted properties, such as `freshness`:
 
 ```yaml
 
+
 sources: 
+
   - name: ecom
+
     schema: raw
+
     description: E-commerce data for the Jaffle Shop
+
     freshness:
+
       warn_after:
+
         count: 24
+
         period: hour
 ```
 
@@ -256,14 +342,23 @@ You should now set it under `config`:
 
 ```yaml
 
+
 sources: 
+
   - name: ecom
+
     schema: raw
+
     description: E-commerce data for the Jaffle Shop
+
     config:
+
       freshness:
+
         warn_after:
+
           count: 24
+
           period: hour
 ```
 
@@ -277,11 +372,17 @@ The `warn_error_option` options for `include` and `exclude` have been deprecated
 
 ```yaml
 ...
+
 flags:
+
   warn_error_options:
+
     error: # Previously called "include"
+
     warn: # Previously called "exclude"
+
     silence: # To silence or ignore warnings
+
       - NoNodesForSelectionCriteria
 ```
 

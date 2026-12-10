@@ -69,19 +69,33 @@ For descriptions of the configurations in these profiles, see [Configurations](#
 
 ```yaml
 [project name]:
+
   outputs:
+
     dev:
+
       cloud_host: api.dremio.cloud
+
       cloud_project_id: [project ID]
+
       object_storage_source: [name]
+
       object_storage_path: [path]
+
       dremio_space: [name]
+
       dremio_space_folder: [path]
+
       pat: [personal access token]
+
       threads: [integer >= 1]
+
       type: dremio
+
       use_ssl: true
+
       user: [email address]
+
   target: dev
 ```
 
@@ -89,19 +103,33 @@ For descriptions of the configurations in these profiles, see [Configurations](#
 
 ```yaml
 [project name]:
+
   outputs:
+
     dev:
+
       password: [password]
+
       port: [port]
+
       software_host: [hostname or IP address]
+
       object_storage_source: [name
+
       object_storage_path: [path]
+
       dremio_space: [name]
+
       dremio_space_folder: [path]
+
       threads: [integer >= 1]
+
       type: dremio
+
       use_ssl: [true|false]
+
       user: [username]
+
   target: dev
 ```
 
@@ -109,19 +137,33 @@ For descriptions of the configurations in these profiles, see [Configurations](#
 
 ```yaml
 [project name]:
+
   outputs:
+
     dev:
+
       pat: [personal access token]
+
       port: [port]
+
       software_host: [hostname or IP address]
+
       object_storage_source: [name
+
       object_storage_path: [path]
+
       dremio_space: [name]
+
       dremio_space_folder: [path]
+
       threads: [integer >= 1]
+
       type: dremio
+
       use_ssl: [true|false]
+
       user: [username]
+
   target: dev
 ```
 

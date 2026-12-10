@@ -8,12 +8,12 @@ Available in public preview
 
 Hybrid projects are available in public preview to [dbt platform Enterprise+ accounts](https://www.getdbt.com/pricing).
 
-You can upload artifacts such as [run\_results.json](../../reference/artifacts/run-results-json.md), [manifest.json](../../reference/artifacts/manifest-json.md), [catalog.json](../../reference/artifacts/catalog-json.md), and [sources.json](../../reference/artifacts/sources-json.md) to the dbt platform after executing a run locally or in an external environment. This helps you:
+You can upload artifacts such as [run_results.json](../../reference/artifacts/run-results-json.md), [manifest.json](../../reference/artifacts/manifest-json.md), [catalog.json](../../reference/artifacts/catalog-json.md), and [sources.json](../../reference/artifacts/sources-json.md) to the dbt platform after executing a run locally or in an external environment. This helps you:
 
 * Collaborate across projects by visualizing and using [cross-project references](../mesh/govern/project-dependencies.md#how-to-write-cross-project-ref) to models in hybrid projects.
 * View models and assets in [Catalog](../explore/explore-projects.md). To view Catalog, you must have a [read-only seat](../platform/manage-access/seats-and-users.md).
 
-Hybrid projects can also upload [semantic\_manifest.json](../../reference/artifacts/sl-manifest.md). In dbt v2, hybrid projects upload the artifact when the run generates it using the [latest Semantic Layer specification](../build/latest-metrics-spec.md). In dbt v1, you can upload the semantic manifest from versions 1.11.16 and later, 1.12.6 and later, and 1.13.0b1 and later.
+Hybrid projects can also upload [semantic_manifest.json](../../reference/artifacts/sl-manifest.md). In dbt v2, hybrid projects upload the artifact when the run generates it using the [latest Semantic Layer specification](../build/latest-metrics-spec.md). In dbt v1, you can upload the semantic manifest from versions 1.11.16 and later, 1.12.6 and later, and 1.13.0b1 and later.
 
 ## Prerequisites
 

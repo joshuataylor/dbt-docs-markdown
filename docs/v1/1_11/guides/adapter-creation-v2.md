@@ -91,14 +91,14 @@ The structural diagram below shows how the layers fit together. Your work lives 
 
 In Rust, a **crate** is a package: the unit of compilation, roughly equivalent to a "library" or "module" in other languages. The `dbt-labs/dbt` repo is a monorepo of multiple crates, each responsible for one vertical slice of functionality across all warehouses. This is a quick-reference map of the six crates you'll touch to build your adapter, in the order you'll work through them in Step 5.
 
-| Crate              | Location                   | What you touch                                                                             |
-| ------------------ | -------------------------- | ------------------------------------------------------------------------------------------ |
-| `dbt-adapter-core` | `crates/dbt-adapter-core/` | `AdapterType` enum variant, `quote_char` arm                                               |
-| `dbt-xdbc`         | `crates/dbt-xdbc/`         | ADBC driver registration (`Backend` enum, library name)                                    |
-| `dbt-schemas`      | `crates/dbt-schemas/`      | `profiles.yml` config struct (`DbConfig` variant)                                          |
-| `dbt-auth`         | `crates/dbt-auth/`         | Credential resolution, connection URI construction                                         |
-| `dbt-adapter`      | `crates/dbt-adapter/`      | Relation quoting, metadata catalog queries, adapter match arms, column builder, sql\_types |
-| `dbt-loader`       | `crates/dbt-loader/`       | Jinja SQL macros (`dbt_macro_assets/dbt-<adapter>/`)                                       |
+| Crate              | Location                   | What you touch                                                                            |
+| ------------------ | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `dbt-adapter-core` | `crates/dbt-adapter-core/` | `AdapterType` enum variant, `quote_char` arm                                              |
+| `dbt-xdbc`         | `crates/dbt-xdbc/`         | ADBC driver registration (`Backend` enum, library name)                                   |
+| `dbt-schemas`      | `crates/dbt-schemas/`      | `profiles.yml` config struct (`DbConfig` variant)                                         |
+| `dbt-auth`         | `crates/dbt-auth/`         | Credential resolution, connection URI construction                                        |
+| `dbt-adapter`      | `crates/dbt-adapter/`      | Relation quoting, metadata catalog queries, adapter match arms, column builder, sql_types |
+| `dbt-loader`       | `crates/dbt-loader/`       | Jinja SQL macros (`dbt_macro_assets/dbt-<adapter>/`)                                      |
 
 ### Where your adapter fits in the execution model
 
@@ -112,30 +112,51 @@ While you're coding, the compiler enforces completeness. When you add `AdapterTy
 
 ```rust
 // You add your variant to the enum in dbt-adapter-core:
+
 pub enum AdapterType {
+
     Snowflake,
+
     BigQuery,
+
     DuckDb,
+
     Trino,
+
     MyWarehouse,  // ← you added this
+
 }
 
+
+
 // Now every match block in the codebase must handle it.
+
 // This one in adapter_impl.rs doesn't yet:
+
 match self.adapter_type() {
+
     AdapterType::Snowflake => { ... }
+
     AdapterType::BigQuery => { ... }
+
     AdapterType::DuckDb => { ... }
+
     AdapterType::Trino => { ... }
+
     // missing MyWarehouse → compile error
+
 }
 ```
 
 ```text
 error[E0004]: non-exhaustive patterns: `AdapterType::MyWarehouse` not covered
+
   --> crates/dbt-adapter/src/adapter/adapter_impl.rs:142:18
+
    |
+
    |     match self.adapter_type() {
+
    |           ^^^^^^^^^^^^^^^^^^^ pattern `AdapterType::MyWarehouse` not covered
 ```
 
@@ -194,17 +215,29 @@ Four categories of v1 code simply don't exist in v2, which means less code to po
 
 ```shell
 # Rust
+
 rustup  # install from https://rustup.rs
+
 rustup show  # verify
 
+
+
 # Go (needed for driver builds)
+
 go version  # verify
 
+
+
 # Clone the repo
+
 git clone https://github.com/dbt-labs/dbt
+
 cd dbt
 
+
+
 # Verify you can build
+
 cargo build --bin dbt
 ```
 
@@ -266,12 +299,19 @@ Rust's `match` expressions must handle every possible variant explicitly. So whe
 
 ```rust
 // crates/dbt-adapter-core/src/lib.rs
+
 pub enum AdapterType {
+
     Postgres, Snowflake, Bigquery, Databricks, Redshift,
+
     Spark, DuckDB, Fabric,
+
     ClickHouse, Athena, Starburst, Trino, Datafusion, Dremio, Oracle,
+
     Exasol,        // ← already added
+
     MyWarehouse,   // ← add yours here
+
 }
 ```
 
@@ -279,13 +319,21 @@ Also add a `quote_char` arm in the same file. Use double quotes `'"'` for most w
 
 ```rust
 // crates/dbt-adapter-core/src/lib.rs
+
 fn quote_char(&self) -> char {
+
     match self {
+
         // ... existing adapters ...
+
         Exasol => '"',         // double-quote (most warehouses)
+
         MyWarehouse => '"',    // ← add yours here
+
         BigQuery | Databricks => '`',
+
     }
+
 }
 ```
 
@@ -324,19 +372,33 @@ The config struct should include everything a user would put in their `profiles.
 
 ```rust
 #[derive(Debug, Clone, Serialize, Deserialize, Default, DbtSchema, Merge)]
+
 pub struct ExasolDbConfig {
+
     pub user: Option<String>,
+
     #[serde(skip_serializing_if = "Option::is_none", alias = "pass")]
+
     pub password: Option<String>,
+
     pub host: Option<String>,
+
     pub port: Option<StringOrInteger>,
+
     pub database: Option<String>,
+
     pub schema: Option<String>,
+
     pub encryption: Option<bool>,
+
     pub certificate_validation: Option<bool>,
+
     pub certificate_fingerprint: Option<String>,
+
     pub connection_timeout: Option<StringOrInteger>,
+
     pub threads: Option<StringOrInteger>,
+
 }
 ```
 
@@ -352,10 +414,15 @@ Add support in `crates/dbt-init/`:
 
 ```rust
 pub fn get_available_adapters() -> &'static [AdapterType] {
+
     &[
+
         // ... existing adapters ...
+
         AdapterType::MyWarehouse,  // ← add this
+
     ]
+
 }
 ```
 
@@ -365,6 +432,7 @@ pub fn get_available_adapters() -> &'static [AdapterType] {
 
 ```rust
 pub mod mywarehouse_config;
+
 pub use mywarehouse_config::setup_mywarehouse_profile;
 ```
 
@@ -372,11 +440,17 @@ pub use mywarehouse_config::setup_mywarehouse_profile;
 
 ```rust
 AdapterType::MyWarehouse => {
+
     let config = match existing_config {
+
         Some(DbConfig::MyWarehouse(c)) => Some(c),
+
         _ => None,
+
     };
+
     DbConfig::MyWarehouse(setup_mywarehouse_profile(config.map(Box::as_ref))?)
+
 }
 ```
 
@@ -418,15 +492,25 @@ For example, Exasol uses a 2-part name (`schema.table`, no database prefix) and 
 
 ```rust
 // crates/dbt-adapter/src/relation/relation_impl.rs
+
 fn include_policy(adapter_type: AdapterType, path: &RelationPath) -> Policy {
+
     match adapter_type {
+
         // ... existing adapters ...
+
         AdapterType::MyWarehouse => Policy::new(false, true, true),
+
         //                                      ↑      ↑     ↑
+
         //                                   database schema identifier
+
         //                                   disabled quoted  quoted
+
         _ => Policy::trues(), // default: all parts included and quoted
+
     }
+
 }
 ```
 
@@ -438,8 +522,11 @@ Add your `AdapterType` to the `create_static_relation` match, wiring it to `Rela
 
 ```rust
 Databricks | Spark | Fabric | DuckDB | Exasol | Postgres | Redshift | Bigquery => {
+
     let relation_type = RelationStatic { adapter_type, quoting };
+
     StaticBaseRelationObject::new(Arc::new(relation_type))
+
 }
 ```
 
@@ -451,32 +538,55 @@ Add a match arm and a function that queries your warehouse's system catalog to l
 
 ```rust
 AdapterType::Exasol => exasol_get_relation(
+
     adapter, state, ctx, conn, database, schema, identifier, token,
+
 ),
 ```
 
 ```rust
 fn exasol_get_relation(
+
     adapter: &AdapterImpl,
+
     state: &State,
+
     ctx: &QueryCtx,
+
     conn: &mut dyn Connection,
+
     database: &str,
+
     schema: &str,
+
     identifier: &str,
+
     token: CancellationToken,
+
 ) -> AdapterResult<Option<Box<dyn BaseRelation>>> {
+
     let q_schema = schema.to_uppercase();
+
     let q_ident = identifier.to_uppercase();
 
+
+
     let sql = format!(
+
         "select 'table' as \"type\" from sys.exa_all_tables \
+
          where table_schema = '{q_schema}' and table_name = '{q_ident}' \
+
          union all \
+
          select 'view' from sys.exa_all_views \
+
          where view_schema = '{q_schema}' and view_name = '{q_ident}'"
+
     );
+
     // execute, read result, return relation
+
 }
 ```
 
@@ -490,12 +600,19 @@ After adding `AdapterType::MyWarehouse`, the compiler will enumerate every `matc
 
 ```rust
 // Column builder: delegate to postgres-like builder
+
 Exasol => Ok(Self::build_postgres_like(field, type_ops)),
 
+
+
 // Schema column name for listing relations
+
 Exasol => "name",
 
+
+
 // DATA_TYPE column name in information schema
+
 AdapterType::Exasol => "DATA_TYPE",  // in src/sql_types.rs
 ```
 
@@ -532,27 +649,49 @@ v2 uses the same `adapter.dispatch()` pattern as v1. Your macros use the `<wareh
 
 ```sql
 {% macro exasol__create_table_as(temporary, relation, sql) -%}
+
   create or replace table {{ relation }} as (
+
     {{ sql }}
+
   )
+
 {%- endmacro %}
+
+
 
 {% macro exasol__create_view_as(relation, sql) -%}
+
   create or replace view {{ relation }} as (
+
     {{ sql }}
+
   )
+
 {%- endmacro %}
 
+
+
 {% macro exasol__drop_relation(relation) -%}
+
   {% call statement('drop_relation', auto_begin=False) -%}
+
     drop {{ relation.type }} if exists {{ relation }} cascade
+
   {%- endcall %}
+
 {% endmacro %}
 
+
+
 {% macro exasol__rename_relation(from_relation, to_relation) -%}
+
   {% call statement('rename_relation') -%}
+
     rename {{ from_relation.type }} {{ from_relation }} to {{ to_relation.identifier }}
+
   {%- endcall %}
+
 {% endmacro %}
 ```
 
@@ -562,28 +701,51 @@ For catalog introspection, use your warehouse's system catalog. For example, Exa
 
 ```sql
 {% macro exasol__list_relations_without_caching(schema_relation) -%}
+
   {% call statement('list_relations_without_caching', fetch_result=True) -%}
+
     select
+
       '{{ schema_relation.database }}' as "database",
+
       table_name as "name",
+
       table_schema as "schema",
+
       'table' as "type"
+
     from sys.exa_all_tables
+
     where upper(table_schema) = upper('{{ schema_relation.schema }}')
+
     union all
+
     select
+
       '{{ schema_relation.database }}' as "database",
+
       view_name as "name",
+
       view_schema as "schema",
+
       'view' as "type"
+
     from sys.exa_all_views
+
     where upper(view_schema) = upper('{{ schema_relation.schema }}')
+
   {%- endcall %}
+
   {{ return(load_result('list_relations_without_caching').table) }}
+
 {%- endmacro %}
 
+
+
 {% macro exasol__information_schema_name(database) -%}
+
   sys
+
 {%- endmacro %}
 ```
 
@@ -591,7 +753,9 @@ If your warehouse is similar to an existing one (for example, Postgres-compatibl
 
 ```sql
 {% macro mywarehouse__create_table_as(temporary, relation, sql) -%}
+
   {{ return(postgres__create_table_as(temporary, relation, sql)) }}
+
 {%- endmacro %}
 ```
 
@@ -603,10 +767,15 @@ Run the type checker after completing work in each crate to catch missed match a
 
 ```shell
 cargo build -p dbt-adapter-core
+
 cargo build -p dbt-xdbc
+
 cargo build -p dbt-schemas
+
 cargo build -p dbt-auth
+
 cargo build -p dbt-adapter
+
 cargo build -p dbt-loader
 ```
 
@@ -616,12 +785,19 @@ Run a real `dbt build` against your warehouse and ensure it builds error-free. A
 
 ```shell
 # Build the CLI
+
 cargo build --bin dbt
 
+
+
 # Create a test project (or clone jaffle-shop)
+
 ./target/debug/dbt init
 
+
+
 # Run against your warehouse
+
 ./target/debug/dbt build --project-dir <your-project>
 ```
 
@@ -695,14 +871,24 @@ A community-contributed dbt v2 adapter touches roughly 13 files, all in the publ
 
 ```shell
 # Type check a specific crate
+
 cargo build -p <crate-name>
 
+
+
 # Build the CLI binary
+
 cargo build --bin dbt
 
+
+
 # Run a full dbt build against your warehouse
+
 ./target/debug/dbt build --project-dir <your-project>
 
+
+
 # Free disk space
+
 cargo clean
 ```

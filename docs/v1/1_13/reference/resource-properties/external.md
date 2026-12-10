@@ -4,21 +4,37 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: <source_name>
+
     tables:
+
       - name: <table_name>
+
         external:
+
           location: <string>
+
           file_format: <string>
+
           row_format: <string>
+
           tbl_properties: <string>      
+
           partitions:
+
             - name: <column_name>
+
               data_type: <string>
+
               description: <string>
+
               meta: {dictionary}
+
             - ...
+
           <additional_property>: <additional_value>
 ```
 
@@ -62,16 +78,27 @@ The following examples show an external table over event files in cloud storage,
 
 ```yml
 sources:
+
   - name: snowplow
+
     tables:
+
       - name: event_ext_tbl
+
         external:
+
           location: "@raw.snowplow.snowplow"  # an existing external stage
+
           file_format: "( type = json )"
+
           auto_refresh: true
+
           partitions:
+
             - name: collector_hour
+
               data_type: timestamp
+
               expression: to_timestamp(substr(metadata$filename, 8, 13), 'YYYY/MM/DD/HH24')
 ```
 
@@ -81,17 +108,29 @@ sources:
 
 ```yml
 sources:
+
   - name: snowplow
+
     tables:
+
       - name: event
+
         external:
+
           location: 'gs://bucket/path/*'
+
           options:
+
             format: csv
+
             skip_leading_rows: 1
+
             hive_partition_uri_prefix: 'gs://bucket/path/'
+
           partitions:
+
             - name: collector_date
+
               data_type: date
 ```
 
@@ -101,19 +140,33 @@ BigQuery reads the partition from Hive-style folders, such as `gs://bucket/path/
 
 ```yml
 sources:
+
   - name: snowplow
+
     tables:
+
       - name: event
+
         external:
+
           location: "s3://bucket/path"
+
           row_format: >
+
             serde 'org.openx.data.jsonserde.JsonSerDe'
+
           partitions:
+
             - name: appId
+
               data_type: varchar(255)
+
               vals:
+
                 - dev
+
                 - prod
+
               path_macro: dbt_external_tables.key_value
 ```
 

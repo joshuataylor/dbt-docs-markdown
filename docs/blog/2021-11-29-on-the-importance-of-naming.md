@@ -26,13 +26,22 @@ Someone on the data team might send you a list of models and say "It is in one o
 
 ```text
 
+
 * users
+
+
 
 * user_dimensions
 
+
+
 * user_properties
 
+
+
 * dim_users_attributed
+
+
 
 * dim_users_revenue_attributed
 ```

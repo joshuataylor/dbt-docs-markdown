@@ -48,14 +48,23 @@ This method is only recommended if you have a local install of Impala and want t
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: impala
+
       host: [host] # default value: localhost
+
       port: [port] # default value: 21050
+
       dbname: [db name]  # this should be same as schema name provided below, starting with 1.1.2 this parameter is optional
+
       schema: [schema name]
+
       
 ```
 
@@ -69,21 +78,37 @@ This is the recommended authentication mechanism to use with Cloudera Data Platf
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
      type: impala
+
      host: [host name]
+
      http_path: [optional, http path to Impala]
+
      port: [port] # default value: 21050
+
      auth_type: ldap
+
      use_http_transport: [true / false] # default value: true
+
      use_ssl: [true / false] # TLS should always be used with LDAP to ensure secure transmission of credentials, default value: true
+
      user: [username]
+
      password: [password]
+
      dbname: [db name]  # this should be same as schema name provided below, starting with 1.1.2 this parameter is optional
+
      schema: [schema name]
+
      retries: [retries] # number of times Impala attempts retry connection to warehouse, default value: 3
+
   
 ```
 
@@ -97,26 +122,40 @@ The Kerberos authentication mechanism uses GSSAPI to share Kerberos credentials 
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: impala
+
       host: [hostname]
+
       port: [port] # default value: 21050
+
       auth_type: [GSSAPI]
+
       kerberos_service_name: [kerberos service name] # default value: None
+
       use_http_transport: true # default value: true
+
       use_ssl: true # TLS should always be used with LDAP to ensure secure transmission of credentials, default value: true
+
       dbname: [db name]  # this should be same as schema name provided below, starting with 1.1.2 this parameter is optional
+
       schema: [schema name]
+
       retries: [retries] # number of times Impala attempts retry connection to warehouse, default value: 3
+
   
 ```
 
 Note: A typical setup of Cloudera EDH will involve the following steps to setup Kerberos before one can execute dbt commands:
 
 * Get the correct realm config file for your installation (krb5.conf)
-* Set environment variable to point to the config file (export KRB5\_CONFIG=/path/to/krb5.conf)
+* Set environment variable to point to the config file (export KRB5_CONFIG=/path/to/krb5.conf)
 * Set correct permissions for config file (sudo chmod 644 /path/to/krb5.conf)
 * Obtain keytab using kinit (kinit <username@YOUR_REALM.YOUR_DOMAIN>)
 * The keytab is valid for certain period after which you will need to run kinit again to renew validity of the keytab.

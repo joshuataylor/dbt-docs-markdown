@@ -22,19 +22,23 @@ You can uppercase the first name of the [Jaffle Shop’s](https://github.com/dbt
 
 ```sql
 select 
+
 	customer_id,
+
 	upper(first_name) as first_name,
+
 	last_name
+
 from {{ ref('customers') }}
 ```
 
 After running this query, the `customers` table will look a little something like this:
 
-| customer\_id | first\_name | last\_name |
-| ------------ | ----------- | ---------- |
-| 1            | MICHAEL     | P.         |
-| 2            | SHAWN       | M.         |
-| 3            | KATHLEEN    | P.         |
+| customer_id | first_name | last_name |
+| ----------- | ---------- | --------- |
+| 1           | MICHAEL    | P.        |
+| 2           | SHAWN      | M.        |
+| 3           | KATHLEEN   | P.        |
 
 Now, all characters in the `first_name` are uppercase (and `last_name` are unchanged).
 

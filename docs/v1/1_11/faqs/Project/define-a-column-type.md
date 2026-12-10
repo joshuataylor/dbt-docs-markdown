@@ -2,23 +2,29 @@
 
 Your warehouse's SQL engine automatically assigns a [datatype](https://www.w3schools.com/sql/sql_datatypes.asp) to every column, whether it's found in a source or model. To force SQL to treat a columns a certain datatype, use `cast` functions:
 
-models/order\_prices.sql
+models/order_prices.sql
 
 ```sql
 select
+
     cast(order_id as integer),
+
     cast(order_price as double(6,2)) -- a more generic way of doing type conversion
+
 from {{ ref('stg_orders') }}
 ```
 
 Many modern data warehouses now support `::` syntax as a shorthand for `cast( as )`.
 
-models/orders\_prices\_colon\_syntax.sql
+models/orders_prices_colon_syntax.sql
 
 ```sql
 select
+
     order_id::integer,
+
     order_price::numeric(6,2) -- you might find this in Redshift, Snowflake, and Postgres
+
 from {{ ref('stg_orders') }}
 ```
 

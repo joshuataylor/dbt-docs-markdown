@@ -21,16 +21,23 @@ Consider a data model in which an `order` can have many `payments`. Each `paymen
 
 From an analytics perspective, it's important to know how much of each `order` was paid for with each `payment_method`. In your dbt project, you can create a model, named `order_payment_method_amounts`, with the following SQL:
 
-models/order\_payment\_method\_amounts.sql
+models/order_payment_method_amounts.sql
 
 ```sql
 select
+
 order_id,
+
 sum(case when payment_method = 'bank_transfer' then amount end) as bank_transfer_amount,
+
 sum(case when payment_method = 'credit_card' then amount end) as credit_card_amount,
+
 sum(case when payment_method = 'gift_card' then amount end) as gift_card_amount,
+
 sum(amount) as total_amount
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
@@ -46,16 +53,23 @@ So we're going to use Jinja to help us clean it up, or to make our code more "DR
 
 Here, the repeated code can be replaced with a `for` loop. The following will be compiled to the same query, but is significantly easier to maintain.
 
-/models/order\_payment\_method\_amounts.sql
+/models/order_payment_method_amounts.sql
 
 ```sql
 select
+
 order_id,
+
 {% for payment_method in ["bank_transfer", "credit_card", "gift_card"] %}
+
 sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount,
+
 {% endfor %}
+
 sum(amount) as total_amount
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
@@ -63,18 +77,27 @@ group by 1
 
 We recommend setting variables at the top of a model, as it helps with readability, and enables you to reference the list in multiple places if required. This is a practice we've borrowed from many other programming languages.
 
-/models/order\_payment\_method\_amounts.sql
+/models/order_payment_method_amounts.sql
 
 ```sql
 {% set payment_methods = ["bank_transfer", "credit_card", "gift_card"] %}
 
+
+
 select
+
 order_id,
+
 {% for payment_method in payment_methods %}
+
 sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount,
+
 {% endfor %}
+
 sum(amount) as total_amount
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
@@ -84,18 +107,27 @@ In the above query, our last column is outside of the `for` loop. However, this 
 
 We often use an `if` statement, along with the Jinja variable `loop.last`, to ensure we don't add an extraneous comma:
 
-/models/order\_payment\_method\_amounts.sql
+/models/order_payment_method_amounts.sql
 
 ```sql
 {% set payment_methods = ["bank_transfer", "credit_card", "gift_card"] %}
 
+
+
 select
+
 order_id,
+
 {% for payment_method in payment_methods %}
+
 sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount
+
 {% if not loop.last %},{% endif %}
+
 {% endfor %}
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
@@ -105,41 +137,65 @@ An alternative way to write this is `{{ "," if not loop.last }}`.
 
 If you've been checking your code in the `target/compiled` folder, you might have noticed that this code results in a lot of white space:
 
-target/compiled/jaffle\_shop/order\_payment\_method\_amounts.sql
+target/compiled/jaffle_shop/order_payment_method_amounts.sql
 
 ```sql
 
 
+
+
 select
+
 order_id,
 
+
+
 sum(case when payment_method = 'bank_transfer' then amount end) as bank_transfer_amount
+
 ,
 
+
+
 sum(case when payment_method = 'credit_card' then amount end) as credit_card_amount
+
 ,
+
+
 
 sum(case when payment_method = 'gift_card' then amount end) as gift_card_amount
 
 
+
+
+
 from raw_jaffle_shop.payments
+
 group by 1
 ```
 
 We can use [whitespace control](https://jinja.palletsprojects.com/page/templates/#whitespace-control) to tidy up our code:
 
-models/order\_payment\_method\_amounts.sql
+models/order_payment_method_amounts.sql
 
 ```sql
 {%- set payment_methods = ["bank_transfer", "credit_card", "gift_card"] -%}
 
+
+
 select
+
 order_id,
+
 {%- for payment_method in payment_methods %}
+
 sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount
+
 {%- if not loop.last %},{% endif -%}
+
 {% endfor %}
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
@@ -153,11 +209,13 @@ Here, we've hardcoded the list of payment methods in our model. We may need to a
 
 Our macro is simply going to return the list of payment methods:
 
-/macros/get\_payment\_methods.sql
+/macros/get_payment_methods.sql
 
 ```sql
 {% macro get_payment_methods() %}
+
 {{ return(["bank_transfer", "credit_card", "gift_card"]) }}
+
 {% endmacro %}
 ```
 
@@ -168,18 +226,27 @@ There's a few things worth noting here:
 
 Now that we have a macro for our payment methods, we can update our model as follows:
 
-models/order\_payment\_method\_amounts.sql
+models/order_payment_method_amounts.sql
 
 ```sql
 {%- set payment_methods = get_payment_methods() -%}
 
+
+
 select
+
 order_id,
+
 {%- for payment_method in payment_methods %}
+
 sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount
+
 {%- if not loop.last %},{% endif -%}
+
 {% endfor %}
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
@@ -193,32 +260,50 @@ However, at any given time you could know what `payment_methods` are used to mak
 
 ```sql
 select distinct
+
 payment_method
+
 from {{ ref('raw_payments') }}
+
 order by 1
 ```
 
 [Statements](../reference/dbt-jinja-functions/statement-blocks.md) provide a way to run this query and return the results to your Jinja context. This means that the list of `payment_methods` can be set based on the data in your database rather than a hardcoded value.
 
-The easiest way to use a statement is through the [run\_query](../reference/dbt-jinja-functions/run_query.md) macro. For the first version, let's check what we get back from the database, by logging the results to the command line using the [log](../reference/dbt-jinja-functions/log.md) function.
+The easiest way to use a statement is through the [run_query](../reference/dbt-jinja-functions/run_query.md) macro. For the first version, let's check what we get back from the database, by logging the results to the command line using the [log](../reference/dbt-jinja-functions/log.md) function.
 
-macros/get\_payment\_methods.sql
+macros/get_payment_methods.sql
 
 ```sql
 {% macro get_payment_methods() %}
 
+
+
 {% set payment_methods_query %}
+
 select distinct
+
 payment_method
+
 from {{ ref('raw_payments') }}
+
 order by 1
+
 {% endset %}
+
+
 
 {% set results = run_query(payment_methods_query) %}
 
+
+
 {{ log(results, info=True) }}
 
+
+
 {{ return([]) }}
+
+
 
 {% endmacro %}
 ```
@@ -227,7 +312,9 @@ The command line gives us back the following:
 
 ```bash
 | column         | data_type |
+
 | -------------- | --------- |
+
 | payment_method | Text      |
 ```
 
@@ -236,23 +323,43 @@ This is actually an [Agate table](https://agate.readthedocs.io/page/api/table.ht
 ```sql
 {% macro get_payment_methods() %}
 
+
+
 {% set payment_methods_query %}
+
 select distinct
+
 payment_method
+
 from {{ ref('raw_payments') }}
+
 order by 1
+
 {% endset %}
+
+
 
 {% set results = run_query(payment_methods_query) %}
 
+
+
 {% if execute %}
+
 {# Return the first column #}
+
 {% set results_list = results.columns[0].values() %}
+
 {% else %}
+
 {% set results_list = [] %}
+
 {% endif %}
 
+
+
 {{ return(results_list) }}
+
+
 
 {% endmacro %}
 ```
@@ -268,35 +375,62 @@ Fortunately, our model code doesn't need to be updated, since we're already call
 
 You may wish to use a similar pattern elsewhere in your dbt project. As a result, you decide to break up your logic into two separate macros -- one to generically return a column from a relation, and the other that calls this macro with the correct arguments to get back the list of payment methods.
 
-macros/get\_payment\_methods.sql
+macros/get_payment_methods.sql
 
 ```sql
 {% macro get_column_values(column_name, relation) %}
 
+
+
 {% set relation_query %}
+
 select distinct
+
 {{ column_name }}
+
 from {{ relation }}
+
 order by 1
+
 {% endset %}
+
+
 
 {% set results = run_query(relation_query) %}
 
+
+
 {% if execute %}
+
 {# Return the first column #}
+
 {% set results_list = results.columns[0].values() %}
+
 {% else %}
+
 {% set results_list = [] %}
+
 {% endif %}
 
+
+
 {{ return(results_list) }}
+
+
 
 {% endmacro %}
 
 
+
+
+
 {% macro get_payment_methods() %}
 
+
+
 {{ return(get_column_values('payment_method', ref('raw_payments'))) }}
+
+
 
 {% endmacro %}
 ```
@@ -305,25 +439,37 @@ order by 1
 
 Macros let analysts bring software engineering principles to the SQL they write. One of the features of macros that makes them even more powerful is their ability to be shared across projects.
 
-A number of useful dbt macros have already been written in the [dbt-utils package](https://github.com/dbt-labs/dbt-utils). For example, the [get\_column\_values](https://github.com/dbt-labs/dbt-utils#get_column_values-source) macro from dbt-utils could be used instead of the `get_column_values` macro we wrote ourselves (saving us a lot of time, but at least we learnt something along the way!).
+A number of useful dbt macros have already been written in the [dbt-utils package](https://github.com/dbt-labs/dbt-utils). For example, the [get_column_values](https://github.com/dbt-labs/dbt-utils#get_column_values-source) macro from dbt-utils could be used instead of the `get_column_values` macro we wrote ourselves (saving us a lot of time, but at least we learnt something along the way!).
 
 Install the [dbt-utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) package in your project (docs [here](../docs/build/packages.md)), and then update your model to use the macro from the package instead:
 
-models/order\_payment\_method\_amounts.sql
+models/order_payment_method_amounts.sql
 
 ```sql
 {%- set payment_methods = dbt_utils.get_column_values(
+
     table=ref('raw_payments'),
+
     column='payment_method'
+
 ) -%}
 
+
+
 select
+
 order_id,
+
 {%- for payment_method in payment_methods %}
+
 sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount
+
 {%- if not loop.last %},{% endif -%}
+
 {% endfor %}
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 

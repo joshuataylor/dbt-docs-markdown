@@ -1,9 +1,10 @@
-# \[Error] Could not find my\_project package
+# \[Error] Could not find my_project package
 
 If a package name is included in the `search_order` of a project-level `dispatch` config, dbt expects that package to contain macros which are viable candidates for dispatching. If an included package does not contain *any* macros, dbt will raise an error like:
 
 ```shell
 Compilation Error
+
   In dispatch: Could not find package 'my_project'
 ```
 

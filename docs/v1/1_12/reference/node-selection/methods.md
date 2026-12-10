@@ -19,6 +19,7 @@ For example:
 
 ```bash
 dbt list --select "*.folder_name.*"
+
 dbt list --select "package:*_source"
 ```
 
@@ -28,7 +29,9 @@ The `access` method selects models based on their [access](../resource-configs/a
 
 ```bash
 dbt list --select "access:public"      # list all public models
+
 dbt list --select "access:private"       # list all private models
+
 dbt list --select "access:protected"       # list all protected models
 ```
 
@@ -38,7 +41,9 @@ The `config` method is used to select models that match a specified [node config
 
 ```bash
 dbt run --select "config.materialized:incremental"    # run all models that are materialized incrementally
+
 dbt run --select "config.schema:audit"              # run all models that are created in the `audit` schema
+
 dbt run --select "config.cluster_by:geo_country"      # run all models clustered by `geo_country`
 ```
 
@@ -48,12 +53,20 @@ For example, given a model with the following configurations:
 
 ```bash
 {{ config(
+
   materialized = 'incremental',
+
   unique_key = ['column_a', 'column_b'],
+
   grants = {'select': ['reporter', 'analysts']},
+
   meta = {"contains_pii": true},
+
   transient = true
+
 ) }}
+
+
 
 select ...
 ```
@@ -62,9 +75,13 @@ You can select using any of the following:
 
 ```bash
 dbt ls -s config.materialized:incremental
+
 dbt ls -s config.unique_key:column_a
+
 dbt ls -s config.grants.select:reporter
+
 dbt ls -s config.meta.contains_pii:true
+
 dbt ls -s config.transient:true
 ```
 
@@ -74,7 +91,9 @@ The `exposure` method is used to select parent resources of a specified [exposur
 
 ```bash
 dbt run --select "+exposure:weekly_kpis"                # run all models that feed into the weekly_kpis exposure
+
 dbt test --select "+exposure:*"                         # test all resources upstream of all exposures
+
 dbt ls --select "+exposure:*" --resource-type source    # list all source tables upstream of all exposures
 ```
 
@@ -86,16 +105,27 @@ The `file` method can be used to select a model or a function by its filename, i
 
 ```bash
 # These are equivalent
+
 dbt run --select "file:some_model.sql"
+
 dbt run --select "some_model.sql"
+
 dbt run --select "some_model"
 
+
+
 # These are equivalent
+
 dbt build --select "file:my_function.sql"
+
 dbt build --select "my_function.sql"
+
 dbt build --select "my_function"
 
+
+
 # To build all models that use the function
+
 dbt build --select "my_function+"
 ```
 
@@ -105,9 +135,13 @@ The `fqn` method is used to select nodes based off their "fully qualified names"
 
 ```bash
 dbt run --select "fqn:some_model"
+
 dbt run --select "fqn:your_project.some_model"
+
 dbt run --select "fqn:some_package.some_other_model"
+
 dbt run --select "fqn:some_path.some_model"
+
 dbt run --select "fqn:your_project.some_path.some_model"
 ```
 
@@ -125,6 +159,7 @@ The `metric` method is used to select parent resources of a specified [metric](.
 
 ```bash
 dbt build --select "+metric:weekly_active_users"       # build all resources upstream of weekly_active_users metric
+
 dbt ls    --select "+metric:*" --resource-type source  # list all source tables upstream of all metrics
 ```
 
@@ -134,8 +169,11 @@ The `package` method is used to select models defined within the root project or
 
 ```bash
 # These three selectors are equivalent
+
 dbt run --select "package:snowplow"
+
 dbt run --select "snowplow"
+
 dbt run --select "snowplow.*"
 ```
 
@@ -151,19 +189,29 @@ The `path` method is used to select models, sources, or functions defined at or 
 
 ```bash
 # These two selectors are equivalent
+
 dbt run --select "path:models/staging/github"
+
 dbt run --select "models/staging/github"
 
-# These two selectors are equivalent
-dbt run --select "path:models/staging/github/stg_issues.sql"
-dbt run --select "models/staging/github/stg_issues.sql"
+
 
 # These two selectors are equivalent
+
+dbt run --select "path:models/staging/github/stg_issues.sql"
+
+dbt run --select "models/staging/github/stg_issues.sql"
+
+
+
+# These two selectors are equivalent
+
 dbt build --select "path:functions/my_function.sql"
+
 dbt build --select "functions/my_function.sql"
 ```
 
-### resource\_type
+### resource_type
 
 (Applies to dbt v1.11 and later)
 
@@ -171,8 +219,11 @@ Use the `resource_type` method to select nodes of a particular type (`model`, `t
 
 ```bash
 dbt build --select "resource_type:exposure"    # build all resources upstream of exposures
+
 dbt build --select "resource_type:function"    # build all functions in your project
+
 dbt list --select "resource_type:test"         # list all tests in your project
+
 dbt list --select "resource_type:source"       # list all sources in your project
 ```
 
@@ -184,38 +235,50 @@ You can use `result` selectors in conjunction with the `+` operator.
 
 ```bash
 # run all models that generated errors on the prior invocation of dbt run
+
 dbt run --select "result:error" --state path/to/artifacts 
 
+
+
 # run all tests that failed on the prior invocation of dbt test
+
 dbt test --select "result:fail" --state path/to/artifacts 
 
+
+
 # run all the models associated with failed tests from the prior invocation of dbt build
+
 dbt build --select "1+result:fail" --state path/to/artifacts
 
+
+
 # run all seeds that generated errors on the prior invocation of dbt seed
+
 dbt seed --select "result:error" --state path/to/artifacts 
 ```
 
 * Only use `result:fail` when you want to re-run tests that failed during the last invocation. This selector is specific to test nodes. Tests don't have downstream nodes in the DAG, so using the `result:fail+` selector will only return the failed test itself and not the model or anything built on top of it.
-
 * On the other hand, `result:error` selects any resource (models, tests, snapshots, and more) that returned an error.
-
 * As an example, to re-run upstream and downstream resources associated with failed tests, you can use one of the following selectors:
-
   ```bash
   # reruns all the models associated with failed tests from the prior invocation of dbt build
+
   dbt build --select "1+result:fail" --state path/to/artifacts
 
+
+
   # reruns the models associated with failed tests and all downstream dependencies - especially useful in deferred state workflows
+
   dbt build --select "1+result:fail+" --state path/to/artifacts
   ```
 
-### saved\_query
+### saved_query
 
 The `saved_query` method selects [saved queries](../../docs/build/saved-queries.md).
 
 ```bash
 dbt list --select "saved_query:*"                    # list all saved queries 
+
 dbt list --select "+saved_query:orders_saved_query"  # list your saved query named "orders_saved_query" and all upstream resources
 ```
 
@@ -227,10 +290,15 @@ The `selector` method selects the nodes defined by a named [YAML selector](./yam
 
 ```bash
 dbt run --select "selector:my_selector"          # same node set as `dbt run --selector my_selector`
+
 dbt build --select "selector:staging selector:nightly"   # union (space-separated)
+
 dbt build --select "selector:staging,selector:nightly"   # intersection (comma-separated)
+
 dbt build --select "1+selector:staging"                  # graph operators
+
 dbt build --select "selector:staging tag:nightly"        # combine with other methods
+
 dbt run --select "selector:staging" --exclude "selector:exclude_tests"
 ```
 
@@ -240,12 +308,13 @@ When you run an "unqualified" command (without `--select` or `--exclude`), dbt a
 
 If selector definitions reference each other in a cycle, dbt raises the `DbtRecursionError` at runtime. For more information, refer to [Selector inheritance](./yaml-selectors.md#selector-inheritance).
 
-### semantic\_model
+### semantic_model
 
 The `semantic_model` method selects [semantic models](../../docs/build/semantic-models.md).
 
 ```bash
 dbt list --select "semantic_model:*"        # list all semantic models 
+
 dbt list --select "+semantic_model:orders"  # list your semantic model named "orders" and all upstream resources
 ```
 
@@ -255,12 +324,13 @@ The `source` method is used to select models that select from a specified [sourc
 
 ```bash
 dbt run --select "source:snowplow+"    # run all models that select from Snowplow sources
+
 dbt run --select "source:snowplow.events+"    # run all models downstream of the events table in the Snowplow source
 ```
 
 Refer to [source FAQs](../../docs/build/sources.md#faqs) for more info.
 
-### source\_status
+### source_status
 
 Another element of job state is the `source_status` of a prior dbt invocation. After executing `dbt source freshness`, for example, dbt creates the `sources.json` artifact which contains execution times and `max_loaded_at` dates for dbt sources. You can read more about `sources.json` on the ['sources'](../artifacts/sources-json.md) page.
 
@@ -274,7 +344,9 @@ After issuing one of the above commands, you can reference the source freshness 
 
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
+
 dbt source freshness # must be run again to compare current to previous state
+
 dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
 ```
 
@@ -290,7 +362,9 @@ The `state` method is used to select nodes by comparing them against a previous 
 
 ```bash
 dbt test --select "state:new" --state path/to/artifacts      # run all tests on new models + and new tests on old models
+
 dbt run --select "state:modified" --state path/to/artifacts  # run all models that have been modified
+
 dbt ls --select "state:modified" --state path/to/artifacts   # list all modified nodes (not just models)
 ```
 
@@ -375,17 +449,19 @@ The `tag:` method is used to select models that match a specified [tag](../resou
 dbt run --select "tag:nightly"    # run all models with the `nightly` tag
 ```
 
-### test\_name
+### test_name
 
 The `test_name` method is used to select tests based on the name of the generic test that defines it. For more information about how generic tests are defined, read about [data tests](../../docs/build/data-tests.md).
 
 ```bash
 dbt test --select "test_name:unique"            # run all instances of the `unique` test
+
 dbt test --select "test_name:equality"          # run all instances of the `dbt_utils.equality` test
+
 dbt test --select "test_name:range_min_max"     # run all instances of a custom schema test defined in the local project, `range_min_max`
 ```
 
-### The test\_type
+### The test_type
 
 The `test_type` method is used to select tests based on their type:
 
@@ -398,17 +474,21 @@ The `test_type` method is used to select tests based on their type:
 
 ```bash
 dbt test --select "test_type:unit"           # run all unit tests
+
 dbt test --select "test_type:data"           # run all data tests
+
 dbt test --select "test_type:generic"        # run all generic data tests
+
 dbt test --select "test_type:singular"       # run all singular data tests
 ```
 
-### unit\_test
+### unit_test
 
 The `unit_test` method selects [unit tests](../../docs/build/unit-tests.md).
 
 ```bash
 dbt list --select "unit_test:*"                        # list all unit tests 
+
 dbt list --select "+unit_test:orders_with_zero_items"  # list your unit test named "orders_with_zero_items" and all upstream resources
 ```
 
@@ -418,8 +498,12 @@ The `version` method selects [versioned models](../../docs/mesh/govern/model-ver
 
 ```bash
 dbt list --select "version:latest"      # only 'latest' versions
+
 dbt list --select "version:prerelease"  # versions newer than the 'latest' version
+
 dbt list --select "version:old"         # versions older than the 'latest' version
+
+
 
 dbt list --select "version:none"        # models that are *not* versioned
 ```

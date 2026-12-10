@@ -15,17 +15,30 @@ Refer to the [dbt v1 package on PyPI](https://pypi.org/project/dbt-core/) to ins
 ```python
 from dbt.cli.main import dbtRunner, dbtRunnerResult
 
+
+
 # initialize
+
 dbt = dbtRunner()
 
+
+
 # create CLI args as a list of strings
+
 cli_args = ["run", "--select", "tag:my_tag"]
 
+
+
 # run the command
+
 res: dbtRunnerResult = dbt.invoke(cli_args)
 
+
+
 # inspect the results
+
 for r in res.result:
+
     print(f"{r.unique_id}: {r.status}")
 ```
 
@@ -39,9 +52,13 @@ For example, `dbt.invoke(["run", "--select", "tag:my_tag"])` is equivalent to ru
 
 ```python
 from dbt.cli.main import dbtRunner
+
 dbt = dbtRunner()
+
 # equivalent ways to pass arguments
+
 dbt.invoke(["run", "--select", "tag:my_tag"])
+
 dbt.invoke(["run"], select="tag:my_tag")
 ```
 
@@ -116,9 +133,14 @@ Pass in parameters as keyword arguments, instead of a list of CLI-style strings.
 
 ```python
 from dbt.cli.main import dbtRunner
+
 dbt = dbtRunner()
 
+
+
 # these are equivalent
+
 dbt.invoke(["--fail-fast", "run", "--select", "tag:my_tag"])
+
 dbt.invoke(["run"], select=["tag:my_tag"], fail_fast=True)
 ```

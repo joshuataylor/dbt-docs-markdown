@@ -22,6 +22,7 @@ The `text` format is the default for console logs and prints plain text progress
 
 ```text
 dbt 2.0.1
+
    Loading ~/.dbt/profiles.yml
 ```
 
@@ -31,6 +32,7 @@ The `json` format outputs fully structured logs in the JSON format:
 
 ```json
 {"data": {"log_version": 3, "version": "=2.0.0-preview.181"}, "info": {"category": "", "code": "A001", "extra": {}, "invocation_id": "019fb7d4-ce89-7712-8d06-5ad013a23be9", "level": "info", "msg": "Running with dbt-fusion=2.0.0-preview.181", "name": "MainReportVersion", "pid": 92554, "thread": "tokio-rt-worker", "ts": "2026-07-31T11:00:04.877509Z"}}
+
 {"data": {"msg": "Loading ~/.dbt/profiles.yml"}, "info": {"category": "", "code": "", "extra": {}, "invocation_id": "019fb7d4-ce89-7712-8d06-5ad013a23be9", "level": "info", "msg": "Loading ~/.dbt/profiles.yml", "name": "Generic", "pid": 92554, "thread": "tokio-rt-worker", "ts": "2026-07-31T11:00:04.882928Z"}}
 ```
 
@@ -119,6 +121,7 @@ profiles.yml
 
 ```yaml
 config:
+
   quiet: true
 ```
 
@@ -153,10 +156,12 @@ profiles.yml
 
 ```yaml
 config:
+
   use_colors_file: False
 ```
 
 ```text
 dbt run --use-colors-file
+
 dbt run --no-use-colors-file
 ```

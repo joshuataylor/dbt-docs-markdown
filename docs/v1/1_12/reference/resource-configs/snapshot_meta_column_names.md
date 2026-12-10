@@ -1,4 +1,4 @@
-# snapshot\_meta\_column\_names
+# snapshot_meta_column_names
 
 Did you know\...
 
@@ -8,13 +8,21 @@ snapshots/schema.yml
 
 ```yaml
 snapshots:
+
   - name: <snapshot_name>
+
     config:
+
       snapshot_meta_column_names:
+
         dbt_valid_from: <string>
+
         dbt_valid_to: <string>
+
         dbt_scd_id: <string>
+
         dbt_updated_at: <string>
+
         dbt_is_deleted: <string>
 ```
 
@@ -22,28 +30,45 @@ snapshots/\<filename>.sql
 
 ```jinja2
 {{
+
     config(
+
       snapshot_meta_column_names={
+
         "dbt_valid_from": "<string>",
+
         "dbt_valid_to": "<string>",
+
         "dbt_scd_id": "<string>",
+
         "dbt_updated_at": "<string>",
+
         "dbt_is_deleted": "<string>",
+
       }
+
     )
+
 }}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +snapshot_meta_column_names:
+
       dbt_valid_from: <string>
+
       dbt_valid_to: <string>
+
       dbt_scd_id: <string>
+
       dbt_updated_at: <string>
+
       dbt_is_deleted: <string>
 ```
 
@@ -81,9 +106,13 @@ Here's an example of a custom hash calculation that combines multiple fields int
 
 ```sql
 md5(
+
  coalesce(cast(unique_key1 as string), '') || '|' ||
+
  coalesce(cast(unique_key2 as string), '') || '|' ||
+
  coalesce(cast(updated_at as string), '')
+
 )
 ```
 
@@ -100,25 +129,38 @@ snapshots/schema.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot
+
     relation: ref("orders")
+
     config:
+
       unique_key: id
+
       strategy: check
+
       check_cols: all
+
       hard_deletes: new_record
+
       snapshot_meta_column_names:
+
         dbt_valid_from: start_date
+
         dbt_valid_to: end_date
+
         dbt_scd_id: scd_id
+
         dbt_updated_at: modified_date
+
         dbt_is_deleted: is_deleted
 ```
 
 The resulting snapshot table contains the configured meta column names:
 
-| id | scd\_id              | modified\_date | start\_date    | end\_date      | is\_deleted |
-| -- | -------------------- | -------------- | -------------- | -------------- | ----------- |
-| 1  | 60a1f1dbdf899a4dd... | 2024-10-02 ... | 2024-10-02 ... | 2024-10-03 ... | False       |
-| 1  | 60a1f1dbdf899a4dd... | 2024-10-03 ... | 2024-10-03 ... |                | True        |
-| 2  | b1885d098f8bcff51... | 2024-10-02 ... | 2024-10-02 ... |                | False       |
+| id | scd_id               | modified_date  | start_date     | end_date       | is_deleted |
+| -- | -------------------- | -------------- | -------------- | -------------- | ---------- |
+| 1  | 60a1f1dbdf899a4dd... | 2024-10-02 ... | 2024-10-02 ... | 2024-10-03 ... | False      |
+| 1  | 60a1f1dbdf899a4dd... | 2024-10-03 ... | 2024-10-03 ... |                | True       |
+| 2  | b1885d098f8bcff51... | 2024-10-02 ... | 2024-10-02 ... |                | False      |

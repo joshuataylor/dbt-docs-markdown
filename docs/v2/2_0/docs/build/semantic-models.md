@@ -45,35 +45,65 @@ The complete spec for semantic models is below:
 
 ```yaml
 models:
+
   - name: the_name_of_the_model # Model name
+
     semantic_model:
+
       enabled: true
+
       name: the_name_of_the_semantic_model # Optional: semantic model name, defaults to model name
+
+
 
     agg_time_dimension: dimension_name # Required
 
+
+
     # Entities, dimensions defined at column level
+
     columns:
+
       - name: entity_column_name
+
         entity:
+
           type: primary # or foreign
+
           name: entity_name
+
           description: entity description
 
+
+
       - name: dimension_column_name
+
         dimension:
+
           type: categorical # or time
+
           name: dimension_name
+
           description: dimension description
 
+
+
     # Simple metrics replace measures
+
     metrics:
+
       - name: metric_name
+
         description: metric description
+
         type: simple
+
         label: Metric Label
+
         agg: sum # Required
+
         expr: column_name # Optional, defaults to metric name
+
         # Other properties like fill_nulls_with, join_to_timespine can go here
 ```
 
@@ -83,70 +113,135 @@ The following example displays a complete configuration and detailed description
 
 ```yaml
 models:
+
   - name: fact_transactions # Model name
+
     description: "Transaction fact table at the transaction level. This table contains one row per transaction and includes the transaction timestamp."
+
     semantic_model:
+
       enabled: true
+
+
 
     agg_time_dimension: transaction_date
 
+
+
     columns:
+
       - name: transaction_id
+
         entity: # Entities included in the table are defined here. MetricFlow will use these columns as join keys.
+
           type: primary
+
           name: transaction
 
+
+
       - name: customer_id
+
         entity:
+
           type: foreign
+
           name: customer
+
+
 
       - name: transaction_date
+
         granularity: day
+
         dimension: # Dimensions are qualitative values such as names, dates, or geographical data. They provide context to metrics and allow "metric by group" data slicing.
+
           type: time
 
+
+
       - name: order_country
+
         dimension:
+
           type: categorical
+
           name: transaction_location
 
+
+
     metrics: # Simple metrics are columns we perform an aggregation over. These are inputs to metrics.
+
       - name: transaction_total
+
         description: "The total value of the transaction."
+
         type: simple
+
         label: Transaction Total
+
         agg: sum
+
         expr: transaction_total
+
+
 
       - name: average_transaction_total
+
         description: "The average total sale of the transaction."
+
         type: simple
+
         label: Average Transaction Total
+
         agg: average
+
         expr: average_transaction_total
 
+
+
       - name: median_sales
+
         description: "The median sale of the transaction."
+
         type: simple
+
         label: Median Sales
+
         agg: median
+
         expr: transaction_total
 
+
+
   - name: dim_customers # Another model
+
     description: "A customer dimension table."
+
     semantic_model:
+
       enabled: true
 
+
+
     columns:
+
       - name: customer_id
+
         entity:
+
           type: primary
+
           name: customer
 
+
+
       - name: first_name
+
         dimension:
+
           type: categorical
+
           name: first_name
 ```
 
@@ -156,12 +251,19 @@ Semantic models support [`meta`](../../reference/resource-configs/meta.md), [`gr
 
 ```yml
 models:
+
   - name: orders
+
     semantic_model:
+
     enabled: true | false
+
       group: some_group
+
       config:
+
         meta:
+
           some_key: some_value
 ```
 
@@ -195,29 +297,53 @@ You can define a primary entity using the following configs:
 
 ```yaml
 models:
+
   - name: bookings_monthly_source
+
     semantic_model:
+
       enabled: true
+
+
 
     agg_time_dimension: ds
 
+
+
     columns:
+
       - name: booking_id
+
         entity:
+
           type: primary
+
           name: booking_id
 
+
+
       - name: ds
+
         dimension:
+
           type: time
+
           name: ds
 
+
+
     metrics:
+
       - name: bookings_monthly
+
         description: "Sum of bookings monthly"
+
         type: simple
+
         label: "Bookings Monthly"
+
         agg: sum
+
         expr: bookings_monthly
 ```
 
@@ -238,13 +364,21 @@ To reference a desired column, use the actual column name from the model in the 
 
 ```yaml
 entity:
+
   - name: transaction
+
     type: primary
+
   - name: order
+
     type: foreign
+
     expr: id_order
+
   - name: user
+
     type: foreign
+
     expr: substring(id_order FROM 2)
 ```
 
@@ -292,7 +426,7 @@ Metric nodes will reflect dependencies on semantic models based on their simple 
 This is because metrics need to source nodes for their `depends_on` attribute from a few different places:
 
 * `RATIO` metrics depend on `numerator` and `denominator` metrics, while `DERIVED` metrics depend on `input_metrics`.
-* `SIMPLE` type metrics depend on their semantic\_model.
+* `SIMPLE` type metrics depend on their semantic_model.
 
 For example, when you run the command `dbt list --select my_semantic_model+`, it will show you the metrics that belong to the specified semantic model.
 

@@ -6,7 +6,9 @@ You can use the `VERSION_CHECK` config to disable this check and suppress the er
 
 ```text
 $ dbt run --no-version-check
+
 Running with dbt=1.0.0
+
 Found 13 models, 2 tests, 1 archives, 0 analyses, 204 macros, 2 operations....
 ```
 
@@ -24,16 +26,24 @@ If you install dbt packages for use in your project, whether the package is main
 
 If you maintain dbt packages, whether on behalf of your colleagues or members of the open source community, we recommend writing defensive code that checks to verify that other required packages and global macros are available. For example, if your package depends on the availability of a `date_spine` macro in the global `dbt` namespace, you can write:
 
-models/some\_days.sql
+models/some_days.sql
 
 ```sql
 {% macro a_few_days_in_september() %}
 
+
+
     {% if not dbt.get('date_spine') %}
+
       {{ exceptions.raise_compiler_error("Expected to find the dbt.date_spine macro, but it could not be found") }}
+
     {% endif %}
 
+
+
     {{ date_spine("day", "cast('2020-01-01' as date)", "cast('2030-12-31' as date)") }}
+
+
 
 {% endmacro %}
 ```

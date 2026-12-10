@@ -26,11 +26,17 @@ Keeping these principles in mind, we can applying these materializations to a pr
 
 ```yaml
 models:
+
   jaffle_shop:
+
     marketing:
+
       +materialized: view
+
       paid_ads:
+
         google:
+
           +materialized: table
 ```
 
@@ -46,8 +52,11 @@ We’ll start off simple with staging models. Lets consider some aspects of stag
 
 ```yaml
 models:
+
   jaffle_shop:
+
     staging:
+
       +materialized: view
 ```
 
@@ -63,12 +72,19 @@ Ephemeral models are interpolated as CTE into the models that reference them. Th
 
 ```yaml
 models:
+
   jaffle_shop:
+
     staging:
+
       +materialized: view
+
     intermediate:
+
       +materialized: ephemeral
+
     marts:
+
       +materialized: table
 ```
 

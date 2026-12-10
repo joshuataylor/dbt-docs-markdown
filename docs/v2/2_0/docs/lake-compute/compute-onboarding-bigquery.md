@@ -38,7 +38,9 @@ Grant Fivetran's service account Storage Object Admin on it:
 
 ```bash
 gcloud storage buckets add-iam-policy-binding gs://DESTINATION_BUCKET \
+
   --member="serviceAccount:FIVETRAN_SERVICE_ACCOUNT" \
+
   --role="roles/storage.objectAdmin"
 ```
 
@@ -78,9 +80,13 @@ The identity needs these roles:
 
 ```bash
 curl -s -X POST \
+
   -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+
   -H "Content-Type: application/json" \
+
   -d '{"permissions":["bigquery.datasets.create","bigquery.connections.create","storage.buckets.create"]}' \
+
   "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:testIamPermissions"
 ```
 
@@ -102,6 +108,7 @@ Publication is new, so an older build parses the project but can't publish. Upda
 
 ```bash
 dbt system update --version VERSION
+
 dbt --version
 ```
 
@@ -115,8 +122,11 @@ A BigLake connection is how BigQuery reads the Iceberg objects that Lake Compute
 
 ```bash
 bq mk --connection --location=REGION \
+
   --project_id=PROJECT_ID \
+
   --connection_type=CLOUD_RESOURCE \
+
   lake_compute_conn
 ```
 
@@ -126,6 +136,7 @@ Read back the connection's service account:
 
 ```bash
 bq show --connection --format=json PROJECT_ID.REGION.lake_compute_conn \
+
   | jq -r .cloudResource.serviceAccountId
 ```
 
@@ -135,7 +146,9 @@ Grant it access to both buckets. Publication reads Iceberg metadata from the des
 
 ```bash
 gcloud storage buckets add-iam-policy-binding gs://DESTINATION_BUCKET \
+
   --member="serviceAccount:CONNECTION_SERVICE_ACCOUNT" \
+
   --role="roles/storage.objectUser"
 ```
 
@@ -143,7 +156,9 @@ BigQuery models write their Iceberg data into the Iceberg bucket, so the same se
 
 ```bash
 gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
+
   --member="serviceAccount:CONNECTION_SERVICE_ACCOUNT" \
+
   --role="roles/storage.objectUser"
 ```
 
@@ -157,22 +172,39 @@ BigQuery stays the default adapter. Lake Compute is a second output, and you mov
 
 ```yaml
 profile_name:
+
   target: prod
+
   outputs:
+
     prod:
+
       - type: bigquery
+
         default: true
+
         method: oauth
+
         project: PROJECT_ID
+
         dataset: DATASET
+
         location: REGION
+
         threads: 4
 
+
+
       - type: lakecompute
+
         method: fivetran
+
         fivetran_credential: "{{ env_var('LAKE_COMPUTE_TOKEN') }}"
+
         database: PROJECT_ID
+
         schema: DATASET
+
         bigquery_connection: PROJECT_ID.REGION.lake_compute_conn
 ```
 
@@ -196,13 +228,21 @@ Lake Compute models can only read BigQuery upstreams that BigQuery exposes as Ic
 
 ```yaml
 catalogs:
+
   - name: bigquery_iceberg
+
     type: biglake_metastore
+
     table_format: iceberg
+
     config:
+
       bigquery:
+
         external_volume: gs://BUCKET_NAME
+
         file_format: parquet
+
         connection_id: PROJECT_ID.REGION.lake_compute_conn
 ```
 
@@ -238,7 +278,9 @@ To run every model on Lake Compute while still publishing to BigQuery, set the a
 
 ```yaml
 models:
+
   YOUR_PROJECT_NAME:
+
     +adapter: lakecompute
 ```
 
@@ -250,7 +292,9 @@ Read the model you ran in Step 4 back from BigQuery. This proves the write, the 
 
 ```bash
 bq show --format=json PROJECT_ID:DATASET.MODEL_NAME
+
 bq query --use_legacy_sql=false \
+
   "select * from \`PROJECT_ID.DATASET.MODEL_NAME\`"
 ```
 
@@ -267,10 +311,15 @@ On a passing run, the end of the output reads:
 
 ```text
 Debugging catalog attach test: skipped (no declared catalogs to check)
+
 Debugging MDLS write test: OK (9.4s)
+
 Debugging MDLS read-back test: OK (8.9s)
+
 Debugging BigQuery publication test (this writes a probe table, publishes it to BigQuery and reads it back through BigQuery; can take up to a minute)...
+
 Debugging BigQuery publication test: OK (15.2s)
+
 Debugged All checks passed!
 ```
 
@@ -326,9 +375,13 @@ Then remove the connection and the Iceberg bucket, and undo the binding on the d
 
 ```bash
 bq rm --connection PROJECT_ID.REGION.lake_compute_conn
+
 gcloud storage rm -r gs://BUCKET_NAME
+
 gcloud storage buckets remove-iam-policy-binding gs://DESTINATION_BUCKET \
+
   --member="serviceAccount:CONNECTION_SERVICE_ACCOUNT" \
+
   --role="roles/storage.objectUser"
 ```
 

@@ -18,40 +18,75 @@ The example below queries information about all exposures in a given job includi
 
 ```graphql
 {
+
   job(id: 123) {
+
     exposures(first: 10, after: "{somePaginationCursorValue}") {
+
       runId
+
       projectId
+
       name
+
       uniqueId
+
       resourceType
+
       ownerName
+
       url
+
       ownerEmail
+
       paginationCursor
+
       parentsSources {
+
         uniqueId
+
         sourceName
+
         name
+
         state
+
         maxLoadedAt
+
         criteria {
+
           warnAfter {
+
             period
+
             count
+
           }
+
           errorAfter {
+
             period
+
             count
+
           }
+
         }
+
         maxLoadedAtTimeAgoInS
+
       }
+
       parentsModels {
+
         uniqueId
+
       }
+
     }
+
   }
+
 }
 ```
 

@@ -67,19 +67,24 @@ The Studio IDE and dbt platform CLI both offer additional flexibility by letting
 
 ![Set the defer environment and the target name will change in the UI.](/img/docs/dbt-platform/defer-env-id.png?v=2 "Set the defer environment and the target name will change in the UI.")Set the defer environment and the target name will change in the UI.
 
-dbt\_cloud.yml
+dbt_cloud.yml
 
 ```yml
 context:
+
   active-host: ...
+
   active-project: ...
+
   defer-env-id: '123456'
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dbt-cloud:
+
   project-id: '654321'
+
   defer-env-id: '123456'
 ```

@@ -13,25 +13,25 @@ Some configurations are shared between all adapters, while others are adapter-sp
 
 ## Common
 
-| Variable              | Example      | Description                                                                                         |
-| --------------------- | ------------ | --------------------------------------------------------------------------------------------------- |
-| `target.profile_name` | jaffle\_shop | The name of the active profile                                                                      |
-| `target.name`         | dev          | Name of the active target                                                                           |
-| `target.schema`       | dbt\_alice   | Name of the dbt schema (or, dataset on BigQuery)                                                    |
-| `target.type`         | postgres     | The active adapter being used. One of "postgres", "snowflake", "bigquery", "redshift", "databricks" |
-| `target.threads`      | 4            | The number of threads in use by dbt                                                                 |
+| Variable              | Example     | Description                                                                                         |
+| --------------------- | ----------- | --------------------------------------------------------------------------------------------------- |
+| `target.profile_name` | jaffle_shop | The name of the active profile                                                                      |
+| `target.name`         | dev         | Name of the active target                                                                           |
+| `target.schema`       | dbt_alice   | Name of the dbt schema (or, dataset on BigQuery)                                                    |
+| `target.type`         | postgres    | The active adapter being used. One of "postgres", "snowflake", "bigquery", "redshift", "databricks" |
+| `target.threads`      | 4           | The number of threads in use by dbt                                                                 |
 
 ## Adapter-specific
 
 ### Snowflake
 
-| Variable           | Example         | Description                                |
-| ------------------ | --------------- | ------------------------------------------ |
-| `target.database`  | RAW             | Database name specified in active target.  |
-| `target.warehouse` | TRANSFORM       | Name of the Snowflake virtual warehouse    |
-| `target.user`      | TRANSFORM\_USER | The user specified in the active target    |
-| `target.role`      | TRANSFORM\_ROLE | The role specified in the active target    |
-| `target.account`   | abc123          | The account specified in the active target |
+| Variable           | Example        | Description                                |
+| ------------------ | -------------- | ------------------------------------------ |
+| `target.database`  | RAW            | Database name specified in active target.  |
+| `target.warehouse` | TRANSFORM      | Name of the Snowflake virtual warehouse    |
+| `target.user`      | TRANSFORM_USER | The user specified in the active target    |
+| `target.role`      | TRANSFORM_ROLE | The role specified in the active target    |
+| `target.account`   | abc123         | The account specified in the active target |
 
 ### Postgres/Redshift
 
@@ -39,15 +39,15 @@ Some configurations are shared between all adapters, while others are adapter-sp
 | --------------- | --------------------------------------- | ----------------------------------------- |
 | `target.dbname` | analytics                               | Database name specified in active target. |
 | `target.host`   | abc123.us-west-2.redshift.amazonaws.com | The host specified in active target       |
-| `target.user`   | dbt\_user                               | The user specified in the active target   |
+| `target.user`   | dbt_user                                | The user specified in the active target   |
 | `target.port`   | 5439                                    | The port specified in the active profile  |
 
 ### BigQuery
 
-| Variable         | Example    | Description                                 |
-| ---------------- | ---------- | ------------------------------------------- |
-| `target.project` | abc-123    | The project specified in the active profile |
-| `target.dataset` | dbt\_alice | The dataset the active profile              |
+| Variable         | Example   | Description                                 |
+| ---------------- | --------- | ------------------------------------------- |
+| `target.project` | abc-123   | The project specified in the active profile |
+| `target.dataset` | dbt_alice | The dataset the active profile              |
 
 ## Using the --target flag
 
@@ -71,10 +71,15 @@ As long as you use sensible target names, you can perform conditional logic to l
 
 ```sql
 select
+
   *
+
 from source('web_events', 'page_views')
+
 {% if target.name == 'dev' %}
+
 where created_at >= dateadd('day', -3, current_date)
+
 {% endif %}
 ```
 
@@ -84,13 +89,22 @@ If you have specific Snowflake databases configured for your dev/qa/prod environ
 
 ```yml
  
+
 sources:
+
   - name: source_name 
+
     database: |
+
       {%- if  target.name == "dev" -%} raw_dev
+
       {%- elif target.name == "qa"  -%} raw_qa
+
       {%- elif target.name == "prod"  -%} raw_prod
+
       {%- else -%} invalid_database
+
       {%- endif -%}
+
     schema: source_schema
 ```

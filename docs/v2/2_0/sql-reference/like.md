@@ -29,19 +29,24 @@ Let’s dive into a practical example using the LIKE operator now.
 
 ```sql
 select
+
     user_id,
+
     first_name
+
 from {{ ref('customers') }}
+
 where first_name like 'J%'
+
 order by 1
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `customers` table would return all of the customers whose first name starts with the *uppercase* letter J:
 
-| **customer\_id** | **first\_name** |
-| ---------------- | --------------- |
-| 1                | Julia           |
-| 4                | Jeremy          |
+| **customer_id** | **first_name** |
+| --------------- | -------------- |
+| 1               | Julia          |
+| 4               | Jeremy         |
 
 Because LIKE is case-sensitive, it would not return results in this query for customers with lowercase J-names. If you have a mix of uppercase and lowercase strings in your data, consider standardizing casing for strings using the [UPPER](./upper.md) and [LOWER](./lower.md) functions or use the more flexible [ILIKE operator](./ilike.md).
 

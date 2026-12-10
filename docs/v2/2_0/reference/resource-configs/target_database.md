@@ -1,4 +1,4 @@
-# target\_database
+# target_database
 
 note
 
@@ -6,11 +6,13 @@ Starting in dbt v1.9+, this functionality is no longer utilized. Use the [databa
 
 Try it now in the [dbt **v1 Latest** release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +target_database: string
 ```
 
@@ -18,7 +20,9 @@ snapshots/\<filename>.sql
 
 ```jinja2
 {{ config(
+
   target_database="string"
+
 ) }}
 ```
 
@@ -34,7 +38,9 @@ Notes:
 
 ```text
 Encountered an error:
+
 Runtime Error
+
   Cross-db references not allowed in redshift (raw vs analytics)
 ```
 
@@ -46,10 +52,11 @@ By default, dbt will use the [target](../dbt-jinja-functions/target.md) database
 
 ### Build all snapshots in a database named `snapshots`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   +target_database: snapshots
 ```
 
@@ -59,10 +66,11 @@ Use the [`{{ target }}` variable](../dbt-jinja-functions/target.md) to change wh
 
 Note: consider whether this use-case is right for you, as downstream `refs` will select from the `dev` version of a snapshot, which can make it hard to validate models that depend on snapshots.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   +target_database: "{% if target.name == 'dev' %}dev{% else %}{{ target.database }}{% endif %}"
 ```
 
@@ -75,12 +83,16 @@ Notes:
 * This macro is not available when configuring from the `dbt_project.yml` file, so it must be configured in a snapshot SQL file config.
 * Consider whether this use-case is right for you, as downstream `refs` will select from the `dev` version of a snapshot, which can make it hard to validate models that depend on snapshots.
 
-snapshots/orders\_snaphot.sql
+snapshots/orders_snaphot.sql
 
 ```sql
 {{
+
     config(
+
       target_database=generate_database_name('snapshots')
+
     )
+
 }}
 ```

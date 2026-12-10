@@ -12,10 +12,15 @@ Case when statements are created in [SELECT statements](./select.md) along with 
 
 ```sql
 case when [scenario 1] then [result 1]
+
      when [scenario 2] then [result 2]
+
     -- …as many scenarios as you want
+
      when [scenario n] then [result n]
+
      else [fallback result] -- this else is optional
+
 end as <new_field_name>
 ```
 
@@ -33,24 +38,31 @@ Below, let’s take a look at a practical example using a case statement.
 
 ```sql
 select
+
     order_id,
+
     round(amount) as amount,
+
     case when amount between 0 and 10 then 'low'
+
          when amount between 11 and 20 then 'medium'
+
          else 'high'
+
     end as order_value_bucket
+
 from {{ ref('orders') }}
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return a new field that buckets order amount based on criteria:
 
-| **order\_id** | **amount** | **order\_value\_bucket** |
-| ------------- | ---------- | ------------------------ |
-| 1             | 10         | low                      |
-| 2             | 20         | medium                   |
-| 3             | 1          | low                      |
-| 4             | 25         | high                     |
-| 5             | 17         | medium                   |
+| **order_id** | **amount** | **order_value_bucket** |
+| ------------ | ---------- | ---------------------- |
+| 1            | 10         | low                    |
+| 2            | 20         | medium                 |
+| 3            | 1          | low                    |
+| 4            | 25         | high                   |
+| 5            | 17         | medium                 |
 
 ## SQL CASE WHEN syntax in Snowflake, Databricks, BigQuery, and Redshift
 

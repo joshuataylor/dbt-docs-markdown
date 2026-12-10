@@ -18,15 +18,25 @@ models/evals.yml
 
 ```yaml
 agents:
+
   - name: careful
+
     type: base                            # the only type
+
     ai_model: anthropic/claude-sonnet-4-6 # PROVIDER/MODEL
+
     instructions: |                       # renders with dbt's Jinja when the eval runs
+
       Prefer Semantic Layer metrics over raw tables.
+
       {{ doc('revenue_definition') }}
+
       Sales facts live in {{ ref('fct_sales') }}, from {{ var('first_sale_date') }} on.
+
     timeout: 5m                           # default 5m
+
     max_tokens: 500000                    # optional cap on tokens per trial
+
     reasoning_effort: medium              # optional
 ```
 
@@ -55,23 +65,41 @@ models/evals.yml
 
 ```yaml
 evals:
+
   - name: revenue
+
     description: Questions finance asks about revenue.
+
     config:
+
       agents: [careful]  # default: every agent
+
       trials: 3          # default 1
+
       min_pass_count: 2  # default: every trial
+
       tags: [finance]
+
       group: finance
+
     cases:
+
       - name: net_revenue_q1
+
         question: What was net revenue in Q1 2026?
+
         config:
+
           trials: 5      # a case's config replaces its eval's
+
         columns:         # the columns the agent's rows must have
+
           - name: net_revenue
+
             description: Net revenue, in dollars.
+
             assertions: [...]
+
         assertions: [...]
 ```
 
@@ -121,11 +149,17 @@ models/evals.yml
 
 ```yaml
 evals:
+
   - name: revenue
+
     # ... rest of config ...
+
         assertions:
+
           - name: one_row
+
             type: data_test
+
             sql: select 1 from {{ this }} having count(*) <> 1
 ```
 
@@ -141,24 +175,43 @@ models/evals.yml
 
 ```yaml
 evals:
+
   - name: revenue
+
     # ... rest of config ...
+
         columns:
+
           - name: month
+
             assertions:
+
               - type: data_test
+
                 test: unique
+
           - name: revenue
+
             assertions:
+
               - type: data_test
+
                 test: dbt_utils.accepted_range
+
                 arguments:
+
                   min_value: 0
+
         assertions:
+
           - name: one_row_per_month
+
             type: data_test
+
             test: dbt_utils.equal_rowcount
+
             arguments:
+
               compare_model: ref('monthly_revenue')
 ```
 
@@ -184,19 +237,33 @@ models/evals.yml
 
 ```yaml
 evals:
+
   - name: revenue
+
     # ... rest of config ...
+
         assertions:
+
           - name: revenue_basis
+
             type: classifier
+
             given:
+
               instructions: Which revenue basis does the answer report?
+
               classes:
+
                 net: Gross amounts minus refunds.
+
                 gross: Gross amounts without subtracting refunds.
+
                 other: Anything else.
+
             expect: net            # or a list: [net, gross]
+
             succeed_if: ">0.8"
+
             model: openai/gpt-6-luna
 ```
 
@@ -236,14 +303,23 @@ models/evals.yml
 
 ```yaml
 evals:
+
   - name: revenue
+
     # ... rest of config ...
+
         assertions:
+
           - name: uses_net_revenue
+
             type: llm_judge
+
             model: openai/gpt-5-mini
+
             rubric: >
+
               Uses {{ metric('net_revenue') }} over all of Q1 2026,
+
               based on data from {{ ref('fct_sales') }}.
 ```
 
@@ -275,21 +351,37 @@ models/evals.yml
 
 ```yaml
 agents:
+
   - name: analyst
+
     type: base
+
     ai_model: dbt/gpt-5.5
+
   - name: careful
+
     type: base
+
     ai_model: anthropic/claude-sonnet-4-6
+
 evals:
+
   - name: revenue
+
     cases:
+
       - name: net_revenue_q1
+
         question: What was net revenue in Q1 2026?
+
         assertions:
+
           - name: is_net
+
             type: llm_judge
+
             model: dbt/gpt-5.5
+
             rubric: Reports net revenue for Q1 2026, from {{ ref('fct_sales') }}.
 ```
 
@@ -312,8 +404,11 @@ In CI, where no one can log in, give `dbt eval` a dbt platform token instead, su
 
 ```shell
 export DBT_ENGINE_EXPERIMENTAL_EVALS=1
+
 export DBT_CLOUD_TOKEN=<your token>
+
 export DBT_CLOUD_ACCOUNT_HOST=ab123.us1.dbt.com
+
 dbt eval
 ```
 
@@ -398,54 +493,103 @@ An example row, shortened:
 
 ```json
 {
+
   "invocation_id": "01a1a3d4-8a93-7530-80a0-73db83f2e1a5",
+
   "started_at": "2026-11-03 23:53:05.316259+00:00",
+
   "eval_unique_id": "eval.jaffle_shop.revenue",
+
   "eval_name": "revenue",
+
   "case_name": "net_revenue_q1",
+
   "agent_name": "careful",
+
   "trial_index": 2,
+
   "status": "pass",
+
   "reason": null,
+
   "case_status": "pass",
+
   "min_pass_count": 2,
+
   "question": "What was net revenue in Q1 2026?",
+
   "answer": "Net revenue in Q1 2026 was 390.",
+
   "sql": "select sum(net_amount) as net_revenue from analytics.dbt_prod.fct_sales where order_date >= '2026-01-01' and order_date < '2026-04-01'",
+
   "result_row_count": 1,
+
   "result_sample": "[{\"NET_REVENUE\":390}]",
+
   "result_error": null,
+
   "assertions": [
+
     {
+
       "name": "one_row",
+
       "type": "data_test",
+
       "test": null,
+
       "column_name": null,
+
       "status": "pass",
+
       "message": null,
+
       "sql": "select 1 from {{ this }} having count(*) <> 1",
+
       "rendered_sql": "select 1 from analytics.dbt_prod.dbt_eval_01a1a3d48a93753080a073db83f2e1a5_2 having count(*) <> 1",
+
       "rubric": null,
+
       "rendered_rubric": null
+
     }
+
   ],
+
   "tool_calls": [
+
     {
+
       "name": "dbt_warehouse",
+
       "arguments": "{\"sql\":\"select sum(net_amount) as net_revenue from analytics.dbt_prod.fct_sales where ...\"}",
+
       "output": "warehouse:\n  rows: 1\n  data: |\n    NET_REVENUE\n    390\n"
+
     }
+
   ],
+
   "input_tokens": 150254,
+
   "cached_input_tokens": 148450,
+
   "output_tokens": 944,
+
   "reasoning_output_tokens": 0,
+
   "duration_ms": 14619,
+
   "ai_model": "anthropic/claude-sonnet-4-6",
+
   "wizard_thread_id": "01a1a3d4-ab83-7f61-83a3-22e132890380",
+
   "tags": ["finance"],
+
   "meta": null,
+
   "group_name": "finance"
+
 }
 ```
 
@@ -453,8 +597,12 @@ The pass rate of each case for each agent is one query, with [`dbt show`](../../
 
 ```bash
 dbt show --inline "
+
   select eval_name, case_name, agent_name, avg((status = 'pass')::int) as pass_rate
+
   from {{ info_schema('eval_trials') }}
+
   where status != 'error'
+
   group by all"
 ```

@@ -106,13 +106,10 @@ For more information on how to assign permissions to users, refer to [About user
       By default, Redshift users can only view their own queries. dbt must be able to query all users' queries in `SYS_QUERY_HISTORY` to attribute costs across your dbt runs. Grant one of the following permissions to the platform metadata credentials user:
 
       * **`sys:monitor` role** (recommended):
-
         ```sql
         GRANT ROLE sys:monitor TO <user>;
         ```
-
       * **Unrestricted syslog access**:
-
         ```sql
         ALTER USER <user> SYSLOG ACCESS UNRESTRICTED;
         ```

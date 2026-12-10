@@ -22,22 +22,35 @@ Validate your environment by running the following commands in your CLI and veri
 
 ```shell
 
+
 $ python3 --version
+
 Python 3.11.4 # Must be Python 3
 ```
 
 ```shell
 
+
 $ dbt --version
+
 Core:
+
   - installed: 1.5.0 # Must be 1.5 or newer
+
   - latest:    1.6.3 - Update available!
 
+
+
   Your version of dbt-core is out of date!
+
   You can find instructions for upgrading here:
+
   https://docs.getdbt.com/docs/installation
 
+
+
 Plugins:
+
   - dremio: 1.5.0 - Up to date! # Must be 1.5 or newer
 ```
 
@@ -51,7 +64,9 @@ Plugins:
 
 ```python
 
+
 PATTERN = re.compile(r"""((?:[^."']|"[^"]*"|'[^']*')+)""")
+
 return ".".join(PATTERN.split(identifier)[1::2])
 ```
 
@@ -59,10 +74,15 @@ The complete selection should look like this:
 
 ```python
 def quoted_by_component(self, identifier, componentName):
+
         if componentName == ComponentName.Schema:
+
             PATTERN = re.compile(r"""((?:[^."']|"[^"]*"|'[^']*')+)""")
+
             return ".".join(PATTERN.split(identifier)[1::2])
+
         else:
+
             return self.quoted(identifier)
 ```
 
@@ -74,26 +94,42 @@ You need to update this pattern because the plugin doesn’t support schema name
 
 ```yaml
 
+
 dremioSamples:
+
   outputs:
+
     cloud_dev:
+
       dremio_space: dev
+
       dremio_space_folder: no_schema
+
       object_storage_path: dev
+
       object_storage_source: $scratch
+
       pat: <this_is_the_personal_access_token>
+
       cloud_host: api.dremio.cloud
+
       cloud_project_id: <id_of_project_you_belong_to>
+
       threads: 1
+
       type: dremio
+
       use_ssl: true
+
       user: <your_username>
+
   target: dev
 ```
 
 2. Execute the transformation pipeline:
 
 ```shell
+
 
 $ dbt run -t cloud_dev
 ```
@@ -102,26 +138,47 @@ If the above configurations have been implemented, the output will look somethin
 
 ```shell
 
+
 17:24:16  Running with dbt=1.5.0
+
 17:24:17  Found 5 models, 0 tests, 0 snapshots, 0 analyses, 348 macros, 0 operations, 0 seed files, 2 sources, 0 exposures, 0 metrics, 0 groups
+
 17:24:17
+
 17:24:29  Concurrency: 1 threads (target='cloud_dev')
+
 17:24:29
+
 17:24:29  1 of 5 START sql view model Preparation.trips .................................. [RUN]
+
 17:24:31  1 of 5 OK created sql view model Preparation. trips ............................. [OK in 2.61s]
+
 17:24:31  2 of 5 START sql view model Preparation.weather ................................ [RUN]
+
 17:24:34  2 of 5 OK created sql view model Preparation.weather ........................... [OK in 2.15s]
+
 17:24:34  3 of 5 START sql view model Business.Transportation.nyc_trips .................. [RUN]
+
 17:24:36  3 of 5 OK created sql view model Business.Transportation.nyc_trips ............. [OK in 2.18s]
+
 17:24:36  4 of 5 START sql view model Business.Weather.nyc_weather ....................... [RUN]
+
 17:24:38  4 of 5 OK created sql view model Business.Weather.nyc_weather .................. [OK in 2.09s]
+
 17:24:38  5 of 5 START sql view model Application.nyc_trips_with_weather ................. [RUN]
+
 17:24:41  5 of 5 OK created sql view model Application.nyc_trips_with_weather ............ [OK in 2.74s]
+
 17:24:41
+
 17:24:41  Finished running 5 view models in 0 hours 0 minutes and 24.03 seconds (24.03s).
+
 17:24:41
+
 17:24:41  Completed successfully
+
 17:24:41
+
 17:24:41  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 TOTAL=5
 ```
 
@@ -168,9 +225,13 @@ Run the following query:
 
 ```sql
 
+
 SELECT vendor_id,
+
        AVG(tip_amount)
+
 FROM dev.application."nyc_treips_with_weather"
+
 GROUP BY vendor_id
 ```
 

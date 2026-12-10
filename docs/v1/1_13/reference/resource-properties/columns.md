@@ -6,18 +6,31 @@ models/\<filename>.yml
 
 ```yml
 
+
 models:
+
   - name: <model_name>
+
     columns:
+
       - name: <column_name>
+
         data_type: <string>
+
         description: <markdown_string>
+
         quote: true | false
+
         data_tests: ...
+
         config:
+
           tags: ...
+
           meta: ...
+
       - name: <another_column>
+
         ...
 ```
 
@@ -27,20 +40,35 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: <source_name>
+
     tables:
+
     - name: <table_name>
+
       columns:
+
         - name: <column_name>
+
           description: <markdown_string>
+
           data_type: <string>
+
           quote: true | false
+
           data_tests: ...
+
           config:
+
             tags: ...
+
             meta: ...
+
         - name: <another_column>
+
           ...
 ```
 
@@ -50,18 +78,31 @@ seeds/\<filename>.yml
 
 ```yml
 
+
 seeds:
+
   - name: <seed_name>
+
     columns:
+
       - name: <column_name>
+
         description: <markdown_string>
+
         data_type: <string>
+
         quote: true | false
+
         data_tests: ...
+
         config:
+
           tags: ...
+
           meta: ...
+
       - name: <another_column>
+
             ...
 ```
 
@@ -71,17 +112,29 @@ snapshots/\<filename>.yml
 
 ```yml
 
+
 snapshots:
+
   - name: <snapshot_name>
+
     columns:
+
       - name: <column_name>
+
         description: <markdown_string>
+
         data_type: <string>
+
         quote: true | false
+
         data_tests: ...
+
         config:
+
           tags: ...
+
           meta: ...
+
       - name: <another_column>
 ```
 
@@ -91,12 +144,19 @@ analyses/\<filename>.yml
 
 ```yml
 
+
 analyses:
+
   - name: <analysis_name>
+
     columns:
+
       - name: <column_name>
+
         description: <markdown_string>
+
         data_type: <string>
+
       - name: <another_column>
 ```
 
@@ -124,10 +184,15 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
+
     columns:
+
       - name: column_name
+
         quote: true | false
 ```
 
@@ -137,12 +202,19 @@ models/schema.yml
 
 ```yml
 
+
 sources:
+
   - name: source_name
+
     tables:
+
       - name: table_name
+
         columns:
+
           - name: column_name
+
             quote: true | false
 ```
 
@@ -152,10 +224,15 @@ seeds/schema.yml
 
 ```yml
 
+
 seeds:
+
   - name: seed_name
+
     columns:
+
       - name: column_name
+
         quote: true | false
 ```
 
@@ -165,10 +242,15 @@ snapshots/schema.yml
 
 ```yml
 
+
 snapshots:
+
   - name: snapshot_name
+
     columns:
+
       - name: column_name
+
         quote: true | false
 ```
 
@@ -178,10 +260,15 @@ analysis/schema.yml
 
 ```yml
 
+
 analyses:
+
   - name: analysis_name
+
     columns:
+
       - name: column_name
+
         quote: true | false
 ```
 
@@ -216,14 +303,23 @@ This is especially relevant if using Snowflake:
 
 ```yml
 
+
 sources:
+
   - name: stripe
+
     tables:
+
       - name: payment
+
         columns:
+
           - name: orderID
+
             quote: true
+
             data_tests:
+
               - not_null
 ```
 
@@ -231,21 +327,37 @@ Without `quote: true`, the following error will occur:
 
 ```text
 $ dbt test -s source:stripe.*
+
 Running with dbt=0.16.1
+
 Found 7 models, 22 tests, 0 snapshots, 0 analyses, 130 macros, 0 operations, 0 seed files, 4 sources
 
+
+
 13:33:37 | Concurrency: 4 threads (target='learn')
+
 13:33:37 |
+
 13:33:37 | 1 of 1 START test source_not_null_stripe_payment_order_id............ [RUN]
+
 13:33:39 | 1 of 1 ERROR source_not_null_stripe_payment_order_id................. [ERROR in 1.89s]
+
 13:33:39 |
+
 13:33:39 | Finished running 1 tests in 6.43s.
+
+
 
 Completed with 1 error and 0 warnings:
 
+
+
 Database Error in test source_not_null_stripe_payment_order_id (models/staging/stripe/src_stripe.yml)
+
   000904 (42000): SQL compilation error: error line 3 at position 6
+
   invalid identifier 'ORDERID'
+
   compiled SQL at target/compiled/jaffle_shop/schema_test/source_not_null_stripe_payment_orderID.sql
 ```
 
@@ -253,7 +365,9 @@ This is because dbt is trying to run:
 
 ```sql
 select count(*)
+
 from raw.stripe.payment
+
 where orderID is null
 ```
 
@@ -261,6 +375,8 @@ Instead of:
 
 ```sql
 select count(*)
+
 from raw.stripe.payment
+
 where "orderID" is null
 ```

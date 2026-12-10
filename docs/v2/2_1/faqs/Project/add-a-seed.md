@@ -2,13 +2,17 @@
 
 1. Add a seed file:
 
-seeds/country\_codes.csv
+seeds/country_codes.csv
 
 ```text
 country_code,country_name
+
 US,United States
+
 CA,Canada
+
 GB,United Kingdom
+
 ...
 ```
 

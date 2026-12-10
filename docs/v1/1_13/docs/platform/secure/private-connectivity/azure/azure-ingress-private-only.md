@@ -143,7 +143,9 @@ Run these checks from a machine inside a linked virtual network. The access URL 
 
    ```shell
    openssl s_client -connect <account_prefix>.<routing_label>.private.dbt.com:443 \
+
      -servername <account_prefix>.<routing_label>.private.dbt.com \
+
      -verify_hostname <account_prefix>.<routing_label>.private.dbt.com </dev/null | grep "Verify return code"
    ```
 
@@ -153,6 +155,7 @@ Run these checks from a machine inside a linked virtual network. The access URL 
 
    ```shell
    nslookup <account_prefix>.metadata.<routing_label>.private.dbt.com
+
    nslookup <account_prefix>.semantic-layer.<routing_label>.private.dbt.com
    ```
 

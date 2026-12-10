@@ -1,6 +1,6 @@
 # analysis-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 analysis-paths: [directorypath]
@@ -21,7 +21,6 @@ Paths specified in `analysis-paths` must be relative to the location of your `db
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     analysis-paths: ["analyses"]
     ```
@@ -29,7 +28,6 @@ Paths specified in `analysis-paths` must be relative to the location of your `db
 * ❌ **Don't**
 
   * Avoid absolute paths:
-
     ```yml
     analysis-paths: ["/Users/username/project/analyses"]
     ```
@@ -40,7 +38,7 @@ Paths specified in `analysis-paths` must be relative to the location of your `db
 
 This is the value populated by the [`dbt init` command](../commands/init.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 analysis-paths: ["analyses"]
@@ -48,7 +46,7 @@ analysis-paths: ["analyses"]
 
 ### Use a subdirectory named `custom_analyses`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 analysis-paths: ["custom_analyses"]

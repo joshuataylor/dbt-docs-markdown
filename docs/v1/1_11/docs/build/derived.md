@@ -25,16 +25,27 @@ The following displays the complete specification for derived metrics, along wit
 
 ```yaml
 metrics:
+
   - name: the metric name # Required
+
     description: the metric description # Optional
+
     type: derived # Required
+
     label: The value that will be displayed in downstream tools #Required
+
     type_params: # Required
+
       expr: the derived expression # Required
+
       metrics: # The list of metrics used in the derived metrics # Required
+
         - name: the name of the metrics. must reference a metric you have already defined # Required
+
           alias: optional alias for the metric that you can use in the expr # Optional
+
           filter: optional filter to apply to the metric # Optional
+
           offset_window: set the period for the offset window, such as 1 month. This will return the value of the metric one month from the metric time. # Optional
 ```
 
@@ -46,42 +57,79 @@ For advanced data modeling, you can use `fill_nulls_with` and `join_to_timespine
 
 ```yaml
 metrics:
+
   - name: order_gross_profit
+
     description: Gross profit from each order.
+
     type: derived
+
     label: Order gross profit
+
     type_params:
+
       expr: revenue - cost
+
       metrics:
+
         - name: order_total
+
           alias: revenue
+
         - name: order_cost
+
           alias: cost
+
   - name: food_order_gross_profit
+
     label: Food order gross profit
+
     description: "The gross profit for each food order."
+
     type: derived
+
     type_params:
+
       expr: revenue - cost
+
       metrics:
+
         - name: order_total
+
           alias: revenue
+
           filter: |
+
             {{ Dimension('order__is_food_order') }} = True
+
         - name: order_cost
+
           alias: cost
+
           filter: |
+
             {{ Dimension('order__is_food_order') }} = True
+
   - name: order_total_growth_mom
+
     description: "Percentage growth of orders total completed to 1 month ago"
+
     type: derived
+
     label: Order total growth % M/M
+
     type_params:
+
       expr: (order_total - order_total_prev_month)*100/order_total_prev_month
+
       metrics: 
+
         - name: order_total
+
         - name: order_total
+
           offset_window: 1 month
+
           alias: order_total_prev_month
 ```
 
@@ -97,15 +145,25 @@ The following example displays how you can calculate monthly revenue growth usin
 
 ```yaml
 - name: customer_retention
+
   description: Percentage of customers that are active now and those active 1 month ago
+
   label: customer_retention
+
   type_params:
+
     expr: (active_customers/ active_customers_prev_month)
+
     metrics:
+
       - name: active_customers
+
         alias: current_active_customers
+
       - name: active_customers
+
         offset_window: 1 month
+
         alias: active_customers_prev_month
 ```
 
@@ -117,16 +175,27 @@ You can query any granularity and offset window combination. The following examp
 
 ```yaml
 - name: d7_booking_change
+
   description: Difference between bookings now and 7 days ago
+
   type: derived
+
   label: d7 bookings change
+
   type_params:
+
     expr: bookings - bookings_7_days_ago
+
     metrics:
+
       - name: bookings
+
         alias: current_bookings
+
       - name: bookings
+
         offset_window: 7 days
+
         alias: bookings_7_days_ago
 ```
 
@@ -139,7 +208,7 @@ When you run the query `dbt sl query --metrics d7_booking_change --group-by metr
    * First, sum up all the booking values for each day in July to calculate the bookings metric.
    * The following table displays the range of days that make up this monthly aggregation.
 
-|       | Orders | Metric\_time             |
+|       | Orders | Metric_time              |
 | ----- | ------ | ------------------------ |
 |       | 330    | 2017-07-31               |
 |       | 7030   | 2017-07-30 to 2017-07-02 |
@@ -148,7 +217,7 @@ When you run the query `dbt sl query --metrics d7_booking_change --group-by metr
 
 3. Calculate July's bookings with a 7-day offset. The following table displays the range of days that make up this monthly aggregation. Note that the month begins 7 days later (offset by 7 days) on 2017-07-24.
 
-|       | Orders | Metric\_time             |
+|       | Orders | Metric_time              |
 | ----- | ------ | ------------------------ |
 |       | 329    | 2017-07-24               |
 |       | 6840   | 2017-07-23 to 2017-06-30 |
@@ -161,9 +230,9 @@ When you run the query `dbt sl query --metrics d7_booking_change --group-by metr
 bookings - bookings_7_days_ago would be compile as 7438 - 7252 = 186. 
 ```
 
-| d7\_booking\_change | metric\_time\_\_month |
-| ------------------- | --------------------- |
-| 186                 | 2017-07-01            |
+| d7_booking_change | metric_time__month |
+| ----------------- | ------------------ |
+| 186               | 2017-07-01         |
 
 ## Related docs
 

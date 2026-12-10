@@ -40,31 +40,35 @@ Executing this command in a SELECT statement will return the lowercase version o
 
 ## LOWER SQL function example
 
-Let’s take this to an actual example! Below, you’ll see the first three rows from the `customers` table in the [jaffle\_shop](https://github.com/dbt-labs/jaffle_shop), a simple dataset and dbt project, that has three columns: `customer_id`, `first_name`, and `last_name`.
+Let’s take this to an actual example! Below, you’ll see the first three rows from the `customers` table in the [jaffle_shop](https://github.com/dbt-labs/jaffle_shop), a simple dataset and dbt project, that has three columns: `customer_id`, `first_name`, and `last_name`.
 
-| **customer\_id** | **first\_name** | **last\_name** |
-| ---------------- | --------------- | -------------- |
-| 1                | Michael         | P.             |
-| 2                | Shawn           | M.             |
-| 3                | Kathleen        | P.             |
+| **customer_id** | **first_name** | **last_name** |
+| --------------- | -------------- | ------------- |
+| 1               | Michael        | P.            |
+| 2               | Shawn          | M.            |
+| 3               | Kathleen       | P.            |
 
 You can lower the first name and last name of the `customers` model using the following code:
 
 ```sql
 select 
+
 	customer_id,
+
 	lower(first_name) as first_name,
+
 	lower(last_name) as last_name
+
 from {{ ref('customers') }}
 ```
 
 After running this query, the `customers` table will look a little something like this:
 
-| **customer\_id** | **first\_name** | **last\_name** |
-| ---------------- | --------------- | -------------- |
-| 1                | michael         | p.             |
-| 2                | shawn           | m.             |
-| 3                | kathleen        | p.             |
+| **customer_id** | **first_name** | **last_name** |
+| --------------- | -------------- | ------------- |
+| 1               | michael        | p.            |
+| 2               | shawn          | m.            |
+| 3               | kathleen       | p.            |
 
 Now, all characters in the `first_name` and `last_name` columns are lowercase.
 

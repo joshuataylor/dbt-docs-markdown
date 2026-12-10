@@ -74,8 +74,11 @@ For example, you can do this with `curl`:
 
 ```bash
 curl --request GET \
+
   --url 'https://YOUR_ACCESS_URL/api/v2/accounts/12345/runs/67890/artifacts/metadata/telemetry-4-otel.parquet?step=4' \
+
   --header 'Authorization: Token YOUR_TOKEN' \
+
   --output telemetry-4-otel.parquet
 ```
 
@@ -100,12 +103,19 @@ Every dbt command creates a hierarchy of spans:
 
 ```text
 Invocation (dbtf build)
+
 ├── Phase (Parse)
+
 ├── Phase (Compile)
+
 │   ├── Node (model.project.customers)
+
 │   └── Node (model.project.orders)
+
 └── Phase (Run)
+
     ├── Node (model.project.customers)
+
     └── Node (model.project.orders)
 ```
 
@@ -181,16 +191,27 @@ Find slowest nodes by **processing cost** (not wall-clock lifetime at the connec
 
 ```python
 import duckdb
+
 duckdb.sql("""
+
     SELECT
+
         attributes.unique_id,
+
         attributes.duration_ms,
+
         attributes.idle_time_ms
+
     FROM 'telemetry.parquet'
+
     WHERE event_type LIKE '%NodeProcessed%'
+
       AND attributes.duration_ms IS NOT NULL
+
     ORDER BY attributes.duration_ms DESC
+
     LIMIT 10
+
 """).show()
 ```
 
@@ -207,14 +228,23 @@ Find nodes with the highest warehouse time (optional):
 
 ```python
 duckdb.sql("""
+
     SELECT
+
         attributes.unique_id,
+
         SUM((end_time_unix_nano - start_time_unix_nano) / 1e6) AS warehouse_ms
+
     FROM 'telemetry.parquet'
+
     WHERE event_type LIKE '%QueryExecuted%'
+
     GROUP BY attributes.unique_id
+
     ORDER BY warehouse_ms DESC
+
     LIMIT 10
+
 """).show()
 ```
 
@@ -222,12 +252,19 @@ Count outcomes by type:
 
 ```python
 duckdb.sql("""
+
     SELECT
+
         attributes.node_outcome,
+
         COUNT(*) as count
+
     FROM 'telemetry.parquet'
+
     WHERE attributes.node_outcome IS NOT NULL
+
     GROUP BY attributes.node_outcome
+
 """).show()
 ```
 
@@ -252,6 +289,7 @@ The following example configures the OTLP export:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
+
 dbtf build --export-to-otlp
 ```
 
@@ -293,20 +331,35 @@ Each telemetry record contains envelope fields plus event-specific `attributes`:
 
 ```json
 {
+
   "record_type": "SpanEnd",
+
   "trace_id": "f9a0a9e64c924b878133363ba3515e50",
+
   "span_id": "0000000000000036",
+
   "span_name": "Node(model.project.customers)",
+
   "parent_span_id": "0000000000000017",
+
   "start_time_unix_nano": "1756139116981079652",
+
   "end_time_unix_nano": "1756139117234567890",
+
   "severity_text": "INFO",
+
   "event_type": "v1.public.events.fusion.node.NodeEvaluated",
+
   "attributes": {
+
     "unique_id": "model.project.customers",
+
     "phase": "Run",
+
     "node_outcome": "success"
+
   }
+
 }
 ```
 

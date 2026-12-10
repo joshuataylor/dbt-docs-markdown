@@ -1,6 +1,6 @@
 # require-dbt-version
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 require-dbt-version: version-range | [version-range]
@@ -33,16 +33,24 @@ If you install dbt packages for use in your project, whether the package is main
 
 If you maintain dbt packages, whether on behalf of your colleagues or members of the open source community, we recommend writing defensive code that checks to verify that other required packages and global macros are available. For example, if your package depends on the availability of a `date_spine` macro in the global `dbt` namespace, you can write:
 
-models/some\_days.sql
+models/some_days.sql
 
 ```sql
 {% macro a_few_days_in_september() %}
 
+
+
     {% if not dbt.get('date_spine') %}
+
       {{ exceptions.raise_compiler_error("Expected to find the dbt.date_spine macro, but it could not be found") }}
+
     {% endif %}
 
+
+
     {{ date_spine("day", "cast('2020-01-01' as date)", "cast('2030-12-31' as date)") }}
+
+
 
 {% endmacro %}
 ```
@@ -53,11 +61,17 @@ This configuration needs to be interpolated by the YAML parser as a string. As s
 
 ```yml
 # ✅ These will work
+
 require-dbt-version: ">=1.0.0" # Double quotes are OK
+
 require-dbt-version: '>=1.0.0' # So are single quotes
 
+
+
 # ❌ These will not work
+
 require-dbt-version: >=1.0.0 # No quotes? No good
+
 require-dbt-version: ">= 1.0.0" # Don't put whitespace after the equality signs
 ```
 
@@ -98,10 +112,11 @@ The following examples showcase how to use the `require-dbt-version`:
 
 Use a `>=` operator to specify a lower and an upper limit. For example:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 require-dbt-version: ">=1.9.0" # project will only work with versions 1.9 and higher.
+
 require-dbt-version: ">=2.0.0" # project will only work with dbt v2 (v2.0.0 and higher).
 ```
 
@@ -113,12 +128,16 @@ Use a comma separated list for an upper and lower bound. You can define a versio
 
 To signal compatibility with dbt v2, include `2.0.0` or higher in your version range. Both of the following formats are valid:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 
+
+
 # or
+
+
 
 require-dbt-version: ">=1.10.0,<3.0.0"
 ```
@@ -135,7 +154,7 @@ While you can restrict your project to run only with an exact version of dbt, we
 
 In the following example, the project will only run with dbt v1.5:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 require-dbt-version: "1.5.0"
@@ -147,12 +166,19 @@ If the version of dbt used to invoke a project disagrees with the specified `req
 
 ```text
 $ dbt compile
+
 Running with dbt=1.5.0
+
 Encountered an error while reading the project:
+
 Runtime Error
+
   This version of dbt is not supported with the 'my_project' package.
+
     Installed version of dbt: =1.5.0
+
     Required version of dbt for 'my_project': ['>=1.6.0', '<2.0.0']
+
   Check the requirements for the 'my_project' package, or run dbt again with --no-version-check
 ```
 
@@ -162,7 +188,9 @@ To suppress failures to incompatible dbt versions, supply the `--no-version-chec
 
 ```text
 $ dbt run --no-version-check
+
 Running with dbt=1.5.0
+
 Found 13 models, 2 tests, 1 archives, 0 analyses, 204 macros, 2 operations....
 ```
 

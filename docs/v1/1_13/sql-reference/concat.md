@@ -12,21 +12,27 @@ Using the CONCAT function is pretty straightforward: you’ll pass in the string
 
 ```sql
 select
+
 	user_id,
+
 	first_name,
+
 	last_name,
+
 	concat(first_name, ' ', last_name) as full_name
+
 from {{ ref('customers') }}
+
 limit 3
 ```
 
 This query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `customers` table will return results like this with a new column of the combined `first_name` and `last_name` field with a space between them:
 
-| user\_id | first\_name | last\_name | full\_name  |
-| -------- | ----------- | ---------- | ----------- |
-| 1        | Michael     | P.         | Michael P.  |
-| 2        | Shawn       | M.         | Shawn M.    |
-| 3        | Kathleen    | P.         | Kathleen P. |
+| user_id | first_name | last_name | full_name   |
+| ------- | ---------- | --------- | ----------- |
+| 1       | Michael    | P.        | Michael P.  |
+| 2       | Shawn      | M.        | Shawn M.    |
+| 3       | Kathleen   | P.        | Kathleen P. |
 
 ## CONCAT function syntax in Snowflake, Databricks, BigQuery, and Redshift
 

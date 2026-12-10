@@ -8,19 +8,34 @@ analyses/\<filename>.yml
 
 ```yml
 
+
 analyses:
+
   - name: <analysis_name> # required
+
     description: <markdown_string>
+
     config:
+
       enabled: true | false
+
       docs: # changed to config in v1.10
+
         show: true | false
+
         node_color: <color_id> # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
+
       tags: <string> | [<string>]
+
     columns:
+
       - name: <column_name>
+
         description: <markdown_string>
+
       - name: ... # declare properties of additional columns
+
+
 
   - name: ... # declare properties of additional analyses
 ```
@@ -29,12 +44,16 @@ analyses:
 
 To configure analyses at the project level, set the [`require_corrected_analysis_fqns`](./global-configs/behavior-flags/require_corrected_analysis_fqns.md) flag to `true` and add an `analyses` block in your `dbt_project.yml`. The project-level configuration applies to existing analyses in the `analyses/` folder — for example, setting `+enabled: false` disables them all.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   require_corrected_analysis_fqns: true
 
+
+
 analyses:
+
   +enabled: true | false
 ```

@@ -18,8 +18,11 @@ Ask for a read-only inventory before narrowing the investigation:
 
 ```text
 Map this dbt project for a new analytics engineer. Identify the main model
+
 layers, important sources, high fan-out models, test coverage gaps, and the
+
 three areas that deserve careful review. Cite the files and metadata you used.
+
 Do not edit anything.
 ```
 
@@ -31,7 +34,9 @@ Name a model and ask dbt Wizard to connect its definition to its place in the DA
 
 ```text
 Explain fct_orders to me. Describe its grain, inputs, important transformations,
+
 tests, materialization, and direct downstream consumers. Point out anything the
+
 code does not make clear.
 ```
 
@@ -47,6 +52,7 @@ Ask dbt Wizard to separate observed facts from inferences. For example:
 
 ```text
 For each conclusion, label it as code, metadata, warehouse evidence, or an
+
 inference. List the business questions I still need to ask the model owner.
 ```
 
@@ -56,7 +62,9 @@ You don't need to know the model name before you begin. Describe the concept and
 
 ```text
 Trace how recurring revenue is calculated from source to final mart. Include
+
 the models, columns, macros, tests, and metrics involved. Call out where the
+
 definition changes or where multiple definitions exist.
 ```
 
@@ -68,7 +76,9 @@ Once you understand the current behavior, test a proposed change without editing
 
 ```text
 What would be affected if stg_payments changed from one row per payment to one
+
 row per payment attempt? Identify direct and indirect downstream resources,
+
 grain-dependent joins, tests, metrics, and exposures. Do not make changes.
 ```
 
@@ -80,7 +90,9 @@ SQL and metadata show intended behavior. Warehouse data can help you check wheth
 
 ```text
 Check whether fct_orders is currently one row per order_id and summarize nulls
+
 or duplicates in its key columns. Use the smallest reasonable query and show
+
 me the query before running it.
 ```
 
@@ -92,7 +104,9 @@ End the investigation with a handoff that another engineer can review:
 
 ```text
 Summarize what we learned, unresolved business questions, affected resources,
+
 and a safe implementation and validation plan. Keep facts separate from
+
 recommendations. Do not edit files yet.
 ```
 

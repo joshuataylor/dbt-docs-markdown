@@ -5,11 +5,18 @@ macros/\<filename>.yml
 ```yml
 
 
+
+
 macros:
+
   - name: <macro name>
+
     arguments:
+
       - name: <arg name>
+
         type: <string>
+
         description: <markdown_string>
 ```
 
@@ -39,10 +46,15 @@ macros/\<filename>.yml
 
 ```yml
 
+
 macros:
+
   - name: <macro name>
+
     arguments:
+
       - name: <arg name>
+
         type: <string>
 ```
 
@@ -67,26 +79,37 @@ Note that the types follow a Python-like style but are used for documentation an
 
 ## Examples
 
-macros/cents\_to\_dollars.sql
+macros/cents_to_dollars.sql
 
 ```sql
 {% macro cents_to_dollars(column_name, scale=2) %}
+
     ({{ column_name }} / 100)::numeric(16, {{ scale }})
+
 {% endmacro %}
 ```
 
-macros/cents\_to\_dollars.yml
+macros/cents_to_dollars.yml
 
 ```yml
 
+
 macros:
+
   - name: cents_to_dollars
+
     arguments:
+
       - name: column_name
+
         type: column
+
         description: "The name of a column"
+
       - name: scale
+
         type: integer
+
         description: "The number of decimal places to round to. Default is 2."
 ```
 

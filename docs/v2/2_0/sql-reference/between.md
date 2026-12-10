@@ -18,23 +18,28 @@ Let’s take a look at a practical example using the BETWEEN condition below.
 
 ```sql
 select
+
     customer_id,
+
     order_id,
+
     order_date
+
 from {{ ref('orders') }}
+
 where order_date between '2018-01-01' and '2018-01-31'
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return all rows where the `order_date` falls during January 2018:
 
-| **customer\_id** | **order\_id** | **order\_date** |
-| ---------------- | ------------- | --------------- |
-| 1                | 1             | 2018-01-01      |
-| 3                | 2             | 2018-01-02      |
-| 94               | 3             | 2018-01-04      |
-| 50               | 4             | 2018-01-05      |
-| 64               | 5             | 2018-01-05      |
-| 54               | 6             | 2018-01-07      |
+| **customer_id** | **order_id** | **order_date** |
+| --------------- | ------------ | -------------- |
+| 1               | 1            | 2018-01-01     |
+| 3               | 2            | 2018-01-02     |
+| 94              | 3            | 2018-01-04     |
+| 50              | 4            | 2018-01-05     |
+| 64              | 5            | 2018-01-05     |
+| 54              | 6            | 2018-01-07     |
 
 Alternatively, you could build this same query using >/= operators (`where order_date >= 2018-01-01' and order_date <= '2018-01-31'` or `where order_date >= '2018-01-01' and order_date < '2018-02-01'`).
 
@@ -62,7 +67,9 @@ You’ll most commonly see the BETWEEN condition used in data work to:
 
 ```sql
 case when time_engaged between 0 and 9 then 'low_engagement'
+
      when time_engaged between 10 and 29 then 'medium_engagement'
+
      else 'high_engagement' end as engagement
 ```
 

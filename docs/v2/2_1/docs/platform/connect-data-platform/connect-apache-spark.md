@@ -26,7 +26,7 @@ The following fields are available when creating an Apache Spark connection usin
 | Cluster               | The ID of the cluster to connect to                             | 1234-567890-abc12345    |
 | Connection Timeout    | Number of seconds after which to timeout a connection           | 10                      |
 | Connection Retries    | Number of times to attempt connecting to cluster before failing | 10                      |
-| User                  | Optional                                                        | dbt\_cloud\_user        |
+| User                  | Optional                                                        | dbt_cloud_user          |
 | Auth                  | Optional, supply if using Kerberos                              | `KERBEROS`              |
 | Kerberos Service Name | Optional, supply if using Kerberos                              | `hive`                  |
 

@@ -1,4 +1,4 @@
-# column\_types
+# column_types
 
 ## Description
 
@@ -10,14 +10,19 @@ Without specifying this, dbt will infer the datatype based on the column values 
 
 Specify column types in your `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     country_codes:
+
       +column_types:
+
         country_code: varchar(2)
+
         country_name: varchar(32)
 ```
 
@@ -27,11 +32,17 @@ seeds/properties.yml
 
 ```yml
 
+
 seeds:
+
   - name: country_codes
+
     config:
+
       column_types:
+
         country_code: varchar(2)
+
         country_name: varchar(32)
 ```
 
@@ -39,14 +50,19 @@ If you have previously run `dbt seed`, you'll need to run `dbt seed --full-refre
 
 Note that you will need to use the fully directory path of a seed when configuring `column_types`. For example, for a seed file at `seeds/marketing/utm_mappings.csv`, you will need to configure it like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     marketing:
+
       utm_mappings:
+
         +column_types:
+
           ...
 ```
 
@@ -54,13 +70,17 @@ seeds:
 
 ### Use a varchar column type to preserve leading zeros in a zipcode
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop: # you must include the project name
+
     warehouse_locations:
+
       +column_types:
+
         zipcode: varchar(5)
 ```
 

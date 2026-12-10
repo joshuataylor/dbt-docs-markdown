@@ -28,7 +28,7 @@ The `dbt-databricks` adapter provides better defaults than `dbt-spark` does. The
 * Accelerate your expensive queries with the [Photon engine](https://docs.databricks.com/runtime/photon.html).
 * The `incremental_strategy` config is set to `merge`.
 
-With dbt-spark, however, the default for `incremental_strategy` is `append`. If you want to continue using `incremental_strategy=append`, you must set this config specifically on your incremental models. If you already specified `incremental_strategy=merge` on your incremental models, you don't need to change anything when moving to dbt-databricks; but, you can keep your models clean (tidy) by removing the config since it's redundant. Read [About incremental\_strategy](../docs/build/incremental-strategy.md) to learn more.
+With dbt-spark, however, the default for `incremental_strategy` is `append`. If you want to continue using `incremental_strategy=append`, you must set this config specifically on your incremental models. If you already specified `incremental_strategy=merge` on your incremental models, you don't need to change anything when moving to dbt-databricks; but, you can keep your models clean (tidy) by removing the config since it's redundant. Read [About incremental_strategy](../docs/build/incremental-strategy.md) to learn more.
 
 For more information on defaults, see [Caveats](../docs/local/connect-data-platform/databricks-setup.md#caveats).
 
@@ -93,15 +93,25 @@ An example of what authentication looks like with `dbt-spark`:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: spark
+
       method: odbc
+
       driver: '/opt/simba/spark/lib/64/libsparkodbc_sb64.so'
+
       schema: my_schema
+
       host: dbc-l33t-nwb.cloud.databricks.com
+
       endpoint: 8657cad335ae63e3
+
       token: [my_secret_token]
 ```
 
@@ -111,12 +121,20 @@ An example of how much simpler authentication is with `dbt-databricks`:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       schema: my_schema
+
       host:  dbc-l33t-nwb.cloud.databricks.com
+
       http_path: /sql/1.0/endpoints/8657cad335ae63e3
+
       token: [my_secret_token]
 ```

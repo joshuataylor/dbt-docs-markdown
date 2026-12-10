@@ -32,11 +32,18 @@ From your Azure portal:
    ```text
    Subject: New Azure Multi-Tenant Private Link Request
 
+
+
    - Type: Azure Synapse
+
    - dbt platform account URL:
+
    - Server name:
+
    - Azure Synapse workspace resource ID:
+
    - dbt Azure multi-tenant environment (US or EMEA):
+
    - Azure Synapse workspace region (for example, WestEurope, NorthEurope):
    ```
 

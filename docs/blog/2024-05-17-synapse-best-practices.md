@@ -134,11 +134,17 @@ If you want something different, you can define it like below. For more informat
 
 ```sql
 {{
+
     config(
+
         index='HEAP',
+
         dist='ROUND_ROBIN'
+
         )
+
 }}
+
 SELECT * FROM {{ ref('some_model') }}
 ```
 

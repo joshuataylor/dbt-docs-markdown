@@ -81,15 +81,25 @@ Before creating the Zap, I created a table called `slack_messages` to act as a d
 
 ```sql
 CREATE TABLE `openlineage.metrics.slack_messages`
+
 (
+
   message_time TIMESTAMP NOT NULL,
+
   domain STRING NOT NULL,
+
   username STRING,
+
   realname STRING,
+
   email STRING,
+
   channel STRING,
+
   permalink STRING,
+
   text STRING
+
 )
 ```
 
@@ -103,10 +113,15 @@ To make dbt aware of this new table, I created a new `models/schema.yml` file co
 
 ```text
 sources:
+
   - name: metrics
+
     database: openlineage
+
     schema: metrics
+
     tables:
+
       - name: slack_messages
 ```
 
@@ -127,15 +142,25 @@ I created a short Python script inside a new `loaderscripts/` directory in my pr
 
 ```text
 dataset_ref = client.dataset('metrics')
+
 table_ref = dataset_ref.table('github_stars')
+
 table = client.get_table(table_ref)
+
+
 
 now = int(time.time())
 
+
+
 for project in projects:
+
   url = 'https://api.github.com/repos/' + project
+
   response = requests.get(url)
+
   watchers = response.json()['watchers']
+
   client.insert_rows(table, [(now,project,watchers)])
 ```
 
@@ -145,10 +170,15 @@ Before running the script, I created a table called `github_stars` to act as a d
 
 ```sql
 CREATE TABLE `openlineage.metrics.github_stars`
+
 (
+
   timestamp TIMESTAMP,
+
   project STRING,
+
   stars INT64
+
 )
 ```
 
@@ -158,10 +188,15 @@ To make dbt aware of this new `github_stars` table, I added it to the list of ta
 
 ```text
 sources:
+
   - name: metrics
+
     database: openlineage
+
     schema: metrics
+
     tables:
+
       - name: github_stars
 ```
 
@@ -171,11 +206,17 @@ The schema for this data must be explicitly defined. I did this by adding a sect
 
 ```text
 seeds:
+
   openlineage_elt:
+
     github_daily_summary_history:
+
       +column_types:
+
         day: date
+
         project: string
+
         stars: integer
 ```
 
@@ -189,9 +230,13 @@ For Docker Hub, I took a similar approach. There's an API that provides the tota
 
 ```text
 for image in images:
+
   url = 'https://hub.docker.com/v2/repositories/' + image
+
   response = requests.get(url)
+
   pull_count = response.json()['pull_count']
+
   client.insert_rows(table, [(now,image,pull_count)])
 ```
 
@@ -201,10 +246,15 @@ Just as I did with the GitHub loader script, I created a table called `dockerhub
 
 ```sql
 CREATE TABLE `openlineage.metrics.dockerhub_pulls`
+
 (
+
   timestamp TIMESTAMP,
+
   image STRING,
+
   pull_count INT64
+
 )
 ```
 
@@ -214,12 +264,19 @@ Again, to make dbt aware of this new `dockerhub_pulls` table, I added it to the 
 
 ```text
 sources:
+
   - name: metrics
+
     database: openlineage
+
     schema: metrics
+
     tables:
+
       - name: slack_messages
+
       - name: github_stars
+
       - name: dockerhub_pulls
 ```
 
@@ -233,17 +290,29 @@ To carve this slice, I first added the source table from the BigQuery public dat
 
 ```text
 sources:
+
   - name: metrics
+
     database: openlineage
+
     schema: metrics
+
     tables:
+
       - name: slack_messages
+
       - name: github_stars
+
       - name: dockerhub_pulls
+
   - name: pypi
+
     database: bigquery-public-data
+
     schema: pypi
+
     tables:
+
       - name: file_downloads
 ```
 
@@ -251,26 +320,47 @@ Then, I created an incremental model in `models/pypi_downloads.sql` that pulls t
 
 ```text
 {{
+
     config(
+
         materialized='incremental'
+
     )
+
 }}
 
+
+
 select timestamp, country_code, url,
+
 file.project as project, file.version as version,
+
 file.type as type
+
+
 
 from {{ source('pypi', 'file_downloads') }}
 
+
+
 where (
+
     file.project = 'marquez-python'
+
     or file.project = 'marquez-airflow'
+
 )
+
+
 
 and timestamp > TIMESTAMP_SECONDS(1549497600)
 
+
+
 {% if is_incremental() %}
+
   and timestamp > (select max(timestamp) from {{ this }})
+
 {% endif %}
 ```
 
@@ -286,11 +376,18 @@ To create this table, I built a new model in `models/slack_daily_summary_by_user
 
 ```text
 select
+
     DATE_TRUNC(DATE(message_time), DAY) AS day,
+
     domain,
+
     username,
+
     count(*) AS messages
+
 from {{ source('metrics', 'slack_messages') }}
+
+
 
 group by day, domain, username
 ```
@@ -303,14 +400,23 @@ What I want, instead, is a single table with one row per day per GitHub project.
 
 ```text
 with combined_stars as (
+
     select DATE_TRUNC(DATE(timestamp), DAY) AS day, project, stars
+
     from {{ source('metrics', 'github_stars') }}
+
     union all
+
     select * from {{ ref('github_daily_summary_history') }}
+
 )
 
+
+
 select day, project, max(stars) AS stars
+
 from combined_stars
+
 group by day, project
 ```
 
@@ -320,15 +426,26 @@ The Docker Hub data requires very little transformation. However, for consistenc
 
 ```text
 {{
+
     config(
+
         materialized='view'
+
     )
+
 }}
 
+
+
 select
+
     DATE_TRUNC(DATE(timestamp), DAY) AS day,
+
     image, max(pull_count) AS total_pulls
+
 from {{ source('metrics', 'dockerhub_pulls') }}
+
+
 
 group by day, image
 ```
@@ -341,9 +458,14 @@ Finally, the PyPI data requires a simple model to count the number of daily down
 
 ```text
 select
+
     DATE_TRUNC(DATE(timestamp), DAY) AS day,
+
     project, version, count(*) AS num_downloads
+
 from {{ ref('pypi_downloads') }}
+
+
 
 group by day, project, version
 ```
@@ -364,7 +486,9 @@ Marquez is an OpenLineage-compatible metadata server and lineage analysis tool. 
 
 ```text
 % git clone git@github.com:MarquezProject/marquez.git
+
 % cd marquez
+
 % ./docker/up.sh -d
 ```
 
@@ -380,13 +504,21 @@ The OpenLineage integration pulls some important metadata from `target/catalog.j
 
 ```text
 % dbt docs generate
+
 Running with dbt=1.9.0
+
 Found 7 models, 0 tests, 0 snapshots, 0 analyses, 184 macros, 0 operations, 2 seed files, 4 sources, 0 exposures
 
+
+
 18:41:20 | Concurrency: 1 threads (target='dev')
+
 18:41:20 | 
+
 18:41:20 | Done.
+
 18:41:20 | Building catalog
+
 18:41:31 | Catalog written to /Users/rturk/projects/metrics/target/catalog.json
 ```
 
@@ -400,19 +532,34 @@ Then, to create the `github_daily_summary_history` table with the contents of th
 
 ```text
 % dbt seed
+
 Running with dbt=1.9.0
+
 Found 7 models, 0 tests, 0 snapshots, 0 analyses, 184 macros, 0 operations, 2 seed files, 4 sources, 0 exposures
 
+
+
 18:40:45 | Concurrency: 1 threads (target='dev')
+
 18:40:45 | 
+
 18:40:45 | 1 of 2 START seed file metrics.github_daily_summary_history.......... [RUN]
+
 18:40:49 | 1 of 2 OK loaded seed file metrics.github_daily_summary_history...... [INSERT 2000 in 4.60s]
+
 18:40:49 | 2 of 2 START seed file metrics.slack_daily_summary_history........... [RUN]
+
 18:40:53 | 2 of 2 OK loaded seed file metrics.slack_daily_summary_history....... [INSERT 316 in 4.07s]
+
 18:40:53 | 
+
 18:40:53 | Finished running 2 seeds in 9.48s.
 
+
+
 Completed successfully
+
+
 
 Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
@@ -421,34 +568,63 @@ Finally, to run the models and pass lineage metadata to my local instance of Mar
 
 ```text
 % dbt-ol run
+
 Running OpenLineage dbt wrapper version 0.3.1
+
 This wrapper will send OpenLineage events at the end of dbt execution.
+
 Running with dbt=1.0.0
+
 Found 7 models, 0 tests, 0 snapshots, 0 analyses, 184 macros, 0 operations, 2 seed files, 4 sources, 0 exposures
 
+
+
 18:44:15 | Concurrency: 1 threads (target='dev')
+
 18:44:15 | 
+
 18:44:15 | 1 of 7 START view model metrics.dockerhub_daily_summary.............. [RUN]
+
 18:44:16 | 1 of 7 OK created view model metrics.dockerhub_daily_summary......... [OK in 0.98s]
+
 18:44:16 | 2 of 7 START table model metrics.github_daily_summary................ [RUN]
+
 18:44:19 | 2 of 7 OK created table model metrics.github_daily_summary........... [CREATE TABLE (1.6k rows, 79.1 KB processed) in 3.03s]
+
 18:44:19 | 3 of 7 START incremental model metrics.pypi_downloads................ [RUN]
+
 18:44:44 | 3 of 7 OK created incremental model metrics.pypi_downloads........... [MERGE (1.7k rows, 7.2 GB processed) in 25.10s]
+
 18:44:44 | 4 of 7 START view model metrics.slack_daily_summary.................. [RUN]
+
 18:44:45 | 4 of 7 OK created view model metrics.slack_daily_summary............. [OK in 0.81s]
+
 18:44:45 | 5 of 7 START view model metrics.slack_daily_summary_by_user.......... [RUN]
+
 18:44:46 | 5 of 7 OK created view model metrics.slack_daily_summary_by_user..... [OK in 0.87s]
+
 18:44:46 | 6 of 7 START table model metrics.pypi_daily_summary.................. [RUN]
+
 18:44:49 | 6 of 7 OK created table model metrics.pypi_daily_summary............. [CREATE TABLE (35.9k rows, 4.7 MB processed) in 3.04s]
+
 18:44:49 | 7 of 7 START view model metrics.daily_summary........................ [RUN]
+
 18:44:50 | 7 of 7 OK created view model metrics.daily_summary................... [OK in 0.87s]
+
 18:44:50 | 
+
 18:44:50 | Finished running 4 view models, 2 table models, 1 incremental model in 35.55s.
+
+
 
 Completed successfully
 
+
+
 Done. PASS=7 WARN=0 ERROR=0 SKIP=0 TOTAL=7
+
 Emitting OpenLineage events: 100%|████████████████████████████████████████████████████████████████████| 14/14 [00:01<00:00,  7.89it/s]
+
 Emitted 16 openlineage events
 ```
 

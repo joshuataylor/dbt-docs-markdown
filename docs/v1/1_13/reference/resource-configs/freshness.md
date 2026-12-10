@@ -24,14 +24,19 @@ One or both of `warn_after` and `error_after` can be provided. If neither is set
 
 ### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 sources:
+
   <resource-path>:
+
     +freshness:
+
       warn_after:
+
         count: <positive_integer>
+
         period: minute | hour | day
 ```
 
@@ -41,34 +46,63 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: <source_name>
+
     config:
+
       freshness: # changed to config in v1.9
+
         warn_after:
+
           count: <positive_integer>
+
           period: minute | hour | day
+
         error_after:
+
           count: <positive_integer>
+
           period: minute | hour | day
+
         filter: <boolean_sql_expression>
+
       # changed to config in v1.10
+
       loaded_at_field: <column_name_or_expression>
+
       # or use loaded_at_query in v1.10 or higher
+
       loaded_at_query: <sql_expression>
 
+
+
     tables:
+
       - name: <table_name>
+
         config:
+
           # source.table.config.freshness overrides source.config.freshness
+
           freshness:
+
             warn_after:
+
               count: <positive_integer>
+
               period: minute | hour | day
+
             error_after:
+
               count: <positive_integer>
+
               period: minute | hour | day
+
             filter: <boolean_sql_expression>
+
           loaded_at_field: <column_name_or_expression>
+
           loaded_at_query: <sql_expression>
 ```
 
@@ -109,17 +143,29 @@ To calculate freshness for wildcard tables, configure `loaded_at_field` to use q
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     config:
+
       # Cast a date field to timestamp
+
       loaded_at_field: "completed_date::timestamp"
 
+
+
     tables:
+
       - name: orders
+
         config:
+
           # Cast a non-UTC timestamp to UTC
+
           loaded_at_field: "convert_timezone('Australia/Sydney', 'UTC', created_at_local)"
+
           freshness:
+
             warn_after: {count: 12, period: hour}
 ```
 
@@ -129,17 +175,29 @@ sources:
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     tables:
+
       - name: orders
+
         loaded_at_query: |
+
           select max(_sdc_batched_at) from (
+
             select * from {{ this }}
+
             where _sdc_batched_at > dateadd(day, -7, current_date)
+
             qualify count(*) over (partition by _sdc_batched_at::date) > 2000
+
           )
+
         config:
+
           freshness:
+
             warn_after: {count: 12, period: hour}
 ```
 
@@ -153,26 +211,47 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     config:
+
       freshness: # default freshness for all tables
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
       loaded_at_field: _etl_loaded_at
 
+
+
     tables:
+
       - name: customers # uses the freshness defined above
 
+
+
       - name: orders
+
         config:
+
           freshness: # more strict for orders
+
             warn_after: {count: 6, period: hour}
+
             error_after: {count: 12, period: hour}
+
             filter: datediff('day', _etl_loaded_at, current_timestamp) < 2
 
+
+
       - name: product_skus
+
         config:
+
           freshness: null # do not check freshness for this table
 ```
 
@@ -184,9 +263,13 @@ When running [`dbt source freshness`](../commands/source.md), the following quer
 
 ```sql
 select
+
   max(_etl_loaded_at) as max_loaded_at,
+
   convert_timezone('UTC', current_timestamp()) as snapshotted_at
+
 from raw.jaffle_shop.orders
+
 where datediff('day', _etl_loaded_at, current_timestamp) < 2
 ```
 
@@ -194,11 +277,17 @@ where datediff('day', _etl_loaded_at, current_timestamp) < 2
 
 ```sql
 select
+
   max({{ loaded_at_field }}) as max_loaded_at,
+
   {{ current_timestamp() }} as snapshotted_at
+
 from {{ source }}
+
 {% if filter %}
+
 where {{ filter }}
+
 {% endif %}
 ```
 

@@ -2,7 +2,7 @@ On this page
 
 # How to integrate with dbt
 
-December 20, 2023 · 9 min read
+December 20, 2023 · 10 min read
 
 [![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
 

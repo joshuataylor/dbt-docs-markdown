@@ -21,6 +21,7 @@ Example of SCP-style with a colon:
 
 ```text
 git@github.com:organization/repo-name.git
+
 user@custom-host.example.com:organization/repo-name.git
 ```
 
@@ -28,6 +29,7 @@ If you prefer a `ssh://` URL instead, you can rewrite it as follows. The equival
 
 ```text
 ssh://git@github.com/organization/repo-name.git
+
 ssh://user@custom-host.example.com/organization/repo-name.git
 ```
 
@@ -214,7 +216,7 @@ To prevent users from directly merging code changes into the default branch, con
 * In the **Pull request URL** field, set the URL based on the suggested [PR template format](./pr-template.md#aws-codecommit).
 * Replace `<repo>` with the name of your repository (Note that it is case sensitive). In the following example, the repository name is `New_Repo`.
 
-  ![In the Pull request URL field example, the repository name is 'New\_Repo'.](/img/docs/collaborate/pr-template-example.jpg?v=2 "In the Pull request URL field example, the repository name is 'New_Repo'.")In the Pull request URL field example, the repository name is 'New\_Repo'.
+  ![In the Pull request URL field example, the repository name is 'New_Repo'.](/img/docs/collaborate/pr-template-example.jpg?v=2 "In the Pull request URL field example, the repository name is 'New_Repo'.")In the Pull request URL field example, the repository name is 'New_Repo'.
 * After filling the **Pull request URL** field, click **Save**.
 
 🎉 **You're all set!** Once dbt Support handles your request and you've set your custom branch, your project is ready to execute dbt runs on dbt.
@@ -269,10 +271,15 @@ To resolve issues with your `gitignore` file, adding the correct entries won't a
 
 ```bash
 # ✅ Correct 
+
 target/
+
 dbt_packages/
+
 logs/
+
 # legacy -- renamed to dbt_packages in dbt v1
+
 dbt_modules/
 ```
 
@@ -324,9 +331,13 @@ When permissions allow it, it's possible to edit the `.gitignore` directly on th
 
 ```bash
 target/
+
 dbt_packages/
+
 logs/
+
 # legacy -- renamed to dbt_packages in dbt v1
+
 dbt_modules/
 ```
 
@@ -352,9 +363,13 @@ If you can't edit the `.gitignore` directly on the main branch of your repo, fol
 
 ```bash
 target/
+
 dbt_packages/
+
 logs/
+
 # legacy -- renamed to dbt_packages in dbt v1
+
 dbt_modules/
 ```
 

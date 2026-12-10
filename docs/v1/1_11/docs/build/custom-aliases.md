@@ -14,53 +14,66 @@ The file naming scheme that you use to organize your models may also interfere w
 
 The `alias` config can be used to change the name of a model's identifier in the database. The following table shows examples of database identifiers for models both with and without a supplied `alias`, and with different materializations.
 
-| Model            | Config                                                      | Relation Type | Database Identifier              |
-| ---------------- | ----------------------------------------------------------- | ------------- | -------------------------------- |
-| ga\_sessions.sql | {{ config(materialization='view') }}                        | view          | "analytics"."ga\_sessions"       |
-| ga\_sessions.sql | {{ config(materialization='view', alias='sessions') }}      | view          | "analytics"."sessions"           |
-| ga\_sessions.sql | {{ config(materialization='ephemeral') }}                   | CTE           | "\_\_dbt\_\_cte\_\_ga\_sessions" |
-| ga\_sessions.sql | {{ config(materialization='ephemeral', alias='sessions') }} | CTE           | "\_\_dbt\_\_cte\_\_sessions"     |
+| Model           | Config                                                      | Relation Type | Database Identifier         |
+| --------------- | ----------------------------------------------------------- | ------------- | --------------------------- |
+| ga_sessions.sql | {{ config(materialization='view') }}                        | view          | "analytics"."ga_sessions"   |
+| ga_sessions.sql | {{ config(materialization='view', alias='sessions') }}      | view          | "analytics"."sessions"      |
+| ga_sessions.sql | {{ config(materialization='ephemeral') }}                   | CTE           | "\_\_dbt__cte__ga_sessions" |
+| ga_sessions.sql | {{ config(materialization='ephemeral', alias='sessions') }} | CTE           | "\_\_dbt__cte__sessions"    |
 
 To configure an alias for a model, supply a value for the model's `alias` configuration parameter. For example:
 
-models/google\_analytics/ga\_sessions.sql
+models/google_analytics/ga_sessions.sql
 
 ```sql
 
+
 -- This model will be created in the database with the identifier `sessions`
+
 -- Note that in this example, `alias` is used along with a custom schema
+
 {{ config(alias='sessions', schema='google_analytics') }}
+
+
 
 select * from ...
 ```
 
 Or in a `schema.yml` file.
 
-models/google\_analytics/schema.yml
+models/google_analytics/schema.yml
 
 ```yaml
 models:
+
   - name: ga_sessions
+
     config:
+
       alias: sessions
 ```
 
 When referencing the `ga_sessions` model above from a different model, use the `ref()` function with the model's *filename* as usual. For example:
 
-models/combined\_sessions.sql
+models/combined_sessions.sql
 
 ```sql
 
+
 -- Use the model's filename in ref's, regardless of any aliasing configs
 
+
+
 select * from {{ ref('ga_sessions') }}
+
 union all
+
 select * from {{ ref('snowplow_sessions') }}
 ```
 
-### generate\_alias\_name
+### generate_alias_name
 
-The alias generated for a model is controlled by a macro called `generate_alias_name`. This macro can be overridden in a dbt project to change how dbt aliases models. This macro works similarly to the [generate\_schema\_name](./custom-schemas.md#advanced-custom-schema-configuration) macro.
+The alias generated for a model is controlled by a macro called `generate_alias_name`. This macro can be overridden in a dbt project to change how dbt aliases models. This macro works similarly to the [generate_schema_name](./custom-schemas.md#advanced-custom-schema-configuration) macro.
 
 To override dbt's alias name generation, create a macro named `generate_alias_name` in your own dbt project. The `generate_alias_name` macro accepts two arguments:
 
@@ -69,24 +82,40 @@ To override dbt's alias name generation, create a macro named `generate_alias_na
 
 The default implementation of `generate_alias_name` simply uses the supplied `alias` config (if present) as the model alias, otherwise falling back to the model name. This implementation looks like this:
 
-get\_custom\_alias.sql
+get_custom_alias.sql
 
 ```jinja2
 {% macro generate_alias_name(custom_alias_name=none, node=none) -%}
 
+
+
     {%- if custom_alias_name -%}
+
+
 
         {{ custom_alias_name | trim }}
 
+
+
     {%- elif node.version -%}
+
+
 
         {{ return(node.name ~ "_v" ~ (node.version | replace(".", "_"))) }}
 
+
+
     {%- else -%}
+
+
 
         {{ node.name }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
@@ -107,10 +136,12 @@ See docs on macro `dispatch`: ["Managing different global overrides across packa
 
 Using aliases, it's possible to accidentally create models with ambiguous identifiers. Given the following two models, dbt would attempt to create two views with *exactly* the same names in the database (ie. `sessions`):
 
-models/snowplow\_sessions.sql
+models/snowplow_sessions.sql
 
 ```sql
 {{ config(alias='sessions') }}
+
+
 
 select * from ...
 ```
@@ -125,12 +156,19 @@ Whichever one of these models runs second would "win", and generally, the output
 
 ```text
 $ dbt compile
+
 Encountered an error:
+
 Compilation Error
+
   dbt found two resources with the database representation "analytics.sessions".
+
   dbt cannot create two resources with identical database representations. To fix this,
+
   change the "schema" or "alias" configuration of one of these resources:
+
   - model.my_project.snowplow_sessions (models/snowplow_sessions.sql)
+
   - model.my_project.sessions (models/sessions.sql)
 ```
 

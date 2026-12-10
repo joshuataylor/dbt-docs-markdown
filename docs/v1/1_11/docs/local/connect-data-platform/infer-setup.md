@@ -41,14 +41,23 @@ The profile configuration in `profiles.yml` for `dbt-infer` should look somethin
 
 ```yaml
 <profile-name>:
+
   target: <target-name>
+
   outputs:
+
     <target-name>:
+
       type: infer
+
       url: "<infer-api-endpoint>"
+
       username: "<infer-api-username>"
+
       apikey: "<infer-apikey>"
+
       data_config:
+
         [configuration for your underlying data warehouse]  
 ```
 
@@ -70,20 +79,35 @@ To illustrate the above descriptions, here is an example of what a `dbt-infer` c
 
 ```yaml
 infer_bigquery:
+
   apikey: 1234567890abcdef
+
   username: my_name@example.com
+
   url: https://app.getinfer.io
+
   type: infer
+
   data_config:
+
     dataset: my_dataset
+
     job_execution_timeout_seconds: 300
+
     job_retries: 1
+
     keyfile: bq-user-creds.json
+
     location: EU
+
     method: service-account
+
     priority: interactive
+
     project: my-bigquery-project
+
     threads: 1
+
     type: bigquery
 ```
 
@@ -95,20 +119,30 @@ Infer supports a number of SQL-inf commands, including `PREDICT`, `EXPLAIN`, `CL
 
 To get you started we will give a brief example here of what such a model might look like. You can find other more complex examples in the [dbt-infer examples repo](https://github.com/inferlabs/dbt-infer-examples).
 
-In our simple example, we will show how to use a previous model 'user\_features' to predict churn by predicting the column `has_churned`.
+In our simple example, we will show how to use a previous model 'user_features' to predict churn by predicting the column `has_churned`.
 
-predict\_user\_churn.sql
+predict_user_churn.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 with predict_user_churn_input as (
+
     select * from {{ ref('user_features') }}
+
 )
+
+
 
 SELECT * FROM predict_user_churn_input PREDICT(has_churned, ignore=user_id)
 ```

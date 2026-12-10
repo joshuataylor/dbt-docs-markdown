@@ -6,14 +6,15 @@ Most configurations can be set in `dbt_project.yml`, a properties file, or a mod
 
 `query_band` can be set in `profiles.yml`, in `dbt_project.yml`, or on a model.
 
-Topics include: models, seeds, snapshots, query bands, and the valid\_history incremental strategy.
+Topics include: models, seeds, snapshots, query bands, and the valid_history incremental strategy.
 
 ## General
 
-* *Set `quote_columns`* - to prevent a warning, make sure to explicitly set a value for `quote_columns` in your `dbt_project.yml`. See the [doc on quote\_columns](./quote_columns.md) for more information.
+* *Set `quote_columns`* - to prevent a warning, make sure to explicitly set a value for `quote_columns` in your `dbt_project.yml`. See the [doc on quote_columns](./quote_columns.md) for more information.
 
   ```yaml
   seeds:
+
     +quote_columns: false  #or `true` if you have CSV column headers with spaces
   ```
 
@@ -24,21 +25,25 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 * `table_kind` - define the table kind. Legal values are `MULTISET` (default for ANSI transaction mode required by `dbt-teradata`) and `SET`, e.g.:
 
   * in SQL materialization definition file:
-
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           table_kind="SET"
+
       )
+
     }}
     ```
-
   * in seed configuration:
-
     ```yaml
     seeds:
+
       <project-name>:
+
         table_kind: "SET"
     ```
 
@@ -48,50 +53,63 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
   ```text
   { MAP = map_name [COLOCATE USING colocation_name] |
+
     [NO] FALLBACK [PROTECTION] |
+
     WITH JOURNAL TABLE = table_specification |
+
     [NO] LOG |
+
     [ NO | DUAL ] [BEFORE] JOURNAL |
+
     [ NO | DUAL | LOCAL | NOT LOCAL ] AFTER JOURNAL |
+
     CHECKSUM = { DEFAULT | ON | OFF } |
+
     FREESPACE = integer [PERCENT] |
+
     mergeblockratio |
+
     datablocksize |
+
     blockcompression |
+
     isolated_loading
+
   }
   ```
 
   where:
 
   * mergeblockratio:
-
     ```text
     { DEFAULT MERGEBLOCKRATIO |
+
       MERGEBLOCKRATIO = integer [PERCENT] |
+
       NO MERGEBLOCKRATIO
+
     }
     ```
-
   * datablocksize:
-
     ```text
     DATABLOCKSIZE = {
+
       data_block_size [ BYTES | KBYTES | KILOBYTES ] |
+
       { MINIMUM | MAXIMUM | DEFAULT } DATABLOCKSIZE
+
     }
     ```
-
   * blockcompression:
-
     ```text
     BLOCKCOMPRESSION = { AUTOTEMP | MANUAL | ALWAYS | NEVER | DEFAULT }
+
       [, BLOCKCOMPRESSIONALGORITHM = { ZLIB | ELZS_H | DEFAULT } ]
+
       [, BLOCKCOMPRESSIONLEVEL = { value | DEFAULT } ]
     ```
-
-  * isolated\_loading:
-
+  * isolated_loading:
     ```text
     WITH [NO] [CONCURRENT] ISOLATED LOADING [ FOR { ALL | INSERT | NONE } ]
     ```
@@ -102,30 +120,47 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           table_option="NO FALLBACK"
+
       )
+
     }}
     ```
 
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           table_option="NO FALLBACK, NO JOURNAL"
+
       )
+
     }}
     ```
 
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           table_option="NO FALLBACK, NO JOURNAL, CHECKSUM = ON,
+
             NO MERGEBLOCKRATIO,
+
             WITH CONCURRENT ISOLATED LOADING FOR ALL"
+
       )
+
     }}
     ```
 
@@ -133,21 +168,29 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
     ```yaml
     seeds:
+
       <project-name>:
+
         table_option:"NO FALLBACK"
     ```
 
     ```yaml
     seeds:
+
       <project-name>:
+
         table_option:"NO FALLBACK, NO JOURNAL"
     ```
 
     ```yaml
     seeds:
+
       <project-name>:
+
         table_option: "NO FALLBACK, NO JOURNAL, CHECKSUM = ON,
+
           NO MERGEBLOCKRATIO,
+
           WITH CONCURRENT ISOLATED LOADING FOR ALL"
     ```
 
@@ -157,10 +200,15 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
   ```yaml
   {{
+
     config(
+
         materialized="table",
+
         with_statistics="true"
+
     )
+
   }}
   ```
 
@@ -170,33 +218,37 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
   ```text
   [UNIQUE] PRIMARY INDEX [index_name] ( index_column_name [,...] ) |
+
   NO PRIMARY INDEX |
+
   PRIMARY AMP [INDEX] [index_name] ( index_column_name [,...] ) |
+
   PARTITION BY { partitioning_level | ( partitioning_level [,...] ) } |
+
   UNIQUE INDEX [ index_name ] [ ( index_column_name [,...] ) ] [loading] |
+
   INDEX [index_name] [ALL] ( index_column_name [,...] ) [ordering] [loading]
+
   [,...]
   ```
 
   where:
 
-  * partitioning\_level:
-
+  * partitioning_level:
     ```text
     { partitioning_expression |
+
       COLUMN [ [NO] AUTO COMPRESS |
+
       COLUMN [ [NO] AUTO COMPRESS ] [ ALL BUT ] column_partition ]
+
     } [ ADD constant ]
     ```
-
   * ordering:
-
     ```text
     ORDER BY [ VALUES | HASH ] [ ( order_column_name ) ]
     ```
-
   * loading:
-
     ```text
     WITH [NO] LOAD IDENTITY
     ```
@@ -207,10 +259,15 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           index="UNIQUE PRIMARY INDEX ( GlobalID )"
+
       )
+
     }}
     ```
 
@@ -218,28 +275,47 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           index="PRIMARY INDEX(id)
+
           PARTITION BY RANGE_N(create_date
+
                         BETWEEN DATE '2020-01-01'
+
                         AND     DATE '2021-01-01'
+
                         EACH INTERVAL '1' MONTH)"
+
       )
+
     }}
     ```
 
     ```yaml
     {{
+
       config(
+
           materialized="table",
+
           index="PRIMARY INDEX(id)
+
           PARTITION BY RANGE_N(create_date
+
                         BETWEEN DATE '2020-01-01'
+
                         AND     DATE '2021-01-01'
+
                         EACH INTERVAL '1' MONTH)
+
           INDEX index_attrA (attrA) WITH LOAD IDENTITY"
+
       )
+
     }}
     ```
 
@@ -247,7 +323,9 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
     ```yaml
     seeds:
+
       <project-name>:
+
         index: "UNIQUE PRIMARY INDEX ( GlobalID )"
     ```
 
@@ -255,22 +333,35 @@ Topics include: models, seeds, snapshots, query bands, and the valid\_history in
 
     ```yaml
     seeds:
+
       <project-name>:
+
         index: "PRIMARY INDEX(id)
+
           PARTITION BY RANGE_N(create_date
+
                         BETWEEN DATE '2020-01-01'
+
                         AND     DATE '2021-01-01'
+
                         EACH INTERVAL '1' MONTH)"
     ```
 
     ```yaml
     seeds:
+
       <project-name>:
+
         index: "PRIMARY INDEX(id)
+
           PARTITION BY RANGE_N(create_date
+
                         BETWEEN DATE '2020-01-01'
+
                         AND     DATE '2021-01-01'
+
                         EACH INTERVAL '1' MONTH)
+
           INDEX index_attrA (attrA) WITH LOAD IDENTITY"
     ```
 
@@ -288,7 +379,9 @@ Loading CSVs using dbt's seed functionality is not performant for large files. C
 
   ```yaml
   seeds:
+
     <project-name>:
+
       +use_fastload: true
   ```
 
@@ -302,16 +395,27 @@ For example, in the `snapshots/snapshot_example.sql` file:
 
 ```sql
 {% snapshot snapshot_example %}
+
 {{
+
   config(
+
     target_schema='snapshots',
+
     unique_key='id',
+
     strategy='check',
+
     check_cols=["c2"],
+
     snapshot_hash_udf='GLOBAL_FUNCTIONS.hash_md5'
+
   )
+
 }}
+
 select * from {{ ref('order_payments') }}
+
 {% endsnapshot %}
 ```
 
@@ -323,9 +427,13 @@ For example: models/schema.yml
 
 ```yaml
 models:
+
   - name: model_name
+
     config:
+
       grants:
+
         select: ['user_a', 'user_b']
 ```
 
@@ -333,11 +441,17 @@ Another example for adding multiple grants:
 
 ```yaml
 models:
+
 - name: model_name
+
   config:
+
     materialized: table
+
     grants:
+
       select: ["user_b"]
+
       insert: ["user_c"]
 ```
 
@@ -359,7 +473,9 @@ Query band in dbt-teradata can be set on three levels:
 
    ```yaml
      models:
+
      Project_name:
+
         +query_band: "app=dbt;model={model};"
    ```
 
@@ -375,12 +491,14 @@ If a user sets some key-value pair with value as `'{model}'`, internally this `'
 
 ```yaml
 models:
+
 Project_name:
+
   +query_band: "app=dbt;model={model};"
 ```
 
 * For example, if the model the user is running is `stg_orders`, `{model}` will be replaced with `stg_orders` in runtime.
-* If no `query_band` is set by the user, the default query\_band used will be: `org=teradata-internal-telem;appname=dbt;`
+* If no `query_band` is set by the user, the default query_band used will be: `org=teradata-internal-telem;appname=dbt;`
 
 ## Unit testing
 
@@ -389,7 +507,7 @@ Project_name:
 
 > In Teradata, reusing the same alias across multiple common table expressions (CTEs) or subqueries within a single model is not permitted, as it results in parsing errors; therefore, it is essential to assign unique aliases to each CTE or subquery to ensure proper query execution.
 
-## valid\_history incremental materialization strategy
+## valid_history incremental materialization strategy
 
 *This is available in early access*
 
@@ -397,14 +515,23 @@ This strategy is designed to manage historical data efficiently within a Teradat
 
 ```yaml
   {{
+
       config(
+
           materialized='incremental',
+
           unique_key='id',
+
           on_schema_change='fail',
+
           incremental_strategy='valid_history',
+
           valid_period='valid_period_col',
+
           use_valid_to_time='no',
+
   )
+
   }}
 ```
 
@@ -414,7 +541,7 @@ The `valid_history` incremental strategy requires the following parameters:
 * `valid_period`: Name of the model column indicating the period for which the record is considered to be valid. The datatype must be `PERIOD(DATE)` or `PERIOD(TIMESTAMP)`.
 * `use_valid_to_time`: Whether the end bound value of the valid period in the input is considered by the strategy when building the valid timeline. Use `no` if you consider your record to be valid until changed (and supply any value greater to the begin bound for the end bound of the period. A typical convention is `9999-12-31` of \`\`9999-12-31 23:59:59.999999`). Use `yes\` if you know until when the record is valid (typically this is a correction in the history timeline).
 
-The valid\_history strategy in dbt-teradata involves several critical steps to ensure the integrity and accuracy of historical data management:
+The valid_history strategy in dbt-teradata involves several critical steps to ensure the integrity and accuracy of historical data management:
 
 * Remove duplicates and conflicting values from the source data:
 
@@ -428,7 +555,7 @@ The valid\_history strategy in dbt-teradata involves several critical steps to e
   * This involves handling scenarios where records in the source data overlap with or need to replace records in the target data, ensuring that the historical timeline remains accurate.
 
 * Compact history:
-  * Normalize and compact the history by merging records of adjacent time periods with the same value, optimizing database storage and performance. We use the function TD\_NORMALIZE\_MEET for this purpose.
+  * Normalize and compact the history by merging records of adjacent time periods with the same value, optimizing database storage and performance. We use the function TD_NORMALIZE_MEET for this purpose.
 
 * Delete existing overlapping records from the target table:
   * Before inserting new or updated records, any existing records in the target table that overlap with the new data are removed to prevent conflicts.
@@ -437,31 +564,53 @@ The valid\_history strategy in dbt-teradata involves several critical steps to e
 
   * Finally, the cleaned and adjusted data is inserted into the target table, ensuring that the historical data is up-to-date and accurately reflects the intended timeline.
 
-These steps collectively ensure that the valid\_history strategy effectively manages historical data, maintaining its integrity and accuracy while optimizing performance.
+These steps collectively ensure that the valid_history strategy effectively manages historical data, maintaining its integrity and accuracy while optimizing performance.
 
 ```sql
   An illustration demonstrating the source sample data and its corresponding target data:  
 
+
+
   -- Source data
+
       pk |       valid_from          | value_txt1 | value_txt2
+
       ======================================================================
+
       1  | 2024-03-01 00:00:00.0000  | A          | x1
+
       1  | 2024-03-12 00:00:00.0000  | B          | x1
+
       1  | 2024-03-12 00:00:00.0000  | B          | x2
+
       1  | 2024-03-25 00:00:00.0000  | A          | x2
+
       2  | 2024-03-01 00:00:00.0000  | A          | x1
+
       2  | 2024-03-12 00:00:00.0000  | C          | x1
+
       2  | 2024-03-12 00:00:00.0000  | D          | x1
+
       2  | 2024-03-13 00:00:00.0000  | C          | x1
+
       2  | 2024-03-14 00:00:00.0000  | C          | x1
+
   
+
   -- Target data
+
       pk | valid_period                                                       | value_txt1 | value_txt2
+
       ===================================================================================================
+
       1  | PERIOD(TIMESTAMP)[2024-03-01 00:00:00.0, 2024-03-12 00:00:00.0]    | A          | x1
+
       1  | PERIOD(TIMESTAMP)[2024-03-12 00:00:00.0, 2024-03-25 00:00:00.0]    | B          | x1
+
       1  | PERIOD(TIMESTAMP)[2024-03-25 00:00:00.0, 9999-12-31 23:59:59.9999] | A          | x2
+
       2  | PERIOD(TIMESTAMP)[2024-03-01 00:00:00.0, 2024-03-12 00:00:00.0]    | A          | x1
+
       2  | PERIOD(TIMESTAMP)[2024-03-12 00:00:00.0, 9999-12-31 23:59:59.9999] | C          | x1
 ```
 
@@ -471,9 +620,13 @@ These steps collectively ensure that the valid\_history strategy effectively man
 
   ```yaml
   {{ config(
+
     post_hook=[
+
       "COLLECT STATISTICS ON  {{ this }} COLUMN (column_1,  column_2  ...);"
+
       ]
+
   )}}
   ```
 
@@ -487,7 +640,9 @@ You need to add the `dbt-external-tables` package as a dependency:
 
 ```yaml
 packages:
+
   - package: dbt-labs/dbt_external_tables
+
     version: [">=0.9.0", "<1.0.0"]
 ```
 
@@ -495,7 +650,9 @@ You need to add the dispatch config for the project to pick the overridden macro
 
 ```yaml
 dispatch:
+
   - macro_namespace: dbt_external_tables
+
     search_order: ['dbt', 'dbt_external_tables']
 ```
 
@@ -510,54 +667,99 @@ The following are examples of external sources configured for Teradata:
 
 ```yaml
 sources:
+
   - name: teradata_external
+
     schema: "{{ target.schema }}"
+
     loader: S3
 
+
+
     tables:
+
       - name: people_csv_partitioned
+
         external: 
+
           location: "/s3/s3.amazonaws.com/dbt-external-tables-testing/csv/"
+
           file_format: "TEXTFILE"
+
           row_format: '{"field_delimiter":",","record_delimiter":"\n","character_set":"LATIN"}'
+
           using: |
+
             PATHPATTERN  ('$var1/$section/$var3')
+
           tbl_properties: |
+
             MAP = TD_MAP1
+
             ,EXTERNAL SECURITY  MyAuthObj
+
           partitions:
+
             - name: section
+
               data_type: CHAR(1)
+
         columns:
+
           - name: id
+
             data_type: int
+
           - name: first_name
+
             data_type: varchar(64)
+
           - name: last_name
+
             data_type: varchar(64)
+
           - name: email
+
             data_type: varchar(64)
 ```
 
 ```yaml
 sources:
+
   - name: teradata_external
+
     schema: "{{ target.schema }}"
+
     loader: S3
 
+
+
     tables:
+
       - name: people_json_partitioned
+
         external:
+
           location: '/s3/s3.amazonaws.com/dbt-external-tables-testing/json/'
+
           using: |
+
             STOREDAS('TEXTFILE')
+
             ROWFORMAT('{"record_delimiter":"\n", "character_set":"cs_value"}')
+
             PATHPATTERN  ('$var1/$section/$var3')
+
           tbl_properties: |
+
             MAP = TD_MAP1
+
             ,EXTERNAL SECURITY  MyAuthObj
+
           partitions:
+
             - name: section
+
               data_type: CHAR(1)
 ```
 
@@ -567,5 +769,6 @@ The dbt-teradata adapter internally creates temporary tables to fetch the metada
 
 ```yaml
 vars:
+
   temporary_metadata_generation_schema: <schema-name>
 ```

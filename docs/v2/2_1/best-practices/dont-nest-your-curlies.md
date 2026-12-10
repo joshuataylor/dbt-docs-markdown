@@ -20,9 +20,13 @@ When writing Jinja code in a dbt project, it may be tempting to nest expressions
 
 ```text
   {{ dbt_utils.date_spine(
+
       datepart="day",
+
       start_date=[ USE JINJA HERE ]
+
       )
+
   }}
 ```
 
@@ -32,9 +36,13 @@ To nest a Jinja expression inside of another Jinja expression, simply place the 
 
 ```text
   {{ dbt_utils.date_spine(
+
       datepart="day",
+
       start_date=var('start_date')
+
       )
+
   }}
 ```
 
@@ -43,10 +51,16 @@ To nest a Jinja expression inside of another Jinja expression, simply place the 
 ```text
 -- Do not do this! It will not work!
 
+
+
   {{ dbt_utils.date_spine(
+
       datepart="day",
+
       start_date="{{ var('start_date') }}"
+
       )
+
   }}
 ```
 
@@ -55,13 +69,22 @@ Here's another example:
 ```sql
 {# Either of these work #}
 
+
+
 {% set query_sql = 'select * from ' ~ ref('my_model') %}
 
+
+
 {% set query_sql %}
+
 select * from {{ ref('my_model') }}
+
 {% endset %}
 
+
+
 {# This does not #}
+
 {% set query_sql = "select * from {{ ref('my_model')}}" %}
 ```
 

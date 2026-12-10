@@ -18,24 +18,43 @@ You can specify the `environmentId` and the model's `uniqueId` to return the mod
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       modelHistoricalRuns(
+
         uniqueId: "model.marketing.customers" # Use this format for unique ID: RESOURCE_TYPE.PACKAGE_NAME.RESOURCE_NAME
+
         lastRunCount: 20
+
       ) {
+
         runId # Get historical results for a particular model
+
         runGeneratedAt
+
         executionTime # View build time across runs
+
         status
+
         tests {
+
           name
+
           status
+
           executeCompletedAt
+
         } # View test results across runs
+
       }
+
     }
+
   }
+
 }
 ```
 

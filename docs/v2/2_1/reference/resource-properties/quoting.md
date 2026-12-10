@@ -4,17 +4,29 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: jaffle_shop
+
     quoting:
+
       database: true | false
+
       schema: true | false
+
       identifier: true | false
+
     tables:
+
       - name: orders
+
         quoting:
+
           database: true | false
+
           schema: true | false
+
           identifier: true | false
 ```
 
@@ -46,19 +58,33 @@ models/\<filename>.yml
 
 ```yaml
 
+
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     quoting:
+
       database: true
+
       schema: true
+
       identifier: true
 
+
+
     tables:
+
       - name: orders
+
       - name: customers
+
         # This overrides the `jaffle_shop` quoting config
+
         quoting:
+
           identifier: false
 ```
 
@@ -68,12 +94,19 @@ models/\<filename>.yml
 
 ```sql
 select
+
   ...
 
+
+
 -- this should be quoted
+
 from {{ source('jaffle_shop', 'orders') }}
 
+
+
 -- here, the identifier should be unquoted
+
 left join {{ source('jaffle_shop', 'customers') }} using (order_id)
 ```
 
@@ -81,11 +114,18 @@ This will get compiled to:
 
 ```sql
 select
+
   ...
 
+
+
 -- this should be quoted
+
 from "raw"."jaffle_shop"."orders"
 
+
+
 -- here, the identifier should be unquoted
+
 left join "raw"."jaffle_shop".customers using (order_id)
 ```

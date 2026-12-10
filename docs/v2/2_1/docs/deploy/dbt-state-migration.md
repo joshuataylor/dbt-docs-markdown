@@ -36,25 +36,33 @@ You can set these configs at the project level in `dbt_project.yml` or at the mo
 
 **Before (state-aware orchestration)**
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +freshness:
+
     build_after:
+
       count: 1
+
       period: day
+
       updates_on: any
 ```
 
 **After (dbt State)**
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     lag_tolerance: 1d
+
     require_fresh_data_from: any
 ```
 
@@ -62,29 +70,41 @@ models:
 
 **Before (state-aware orchestration)**
 
-models/my\_model.yml
+models/my_model.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       freshness:
+
         build_after:
+
           count: 1
+
           period: day
+
           updates_on: any
 ```
 
 **After (dbt State)**
 
-models/my\_model.yml
+models/my_model.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         lag_tolerance: 1d
+
         require_fresh_data_from: any
 ```
 
@@ -92,17 +112,25 @@ models:
 
 You can run both configs side by side while validating. State-aware orchestration reads `freshness.build_after` and dbt State reads the `state` block, so they won't interfere with each other. Once you're confident everything looks right, remove the `build_after` configs.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +freshness:
+
     build_after:            # state-aware orchestration (remove once migrated)
+
       count: 1
+
       period: day
+
       updates_on: any
+
   +state:                   # dbt State
+
     lag_tolerance: 1d
+
     require_fresh_data_from: any
 ```
 

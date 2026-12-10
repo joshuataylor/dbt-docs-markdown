@@ -2,7 +2,7 @@ On this page
 
 # Optimizing dbt Models with Redshift Configurations
 
-May 19, 2022 · 17 min read
+May 19, 2022 · 18 min read
 
 [![Christine Berger](/img/blog/authors/christine-berger.jpeg)](./authors/christine-berger.md)
 
@@ -92,7 +92,7 @@ This distribution type is great for a well-rounded workload by ensuring that eac
 
 A key-based distribution means that each worker is assigned data based on a specific identifying value.
 
-Let's distribute our **known\_visitor\_profiles** table by `person_id` by applying this configuration to the top of the model in dbt:
+Let's distribute our **known_visitor_profiles** table by `person_id` by applying this configuration to the top of the model in dbt:
 
 ```python
 {{ config(materialized='table', dist='person_id') }}
@@ -141,8 +141,11 @@ Distribution styles *really* come in handy when we’re **handling joins**. Let�
 
 ```python
 select <your_list_of_columns>
+
 from visitors
+
 left join known_visitor_profiles
+
 on visitors.person_id = known_visitor_profiles.person_id
 ```
 
@@ -187,10 +190,15 @@ You would think the most ideal distribution would be key-based. However, you can
 
 ```python
 select <your_list_of_columns>
+
 from visitors
+
 left join known_visitor_profiles
+
 	on visitors.person_id = known_visitor_profiles.person_id
+
 left join unknown_visitor_profiles
+
 	on visitors.mask_id = anonymous_visitor_profiles.mask_id
 ```
 

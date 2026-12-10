@@ -1,13 +1,16 @@
-# compare\_unrendered\_code
+# compare_unrendered_code
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       compare_unrendered_code: true | false
 ```
 
@@ -17,9 +20,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         compare_unrendered_code: true | false
 ```
 
@@ -29,9 +36,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "compare_unrendered_code": true | false
+
     }
+
 ) }}
 ```
 
@@ -58,19 +69,27 @@ When `compare_unrendered_code` is enabled, dbt State checks whether the unrender
 
 ### Model with a non-deterministic environment variable
 
-A model with a non-deterministic environment variable is reused as long as neither the model's own Jinja template nor the source of any macros it calls has changed, even if the environment variable (for example, AIRFLOW\_RUN\_ID) resolves to a different value at runtime:
+A model with a non-deterministic environment variable is reused as long as neither the model's own Jinja template nor the source of any macros it calls has changed, even if the environment variable (for example, AIRFLOW_RUN_ID) resolves to a different value at runtime:
 
-models/fct\_events.sql
+models/fct_events.sql
 
 ```sql
 {{ config(state={"compare_unrendered_code": true}) }}
 
+
+
 select
+
   event_id,
+
   user_id,
+
   event_type,
+
   occurred_at,
+
   '{{ env_var("AIRFLOW_RUN_ID") }}' as airflow_run_id
+
 from {{ ref('stg_events') }}
 ```
 
@@ -78,15 +97,21 @@ from {{ ref('stg_events') }}
 
 A model that records which dbt run produced each row using [`invocation_id()`](../dbt-jinja-functions/invocation_id.md) or [`run_started_at`](../dbt-jinja-functions/run_started_at.md) is reused as long as the template hasn't changed, even though those values resolve differently on every run:
 
-models/fct\_orders.sql
+models/fct_orders.sql
 
 ```sql
 {{ config(state={"compare_unrendered_code": true}) }}
 
+
+
 select
+
   *,
+
   '{{ invocation_id() }}' as dbt_invocation_id,
+
   '{{ run_started_at }}' as dbt_run_started_at
+
 from {{ ref('stg_orders') }}
 ```
 

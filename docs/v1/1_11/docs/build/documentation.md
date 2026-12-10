@@ -35,21 +35,37 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: events
+
     description: This table contains clickstream events from the marketing website
 
+
+
     columns:
+
       - name: event_id
+
         description: This is a unique identifier for the event
+
         data_tests:
+
           - unique
+
           - not_null
 
+
+
       - name: user-id
+
         quote: true
+
         description: The user who performed the event
+
         data_tests:
+
           - not_null
 ```
 
@@ -82,11 +98,17 @@ If you need more than a sentence to explain a model, you can:
 
 ```yml
 models:
+
   - name: customers
+
     description: >
+
       Lorem ipsum **dolor** sit amet, consectetur adipisicing elit, sed do eiusmod
+
       tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+
       quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+
       consequat.
 ```
 
@@ -94,11 +116,17 @@ models:
 
 ```yml
 models:
+
   - name: customers
+
     description: |
+
       ### Lorem ipsum
 
+
+
       * dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+
       * tempor incididunt ut labore et dolore magna aliqua.
 ```
 
@@ -163,13 +191,23 @@ events.md
 ```markdown
 {% docs table_events %}
 
+
+
 This table contains clickstream events from the marketing website.
 
+
+
 The events in this table are recorded by Snowplow and piped into the warehouse on an hourly basis. The following pages of the marketing site are tracked:
+
  - /
+
  - /about
+
  - /team
+
  - /contact-us
+
+
 
 {% enddocs %}
 ```
@@ -190,15 +228,25 @@ schema.yml
 
 ```yaml
 
+
 models:
+
   - name: events
+
     description: '{{ doc("table_events") }}'
 
+
+
     columns:
+
       - name: event_id
+
         description: This is a unique identifier for the event
+
         data_tests:
+
             - unique
+
             - not_null
 ```
 
@@ -220,11 +268,18 @@ models/overview\.md
 
 ```markdown
 {% docs __overview__ %}
+
 # Monthly Recurring Revenue (MRR) playbook.
+
 This dbt project is a worked example to demonstrate how to model subscription
+
 revenue. **Check out the full write-up [here](https://blog.getdbt.com/modeling-subscription-revenue/),
+
 as well as the repo for this project [here](https://github.com/dbt-labs/mrr-playbook/).**
+
 ...
+
+
 
 {% enddocs %}
 ```
@@ -239,16 +294,28 @@ models/overview\.md
 
 ```markdown
 {% docs __dbt_utils__ %}
+
 # Utility macros
+
 Our dbt project heavily uses this suite of utility macros, especially:
+
 - `surrogate_key`
+
 - `test_equality`
+
 - `pivot`
+
 {% enddocs %}
 
+
+
 {% docs __snowplow__ %}
+
 # Snowplow sessionization
+
 Our organization uses this package of transformations to roll Snowplow events
+
 up to page views and sessions.
+
 {% enddocs %}
 ```

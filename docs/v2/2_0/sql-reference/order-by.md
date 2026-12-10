@@ -13,9 +13,13 @@ To use the ORDER BY clause to a query or model, use the following syntax:
 
 ```sql
 select
+
 	column_1,
+
 	column_2
+
 from source_table
+
 order by <field(s)> <asc/desc> --comes after FROM, WHERE, and GROUP BY statements
 ```
 
@@ -27,21 +31,26 @@ Let’s take a look at a practical example using ORDER BY.
 
 ```sql
 select
+
 	date_trunc('month, order_date') as order_month,
+
 	round(avg(amount)) as avg_order_amount
+
 from {{ ref('orders') }}
+
 group by 1
+
 order by 1 desc
 ```
 
 This query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return the rounded order amount per each order month in descending order:
 
-| order\_month | avg\_order\_amount |
-| ------------ | ------------------ |
-| 2018-04-01   | 17                 |
-| 2018-03-01   | 18                 |
-| 2018-02-01   | 15                 |
-| 2018-01-01   | 17                 |
+| order_month | avg_order_amount |
+| ----------- | ---------------- |
+| 2018-04-01  | 17               |
+| 2018-03-01  | 18               |
+| 2018-02-01  | 15               |
+| 2018-01-01  | 17               |
 
 ## SQL ORDER BY syntax in Snowflake, Databricks, BigQuery, and Redshift
 

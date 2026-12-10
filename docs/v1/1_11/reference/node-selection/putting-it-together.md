@@ -2,12 +2,20 @@
 
 ```bash
 dbt run --select "my_package.*+"      # select all models in my_package and their children
+
 dbt run --select "+some_model+"       # select some_model and all parents and children
 
+
+
 dbt run --select "tag:nightly+"      # select "nightly" models and all children
+
 dbt run --select "+tag:nightly+"      # select "nightly" models and all parents and children
 
+
+
 dbt run --select "@source:snowplow"   # build all models that select from snowplow sources, plus their parents
+
+
 
 dbt test --select "config.incremental_strategy:insert_overwrite,test_name:unique"   # execute all `unique` tests that select from models using the `insert_overwrite` incremental strategy
 ```

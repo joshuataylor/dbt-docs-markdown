@@ -35,15 +35,25 @@ The following is a template for creating the OAuth configurations in the Snowfla
 
 ```sql
 
+
 create security integration your_integration_name
+
 type = external_oauth
+
 enabled = true
+
 external_oauth_type = okta
+
 external_oauth_issuer = ''
+
 external_oauth_jws_keys_url = ''
+
 external_oauth_audience_list = ('')
+
 external_oauth_token_user_mapping_claim = 'sub'
+
 external_oauth_snowflake_user_mapping_attribute = 'email_address'
+
 external_oauth_any_role_mode = 'ENABLE'
 ```
 
@@ -120,15 +130,25 @@ Select a supported identity provider (IdP) for instructions on configuring exter
 
 ```sql
 
+
 create security integration your_integration_name
+
 type = external_oauth
+
 enabled = true
+
 external_oauth_type = okta
+
 external_oauth_issuer = ''
+
 external_oauth_jws_keys_url = ''
+
 external_oauth_audience_list = ('')
+
 external_oauth_token_user_mapping_claim = 'sub'
+
 external_oauth_snowflake_user_mapping_attribute = 'email_address'
+
 external_oauth_any_role_mode = 'ENABLE'
 ```
 
@@ -243,15 +263,25 @@ Copy and paste the following as a template in a Snowflake SQL file:
 
 ```sql
 
+
 create or replace security integration <whatever you want to name it>
+
    type = external_oauth
+
    enabled = true
+
    external_oauth_type = azure
+
    external_oauth_issuer = '<AZURE_AD_ISSUER>'
+
    external_oauth_jws_keys_url = '<AZURE_AD_JWS_KEY_ENDPOINT>'
+
    external_oauth_audience_list = ('<SNOWFLAKE_APPLICATION_ID_URI>')
+
    external_oauth_token_user_mapping_claim = 'upn'
+
    external_oauth_any_role_mode = 'ENABLE'
+
    external_oauth_snowflake_user_mapping_attribute = 'login_name';
 ```
 
@@ -260,7 +290,7 @@ On the Entra ID site:
 1. From the Client ID app in Entra ID, click **Endpoints** and open the **Federation metadata document** in a new tab.
    * The **entity ID** on this page maps to the `external_oauth_issuer` field in the Snowflake config.
 2. Back on the list of endpoints, open the **OpenID Connect metadata document** in a new tab.
-   * The **jwks\_uri** field maps to the `external_oauth_jws_keys_url` field in Snowflake.
+   * The **jwks_uri** field maps to the `external_oauth_jws_keys_url` field in Snowflake.
 3. Navigate to the resource server in previous steps.
    * The **Application ID URI** maps to the `external_oauth_audience_list` field in Snowflake.
 4. Run the configurations. You need both an Entra ID admin and a data warehouse admin to complete the setup. If these admins are not the same person, they should work together to complete the configuration.
@@ -282,6 +312,7 @@ Receiving a \`Failed to connect to DB\` error when connecting to Snowflake
 
    ```text
    Failed to connect to DB: xxxxxxx.snowflakecomputing.com:443. The role requested in the connection, or the default role if none was requested in the connection ('xxxxx'), is not listed in the Access Token or was filtered. 
+
    Please specify another role, or contact your OAuth Authorization server administrator.
    ```
 

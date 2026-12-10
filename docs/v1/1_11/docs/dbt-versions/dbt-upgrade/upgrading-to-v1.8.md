@@ -57,7 +57,9 @@ Starting from v1.8, when you execute the `dbt test` command, it will run both un
 
 ```shell
 
+
 dbt test --select "test_type:unit"           # run all unit tests
+
 dbt test --select "test_type:data"           # run all data tests
 ```
 
@@ -69,12 +71,19 @@ The `tests:` syntax is changing to reflect the addition of unit tests. Start mig
 
 ```yml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique
+
           - not_null
 ```
 
@@ -102,7 +111,9 @@ The ability for installed packages to override built-in materializations without
 
   ```sql
   {% materialization view, default %}
+
   {{ return(my_cool_package.materialization_view_default()) }}
+
   {% endmaterialization %}
   ```
 

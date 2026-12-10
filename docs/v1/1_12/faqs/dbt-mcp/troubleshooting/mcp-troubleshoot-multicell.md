@@ -6,7 +6,9 @@
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=abc123.us1.dbt.com
+
 DBT_ACCOUNT_ID=12345  # required for PAT-based auth
 ```
 

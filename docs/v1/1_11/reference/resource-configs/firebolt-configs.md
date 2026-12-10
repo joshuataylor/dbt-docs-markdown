@@ -8,10 +8,11 @@ Topics include: fact and dimension tables, aggregating indexes, external tables,
 
 ## Setting `quote_columns`
 
-To prevent a warning, make sure to explicitly set a value for `quote_columns` in your `dbt_project.yml`. See the [doc on quote\_columns](./quote_columns.md) for more information.
+To prevent a warning, make sure to explicitly set a value for `quote_columns` in your `dbt_project.yml`. See the [doc on quote_columns](./quote_columns.md) for more information.
 
 ```yaml
 seeds:
+
   +quote_columns: false  #or `true` if you have CSV column headers with spaces
 ```
 
@@ -21,18 +22,27 @@ A dbt model can be created as a Firebolt fact table and configured using the fol
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: table
+
     +table_type: fact
+
     +primary_index: [ <column-name>, ... ]
+
     +indexes:
+
       - index_type: aggregating
+
         key_columns: [ <column-name>, ... ]
+
         aggregation: [ <agg-sql>, ... ]
+
       ...
 ```
 
@@ -42,35 +52,57 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: <model-name>
+
     config:
+
       materialized: table
+
       table_type: fact
+
       primary_index: [ <column-name>, ... ]
+
       indexes:
+
         - index_type: aggregating
+
           key_columns: [ <column-name>, ... ]
+
           aggregation: [ <agg-sql>, ... ]
+
         ...
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized = "table"
+
     table_type = "fact"
+
     primary_index = [ "<column-name>", ... ],
+
     indexes = [
+
       {
+
         "index_type": "aggregating"
+
         "key_columns": [ "<column-name>", ... ],
+
         "aggregation": [ "<agg-sql>", ... ],
+
       },
+
       ...
+
     ]
+
 ) }}
 ```
 
@@ -90,16 +122,27 @@ models/\<model\_name>.sql
 
 ```text
 {{ config(
+
     materialized = "table",
+
     table_type = "fact",
+
     primary_index = "id",
+
     indexes = [
+
       {
+
         "index_type": "aggregating",
+
         "key_columns": "order_id",
+
         "aggregation": ["COUNT(DISTINCT status)", "AVG(customer_id)"]
+
       }
+
     ]
+
 ) }}
 ```
 
@@ -109,13 +152,17 @@ A dbt model can be materialized as a Firebolt dimension table and configured usi
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: table
+
     +table_type: dimension
+
     ...
 ```
 
@@ -125,22 +172,31 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: <model-name>
+
     config:
+
       materialized: table
+
       table_type: dimension
+
     ...
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized = "table",
+
     table_type = "dimension",
+
     ...
+
 ) }}
 ```
 
@@ -177,7 +233,9 @@ To install and use `dbt-external-tables` with Firebolt, you must:
 
    ```yaml
    packages:
+
      - package: dbt-labs/dbt_external_tables
+
        version: <version>
    ```
 
@@ -185,7 +243,9 @@ To install and use `dbt-external-tables` with Firebolt, you must:
 
    ```yaml
    dispatch:
+
      - macro_namespace: dbt_external_tables
+
        search_order: ['dbt', 'dbt_external_tables']
    ```
 
@@ -197,31 +257,53 @@ To use external tables, you must define a table as `external` in your `dbt_proje
 
 In addition to specifying the columns, an external table may specify partitions. Partitions are not columns and they cannot have the same name as columns. To avoid YAML parsing errors, remember to encase string literals (such as the `url` and `object_pattern` values) in single quotation marks.
 
-#### dbt\_project.yml syntax for an external table
+#### dbt_project.yml syntax for an external table
 
 ```yml
 sources:
+
   - name: firebolt_external
+
     schema: "{{ target.schema }}"
+
     loader: S3
 
+
+
     tables:
+
       - name: <table-name>
+
         external:
+
           url: 's3://<bucket_name>/'
+
           object_pattern: '<regex>'
+
           type: '<type>'
+
           credentials:
+
             aws_key_id: <key-id>
+
             aws_secret_key: <key-secret>
+
           object_pattern: '<regex>'
+
           compression: '<compression-type>'
+
           partitions:
+
             - name: <partition-name>
+
               data_type: <partition-type>
+
               regex: '<partition-definition-regex>'
+
           columns:
+
             - name: <column-name>
+
               data_type: <type>
 ```
 
@@ -233,9 +315,13 @@ The `stage_external_sources` macro is inherited from the [dbt-external-tables pa
 
 ```bash
 # iterate through all source nodes, create if missing, refresh metadata
+
 $ dbt run-operation stage_external_sources
 
+
+
 # iterate through all source nodes, create or replace (no refresh command is required as data is fetched live from remote)
+
 $ dbt run-operation stage_external_sources --vars "ext_full_refresh: true"
 ```
 
@@ -249,16 +335,27 @@ Example source code:
 
 ```text
 {{ config(
+
    materialized = 'incremental',
+
    incremental_strategy='append'
+
 ) }}
+
+
 
 /* All rows returned by this query will be appended to the existing model */
 
 
+
+
+
 select * from {{ ref('raw_orders') }}
+
 {% if is_incremental() %}
+
    where order_date > (select max(order_date) from {{ this }})
+
 {% endif %}
 ```
 
@@ -266,11 +363,17 @@ Example run code:
 
 ```sql
 CREATE DIMENSION TABLE IF NOT EXISTS orders__dbt_tmp AS
+
 SELECT * FROM raw_orders
+
 WHERE order_date > (SELECT MAX(order_date) FROM orders);
 
+
+
 INSERT INTO orders VALUES ([columns])
+
 SELECT ([columns])
+
 FROM orders__dbt_tmp;
 ```
 
@@ -280,4 +383,4 @@ When running the `dbt seed` command we perform a `DROP CASCADE` operation instea
 
 ## Practice
 
-You can look at our modified version of the jaffle\_shop, [jaffle\_shop\_firebolt](https://github.com/firebolt-db/jaffle_shop_firebolt), to see how indexes, as well as external tables, can be set or clone and execute the commands listed in the README.md
+You can look at our modified version of the jaffle_shop, [jaffle_shop_firebolt](https://github.com/firebolt-db/jaffle_shop_firebolt), to see how indexes, as well as external tables, can be set or clone and execute the commands listed in the README.md

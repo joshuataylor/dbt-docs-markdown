@@ -65,7 +65,9 @@ Oracle Client versions 23, 21, 19, 18, 12 and 11.2 are supported. It is recommen
 
 ```bash
 mkdir -p /opt/oracle
+
 cd /opt/oracle
+
 unzip instantclient-basic-linux.x64-21.6.0.0.0.zip
 ```
 
@@ -81,6 +83,7 @@ On some Linux distributions this package is called `libaio1` instead.
 
 ```bash
 sudo sh -c "echo /opt/oracle/instantclient_21_6 > /etc/ld.so.conf.d/oracle-instantclient.conf"
+
 sudo ldconfig
 ```
 
@@ -90,7 +93,7 @@ Alternatively, set the environment variable `LD_LIBRARY_PATH`
 export LD_LIBRARY_PATH=/opt/oracle/instantclient_21_6:$LD_LIBRARY_PATH
 ```
 
-5. If you use optional Oracle configuration files such as tnsnames.ora, sqlnet.ora, or oraaccess.xml with Instant Client, then put the files in an accessible directory and set the environment variable TNS\_ADMIN to that directory name.
+5. If you use optional Oracle configuration files such as tnsnames.ora, sqlnet.ora, or oraaccess.xml with Instant Client, then put the files in an accessible directory and set the environment variable TNS_ADMIN to that directory name.
 
 ```bash
 export TNS_ADMIN=/opt/oracle/your_config_dir
@@ -160,15 +163,17 @@ In Thin mode, only two files from the zip are needed:
 
 * `ewallet.pem` - Enables SSL/TLS connections in Thin mode. Keep this file secure
 
-After unzipping the files in a secure directory, set the **TNS\_ADMIN** and **WALLET\_LOCATION** environment variables to the directory name.
+After unzipping the files in a secure directory, set the **TNS_ADMIN** and **WALLET_LOCATION** environment variables to the directory name.
 
 ```bash
 export WALLET_LOCATION=/path/to/directory_containing_ewallet.pem
+
 export WALLET_PASSWORD=***
+
 export TNS_ADMIN=/path/to/directory_containing_tnsnames.ora
 ```
 
-Optionally, if `ewallet.pem` file is encrypted using a wallet password, specify the password using environment variable **WALLET\_PASSWORD**
+Optionally, if `ewallet.pem` file is encrypted using a wallet password, specify the password using environment variable **WALLET_PASSWORD**
 
 ##### Thick
 
@@ -178,7 +183,7 @@ In Thick mode, the following files from the zip are needed:
 * `sqlnet.ora` - Configures Oracle Network settings
 * `cwallet.sso` - Enables SSL/TLS connections
 
-After unzipping the files in a secure directory, set the **TNS\_ADMIN** environment variable to that directory name.
+After unzipping the files in a secure directory, set the **TNS_ADMIN** environment variable to that directory name.
 
 ```bash
 export TNS_ADMIN=/path/to/directory_containing_tnsnames.ora
@@ -190,17 +195,21 @@ sqlnet.ora
 
 ```text
 WALLET_LOCATION = (SOURCE = (METHOD = file) (METHOD_DATA = (DIRECTORY="/path/to/wallet/directory")))
+
 SSL_SERVER_DN_MATCH=yes
 ```
 
 ## Connecting to Oracle Database
 
-Define the following mandatory parameters as environment variables and refer them in the connection profile using [env\_var](../../../reference/dbt-jinja-functions/env_var.md) Jinja function. Optionally, you can also define these directly in the `profiles.yml` file, but this is not recommended.
+Define the following mandatory parameters as environment variables and refer them in the connection profile using [env_var](../../../reference/dbt-jinja-functions/env_var.md) Jinja function. Optionally, you can also define these directly in the `profiles.yml` file, but this is not recommended.
 
 ```bash
 export DBT_ORACLE_USER=<username>
+
 export DBT_ORACLE_PASSWORD=***
+
 export DBT_ORACLE_SCHEMA=<username>
+
 export DBT_ORACLE_DATABASE=example_db2022adb
 ```
 
@@ -220,12 +229,19 @@ tnsnames.ora
 
 ```text
 db2022adb_high = (description =
+
                  (retry_count=20)(retry_delay=3)
+
                  (address=(protocol=tcps)
+
                  (port=1522)
+
                  (host=adb.example.oraclecloud.com))
+
                  (connect_data=(service_name=example_high.adb.oraclecloud.com))
+
                  (security=(ssl_server_cert_dn="CN=adb.example.oraclecloud.com,
+
                  OU=Oracle BMCS US,O=Oracle Corporation,L=Redwood City,ST=California,C=US")))
 ```
 
@@ -239,15 +255,25 @@ export DBT_ORACLE_TNS_NAME=db2022adb_high
 
 ```yaml
 dbt_test:
+
    target: dev
+
    outputs:
+
       dev:
+
          type: oracle
+
          user: "{{ env_var('DBT_ORACLE_USER') }}"
+
          pass: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
+
          database: "{{ env_var('DBT_ORACLE_DATABASE') }}"
+
          tns_name: "{{ env_var('DBT_ORACLE_TNS_NAME') }}"
+
          schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
+
          threads: 4
 ```
 
@@ -261,8 +287,11 @@ The connection string identifies which database service to connect to. It can be
 
 ```bash
 export DBT_ORACLE_CONNECT_STRING="(description=(retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)
+
                                   (host=adb.example.oraclecloud.com))(connect_data=(service_name=example_high.adb.oraclecloud.com))
+
                                   (security=(ssl_server_cert_dn=\"CN=adb.example.oraclecloud.com,
+
                                   OU=Oracle BMCS US,O=Oracle Corporation,L=Redwood City,ST=California,C=US\")))"
 ```
 
@@ -272,14 +301,23 @@ export DBT_ORACLE_CONNECT_STRING="(description=(retry_count=20)(retry_delay=3)(a
 
 ```yaml
 dbt_test:
+
    target: "{{ env_var('DBT_ENGINE_TARGET', 'dev') }}"
+
    outputs:
+
       dev:
+
          type: oracle
+
          user: "{{ env_var('DBT_ORACLE_USER') }}"
+
          pass: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
+
          database: "{{ env_var('DBT_ORACLE_DATABASE') }}"
+
          schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
+
          connection_string: "{{ env_var('DBT_ORACLE_CONNECT_STRING') }}"
 ```
 
@@ -294,6 +332,7 @@ To connect using the database hostname or IP address, you need to specify the fo
 
 ```bash
 export DBT_ORACLE_HOST=adb.example.oraclecloud.com
+
 export DBT_ORACLE_SERVICE=example_high.adb.oraclecloud.com
 ```
 
@@ -303,20 +342,35 @@ export DBT_ORACLE_SERVICE=example_high.adb.oraclecloud.com
 
 ```yaml
 dbt_test:
+
    target: "{{ env_var('DBT_ENGINE_TARGET', 'dev') }}"
+
    outputs:
+
       dev:
+
          type: oracle
+
          user: "{{ env_var('DBT_ORACLE_USER') }}"
+
          pass: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
+
          protocol: "tcps"
+
          host: "{{ env_var('DBT_ORACLE_HOST') }}"
+
          port: 1522
+
          service: "{{ env_var('DBT_ORACLE_SERVICE') }}"
+
          database: "{{ env_var('DBT_ORACLE_DATABASE') }}"
+
          schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
+
          retry_count: 1
+
          retry_delay: 3
+
          threads: 4
 ```
 
@@ -332,12 +386,15 @@ From `dbt-oracle==1.8`, we detect that `database` key is missing from `profiles.
 
 The default quoting configuration used by dbt-oracle is shown below:
 
-dbt\_project.yaml
+dbt_project.yaml
 
 ```yaml
 quoting:
+
   database: false
+
   identifier: false
+
   schema: false
 ```
 
@@ -349,8 +406,11 @@ Often users have complained about an approximate relation match as shown below:
 
 ```text
 Compilation Error in model <model>
+
 19:09:40    When searching for a relation, dbt found an approximate match. Instead of guessing
+
 19:09:40    which relation to use, dbt will move on. Please delete <model>, or rename it to be less ambiguous.
+
   Searched for: <model>
 ```
 
@@ -368,10 +428,11 @@ In all cases, the solution was to enable quoting only for the database.
 
 To solve this issue of `approximate match` use the following quoting configuration
 
-dbt\_project.yaml
+dbt_project.yaml
 
 ```yaml
 quoting:
+
   database: true
 ```
 
@@ -417,15 +478,25 @@ Add `oml_cloud_service_url` to your existing `~/.dbt/profiles.yml`
 
 ```yaml
 dbt_test:
+
    target: dev
+
    outputs:
+
       dev:
+
          type: oracle
+
          user: "{{ env_var('DBT_ORACLE_USER') }}"
+
          pass: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
+
          database: "{{ env_var('DBT_ORACLE_DATABASE') }}"
+
          tns_name: "{{ env_var('DBT_ORACLE_TNS_NAME') }}"
+
          schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
+
          oml_cloud_service_url: "https://tenant1-dbt.adb.us-sanjose-1.oraclecloudapps.com"
 ```
 
@@ -436,7 +507,7 @@ dbt_test:
 | Materialization                                                                         | String   | `dbt.config(materialized="incremental")` or `dbt.config(materialized="table")`                |
 | Service                                                                                 | String   | `dbt.config(service="HIGH")` or `dbt.config(service="MEDIUM")` or `dbt.config(service="LOW")` |
 | Async Mode                                                                              | Boolean  | `dbt.config(async_flag=True)`                                                                 |
-| Timeout in seconds only to be used with ***async*** mode (`min: 1800` and `max: 43200`) | Integer  | `dbt.config(timeout=1800)`                                                                    |
+| Timeout in seconds only to be used with **_async_** mode (`min: 1800` and `max: 43200`) | Integer  | `dbt.config(timeout=1800)`                                                                    |
 | Conda environment                                                                       | String   | `dbt.config(conda_env_name="dbt_py_env")`                                                     |
 
 In async mode, dbt-oracle will schedule a Python job, poll the job's status, and wait for it to complete. Without async mode, dbt-oracle will immediately invoke the Python job in a blocking manner.
@@ -453,10 +524,15 @@ Use `dbt.ref(model_name)` to refer to either SQL or Python model
 
 ```python
 def model(dbt, session):
+
     # Must be either table or incremental (view is not currently supported)
+
     dbt.config(materialized="table")
+
     # returns oml.core.DataFrame referring a dbt model
+
     s_df = dbt.ref("sales_cost")
+
     return s_df
 ```
 
@@ -466,10 +542,15 @@ Use `dbt.source(source_schema, table_name)`
 
 ```python
 def model(dbt, session):
+
     # Must be either table or incremental (view is not currently supported)
+
     dbt.config(materialized="table")
+
     # oml.core.DataFrame representing a datasource
+
     s_df = dbt.source("sh_database", "channels")
+
     return s_df
 ```
 
@@ -477,17 +558,30 @@ def model(dbt, session):
 
 ```python
 def model(dbt, session):
+
     # Must be either table or incremental
+
     dbt.config(materialized="incremental")
+
     # oml.DataFrame representing a datasource
+
     sales_cost_df = dbt.ref("sales_cost")
 
+
+
     if dbt.is_incremental:
+
         cr = session.cursor()
+
         result = cr.execute(f"select max(cost_timestamp) from {dbt.this.identifier}")
+
         max_timestamp = result.fetchone()[0]
+
         # filter new rows
+
         sales_cost_df = sales_cost_df[sales_cost_df["COST_TIMESTAMP"] > max_timestamp]
+
+
 
     return sales_cost_df
 ```
@@ -496,35 +590,65 @@ def model(dbt, session):
 
 ```python
 
+
 def model(dbt, session):
+
     dbt.config(materialized="table")
+
     dbt.config(async_flag=True)
+
     dbt.config(timeout=1800)
 
+
+
     sql = f"""SELECT customer.cust_first_name,
+
        customer.cust_last_name,
+
        customer.cust_gender,
+
        customer.cust_marital_status,
+
        customer.cust_street_address,
+
        customer.cust_email,
+
        customer.cust_credit_limit,
+
        customer.cust_income_level
+
     FROM sh.customers customer, sh.countries country
+
     WHERE country.country_iso_code = ''US''
+
     AND customer.country_id = country.country_id"""
 
+
+
     # session.sync(query) will run the sql query and returns a oml.core.DataFrame
+
     us_potential_customers = session.sync(query=sql)
 
+
+
     # Compute an ad-hoc anomaly score on the credit limit
+
     median_credit_limit = us_potential_customers["CUST_CREDIT_LIMIT"].median()
+
     mean_credit_limit = us_potential_customers["CUST_CREDIT_LIMIT"].mean()
+
     anomaly_score = (us_potential_customers["CUST_CREDIT_LIMIT"] - median_credit_limit)/(median_credit_limit - mean_credit_limit)
 
+
+
     # Add a new column "CUST_CREDIT_ANOMALY_SCORE"
+
     us_potential_customers = us_potential_customers.concat({"CUST_CREDIT_ANOMALY_SCORE": anomaly_score.round(3)})
 
+
+
     # Return potential customers dataset as a oml.core.DataFrame
+
     return us_potential_customers
 ```
 
@@ -546,16 +670,27 @@ conda upload --overwrite dbt_py_env -t application OML4PY
 
 ```python
 # Import custom packages from Conda environments
+
 import nltk
+
 import gensim
 
+
+
 def model(dbt, session):
+
     dbt.config(materialized="table")
+
     dbt.config(conda_env_name="dbt_py_env")  # Refer the conda environment
+
     dbt.config(async_flag=True) # Use async mode for long running Python jobs
+
     dbt.config(timeout=900)
+
     # oml.core.DataFrame referencing a dbt-sql model
+
     promotion_cost = dbt.ref("direct_sales_channel_promo_cost")
+
     return promotion_cost
 ```
 

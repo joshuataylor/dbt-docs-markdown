@@ -60,7 +60,7 @@ These flags work on the base interactive `wizard` command.
 | `--oss`                                      | —     | boolean | Use open-source provider                                                                                                                                                                                                                                               |
 | `--local-provider <OSS_PROVIDER>`            | —     | enum    | Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection                                                                                                                                       |
 | `-p, --profile <CONFIG_PROFILE>`             | `-p`  | path    | Configuration profile from config.toml to specify default options                                                                                                                                                                                                      |
-| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT\_WIZARD\_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                            |
+| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT_WIZARD_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                              |
 | `-s, --sandbox <SANDBOX_MODE>`               | `-s`  | enum    | Select the sandbox policy to use when executing model-generated shell commands                                                                                                                                                                                         |
 | `--dangerously-bypass-approvals-and-sandbox` | —     | boolean | Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed                                                                                                  |
 | `--dangerously-bypass-hook-trust`            | —     | boolean | Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources                                                                                                                   |
@@ -121,7 +121,7 @@ wizard exec [OPTIONS] <COMMAND> [ARGS]
 | `--oss`                                      | —     | boolean | Use open-source provider                                                                                                                                                                                                                                               |
 | `--local-provider <OSS_PROVIDER>`            | —     | enum    | Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection                                                                                                                                       |
 | `-p, --profile <CONFIG_PROFILE>`             | `-p`  | path    | Configuration profile from config.toml to specify default options                                                                                                                                                                                                      |
-| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT\_WIZARD\_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                            |
+| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT_WIZARD_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                              |
 | `-s, --sandbox <SANDBOX_MODE>`               | `-s`  | enum    | Select the sandbox policy to use when executing model-generated shell commands                                                                                                                                                                                         |
 | `--dangerously-bypass-approvals-and-sandbox` | —     | boolean | Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed                                                                                                  |
 | `--dangerously-bypass-hook-trust`            | —     | boolean | Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources                                                                                                                   |
@@ -355,7 +355,7 @@ Resume a previous interactive session (picker by default; use --last to continue
 | `--oss`                                      | —     | boolean | Use open-source provider                                                                                                                                                                                                                                               |
 | `--local-provider <OSS_PROVIDER>`            | —     | enum    | Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection                                                                                                                                       |
 | `-p, --profile <CONFIG_PROFILE>`             | `-p`  | path    | Configuration profile from config.toml to specify default options                                                                                                                                                                                                      |
-| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT\_WIZARD\_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                            |
+| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT_WIZARD_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                              |
 | `-s, --sandbox <SANDBOX_MODE>`               | `-s`  | enum    | Select the sandbox policy to use when executing model-generated shell commands                                                                                                                                                                                         |
 | `--dangerously-bypass-approvals-and-sandbox` | —     | boolean | Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed                                                                                                  |
 | `--dangerously-bypass-hook-trust`            | —     | boolean | Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources                                                                                                                   |
@@ -391,7 +391,7 @@ Fork a previous interactive session (picker by default; use --last to fork the m
 | `--oss`                                      | —     | boolean | Use open-source provider                                                                                                                                                                                                                                               |
 | `--local-provider <OSS_PROVIDER>`            | —     | enum    | Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection                                                                                                                                       |
 | `-p, --profile <CONFIG_PROFILE>`             | `-p`  | path    | Configuration profile from config.toml to specify default options                                                                                                                                                                                                      |
-| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT\_WIZARD\_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                            |
+| `--profile-v2 <CONFIG_PROFILE_V2>`           | —     | path    | Layer $DBT_WIZARD_HOME/\<name>.config.toml on top of the base user config                                                                                                                                                                                              |
 | `-s, --sandbox <SANDBOX_MODE>`               | `-s`  | enum    | Select the sandbox policy to use when executing model-generated shell commands                                                                                                                                                                                         |
 | `--dangerously-bypass-approvals-and-sandbox` | —     | boolean | Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed                                                                                                  |
 | `--dangerously-bypass-hook-trust`            | —     | boolean | Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources                                                                                                                   |
@@ -424,7 +424,7 @@ Fork a previous interactive session (picker by default; use --last to fork the m
 | `--disable <FEATURE>`       | —     | string  | Disable a feature (repeatable). Equivalent to `-c features.&lt;name&gt;=false`                                                                                                                                                                                         |
 | `--environment-id <ID>`     | —     | string  | Environment id to attach to when registering remotely                                                                                                                                                                                                                  |
 | `--name <NAME>`             | —     | string  | Human-readable environment name                                                                                                                                                                                                                                        |
-| `--use-agent-identity-auth` | —     | boolean | Use Agent Identity auth from DBT\_WIZARD\_ACCESS\_TOKEN for remote registration                                                                                                                                                                                        |
+| `--use-agent-identity-auth` | —     | boolean | Use Agent Identity auth from DBT_WIZARD_ACCESS_TOKEN for remote registration                                                                                                                                                                                           |
 
 ## features
 
@@ -446,12 +446,19 @@ Here are some examples and commands that you might use. Replace the example prom
 
   ```shell
   # Run a task and exit
+
   wizard exec "explain what the orders model does"
 
+
+
   # Pipe a prompt in from stdin
+
   echo "summarize my schema.yml files" | wizard exec -
 
+
+
   # Emit machine-readable output for scripting
+
   wizard exec --json "list my models" > result.jsonl
   ```
 
@@ -461,9 +468,13 @@ Here are some examples and commands that you might use. Replace the example prom
 
   ```shell
   # Review staged, unstaged, and untracked changes
+
   wizard review --uncommitted
 
+
+
   # Review your branch against main
+
   wizard review --base main
   ```
 
@@ -471,9 +482,13 @@ Here are some examples and commands that you might use. Replace the example prom
 
   ```shell
   # Continue your most recent session
+
   wizard resume --last
 
+
+
   # Pick from a list of past sessions
+
   wizard resume
   ```
 
@@ -483,6 +498,7 @@ Here are some examples and commands that you might use. Replace the example prom
 
   ```shell
   # Set the model for this run only
+
   wizard exec -c model="dbt/gpt-5.5" "your prompt"
   ```
 

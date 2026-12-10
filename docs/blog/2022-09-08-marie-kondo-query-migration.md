@@ -2,7 +2,7 @@ On this page
 
 # KonMari your data: Planning a query migration using the Marie Kondo method
 
-September 8, 2022 · 10 min read
+September 8, 2022 · 11 min read
 
 [![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](./authors/lauren-benezra.md)
 

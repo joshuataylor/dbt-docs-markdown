@@ -2,7 +2,7 @@
 
 Available in v2
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 check-paths: [directorypath]
@@ -16,7 +16,7 @@ Specify custom directories where dbt looks for [checks](../../docs/build/checks.
 
 By default, dbt looks for checks in the `checks` directory.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 check-paths: ["checks"]
@@ -26,7 +26,7 @@ check-paths: ["checks"]
 
 Use a subdirectory named `project_rules` instead of `checks`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 check-paths: ["project_rules"]
@@ -34,7 +34,7 @@ check-paths: ["project_rules"]
 
 Use multiple directories:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 check-paths: ["checks", "shared_checks"]

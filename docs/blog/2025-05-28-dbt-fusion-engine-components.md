@@ -2,7 +2,7 @@ On this page
 
 # The Components of the dbt Fusion engine and how they fit together
 
-May 28, 2025 · 10 min read
+May 28, 2025 · 11 min read
 
 [![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
 

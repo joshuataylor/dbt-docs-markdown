@@ -27,15 +27,25 @@ Check out the dbt profile configuration below for details.
 
 ```yaml
 dbt-maxcompute: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: PROJECT_ID
+
       schema: SCHEMA_NAME
+
       endpoint: ENDPOINT
+
       auth_type: access_key
+
       access_key_id: ACCESS_KEY_ID
+
       access_key_secret: ACCESS_KEY_SECRET
 ```
 
@@ -80,19 +90,29 @@ Before you begin, you need to sign up for an Alibaba Cloud account and retrieve 
 
 #### Access Key
 
-Setup access\_key credential through \[User Information Management]\[ak], it have full authority over the account, please keep it safe. Sometimes for security reasons, you cannot hand over a primary account AccessKey with full access to the developer of a project. You may create a sub-account \[RAM Sub-account]\[ram] , grant its \[authorization]\[permissions]，and use the AccessKey of RAM Sub-account.
+Setup access_key credential through \[User Information Management]\[ak], it have full authority over the account, please keep it safe. Sometimes for security reasons, you cannot hand over a primary account AccessKey with full access to the developer of a project. You may create a sub-account \[RAM Sub-account]\[ram] , grant its \[authorization]\[permissions]，and use the AccessKey of RAM Sub-account.
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: access_key # credential type, Optional, default is 'access_key'
+
       access_key_id: accessKeyId # AccessKeyId
+
       access_key_secret: accessKeySecret # AccessKeySecret
 ```
 
@@ -102,16 +122,27 @@ Create a temporary security credential by applying Temporary Security Credential
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: sts # credential type
+
       access_key_id: accessKeyId # AccessKeyId
+
       access_key_secret: accessKeySecret # AccessKeySecret
+
       security_token: securityToken  # STS Token
 ```
 
@@ -121,20 +152,35 @@ By specifying \[RAM Role]\[RAM Role], the credential will be able to automatical
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: ram_role_arn # credential type
+
       access_key_id: accessKeyId # AccessKeyId
+
       access_key_secret: accessKeySecret # AccessKeySecret
+
       security_token: securityToken  # STS Token
+
       role_arn: roleArn # Format: acs:ram::USER_ID:role/ROLE_NAME
+
       role_session_name: roleSessionName # Role Session Name
+
       auth_policy: policy # Not required, limit the permissions of STS Token
+
       role_session_expiration: 3600 # Not required, limit the Valid time of STS Token
 ```
 
@@ -144,22 +190,39 @@ By specifying \[OIDC Role]\[OIDC Role], the credential will be able to automatic
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: oidc_role_arn # credential type
+
       access_key_id: accessKeyId # AccessKeyId
+
       access_key_secret: accessKeySecret # AccessKeySecret
+
       security_token: securityToken # STS Token
+
       role_arn: roleArn # Format: acs:ram::USER_ID:role/ROLE_NAME
+
       oidc_provider_arn: oidcProviderArn # Format: acs:ram::USER_Id:oidc-provider/OIDC Providers
+
       oidc_token_file_path: /Users/xxx/xxx # oidc_token_file_path can be replaced by setting environment variable: ALIBABA_CLOUD_OIDC_TOKEN_FILE
+
       role_session_name: roleSessionName # Role Session Name
+
       auth_policy: policy # Not required, limit the permissions of STS Token
+
       role_session_expiration: 3600 # Not required, limit the Valid time of STS Token
 ```
 
@@ -167,7 +230,7 @@ jaffle_shop: # this needs to match the profile in your dbt_project.yml file
 
 Both ECS and ECI instances support binding instance RAM roles. When the Credentials tool is used in an instance, the RAM role bound to the instance will be automatically obtained, and the STS Token of the RAM role will be obtained by accessing the metadata service to complete the initialization of the credential client.
 
-The instance metadata server supports two access modes: hardened mode and normal mode. The Credentials tool uses hardened mode (IMDSv2) by default to obtain access credentials. If an exception occurs when using hardened mode, you can set disable\_imds\_v1 to perform different exception handling logic:
+The instance metadata server supports two access modes: hardened mode and normal mode. The Credentials tool uses hardened mode (IMDSv2) by default to obtain access credentials. If an exception occurs when using hardened mode, you can set disable_imds_v1 to perform different exception handling logic:
 
 * When the value is false (default value), the normal mode will continue to be used to obtain access credentials.
 
@@ -177,15 +240,25 @@ Whether the server supports IMDSv2 depends on your configuration on the server.
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: ecs_ram_role # credential type
+
       role_name: roleName # `role_name` is optional. It will be retrieved automatically if not set. It is highly recommended to set it up to reduce requests.
+
       disable_imds_v1: True # Optional, whether to forcibly disable IMDSv1, that is, to use IMDSv2 hardening mode, which can be set by the environment variable ALIBABA_CLOUD_IMDSV1_DISABLED
 ```
 
@@ -195,14 +268,23 @@ By specifying a credentials uri, get credential from the local or remote uri, th
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: credentials_uri # credential type
+
       credentials_uri: http://local_or_remote_uri/ # Credentials URI
 ```
 
@@ -212,14 +294,23 @@ If credential is required by the Cloud Call Centre (CCC), please apply for Beare
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: bearer # credential type
+
       bearer_token: bearerToken # BearerToken
 ```
 
@@ -227,13 +318,21 @@ jaffle_shop: # this needs to match the profile in your dbt_project.yml file
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: maxcompute
+
       project: dbt-example # Replace this with your project name
+
       schema: default # Replace this with schema name, for example, dbt_bilbo
+
       endpoint: http://service.cn-shanghai.maxcompute.aliyun.com/api # Replace this with your maxcompute endpoint
+
       auth_type: chain
 ```
 
@@ -249,41 +348,71 @@ The default credential provider chain looks for available credentials, with foll
 
    ```ini
    [default]                          # default setting
+
    enable = true                      # Enable，Enabled by default if this option is not present
+
    type = access_key                  # Certification type: access_key
+
    access_key_id = foo                # Key
+
    access_key_secret = bar            # Secret
 
+
+
    [client1]                          # configuration that is named as `client1`
+
    type = ecs_ram_role                # Certification type: ecs_ram_role
+
    role_name = EcsRamRoleTest         # Role Name
 
+
+
    [client2]                          # configuration that is named as `client2`
+
    enable = false                     # Disable
+
    type = ram_role_arn                # Certification type: ram_role_arn
+
    region_id = cn-test
+
    policy = test                      # optional Specify permissions
+
    access_key_id = foo
+
    access_key_secret = bar
+
    role_arn = role_arn
+
    role_session_name = session_name   # optional
 
+
+
    [client3]                          # configuration that is named as `client3`
+
    enable = false                     # Disable
+
    type = oidc_role_arn               # Certification type: oidc_role_arn
+
    region_id = cn-test
+
    policy = test                      # optional Specify permissions
+
    access_key_id = foo                # optional
+
    access_key_secret = bar            # optional
+
    role_arn = role_arn
+
    oidc_provider_arn = oidc_provider_arn
+
    oidc_token_file_path = /xxx/xxx    # can be replaced by setting environment variable: ALIBABA_CLOUD_OIDC_TOKEN_FILE
+
    role_session_name = session_name   # optional
    ```
 
 3. Instance RAM Role
 
-   If there is no credential information with a higher priority, the Credentials tool will obtain the value of ALIBABA\_CLOUD\_ECS\_METADATA (ECS instance RAM role name) through the environment variable. If the value of this variable exists, the program will use the hardened mode (IMDSv2) to access the metadata service (Meta Data Server) of ECS to obtain the STS Token of the ECS instance RAM role as the default credential information. If an exception occurs when using the hardened mode, the normal mode will be used as a fallback to obtain access credentials. You can also set the environment variable ALIBABA\_CLOUD\_IMDSV1\_DISABLED to perform different exception handling logic:
+   If there is no credential information with a higher priority, the Credentials tool will obtain the value of ALIBABA_CLOUD_ECS_METADATA (ECS instance RAM role name) through the environment variable. If the value of this variable exists, the program will use the hardened mode (IMDSv2) to access the metadata service (Meta Data Server) of ECS to obtain the STS Token of the ECS instance RAM role as the default credential information. If an exception occurs when using the hardened mode, the normal mode will be used as a fallback to obtain access credentials. You can also set the environment variable ALIBABA_CLOUD_IMDSV1_DISABLED to perform different exception handling logic:
 
    * When the value is false, the normal mode will continue to obtain access credentials.
 

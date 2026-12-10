@@ -122,6 +122,7 @@ By comparing to artifacts from a previous production run, dbt can determine whic
 
 ```bash
 dbt run -s state:modified+ --defer --state path/to/prod/artifacts
+
 dbt test -s state:modified+ --defer --state path/to/prod/artifacts
 ```
 
@@ -171,6 +172,7 @@ By comparing to a `sources.json` artifact from a previous production run to a cu
 
 ```bash
 # job 1
+
 dbt source freshness # must be run to get previous state
 ```
 
@@ -178,7 +180,9 @@ Test all my sources that are fresher than the previous run, and run and test all
 
 ```bash
 # job 2
+
 dbt source freshness # must be run again to compare current to previous state
+
 dbt build --select source_status:fresher+ --state path/to/prod/artifacts
 ```
 
@@ -192,10 +196,15 @@ In a development environment, faster run times allow you to iterate your code mo
 
 ```sql
 select
+
 *
+
 from event_tracking.events
+
 {% if target.name == 'dev' %}
+
 where created_at >= dateadd('day', -3, current_date)
+
 {% endif %}
 ```
 

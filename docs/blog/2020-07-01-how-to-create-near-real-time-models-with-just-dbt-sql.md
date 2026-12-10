@@ -77,31 +77,57 @@ The most basic version of the SQL looks like this:
 
 ```text
     with current_view as (
+
     
+
     select * from {{ ref('current_view') }}
+
     
+
     where max_collector_tstamp >= ‘{{ run_started_at }}’
+
     
+
     ),
+
     
+
     historical_table as (
+
     
+
     select * from {{ ref('historical_table') }}
+
     
+
     where max_collector_tstamp < '{{ run_started_at }}'
+
     
+
     ),
+
     
+
     unioned_tables as (
+
     
+
     select * from current_view
+
     
+
     union all
+
     
+
     select * from historical_table
+
     
+
     )
+
     
+
     select * from unioned_tables
 ```
 
@@ -122,31 +148,53 @@ As you start to create more lambda views, you will want to make the filter into 
 
 ```text
     {% macro lambda_filter(column_name) %}
+
     
+
     {% set materialized = config.require('materialized') %}
+
     
+
     {% set filter_time = var(lambda_timestamp, run_started_at) %}
+
     
+
     {% if materialized == 'view' %}
+
     
+
     where {{ column_name }} >= '{{ filter_time }}'
+
     
+
     {% elif is_incremental() %}
+
     
+
     where {{ column_name }} >= (select max({{ column_name }}) from {{ this }})
+
     
+
     and {{ column_name }} < '{{ filter_time }}'
+
     
+
     {% else %}
+
     
+
     where {{ column_name }} < '{{ filter_time }}'
+
     
+
     {% endif %}
+
     
+
     {% endmacro %}
 ```
 
-\*\* Note for the macro above, the timestamp is `var(lambda_timestamp, run_started_at)`. We want to default to the last time the historical models were run but allow for flexibility depending on the situation. It would be useful to note that we used [run\_started\_at timestamp](../reference/dbt-jinja-functions/run_started_at.md) rather than `current_timestamp()` to avoid any situations where there is a job failure and the historical table hasn’t been updated for the last 5 hours.
+\*\* Note for the macro above, the timestamp is `var(lambda_timestamp, run_started_at)`. We want to default to the last time the historical models were run but allow for flexibility depending on the situation. It would be useful to note that we used [run_started_at timestamp](../reference/dbt-jinja-functions/run_started_at.md) rather than `current_timestamp()` to avoid any situations where there is a job failure and the historical table hasn’t been updated for the last 5 hours.
 
 ### Write idempotent models
 

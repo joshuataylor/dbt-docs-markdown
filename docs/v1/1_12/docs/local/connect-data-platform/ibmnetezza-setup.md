@@ -34,16 +34,28 @@ To connect dbt with IBM Netezza, you need to configure a profile in your `profil
 
 ```yaml
 my_project:
+
   outputs:
+
     dev:
+
       type: netezza
+
       user: [user]
+
       password: [password]
+
       host: [hostname]
+
       database: [catalog name]
+
       schema: [schema name]
+
       port: 5480
+
       threads: [1 or more]
+
+
 
   target: dev
 ```
@@ -52,13 +64,17 @@ my_project:
 
 You also need to configure the `et_options.yml` file located in your project directory. Make sure the file is correctly setup before running the `dbt seed`. This ensures that data is inserted into your tables accurately as specified in the external data file.
 
-./et\_options.yml
+./et_options.yml
 
 ```yaml
 - !ETOptions
+
     SkipRows: "1"
+
     Delimiter: "','"
+
     DateDelim: "'-'"
+
     MaxErrors: " 0 "
 ```
 

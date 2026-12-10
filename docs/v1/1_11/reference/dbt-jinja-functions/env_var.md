@@ -1,4 +1,4 @@
-# About env\_var function
+# About env_var function
 
 The `env_var` function can be used to incorporate environment variables from the system into your dbt project. You can use the `env_var` function in your `profiles.yml` file, the `dbt_project.yml` file, the `sources.yml` file, your `schema.yml` files, and in model `.sql` files. Essentially, `env_var` is available anywhere dbt processes Jinja code.
 
@@ -8,20 +8,29 @@ profiles.yml
 
 ```yaml
 profile:
+
   target: prod
+
   outputs:
+
     prod:
+
       type: postgres
+
       host: 127.0.0.1
+
       # IMPORTANT: Make sure to quote the entire Jinja string here
+
       user: "{{ env_var('DBT_USER') }}"
+
       password: "{{ env_var('DBT_PASSWORD') }}"
+
       ....
 ```
 
 If the `DBT_USER` and `DBT_ENV_SECRET_PASSWORD` environment variables are present when dbt is invoked, dbt will use these variables in your connection configuration — for example, in `profiles.yml` when running locally, or in [connection profiles](../../docs/platform/about-profiles.md) if you have a dbt platform project. If your project references environment variables that aren't set, dbt will raise a compilation error.
 
-### Converting env\_vars
+### Converting env_vars
 
 Environment variables are always strings. When using them for configurations that expect integers or booleans, you must explicitly convert the value to the correct type.
 
@@ -35,11 +44,13 @@ For boolean defaults, use capitalized `True` or `False`. Using lowercase `true` 
 
 For example, to disable [`persist_docs`](../resource-configs/persist_docs.md) using environment variables:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 +persist_docs:
+
   relation: "{{ env_var('DBT_PERSIST_DOCS_RELATION', False) | as_bool }}"
+
   columns: "{{ env_var('DBT_PERSIST_DOCS_COLUMNS', False) | as_bool }}"
 ```
 
@@ -51,12 +62,15 @@ Be sure to quote the entire Jinja string. Otherwise, the YAML parser will be con
 
 You can also provide a default value as a second argument:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 ...
+
 models:
+
   jaffle_shop:
+
     +materialized: "{{ env_var('DBT_MATERIALIZATION', 'view') }}"
 ```
 
@@ -76,9 +90,13 @@ The primary use case of secret env vars is git access tokens for [private packag
 
 ```yml
 # works
+
 host: "{{ env_var('DBT_ENV_SECRET_HOST') }}"
 
+
+
 # does not work
+
 host: "www.{{ env_var('DBT_ENV_SECRET_HOST_DOMAIN') }}.com/{{ env_var('DBT_ENV_SECRET_HOST_PATH') }}"
 ```
 
@@ -94,6 +112,8 @@ A dictionary of these prefixed env vars will also be available in a `dbt_metadat
 ```sql
 -- {{ dbt_metadata_envs }}
 
+
+
 select 1 as id
 ```
 
@@ -105,6 +125,8 @@ Compiles to:
 
 ```sql
 -- {'MY_FAVORITE_COLOR': 'indigo', 'MY_FAVORITE_NUMBER': '6'}
+
+
 
 select 1 as id
 ```

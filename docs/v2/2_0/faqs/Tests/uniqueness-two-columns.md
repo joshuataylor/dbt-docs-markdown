@@ -4,14 +4,14 @@ Yes, there's a few different options for testing the uniqueness of two columns.
 
 Consider an orders table that contains records from multiple countries, and the combination of ID and country code is unique:
 
-| order\_id | country\_code |
-| --------- | ------------- |
-| 1         | AU            |
-| 2         | AU            |
-| ...       | ...           |
-| 1         | US            |
-| 2         | US            |
-| ...       | ...           |
+| order_id | country_code |
+| -------- | ------------ |
+| 1        | AU           |
+| 2        | AU           |
+| ...      | ...          |
+| 1        | US           |
+| 2        | US           |
+| ...      | ...          |
 
 Here are some approaches:
 
@@ -21,8 +21,11 @@ models/orders.sql
 
 ```sql
 
+
 select
+
   country_code || '-' || order_id as surrogate_key,
+
   ...
 ```
 
@@ -30,10 +33,15 @@ models/orders.yml
 
 ```yml
 models:
+
   - name: orders
+
     columns:
+
       - name: surrogate_key
+
         data_tests:
+
           - unique
 ```
 
@@ -43,10 +51,15 @@ models/orders.yml
 
 ```yml
 models:
+
   - name: orders
+
     data_tests:
+
       - unique:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             column_name: "(country_code || '-' || order_id)"
 ```
 
@@ -58,11 +71,18 @@ models/orders.yml
 
 ```yml
 models:
+
   - name: orders
+
     data_tests:
+
       - dbt_utils.unique_combination_of_columns:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             combination_of_columns:
+
               - country_code
+
               - order_id
 ```

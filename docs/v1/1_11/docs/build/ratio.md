@@ -22,22 +22,35 @@ The complete specification for ratio metrics is as follows:
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: The metric name # Required
+
     description: the metric description # Optional
+
     type: ratio # Required
+
     label: String that defines the display value in downstream tools. (such as orders_total or "orders_total") #Required
+
     type_params: # Required
+
       numerator: The name of the metric used for the numerator, or structure of properties # Required
+
         name: Name of metric used for the numerator # Required
+
         filter: Filter for the numerator # Optional
+
         alias: Alias for the numerator # Optional
+
       denominator: The name of the metric used for the denominator, or structure of properties # Required
+
         name: Name of metric used for the denominator # Required
+
         filter: Filter for the denominator # Optional
+
         alias: Alias for the denominator # Optional
 ```
 
@@ -53,16 +66,23 @@ This example is a basic ratio metric that calculates the ratio of food orders to
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: food_order_pct
+
     description: "The food order count as a ratio of the total order count"
+
     label: Food order ratio
+
     type: ratio
+
     type_params: 
+
       numerator: food_orders
+
       denominator: orders
 ```
 
@@ -72,22 +92,35 @@ This example is a ratio metric that calculates the ratio of food orders to total
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: food_order_pct
+
     description: "The food order count as a ratio of the total order count, filtered by location"
+
     label: Food order ratio by location
+
     type: ratio
+
     type_params:
+
       numerator:
+
         name: food_orders
+
         filter: location = 'New York'
+
         alias: ny_food_orders
+
       denominator:
+
         name: orders
+
         filter: location = 'New York'
+
         alias: ny_orders
 ```
 
@@ -97,45 +130,85 @@ The system will simplify and turn the numerator and denominator into a ratio met
 
 ```sql
 select
+
   subq_15577.metric_time as metric_time,
+
   cast(subq_15577.mql_queries_created_test as double) / cast(nullif(subq_15582.distinct_query_users, 0) as double) as mql_queries_per_active_user
+
 from (
+
   select
+
     metric_time,
+
     sum(mql_queries_created_test) as mql_queries_created_test
+
   from (
+
     select
+
       cast(query_created_at as date) as metric_time,
+
       case when query_status in ('PENDING','MODE') then 1 else 0 end as mql_queries_created_test
+
     from prod_dbt.mql_query_base mql_queries_test_src_2552 
+
   ) subq_15576
+
   group by
+
     metric_time
+
 ) subq_15577
+
 inner join (
+
   select
+
     metric_time,
+
     count(distinct distinct_query_users) as distinct_query_users
+
   from (
+
     select
+
       cast(query_created_at as date) as metric_time,
+
       case when query_status in ('MODE','PENDING') then email else null end as distinct_query_users
+
     from prod_dbt.mql_query_base mql_queries_src_2585 
+
   ) subq_15581
+
   group by
+
     metric_time
+
 ) subq_15582
+
 on
+
   (
+
     (
+
       subq_15577.metric_time = subq_15582.metric_time
+
     ) or (
+
       (
+
         subq_15577.metric_time is null
+
       ) and (
+
         subq_15582.metric_time is null
+
       )
+
     )
+
   )
 ```
 
@@ -145,20 +218,31 @@ Users can define constraints on input metrics for a ratio metric by applying a f
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: frequent_purchaser_ratio
+
     description: Fraction of active users who qualify as frequent purchasers
+
     type: ratio
+
     type_params:
+
       numerator:
+
         name: distinct_purchasers
+
         filter: |
+
           {{Dimension('customer__is_frequent_purchaser')}}
+
         alias: frequent_purchasers
+
       denominator:
+
         name: distinct_purchasers
 ```
 

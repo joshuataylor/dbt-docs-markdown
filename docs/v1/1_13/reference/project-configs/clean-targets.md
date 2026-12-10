@@ -1,6 +1,6 @@
 # clean-targets
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 clean-targets: [directorypath]
@@ -20,11 +20,13 @@ If this configuration is not included in your `dbt_project.yml` file, the `clean
 
 To remove packages as well as compiled files, include the value of your [packages-install-path](./packages-install-path.md) configuration in your `clean-targets` configuration.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 clean-targets:
+
     - target
+
     - dbt_packages
 ```
 
@@ -36,7 +38,7 @@ Note: this is the configuration in the dbt [starter project](https://github.com/
 
 ### Remove `logs` when running `dbt clean`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 clean-targets: [target, dbt_packages, logs]

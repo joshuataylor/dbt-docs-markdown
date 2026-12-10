@@ -50,7 +50,7 @@ At Jaffle Games Shop, customers write reviews in the store's review tool. Fivetr
 1. A staging model, `stg_reviews`, tidies them up.
 2. A second model, `reviews_classified`, calls an AI function once for each review. You give the function a review and a list of topics, and it answers with the topic that fits best. For example, "My download code never arrived!" comes back as "order problems".
 
-![The reviews DAG: raw.reviews flows into stg\_reviews, which flows into reviews\_classified](/img/blog/2026-11-26-ai-function-guardrails/reviews-flow.webp?v=2 "The reviews DAG: raw.reviews flows into stg_reviews, which flows into reviews_classified")The reviews DAG: raw\.reviews flows into stg\_reviews, which flows into reviews\_classified
+![The reviews DAG: raw.reviews flows into stg_reviews, which flows into reviews_classified](/img/blog/2026-11-26-ai-function-guardrails/reviews-flow.webp?v=2 "The reviews DAG: raw.reviews flows into stg_reviews, which flows into reviews_classified")The reviews DAG: raw\.reviews flows into stg_reviews, which flows into reviews_classified
 
 Note: the examples in this post use Snowflake Cortex functions, but the underlying dbt patterns are consistent regardless of the platform you're using.
 
@@ -62,19 +62,33 @@ The data team at Jaffle Games Shop changed their `reviews_classified` model to o
 
 ```sql
 select
+
     review_id,
+
     review_text,
+
     ai_classify(
+
         review_text,
+
         ['delivery', 'order problems', 'price', 'gameplay', 'bugs']
+
     ) as classification,
+
     _fivetran_synced
+
+
 
 from {{ ref('stg_reviews') }}
 
+
+
 -- this is the guardrail: outside production, only classify 50 random reviews
+
 {% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}
+
     qualify row_number() over (order by random()) <= 50
+
 {% endif %}
 ```
 
@@ -92,33 +106,61 @@ This query shows today's AI function usage:
 
 ```sql
 -- After a small test run, check what was spent:
+
 with spend as (
+
     select
+
         function_name,
+
         sum(credits) as credits_used,
+
         count(distinct query_id) as queries
+
     from snowflake.account_usage.cortex_ai_functions_usage_history
+
     where start_time >= current_date  -- filter to today
+
     group by 1
+
 ),
+
 tokens as (
+
     select
+
         u.function_name,
+
         sum(m.value:value::int) as total_tokens
+
     from snowflake.account_usage.cortex_ai_functions_usage_history u,
+
         lateral flatten(input => u.metrics) m
+
     where u.start_time >= current_date  -- filter to today
+
         and m.value:key:unit::string = 'tokens'
+
     group by 1
+
 )
+
 select
+
     s.function_name,
+
     round(s.credits_used, 4) as credits_used,
+
     round(s.credits_used * 2.22, 2) as estimated_cost_usd,  -- replace 2.22 with your price per credit
+
     t.total_tokens,
+
     s.queries
+
 from spend s
+
 left join tokens t on s.function_name = t.function_name
+
 order by s.credits_used desc;
 ```
 
@@ -130,22 +172,39 @@ This query shows today's AI function usage:
 
 ```sql
 -- After a small test run, check what was spent:
+
 select
+
     u.product_features.ai_functions.ai_function as function_name,
+
     sum(u.usage_quantity) as dbus_used,
+
     round(sum(u.usage_quantity * p.pricing.effective_list.default), 2) as estimated_cost_usd,
+
     count(*) as usage_records
+
 from system.billing.usage u
+
 join system.billing.list_prices p
+
     on u.cloud = p.cloud
+
     and u.sku_name = p.sku_name
+
     and u.usage_unit = p.usage_unit
+
     and u.usage_end_time >= p.price_start_time
+
     and (p.price_end_time is null or u.usage_end_time < p.price_end_time)
+
 where u.billing_origin_product = 'AI_FUNCTIONS'
+
     and p.currency_code = 'USD'
+
     and u.usage_date >= current_date() - 2  -- look back 2 days, since records can take up to 12 hours to appear
+
 group by 1
+
 order by 3 desc;
 ```
 
@@ -163,12 +222,19 @@ For the cost in dollars, Google bills AI function token usage under Vertex AI. I
 
 ```sql
 select
+
     service.description as service,
+
     sku.description as sku,
+
     round(sum(cost) + sum(ifnull((select sum(c.amount) from unnest(credits) c), 0)), 4) as cost_after_credits
+
 from `<project>.<dataset>.gcp_billing_export_v1_<billing_account_id>`
+
 where usage_start_time >= timestamp(date_sub(current_date(), interval 2 day))  -- look back 2 days, since billing data can take up to 24 hours to appear
+
 group by 1, 2
+
 order by 3 desc;
 ```
 
@@ -194,29 +260,53 @@ Here's the `reviews_classified` model configured as an incremental model with sa
 
 ```sql
 {{
+
     config(
+
         materialized = 'incremental',
+
         unique_key = 'review_id'
+
     )
+
 }}
 
+
+
 select
+
     review_id,
+
     review_text,
+
     ai_classify(
+
         review_text,
+
         ['delivery', 'order problems', 'price', 'gameplay', 'bugs']
+
     ) as classification,
+
     _fivetran_synced
+
+
 
 from {{ ref('stg_reviews') }}
 
+
+
 {% if is_incremental() %}
+
     where _fivetran_synced >= (select max(_fivetran_synced) from {{ this }})
+
 {% endif %}
 
+
+
 {% if env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') != 'prod' %}
+
     qualify row_number() over (order by random()) <= 50
+
 {% endif %}
 ```
 
@@ -230,11 +320,17 @@ The risk is that the `--full-refresh` flag is a blunt instrument, regenerating a
 
 ```sql
 {{
+
     config(
+
         materialized = 'incremental',
+
         unique_key = 'review_id',
+
         full_refresh = var('refresh_review_tags', false)
+
     )
+
 }}
 ```
 

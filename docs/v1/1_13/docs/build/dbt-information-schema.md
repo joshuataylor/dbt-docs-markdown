@@ -50,6 +50,7 @@ Use `dbt show --info <view>` to query a view directly from the CLI:
 
 ```shell
 dbt show --info models
+
 dbt show --info models --format json --limit 20
 ```
 
@@ -67,6 +68,7 @@ Point any Parquet-compatible tool at the files in `target/info_schema/v1/`. For 
 
 ```python
 import pandas as pd
+
 models = pd.read_parquet("target/info_schema/v1/dbt.models.parquet")
 ```
 
@@ -80,6 +82,7 @@ Set the `info_schema` version in `dbt_project.yml`. Currently, `1` is the only a
 
 ```yaml
 info_schema:
+
   version: 1
 ```
 

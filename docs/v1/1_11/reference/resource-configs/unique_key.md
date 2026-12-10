@@ -1,19 +1,24 @@
-# unique\_key
+# unique_key
 
-unique\_key identifies records for incremental models or snapshots, ensuring changes are captured or updated correctly.
+unique_key identifies records for incremental models or snapshots, ensuring changes are captured or updated correctly.
 
 ## Models
 
 Configure the `unique_key` in the `config` block of your [incremental model's](../../docs/build/incremental-models.md) SQL file, in your `models/properties.yml` file, or in your `dbt_project.yml` file.
 
-models/my\_incremental\_model.sql
+models/my_incremental_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='id'
+
     )
+
 }}
 ```
 
@@ -21,21 +26,31 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: my_incremental_model
+
     description: "An incremental model example with a unique key."
+
     config:
+
       materialized: incremental
+
       unique_key: id
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     staging:
+
       +unique_key: id
 ```
 
@@ -49,17 +64,23 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot
+
     relation: source('my_source', 'my_table')
+
     config:
+
       unique_key: order_id
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +unique_key: column_name_or_expression
 ```
 
@@ -97,15 +118,22 @@ This is different for BigQuery:
 
 In this example, the `id` column is the unique key for an incremental model.
 
-models/my\_incremental\_model.sql
+models/my_incremental_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='id'
+
     )
+
 }}
+
+
 
 select * from ..
 ```
@@ -116,26 +144,35 @@ In this example, the `id` column is used as a unique key for a snapshot.
 
 (Applies to dbt v1.9 and later)
 
-snapshots/orders\_snapshot.yml
+snapshots/orders_snapshot.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       unique_key: id
+
       strategy: timestamp
+
       updated_at: updated_at
 ```
 
 You can also specify configurations in your `dbt_project.yml` file if multiple snapshots share the same `unique_key`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +unique_key: id
 ```
 
@@ -149,13 +186,18 @@ Configure multiple unique keys for an incremental model as a string representing
 
 Columns must not contain null values, otherwise the incremental model will fail to match rows and generate duplicate rows. Refer to [Defining a unique key](../../docs/build/incremental-models.md#defining-a-unique-key-optional) for more information.
 
-models/my\_incremental\_model.sql
+models/my_incremental_model.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     unique_key=['order_id', 'location_id']
+
 ) }}
+
+
 
 with...
 ```
@@ -164,18 +206,28 @@ with...
 
 You can configure snapshots to use multiple unique keys for `primary_key` columns.
 
-snapshots/transaction\_items\_snapshot.yml
+snapshots/transaction_items_snapshot.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       unique_key: 
+
         - order_id
+
         - product_id
+
       strategy: timestamp
+
       updated_at: updated_at
+
       
 ```

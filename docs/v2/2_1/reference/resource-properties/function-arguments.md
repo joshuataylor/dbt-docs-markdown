@@ -8,12 +8,19 @@ functions/\<filename>.yml
 
 ```yml
 
+
 functions:
+
   - name: <function name>
+
     arguments:
+
       - name: <arg name>
+
         data_type: <string> # warehouse-specific
+
         description: <markdown_string>
+
         default_value: <string | boolean | integer> # optional, available in Snowflake and Postgres
 ```
 
@@ -29,7 +36,7 @@ For **functions**, you can add `arguments` to a [function property](../function-
 
 The name of the argument. This is a required field if `arguments` is specified.
 
-### data\_type
+### data_type
 
 The data type that the warehouse expects for this parameter. This is a required field if `arguments` is specified and must match the data types supported by your specific data platform.
 
@@ -49,7 +56,7 @@ Refer to your warehouse documentation for the complete list of supported data ty
 
 An optional markdown string describing the argument. This is helpful for documentation purposes.
 
-### default\_value
+### default_value
 
 Use the `default_value` property to make a function argument optional.
 
@@ -64,17 +71,29 @@ functions/properties.yml
 
 ```yml
 functions:
+
   - name: sum_2_values
+
     description: Add two values together
+
     arguments:
+
       - name: val1 # this argument comes first because it has no default value
+
         data_type: integer
+
         description: The first value
+
       - name: val2
+
         data_type: integer
+
         description: The second value
+
         default_value: 0 
+
     returns:
+
       data_type: integer
 ```
 
@@ -87,7 +106,9 @@ See the following examples of calling the `sum_2_values` function:
 
 ```text
 sum_2_values(5)                # val1 = 5, val2 = 0 (default value used since user did not specify val2)
+
 sum_2_values(5, 10)            # val1 = 5, val2 = 10
+
 sum_2_values()                 # ❌ error: val1 is required and must be passed
 ```
 
@@ -99,13 +120,21 @@ functions/properties.yml
 
 ```yml
 
+
 functions:
+
   - name: is_positive_int
+
     arguments:
+
       - name: a_string
+
         data_type: string
+
         description: "The string that I want to check if it's representing a positive integer (like '10')"
+
     returns:
+
       data_type: boolean
 ```
 
@@ -115,17 +144,29 @@ functions/properties.yml
 
 ```yml
 
+
 functions:
+
   - name: calculate_discount
+
     arguments:
+
       - name: original_price
+
         data_type: DECIMAL(10,2)
+
         description: "The original price before discount"
+
       - name: discount_percent
+
         data_type: INTEGER
+
         description: "The discount percentage to apply"
+
     returns:
+
       data_type: DECIMAL(10,2)
+
       description: "The discounted price"
 ```
 
@@ -135,14 +176,23 @@ functions/properties.yml
 
 ```yml
 
+
 functions:
+
   - name: get_tags
+
     arguments:
+
       - name: tag_string
+
         data_type: STRING
+
         description: "Comma-separated string of tags"
+
     returns:
+
       data_type: ARRAY<STRING>
+
       description: "An array of individual tag strings"
 ```
 

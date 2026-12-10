@@ -28,14 +28,19 @@ One or both of `warn_after` and `error_after` can be provided. If neither is set
 
 ### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 sources:
+
   <resource-path>:
+
     +freshness:
+
       warn_after:
+
         count: <positive_integer>
+
         period: minute | hour | day
 ```
 
@@ -45,34 +50,63 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: <source_name>
+
     config:
+
       freshness: # changed to config in v1.9
+
         warn_after:
+
           count: <positive_integer>
+
           period: minute | hour | day
+
         error_after:
+
           count: <positive_integer>
+
           period: minute | hour | day
+
         filter: <boolean_sql_expression>
+
       # changed to config in v1.10
+
       loaded_at_field: <column_name_or_expression>
+
       # or use loaded_at_query in v1.10 or higher
+
       loaded_at_query: <sql_expression>
 
+
+
     tables:
+
       - name: <table_name>
+
         config:
+
           # source.table.config.freshness overrides source.config.freshness
+
           freshness:
+
             warn_after:
+
               count: <positive_integer>
+
               period: minute | hour | day
+
             error_after:
+
               count: <positive_integer>
+
               period: minute | hour | day
+
             filter: <boolean_sql_expression>
+
           loaded_at_field: <column_name_or_expression>
+
           loaded_at_query: <sql_expression>
 ```
 
@@ -104,17 +138,29 @@ To calculate freshness for wildcard tables, configure `loaded_at_field` to use q
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     config:
+
       # Cast a date field to timestamp
+
       loaded_at_field: "completed_date::timestamp"
 
+
+
     tables:
+
       - name: orders
+
         config:
+
           # Cast a non-UTC timestamp to UTC
+
           loaded_at_field: "convert_timezone('Australia/Sydney', 'UTC', created_at_local)"
+
           freshness:
+
             warn_after: {count: 12, period: hour}
 ```
 
@@ -124,17 +170,29 @@ sources:
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     tables:
+
       - name: orders
+
         loaded_at_query: |
+
           select max(_sdc_batched_at) from (
+
             select * from {{ this }}
+
             where _sdc_batched_at > dateadd(day, -7, current_date)
+
             qualify count(*) over (partition by _sdc_batched_at::date) > 2000
+
           )
+
         config:
+
           freshness:
+
             warn_after: {count: 12, period: hour}
 ```
 
@@ -144,26 +202,47 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     config:
+
       freshness: # default freshness for all tables
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
       loaded_at_field: _etl_loaded_at
 
+
+
     tables:
+
       - name: customers # uses the freshness defined above
 
+
+
       - name: orders
+
         config:
+
           freshness: # more strict for orders
+
             warn_after: {count: 6, period: hour}
+
             error_after: {count: 12, period: hour}
+
             filter: datediff('day', _etl_loaded_at, current_timestamp) < 2
 
+
+
       - name: product_skus
+
         config:
+
           freshness: null # do not check freshness for this table
 ```
 
@@ -175,9 +254,13 @@ When running [`dbt freshness`](../commands/freshness.md), the following query wi
 
 ```sql
 select
+
   max(_etl_loaded_at) as max_loaded_at,
+
   convert_timezone('UTC', current_timestamp()) as snapshotted_at
+
 from raw.jaffle_shop.orders
+
 where datediff('day', _etl_loaded_at, current_timestamp) < 2
 ```
 
@@ -185,11 +268,17 @@ where datediff('day', _etl_loaded_at, current_timestamp) < 2
 
 ```sql
 select
+
   max({{ loaded_at_field }}) as max_loaded_at,
+
   {{ current_timestamp() }} as snapshotted_at
+
 from {{ source }}
+
 {% if filter %}
+
 where {{ filter }}
+
 {% endif %}
 ```
 
@@ -206,15 +295,21 @@ Use the `freshness` config on a model to:
 
 ### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +loaded_at_field: <column_name>    # or loaded_at_query
+
     +loaded_at_query: <sql_expression> # alternative to loaded_at_field
+
     +freshness:
+
       warn_after: {count: <positive_integer>, period: minute | hour | day}
+
       error_after: {count: <positive_integer>, period: minute | hour | day}
 ```
 
@@ -224,11 +319,17 @@ models/\<filename>.yml
 
 ```yml
 models:
+
   - name: stg_orders
+
     config:
+
       loaded_at_field: updated_at    # or loaded_at_query
+
       freshness:
+
         warn_after: {count: 24, period: hour}
+
         error_after: {count: 48, period: hour}
 ```
 
@@ -238,13 +339,21 @@ models/\<filename>.sql
 
 ```sql
 {{
+
     config(
+
       loaded_at_field="updated_at",
+
       freshness={
+
         "warn_after": {"count": 24, "period": "hour"},
+
         "error_after": {"count": 48, "period": "hour"}
+
       }
+
     )
+
 }}
 ```
 
@@ -266,13 +375,21 @@ For example, `project_a` owns a public model `orders` with freshness configured:
 
 ```yaml
 # project_a: models/orders.yml
+
 models:
+
   - name: orders
+
     access: public
+
     config:
+
       loaded_at_field: updated_at
+
       freshness:
+
         warn_after: {count: 24, period: hour}
+
         error_after: {count: 48, period: hour}
 ```
 
@@ -280,6 +397,7 @@ models:
 
 ```bash
 # run from project_b
+
 dbt freshness --select project_a.orders
 ```
 
@@ -289,10 +407,15 @@ dbt freshness --select project_a.orders
 
 ```yaml
 models:
+
   - name: stg_orders
+
     config:
+
       materialized: table
+
       freshness:
+
         warn_after: {count: 24, period: hour}
 ```
 
@@ -300,12 +423,19 @@ models:
 
 ```yaml
 models:
+
   - name: stg_events
+
     config:
+
       materialized: table
+
       freshness:
+
         warn_after: {count: 6, period: hour}
+
         error_after: {count: 12, period: hour}
+
       loaded_at_query: "select max(_loaded_at) from {{ this }} where _batch_complete = true"
 ```
 
@@ -319,15 +449,21 @@ If you were using state-aware orchestration prior to June 1, 2026, you can conti
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +freshness:
+
       build_after: # Available only on dbt platform Enterprise tiers
+
         count: <positive_integer>
+
         period: minute | hour | day
+
         updates_on: any | all # optional, default is `any`
 ```
 
@@ -337,12 +473,19 @@ models/\<filename>.yml
 
 ```yml
 models:
+
   - name: stg_orders
+
     config:
+
       freshness:
+
         build_after:  # Available only on dbt platform Enterprise tiers
+
           count: <positive_integer>
+
           period: minute | hour | day
+
           updates_on: any | all # optional, default is `any`
 ```
 
@@ -352,15 +495,25 @@ models/\<filename>.sql
 
 ```sql
 {{
+
     config(
+
       freshness={
+
         "build_after": {
+
           "count": <positive_integer>,
+
           "period": "minute" | "hour" | "day",
+
           "updates_on": "any" | "all"
+
         }
+
       }
+
     )
+
 }}
 ```
 
@@ -396,8 +549,11 @@ Default for the `build_after` key is:
 
 ```yaml
 build_after:
+
   count: 0
+
   period: minute
+
   updates_on: any
 ```
 
@@ -413,19 +569,33 @@ You can build a model that runs less frequently (which reduces spend) by configu
 
 ```yaml
 models:
+
   - name: stg_wizards
+
     config:
+
       freshness:
+
         build_after:
+
           count: 4
+
           period: hour
+
           updates_on: all
+
   - name: stg_worlds
+
     config:
+
       freshness:
+
         build_after:
+
           count: 4
+
           period: hour
+
           updates_on: all
 ```
 
@@ -442,19 +612,33 @@ If you want to build a model that runs more frequently, you can configure the mo
 
 ```yaml
 models:
+
   - name: stg_wizards
+
     config:
+
       freshness:
+
         build_after:
+
           count: 1
+
           period: hour
+
           updates_on: any
+
   - name: stg_worlds
+
     config:
+
       freshness:
+
         build_after:
+
           count: 1
+
           period: hour
+
           updates_on: any
 ```
 
@@ -473,15 +657,21 @@ You can also use custom logic with `build_after` to set different frequencies fo
 
 ###### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 +freshness:
+
   build_after:
+
     # wait at least 48 hours before building again, if Saturday or Sunday
+
     # otherwise, wait at least 1 hour before building again
+
     count: "{{ 48 if modules.datetime.datetime.today().weekday() in (5, 6) else 1 }}"
+
     period: hour
+
     updates_on: any
 ```
 
@@ -491,14 +681,24 @@ models/\<filename>.sql
 
 ```sql
 {{
+
     config(
+
       freshness={
+
         "build_after": {
+
           "count": 48 if modules.datetime.datetime.today().weekday() in (5, 6) else 1,
+
           "period": "hour",
+
           "updates_on": "any"
+
         }
+
       }
+
     )
+
 }}
 ```

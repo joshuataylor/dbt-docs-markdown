@@ -2,7 +2,7 @@ On this page
 
 # Scaling Data Pipelines for a Growth-Stage Fintech with Incremental Models
 
-May 1, 2025 · 16 min read
+May 1, 2025 · 15 min read
 
 [![Adedamola Onabanjo](/img/blog/adedamola-onabanjo.png)](./authors/adedamola-onabanjo.md)
 
@@ -42,23 +42,37 @@ In the SQL, we filter the source to only new records since the last load. For ex
 
 ```jinja
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'append'
+
 ) }}
 ```
 
 ```sql
 SELECT 
+
     transaction_id,
+
     customer_id,
+
     transaction_date,
+
     amount,
+
     status
+
 FROM {{ source('core', 'transactions') }}
+
 {% if is_incremental() %}
+
 WHERE transaction_date > (
+
    SELECT MAX(transaction_date) FROM {{ this }}
+
 )
+
 {% endif %}
 ```
 
@@ -66,22 +80,22 @@ This query appends only transactions that have a transaction date later than the
 
 #### Append Incremental Model – Before Incremental Run
 
-| transaction\_id | customer\_id | transaction\_date | amount  | status    |
-| --------------- | ------------ | ----------------- | ------- | --------- |
-| 10001           | C001         | 2023-09-28        | ₦12,000 | completed |
-| 10002           | C002         | 2023-09-28        | ₦5,000  | completed |
+| transaction_id | customer_id | transaction_date | amount  | status    |
+| -------------- | ----------- | ---------------- | ------- | --------- |
+| 10001          | C001        | 2023-09-28       | ₦12,000 | completed |
+| 10002          | C002        | 2023-09-28       | ₦5,000  | completed |
 
 #### Append Incremental Model – After Incremental Run
 
-| transaction\_id | customer\_id | transaction\_date | amount     | status        |
-| --------------- | ------------ | ----------------- | ---------- | ------------- |
-| 10001           | C001         | 2023-09-28        | ₦12,000    | completed     |
-| 10002           | C002         | 2023-09-28        | ₦5,000     | completed     |
-| **10003**       | **C003**     | **2023-09-29**    | **₦8,500** | **completed** |
-| **10004**       | **C004**     | **2023-09-30**    | **₦7,250** | **completed** |
-| **10005**       | **C005**     | **2023-09-30**    | **₦3,100** | **pending**   |
+| transaction_id | customer_id | transaction_date | amount     | status        |
+| -------------- | ----------- | ---------------- | ---------- | ------------- |
+| 10001          | C001        | 2023-09-28       | ₦12,000    | completed     |
+| 10002          | C002        | 2023-09-28       | ₦5,000     | completed     |
+| **10003**      | **C003**    | **2023-09-29**   | **₦8,500** | **completed** |
+| **10004**      | **C004**    | **2023-09-30**   | **₦7,250** | **completed** |
+| **10005**      | **C005**    | **2023-09-30**   | **₦3,100** | **pending**   |
 
-***Illustration: The "Before" table shows data before an incremental run; the "After" table shows new transactions (in bold) added. No historical data is touched. Append is great for immutable data streams (like transaction logs or event streams that only ever grow).***
+**_Illustration: The "Before" table shows data before an incremental run; the "After" table shows new transactions (in bold) added. No historical data is touched. Append is great for immutable data streams (like transaction logs or event streams that only ever grow)._**
 
 Append served us well for ingestion pipelines that just accumulate history without reprocessing old data. However, we had to guard against duplicates (if the source might resend records, we applied deduplication or unique constraints). Also, pure append doesn’t handle updates or deletions to existing records. If data can change after insertion (e.g. a transaction status moves from "pending" to "completed"), a different strategy is needed.
 
@@ -97,19 +111,29 @@ Here’s how we configured a model to use `insert_overwrite` on BigQuery:
 
 ```jinja
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'insert_overwrite',
+
     partition_by = { 'field': 'transaction_date', 'data_type': 'date' }
+
 ) }}
 ```
 
 ```sql
 SELECT
+
     customer_id,
+
     transaction_date,
+
     amount,
+
     transaction_type
+
 FROM {{ source('core', 'transactions') }}
+
 WHERE transaction_date >= {{ this.last_partition }}
 ```
 
@@ -117,60 +141,74 @@ Here, `partition_by` defines the table partition. The `WHERE` clause uses `{{ th
 
 #### Insert Overwrite Strategy – Before Incremental Run
 
-| transaction\_date | transaction\_id | customer\_id | amount     | status        |
-| ----------------- | --------------- | ------------ | ---------- | ------------- |
-| 2023-09-29        | 11001           | C011         | ₦14,000    | completed     |
-| 2023-09-29        | 11002           | C012         | ₦6,500     | completed     |
-| **2023-10-01**    | **12001**       | **C021**     | **₦8,000** | **pending**   |
-| **2023-10-01**    | **12002**       | **C022**     | **₦4,200** | **completed** |
+| transaction_date | transaction_id | customer_id | amount     | status        |
+| ---------------- | -------------- | ----------- | ---------- | ------------- |
+| 2023-09-29       | 11001          | C011        | ₦14,000    | completed     |
+| 2023-09-29       | 11002          | C012        | ₦6,500     | completed     |
+| **2023-10-01**   | **12001**      | **C021**    | **₦8,000** | **pending**   |
+| **2023-10-01**   | **12002**      | **C022**    | **₦4,200** | **completed** |
 
 *(Partition to be overwritten highlighted in bold.)*
 
 #### Insert Overwrite Strategy – After Incremental Run
 
-| transaction\_date | transaction\_id | customer\_id | amount     | status        |
-| ----------------- | --------------- | ------------ | ---------- | ------------- |
-| 2023-09-29        | 11001           | C011         | ₦14,000    | completed     |
-| 2023-09-29        | 11002           | C012         | ₦6,500     | completed     |
-| **2023-10-01**    | **12003**       | **C023**     | **₦8,150** | **completed** |
-| **2023-10-01**    | **12004**       | **C024**     | **₦3,900** | **completed** |
-| **2023-10-01**    | **12005**       | **C025**     | **₦5,500** | **completed** |
+| transaction_date | transaction_id | customer_id | amount     | status        |
+| ---------------- | -------------- | ----------- | ---------- | ------------- |
+| 2023-09-29       | 11001          | C011        | ₦14,000    | completed     |
+| 2023-09-29       | 11002          | C012        | ₦6,500     | completed     |
+| **2023-10-01**   | **12003**      | **C023**    | **₦8,150** | **completed** |
+| **2023-10-01**   | **12004**      | **C024**    | **₦3,900** | **completed** |
+| **2023-10-01**   | **12005**      | **C025**    | **₦5,500** | **completed** |
 
 *(New partition data is shown in bold, replacing the old partition.)*
 
-****Illustration: "Before" shows a partitioned table with the October 1, 2023 partition highlighted; "After" shows that partition replaced with fresh rows. This approach lets us refresh a specific day’s data (e.g. to capture late-arriving transactions or corrections) without rebuilding the whole table.****
+***_Illustration: "Before" shows a partitioned table with the October 1, 2023 partition highlighted; "After" shows that partition replaced with fresh rows. This approach lets us refresh a specific day’s data (e.g. to capture late-arriving transactions or corrections) without rebuilding the whole table._***
 
 At Kuda, `insert_overwrite` was invaluable for derived tables and rollups. For instance, our daily customer spend aggregates are updated incrementally by replacing just the latest day's data, keeping those tables accurate with minimal cost. By replacing whole partitions, we avoided complex row-by-row merges while still catching any corrections within that day (for example, a back-dated transaction on that day would be picked up when the partition is reprocessed).
 
-One note on static vs dynamic partitions: We mostly used static daily partitions (overwriting entire days). Some warehouses (and newer dbt features) allow dynamic partition updates (updating only changed rows within a partition), but we stuck to whole-day replacements for simplicity. It's easier to say "*each run rebuilds yesterday’s partition from scratch,*" ensuring we capture any late modifications for that day. This dramatically improved performance for large tables (no full table scans) while still correcting recent data when needed. We just had to align the partition\_by field and filter logic to avoid wiping the wrong partition.
+One note on static vs dynamic partitions: We mostly used static daily partitions (overwriting entire days). Some warehouses (and newer dbt features) allow dynamic partition updates (updating only changed rows within a partition), but we stuck to whole-day replacements for simplicity. It's easier to say "*each run rebuilds yesterday’s partition from scratch,*" ensuring we capture any late modifications for that day. This dramatically improved performance for large tables (no full table scans) while still correcting recent data when needed. We just had to align the partition_by field and filter logic to avoid wiping the wrong partition.
 
 ### Merge Strategy
 
 For tables where new records arrive and existing ones can change, we used the merge strategy. It performs an upsert based on a unique key: new rows are inserted, and if a key already exists, specified fields are updated. This is perfect for data like customer profiles or account balances that evolve.
 
-In dbt, using `incremental_strategy='merge'` requires a unique\_key (on BigQuery or Snowflake, dbt compiles it into a merge statement). We can also limit which columns get updated using merge\_update\_columns or exclude certain fields with `merge_exclude_columns`. For example:
+In dbt, using `incremental_strategy='merge'` requires a unique_key (on BigQuery or Snowflake, dbt compiles it into a merge statement). We can also limit which columns get updated using merge_update_columns or exclude certain fields with `merge_exclude_columns`. For example:
 
 #### Code: Merge Strategy
 
 ```jinja
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'merge',
+
     unique_key = 'account_id',
+
     merge_update_columns = ['balance', 'last_updated']
+
 ) }}
 ```
 
 ```sql
 SELECT 
+
     account_id,
+
     balance,
+
     last_updated
+
 FROM {{ source('core', 'accounts') }}
+
 {% if is_incremental() %}
+
 WHERE last_updated > (
+
    SELECT MAX(last_updated) FROM {{ this }}
+
 )
+
 {% endif %}
 ```
 
@@ -178,13 +216,13 @@ This model selects only new or updated records (those with a `last_updated` more
 
 Merge was our go-to for upserts. For example, we maintained a daily updated accounts table of customer statuses and balances using merge. Each day, new accounts were added, and any changes (balance updates, status changes) were merged into existing records. This prevented duplicates (which a naive append would create) and ensured one row per account with the latest info.
 
-We learned to define unique keys and update columns carefully. In one case, we omitted a merge\_exclude\_columns and accidentally overwrote a timestamp we meant to preserve—a quick lesson in being explicit. Also, merge comes with a performance cost: each run joins the new data with the existing table. With proper clustering on the key and only a day’s worth of new data, this was fine for us, but at a very large scale, it needs monitoring.
+We learned to define unique keys and update columns carefully. In one case, we omitted a merge_exclude_columns and accidentally overwrote a timestamp we meant to preserve—a quick lesson in being explicit. Also, merge comes with a performance cost: each run joins the new data with the existing table. With proper clustering on the key and only a day’s worth of new data, this was fine for us, but at a very large scale, it needs monitoring.
 
 ## Optimizing Performance and Cost
 
 Choosing the right incremental strategy was half the battle; we also employed several performance tuning and cost optimization techniques to make our pipelines truly scale:
 
-* **Partitioning**: On large tables, we partitioned by date (or another key) so incremental runs only scan the new slice. For example, partitioning the transactions table by transaction\_date meant a daily incremental load only touched that day's partition. BigQuery’s partition pruning reduced scans from entire multi-terabyte tables to just a few GB per run (e.g. 2TB down to 0.01TB), yielding huge savings. Partitioning also sped up downstream queries that filter by date.
+* **Partitioning**: On large tables, we partitioned by date (or another key) so incremental runs only scan the new slice. For example, partitioning the transactions table by transaction_date meant a daily incremental load only touched that day's partition. BigQuery’s partition pruning reduced scans from entire multi-terabyte tables to just a few GB per run (e.g. 2TB down to 0.01TB), yielding huge savings. Partitioning also sped up downstream queries that filter by date.
 
 * **Clustering**: We added clustering on columns frequently used in filters or joins (e.g. clustering transactions by `customer_id`). In BigQuery, clustering sorts the data by those columns, so queries filtering on them scan less data within each partition. The improvements were subtle but meaningful; some queries that once scanned tens of GBs now scan only a fraction when the table is well-clustered.
 
@@ -206,24 +244,24 @@ To illustrate, here’s a simplified daily transactions summary. Initially, it c
 
 #### Daily Transactions Summary – Before
 
-| date       | transactions\_count | total\_amount |
-| ---------- | ------------------- | ------------- |
-| 2023-09-28 | 1,045               | 25,100,000    |
-| 2023-09-29 | 980                 | 22,340,000    |
-| 2023-09-30 | 1,102               | 27,500,000    |
+| date       | transactions_count | total_amount |
+| ---------- | ------------------ | ------------ |
+| 2023-09-28 | 1,045              | 25,100,000   |
+| 2023-09-29 | 980                | 22,340,000   |
+| 2023-09-30 | 1,102              | 27,500,000   |
 
 After the next incremental load (bringing in transactions from *October 1, 2023*), the table automatically includes the new day's metrics without recomputing prior days:
 
 #### Daily Transactions Summary – After
 
-| date       | transactions\_count | total\_amount |
-| ---------- | ------------------- | ------------- |
-| 2023-09-28 | 1,045               | 25,100,000    |
-| 2023-09-29 | 980                 | 22,340,000    |
-| 2023-09-30 | 1,102               | 27,500,000    |
-| 2023-10-01 | 1,210               | 30,230,000    |
+| date       | transactions_count | total_amount |
+| ---------- | ------------------ | ------------ |
+| 2023-09-28 | 1,045              | 25,100,000   |
+| 2023-09-29 | 980                | 22,340,000   |
+| 2023-09-30 | 1,102              | 27,500,000   |
+| 2023-10-01 | 1,210              | 30,230,000   |
 
-****Table: Example of a daily transactions summary. After an incremental load for 2023-10-01, the new day’s data appears without reprocessing previous days.****
+***_Table: Example of a daily transactions summary. After an incremental load for 2023-10-01, the new day’s data appears without reprocessing previous days._***
 
 This approach kept our teams and customers up-to-date. Customer support could view nearly real-time transactions to investigate issues, and customers could generate current account statements on the fly.
 
@@ -245,7 +283,7 @@ Throughout this scaling journey, we learned a ton about what worked and what did
 
 * **Periodic Full Refreshes**: Over time, even a well-built incremental model can drift due to small errors or schema changes. We scheduled occasional full refreshes for critical models to realign them with source data, essentially giving a clean slate that catches any discrepancies or missed data. Similarly, after major logic changes, we’d do a one-time full refresh to apply the new logic across all historical data and then switch back to incremental.
 
-* **Test and Document**: We treated incremental models like mission-critical code. We wrote tests to ensure the logic is sound (for instance, after an incremental run, the target’s record count for a period equals the source’s count for that period, if not, the filter might be wrong). We also documented each model’s assumptions (e.g. “*this model runs incrementally, do not disable the is\_incremental filter in development*”). Good documentation helped new team members avoid breaking incremental logic.
+* **Test and Document**: We treated incremental models like mission-critical code. We wrote tests to ensure the logic is sound (for instance, after an incremental run, the target’s record count for a period equals the source’s count for that period, if not, the filter might be wrong). We also documented each model’s assumptions (e.g. “*this model runs incrementally, do not disable the is_incremental filter in development*”). Good documentation helped new team members avoid breaking incremental logic.
 
 * **Design for Scale Early**: Our biggest lesson was to plan for scale from the start. Now, when designing a new model or pipeline, we ask, “*What if the data grows 10x?*”. If a full refresh won't be feasible at that size, we build it incrementally from day one. It's much easier than refactoring under pressure later. This mindset, combined with dbt’s flexible incremental features, has future-proofed our pipelines. As our data continues to grow, the incremental approach should keep holding up.
 

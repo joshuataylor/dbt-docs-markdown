@@ -129,7 +129,6 @@ info
 The following are the essential steps from the [dbt v2](../docs/local/install-dbt.md?version=2) and [extension](../docs/install-dbt-extension.md) installation guides:
 
 1. Run the following commands to install the dbt v2 CLI:
-
    ```shell
    python -m pip install dbt
    ```
@@ -137,13 +136,10 @@ The following are the essential steps from the [dbt v2](../docs/local/install-db
 ### Verify the dbt v2 installation
 
 1. After installation, open a new command-line window to confirm that dbt v2 installed correctly by checking the version.
-
    ```bash
    dbt --version
    ```
-
 2. You should see output similar to the following:
-
    ```bash
    dbt 2.0.0
    ```
@@ -211,17 +207,12 @@ Want to see dbt v2 in action? Check out the following video to get a sense of ho
 Now that your project works, open it in VS Code or Cursor and see dbt v2 in action:
 
 1. Open the **View** menu and click **Command Palette**. Enter **Workspaces: Add Folder to Workspace**.
-
 2. Select your `jaffle_shop` folder. If you don't add the root folder of the dbt project to the workspace, the [dbt language server](https://docs.getdbt.com/blog/dbt-fusion-engine-components#the-dbt-vs-code-extension-and-language-server) (LSP) will not run. The LSP enables features like autocomplete, hover info, and inline error highlights.
-
 3. Click the **dbt logo** in the sidebar to open the **Get started** panel. The panel detects your environment and surfaces the next setup step, including installing the dbt v2 binary, confirming your project is open, checking dbt v2 compatibility, and registering. If you haven't already upgraded your project to dbt v2, you can choose **Start with an agent** (for example, Cursor) or **Start manually in CLI** directly from the panel. For full details, see [Getting started](../docs/install-dbt-extension.md#getting-started).
-
 4. Open a model file to see the definition for the `orders` model. This is the model we'll use in all of the examples below.
-
    ```bash
        models/marts/orders.sql
    ```
-
 5. Locate **Lineage** and **Query Results** in the lower panel, and the **dbt icon** in the upper right corner next to your editor groups. If you see all of these, the extension is installed correctly and running!
 
    ![The VS Code UI with the extension running.](/img/docs/extension/extension-running.png?v=2 "The VS Code UI with the extension running.")The VS Code UI with the extension running.
@@ -296,7 +287,7 @@ Now that your project is up and running, connect to your AI tool (like Claude or
 
 If you run into any issues, check out the troubleshooting section below.
 
- How to create a .dbt directory in root and move dbt\_cloud.yml file
+ How to create a .dbt directory in root and move dbt_cloud.yml file
 
 If you've never had a `.dbt` directory, you should perform the following recommended steps to create one. If you already have a `.dbt` directory, move the `dbt_cloud.yml` file into it. Some information about the `.dbt` directory:
 
@@ -313,7 +304,7 @@ If you've never had a `.dbt` directory, you should perform the following recomme
   * macOS: `mkdir ~/.dbt`
   * Windows: `mkdir %USERPROFILE%\.dbt`
 
-### Move the dbt\_cloud.yml file
+### Move the dbt_cloud.yml file
 
 You can move the `dbt_cloud.yml` file into the `.dbt` directory using the `mv` command or by dragging and dropping the file into the `.dbt` directory by opening the Downloads folder using the "Go to Folder" dialog and then using drag-and-drop in the UI.
 
@@ -358,6 +349,7 @@ If you're a cloud-based dbt platform user who has the `dbt-cloud:` config in the
 
 ```yaml
 dbt-cloud:
+
 project-id: 12345 # Required
 ```
 

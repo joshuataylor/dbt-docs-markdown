@@ -38,14 +38,19 @@ If connecting to a Spark cluster via the generic thrift or http methods, it requ
 
 ```zsh
 # odbc connections
+
 $ python -m pip install "dbt-spark[ODBC]"
 
+
+
 # thrift or http connections
+
 $ python -m pip install "dbt-spark[PyHive]"
 ```
 
 ```zsh
 # session connections
+
 $ python -m pip install "dbt-spark[session]"
 ```
 
@@ -79,25 +84,45 @@ Use the `odbc` connection method if you are connecting to a Databricks SQL endpo
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: spark
+
       method: odbc
+
       driver: [path/to/driver]
+
       schema: [database/schema name]
+
       host: [yourorg.sparkhost.com]
+
       organization: [org id]    # Azure Databricks only
+
       token: [abc123]
+
       
+
       # one of:
+
       endpoint: [endpoint id]
+
       cluster: [cluster id]
+
       
+
       # optional
+
       port: [port]              # default 443
+
       user: [user]
+
       server_side_parameters:
+
         "spark.driver.memory": "4g" 
 ```
 
@@ -109,21 +134,37 @@ Use the `thrift` connection method if you are connecting to a Thrift server sitt
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: spark
+
       method: thrift
+
       schema: [database/schema name]
+
       host: [hostname]
+
       
+
       # optional
+
       port: [port]              # default 10001
+
       user: [user]
+
       auth: [for example, KERBEROS]
+
       kerberos_service_name: [for example, hive]
+
       use_ssl: [true|false]   # value of hive.server2.use.SSL, default false
+
       server_side_parameters:
+
         "spark.driver.memory": "4g" 
 ```
 
@@ -135,23 +176,41 @@ Use the `http` method if your Spark provider supports generic connections over H
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: spark
+
       method: http
+
       schema: [database/schema name]
+
       host: [yourorg.sparkhost.com]
+
       organization: [org id]    # Azure Databricks only
+
       token: [abc123]
+
       cluster: [cluster id]
+
       
+
       # optional
+
       port: [port]              # default: 443
+
       user: [user]
+
       connect_timeout: 60       # default 10
+
       connect_retries: 5        # default 0
+
       server_side_parameters:
+
         "spark.driver.memory": "4g" 
 ```
 
@@ -165,14 +224,23 @@ Use the `session` method if you want to run `dbt` against a pySpark session.
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: spark
+
       method: session
+
       schema: [database/schema name]
+
       host: NA                           # not used, but required by dbt
+
       server_side_parameters:
+
         "spark.driver.memory": "4g" 
 ```
 
@@ -188,7 +256,9 @@ For instance, this will instruct dbt to retry all failed queries up to 3 times, 
 
 ```yaml
 retry_all: true
+
 connect_timeout: 5
+
 connect_retries: 3
 ```
 

@@ -14,8 +14,11 @@ At the start of every session, dbt Wizard scans for repo-level skills in the `.a
 
 ```text
 .agents/
+
   skills/
+
     your-skill-name/
+
       SKILL.md
 ```
 
@@ -53,20 +56,35 @@ If you're new to skills, start with a small `SKILL.md` like the following exampl
 
 ```markdown
 ---
+
 name: my-team-style
+
 description: Apply Santi Corp's modeling conventions when editing or creating dbt models. Use when the user asks for refactors, new models, or YAML in this project.
+
 ---
+
+
 
 # My team style
 
+
+
 ## When to use
+
+
 
 Use this skill whenever you are changing SQL or YAML under `models/` and the user did not override these rules.
 
+
+
 ## Conventions
 
+
+
 - Staging models use prefix `stg_` and live in `models/staging/`.
+
 - Facts and dimensions use `fct_` and `dim_` prefixes respectively.
+
 - Document new columns in the same PR as the model change.
 ```
 

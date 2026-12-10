@@ -1,4 +1,4 @@
-# quote\_args
+# quote_args
 
 Did you know\...
 
@@ -8,9 +8,13 @@ functions/\<filename>.yml
 
 ```yml
 functions:
+
   - name: <function name>
+
     config:
+
       snowflake:
+
         quote_args: true | false  # optional, default: true
 ```
 
@@ -28,23 +32,33 @@ This config applies to JavaScript UDFs on Snowflake only. It has no effect on ot
 
 In this example, `quote_args` is set to `false` so argument names are not quoted in the generated `CREATE FUNCTION` statement:
 
-functions/is\_positive\_int.yml
+functions/is_positive_int.yml
 
 ```yaml
 functions:
+
   - name: is_positive_int
+
     description: Returns 1 if a string represents a positive integer, else 0
+
     config:
+
       snowflake:
+
         quote_args: false
+
     arguments:
+
       - name: a_string
+
         data_type: string
+
     returns:
+
       data_type: integer
 ```
 
-functions/is\_positive\_int.js
+functions/is_positive_int.js
 
 ```js
 return /^[0-9]+$/.test(A_STRING) ? 1 : 0;
@@ -54,10 +68,15 @@ With `quote_args: false`, dbt generates:
 
 ```sql
 CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)
+
 RETURNS INTEGER
+
 LANGUAGE JAVASCRIPT
+
 AS $$
+
 return /^[0-9]+$/.test(A_STRING) ? 1 : 0;
+
 $$;
 ```
 
@@ -65,10 +84,15 @@ With the default `quote_args: true`, dbt generates:
 
 ```sql
 CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int("a_string" STRING)
+
 RETURNS INTEGER
+
 LANGUAGE JAVASCRIPT
+
 AS $$
+
 return /^[0-9]+$/.test(a_string) ? 1 : 0;
+
 $$;
 ```
 

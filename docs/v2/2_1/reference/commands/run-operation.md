@@ -12,7 +12,9 @@ For example, a macro can reference a private model:
 
 ```jinja
 {% macro example_macro() %}
+
   {{ ref('my_private_model') }}
+
 {% endmacro %}
 ```
 
@@ -26,20 +28,35 @@ dbt run-operation example_macro
 
 ```text
 $ dbt run-operation [macro] --args '{args}'
+
 $ dbt run-operation --sql '{sql}'
+
  
+
   [macro]               Specify the macro to invoke. dbt will call this macro
+
                         with the supplied arguments and then exit. Required
+
                         unless --sql is provided. Cannot be used with --sql.
+
  
+
   --args ARGS           Supply arguments to the macro. This dictionary will be
+
                         mapped to the keyword arguments defined in the
+
                         selected macro. This argument should be a YAML string,
+
                         eg. '{my_variable: my_value}'. Cannot be used with --sql.
+
  
+
   --sql SQL             Execute a SQL or Jinja string directly against the
+
                         target database, without requiring a macro definition.
+
                         Cannot be combined with a macro name or --args.
+
                         Available in dbt v1.12+.
 ```
 
@@ -51,9 +68,13 @@ For example:
 
 ```bash
 # Drop a table in the warehouse
+
 dbt run-operation --sql "DROP TABLE IF EXISTS my_schema.old_table"
 
+
+
 # Use Jinja context variables in the statement
+
 dbt run-operation --sql "GRANT SELECT ON {{ target.schema }}.my_table TO reporter"
 ```
 
@@ -61,6 +82,7 @@ dbt prints status lines to the terminal as the operation runs:
 
 ```text
 1 of 1 START executing inline_query ........... [RUN]
+
 1 of 1 OK executed inline_query ............... [SELECT 1 in 0.05s]
 ```
 
@@ -80,9 +102,13 @@ If you need to reuse the operation across environments or share it with your tea
 
   ```bash
   # Pass a single argument to a macro
+
   dbt run-operation grant_select --args '{role: reporter}'
 
+
+
   # Pass multiple arguments to a macro
+
   dbt run-operation clean_stale_models --args '{days: 7, dry_run: True}'
   ```
 
@@ -90,8 +116,12 @@ If you need to reuse the operation across environments or share it with your tea
 
   ```bash
   # Execute DDL
+
   dbt run-operation --sql "CREATE TABLE my_schema.my_table (id int)"
 
+
+
   # Grant select on a dbt model using ref()
+
   dbt run-operation --sql "GRANT SELECT ON {{ ref('my_model') }} TO reporter"
   ```

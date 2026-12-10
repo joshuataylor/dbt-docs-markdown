@@ -152,7 +152,7 @@ To configure Snowflake instances hosted on AWS for [PrivateLink](https://aws.ama
 
 ![Open snowflake case](/img/docs/dbt-platform/snowflakeprivatelink1.png?v=2 "Open snowflake case")Open snowflake case
 
-2. After Snowflake has granted the requested access, run the Snowflake system function [SYSTEM$GET\_PRIVATELINK\_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) and copy the output.
+2. After Snowflake has granted the requested access, run the Snowflake system function [SYSTEM$GET_PRIVATELINK_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) and copy the output.
 
 3. Add the required information to the following template and submit your request to [dbt Support](mailto:support@getdbt.com):
 
@@ -161,15 +161,22 @@ To configure Snowflake instances hosted on AWS for [PrivateLink](https://aws.ama
 ```text
 Subject: New Multi-Tenant (Azure or AWS) PrivateLink Request
 
+
+
 - Type: Snowflake
+
 - dbt platform account URL:
+
 - SYSTEM$GET_PRIVATELINK_CONFIG output:
+
 - *Use privatelink-account-url or regionless-privatelink-account-url?:
+
 - **Create Internal Stage PrivateLink endpoint? (Y/N):
+
 - dbt AWS multi-tenant environment (US, EMEA, AU, JP):
 ```
 
-*\*By default, dbt will be configured to use `privatelink-account-url` from the provided [SYSTEM$GET\_PRIVATELINK\_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) as the PrivateLink endpoint. Upon request, `regionless-privatelink-account-url` can be used instead.*
+*\*By default, dbt will be configured to use `privatelink-account-url` from the provided [SYSTEM$GET_PRIVATELINK_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) as the PrivateLink endpoint. Upon request, `regionless-privatelink-account-url` can be used instead.*
 
 *\*\* Internal Stage PrivateLink must be [enabled on the Snowflake account](https://docs.snowflake.com/en/user-guide/private-internal-stages-aws#prerequisites) to use this feature*
 
@@ -247,9 +254,13 @@ For quick and automated setup of network rules via SQL in Snowflake, the followi
 
 ```sql
 
+
 CREATE NETWORK RULE allow_dbt_cloud_access
+
   MODE = INGRESS
+
   TYPE = AWSVPCEID
+
   VALUE_LIST = ('<VPCE_ID>'); -- Replace '<VPCE_ID>' with the VPCE ID the actual value
 ```
 
@@ -257,6 +268,8 @@ CREATE NETWORK RULE allow_dbt_cloud_access
 
 ```sql
 
+
 ALTER NETWORK POLICY <network_policy_name>
+
   ADD ALLOWED_NETWORK_RULE_LIST =('allow_dbt_cloud_access');
 ```

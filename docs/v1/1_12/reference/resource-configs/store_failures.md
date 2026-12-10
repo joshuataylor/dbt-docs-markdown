@@ -1,4 +1,4 @@
-# store\_failures
+# store_failures
 
 The configured test(s) will store their failures when `dbt test --store-failures` is invoked. If you set this configuration as `false` but [`store_failures_as`](./store_failures_as.md) is configured, it will be overridden.
 
@@ -22,16 +22,27 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: my_model
+
     columns:
+
       - name: my_column
+
         data_tests:
+
           - unique:
+
               config:
+
                 store_failures: true  # always store failures
+
           - not_null:
+
               config:
+
                 store_failures: false  # never store failures
 ```
 
@@ -43,6 +54,8 @@ tests/\<filename>.sql
 
 ```sql
 {{ config(store_failures = true) }}
+
+
 
 select ...
 ```
@@ -56,9 +69,15 @@ macros/\<filename>.sql
 ```sql
 {% test <testname>(model, column_name) %}
 
+
+
 {{ config(store_failures = false) }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
@@ -67,13 +86,17 @@ select ...
 
 Set the default for all tests in a package or project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   +store_failures: true  # all tests
+
   
+
   <package_name>:
+
     +store_failures: false # tests in <package_name>
 ```
 

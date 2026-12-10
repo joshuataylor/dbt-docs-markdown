@@ -1,4 +1,4 @@
-# quote\_columns
+# quote_columns
 
 ## Definition
 
@@ -12,10 +12,11 @@ An optional seed configuration, used to determine whether column names in the se
 
 ### Globally quote all seed columns
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   +quote_columns: true
 ```
 
@@ -26,12 +27,15 @@ For a project with:
 * `name: jaffle_shop` in the `dbt_project.yml` file
 * `seed-paths: ["seeds"]` in the `dbt_project.yml` file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     mappings:
+
       +quote_columns: true
 ```
 
@@ -41,9 +45,13 @@ seeds/properties.yml
 
 ```yml
 
+
 seeds:
+
   - name: mappings
+
     config:
+
       quote_columns: true
 ```
 

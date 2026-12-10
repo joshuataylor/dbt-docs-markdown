@@ -1,4 +1,4 @@
-# About the info\_schema macro
+# About the info_schema macro
 
 Available in v2
 
@@ -10,7 +10,9 @@ For example, to find models without a description:
 
 ```sql
 select name
+
 from {{ info_schema('models') }}
+
 where description = ''
 ```
 

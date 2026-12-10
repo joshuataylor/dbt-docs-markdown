@@ -13,7 +13,9 @@ dbt can extend functionality across [Supported Data Platforms](../../docs/suppor
 
 ```sql
 {% macro my_macro(arg1, arg2) -%}
+
   {{ return(adapter.dispatch('my_macro')(arg1, arg2)) }}
+
 {%- endmacro %}
 ```
 
@@ -45,22 +47,39 @@ macros/concat.sql
 
 ```sql
 {% macro concat(fields) -%}
+
     {{ return(adapter.dispatch('concat')(fields)) }}
+
 {%- endmacro %}
+
+
+
 
 
 {% macro default__concat(fields) -%}
+
     concat({{ fields|join(', ') }})
+
 {%- endmacro %}
 
 
+
+
+
 {% macro redshift__concat(fields) %}
+
     {{ fields|join(' || ') }}
+
 {% endmacro %}
 
 
+
+
+
 {% macro snowflake__concat(fields) %}
+
     {{ fields|join(' || ') }}
+
 {% endmacro %}
 ```
 
@@ -72,19 +91,29 @@ Below that macro, I've defined three possible implementations of the `concat` ma
 
 The dbt-utils package defines a `generate_series` macro, which its `date_spine` macro calls. I want to override its implementation of `generate_series` on Redshift in particular. In all other cases—including the default implementation—I'm perfectly happy falling back to the implementations defined in `dbt_utils.generate_series`.
 
-macros/generate\_series.sql
+macros/generate_series.sql
 
 ```sql
 {% macro generate_series(upper_bound) -%}
+
     {{ return(adapter.dispatch('generate_series')(upper_bound)) }}
+
 {%- endmacro %}
+
+
 
 {% macro default__generate_series(upper_bound) -%}
+
     {{ return(dbt_utils.generate_series(upper_bound)) }}
+
 {%- endmacro %}
 
+
+
 {% macro redshift__generate_series(upper_bound) %}
+
     {# my custom Redshift implementation #}
+
 {% endmacro %}
 ```
 
@@ -98,7 +127,9 @@ Here we have the definition of the `dbt_utils.generate_series` macro, which spec
 
 ```sql
 {% macro generate_series(upper_bound) -%}
+
   {{ return(adapter.dispatch('generate_series', 'dbt_utils')(upper_bound)) }}
+
 {%- endmacro %}
 ```
 
@@ -110,11 +141,13 @@ Why does this matter? Other macros in dbt-utils, such as `date_spine`, call the 
 
 As a user, I can accomplish this via a [project-level `dispatch` config](../project-configs/dispatch-config.md). When dbt goes to dispatch `dbt_utils.generate_series`, it knows from the `macro_namespace` argument to search in the `dbt_utils` namespace. The config below defines dynamic routing for that namespace, telling dbt to search through an ordered sequence of packages, instead of just the `dbt_utils` package.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: dbt_utils
+
     search_order: ['my_project', 'dbt_utils']
 ```
 
@@ -143,11 +176,13 @@ My package can define custom versions of any dispatched global macro I choose, f
 
 Each root project installing my package simply needs to include the [project-level `dispatch` config](../project-configs/dispatch-config.md) that searches my package ahead of `dbt` for the `dbt` global namespace:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: dbt
+
     search_order: ['my_project', 'my_org_dbt_helpers', 'dbt']
 ```
 
@@ -185,19 +220,25 @@ packages.yml
 
 ```yml
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: ...
+
   - package: dbt-labs/spark_utils
+
     version: ...
 ```
 
 I then include `spark_utils` in the search order for dispatched macros in the `dbt_utils` namespace. (I still include my own project first, just in case I want to reimplement any macros with my own custom logic.)
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: dbt_utils
+
     search_order: ['my_project', 'spark_utils', 'dbt_utils']
 ```
 
@@ -218,11 +259,13 @@ As a `dbt-spark` user, by installing `dbt_utils` and `spark_utils` together, I d
 
 An adapter can instead ship the implementation itself, as a Jinja macro in the adapter's dbt project (for example, `sqlserver__generate_surrogate_key` in `dbt-sqlserver`). dbt exposes these macros through the `dbt` namespace, but doesn't search that namespace for `dbt_utils` macros by default. Users opt in by adding `dbt` to the search order:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: dbt_utils
+
     search_order: ['my_project', 'dbt', 'dbt_utils']
 ```
 
@@ -247,31 +290,47 @@ In rare cases, the child adapter may prefer the default implementation to its pa
 
 ```sql
 {% macro dateadd(datepart, interval, from_date_or_timestamp) %}
+
     {{ return(adapter.dispatch('dateadd')(datepart, interval, from_date_or_timestamp)) }}
+
 {% endmacro %}
+
+
 
 {% macro default__dateadd(datepart, interval, from_date_or_timestamp) %}
+
     dateadd({{ datepart }}, {{ interval }}, {{ from_date_or_timestamp }})
+
 {% endmacro %}
+
+
 
 {% macro postgres__dateadd(datepart, interval, from_date_or_timestamp) %}
+
     {{ from_date_or_timestamp }} + ((interval '1 {{ datepart }}') * ({{ interval }}))
+
 {% endmacro %}
 
+
+
 {# Use default syntax instead of postgres syntax #}
+
 {% macro redshift__dateadd(datepart, interval, from_date_or_timestamp) %}
+
     {{ return(default__dateadd(datepart, interval, from_date_or_timestamp) }}
+
 {% endmacro %}
 ```
 
 ## FAQs
 
-\[Error] Could not find my\_project package
+\[Error] Could not find my_project package
 
 If a package name is included in the `search_order` of a project-level `dispatch` config, dbt expects that package to contain macros which are viable candidates for dispatching. If an included package does not contain *any* macros, dbt will raise an error like:
 
 ```shell
 Compilation Error
+
   In dispatch: Could not find package 'my_project'
 ```
 

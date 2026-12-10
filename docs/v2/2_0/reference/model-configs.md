@@ -15,19 +15,27 @@ The following resource-specific configurations are only available to Models:
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.12 and later)
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: <materialization_name>
+
     +sql_header: <string>
+
     +on_configuration_change: apply | continue | fail # only for materialized views on supported adapters
+
     +unique_key: <column_name_or_expression>
+
     +freshness: <dict>
+
     +on_error: skip_children | continue
+
     +latest_version_pointer: <dict>
 ```
 
@@ -39,38 +47,61 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: <materialization_name>
+
       sql_header: <string>
+
       on_configuration_change: apply | continue | fail # only for materialized views on supported adapters
+
       unique_key: <column_name_or_expression>
+
       freshness:
+
         warn_after: {count: 24, period: hour}
+
         error_after: {count: 48, period: hour}
+
         build_after: <dict>        # build scheduling — Enterprise only
+
       loaded_at_field: updated_at  # or loaded_at_query
+
       on_error: skip_children | continue
+
       latest_version_pointer: <dict>
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 (Applies to dbt v1.12 and later)
 
 ```sql
 
+
 {{ config(
+
     materialized="<materialization_name>",
+
     sql_header="<string>"
+
     on_configuration_change: apply | continue | fail # only for materialized views for supported adapters
+
     unique_key='column_name_or_expression'
+
     freshness=<dict>
+
     on_error="skip_children" | "continue"
+
     latest_version_pointer=<dict>
+
 ) }}
 ```
 
@@ -80,25 +111,39 @@ General configurations provide broader operational settings applicable across mu
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yaml
 models:
+
   <resource-path>:
+
     +enabled: true | false
+
     +tags: <string> | [<string>]
+
     +pre-hook: <sql-statement> | [<sql-statement>]
+
     +post-hook: <sql-statement> | [<sql-statement>]
+
     +database: <string>
+
     +schema: <string>
+
     +alias: <string>
+
     +persist_docs: <dict>
+
     +full_refresh: <boolean>
+
     +meta: {<dictionary>}
+
     +grants: {<dictionary>}
+
     +contract: {<dictionary>}
+
     +event_time: my_time_field
 ```
 
@@ -110,45 +155,76 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       enabled: true | false
+
       tags: <string> | [<string>]
+
       pre_hook: <sql-statement> | [<sql-statement>]
+
       post_hook: <sql-statement> | [<sql-statement>]
+
       database: <string>
+
       schema: <string>
+
       alias: <string>
+
       persist_docs: <dict>
+
       full_refresh: <boolean>
+
       meta: {<dictionary>}
+
       grants: {<dictionary>}
+
       contract: {<dictionary>}
+
       event_time: my_time_field
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 (Applies to dbt v1.9 and later)
 
 ```sql
 
+
 {{ config(
+
     enabled=true | false,
+
     tags="<string>" | ["<string>"],
+
     pre_hook="<sql-statement>" | ["<sql-statement>"],
+
     post_hook="<sql-statement>" | ["<sql-statement>"],
+
     database="<string>",
+
     schema="<string>",
+
     alias="<string>",
+
     persist_docs={<dict>},
+
     meta={<dict>},
+
     grants={<dict>},
+
     contract={<dictionary>},
+
     event_time='my_time_field',
+
+
 
 ) }}
 ```
@@ -179,26 +255,44 @@ Model configurations in your root dbt project have *higher* precedence than conf
 
 To configure models in your `dbt_project.yml` file, use the `models:` configuration option. Be sure to namespace your configurations to your project (shown below):
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
 
+
+
 name: dbt_labs
 
+
+
 models:
+
   # Be sure to namespace your model configs to your project name
+
   dbt_labs:
 
+
+
     # This configures models found in models/events/
+
     events:
+
       +enabled: true
+
       +materialized: view
 
+
+
       # This configures models found in models/events/base
+
       # These models will be ephemeral, as the config above is overridden
+
       base:
+
         +materialized: ephemeral
+
+
 
       ...
 ```
@@ -207,15 +301,23 @@ models:
 
 Some types of configurations are specific to a particular model. In these cases, placing configurations in the `dbt_project.yml` file can be unwieldy. Instead, you can specify these configurations at the top of a model `.sql` file, or in its individual YAML properties.
 
-models/events/base/base\_events.sql
+models/events/base/base_events.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table",
+
     tags = ["core", "events"]
+
   )
+
 }}
+
+
+
 
 
 select * from {{ ref('raw_events') }}
@@ -225,16 +327,27 @@ models/events/base/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: base_events
+
     description: "Standardized event data from raw sources"
+
     columns:
+
       - name: user_id
+
         description: "Unique identifier for a user"
+
         data_tests:
+
           - not_null
+
           - unique
+
       - name: event_type
+
         description: "Type of event recorded (click, purchase, etc.)"
 ```
 
@@ -248,20 +361,32 @@ You can use the `freshness` config in the following ways:
 
 * **Build scheduling** (`build_after`): To skip rebuilding a model when upstream data hasn't changed since the last build. Available on dbt platform Enterprise tiers only.
 
-models/my\_model.yml
+models/my_model.yml
 
 ```yml
 models:
+
   - name: stg_orders
+
     config:
+
       freshness:
+
         # Freshness SLA — report warn/error when data is stale
+
         warn_after: {count: 24, period: hour}
+
         error_after: {count: 48, period: hour}
+
         # Build scheduling — Enterprise only
+
         build_after:
+
           count: 6
+
           period: hour
+
           updates_on: any  # optional
+
       loaded_at_field: updated_at  # or loaded_at_query
 ```

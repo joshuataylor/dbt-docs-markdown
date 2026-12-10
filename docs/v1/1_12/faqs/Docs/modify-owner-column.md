@@ -12,18 +12,28 @@ If you set `meta.owner`, that field appears under **meta** (pulled from dbt), bu
 
 The following example shows a model with `meta.owner` so it appears under **meta** in the docs. Replace `DATA_TEAM_EMAIL` with your own values.
 
-models/stg\_orders.yml
+models/stg_orders.yml
 
 ```yaml
 models:
+
   - name: stg_orders
+
     description: "Staging table for order events."
+
     config:
+
       meta:
+
         owner: "DATA_TEAM_EMAIL"
+
     columns:
+
       - name: order_id
+
         description: "Primary key for orders."
+
       - name: order_date
+
         description: "Date when order was placed."
 ```

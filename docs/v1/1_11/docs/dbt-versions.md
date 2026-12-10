@@ -49,12 +49,19 @@ Using 2.1 as an example:
 
 ```txt
 2.1.0a1  → a2  → …   Bigger changes and behavior-default flips
+
               ↓
+
 2.1.0b1  → b2  → …   More improvements; no default flips
+
               ↓
+
 2.1.0rc1 → rc2 → …   Small, non-breaking patches
+
               ↓
+
 2.1.0 GA             Stable release
+
               └──────→ 2.2.0a1 opens immediately
 ```
 
@@ -86,6 +93,7 @@ Run `dbt --version` to check your installed version:
 
 ```text
 $ dbt --version
+
 dbt v2 2.0.0
 ```
 
@@ -154,11 +162,17 @@ Run `dbt --version` to check your installed versions:
 
 ```text
 $ dbt --version
+
 Core:
+
   - installed: 1.8.0
+
   - latest:    1.8.0 - Up to date!
 
+
+
 Plugins:
+
   - snowflake: 1.9.0 - Up to date!
 ```
 

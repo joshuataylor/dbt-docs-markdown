@@ -73,27 +73,28 @@ Define variables once at the OS or shell level to ensure they're available to al
 #### Mac / Linux
 
 1. Open your shell configuration file in a text editor using the following commands (If the file does not exist, create it using a text editor using `vi ~/.zshrc` or `vi ~/.bashrc`):
-
    ```bash
    open -e ~/.zshrc ## for zsh (macOS)
+
    nano ~/.bashrc ## for bash (Linux or older macOS)
    ```
 
 2. A file will open up and you can add your environment variables to the file. For example:
 
    * For zsh (macOS):
-
      ```bash
          ## ~/.zshrc 
+
          export DBT_ENV_VAR1="my_value"
+
          export DBT_ENV_VAR2="another_value"
      ```
-
    * For bash (Linux or older macOS):
-
      ```bash
          ## ~/.bashrc or ~/.bash_profile
+
          export DBT_ENV_VAR1="my_value"
+
          export DBT_ENV_VAR2="another_value"
      ```
 
@@ -120,6 +121,7 @@ The following steps will explain how to configure environment variables using Po
 
 ```powershell
   [Environment]::SetEnvironmentVariable("DBT_ENV_VAR1","my_value","User")
+
   [Environment]::SetEnvironmentVariable("DBT_ENV_VAR2","another_value","User")
 ```
 
@@ -182,28 +184,30 @@ To configure environment variables in VS Code/Cursor:
 #### Open .env file
 
 1. Create a `.env` file in your current working directory (typically at the root level of your dbt project, same level as your `dbt_project.yml` file).
-
 2. Add your environment variables to the file. For example:
-
    ```env
    DBT_ENV_VAR1=my_value
+
    DBT_ENV_VAR2=another_value
    ```
-
 3. Save the file.
-
 4. Reload the VS Code extension to apply the changes.
-
 5. Verify the changes by running a dbt command using the extension menu button on the top right corner and checking the output. For example, running `dbtf debug` will show your connection using the values from `.env`:
-
    ```shell
    dbtf debug
+
    ...
+
    Debugging connection:
+
    "authenticator": "my_authenticator",
+
    "account": "my_account",
+
    "user": "my_user",
+
    "database": "my_database",        # Loaded from DBT_MY_DATABASE in .env
+
    "schema": "my_schema",            # Loaded from DBT_MY_SCHEMA in .env
    ```
 
@@ -274,10 +278,15 @@ If you want to use both extensions, keep your ad hoc query files in a separate, 
 
 ```json
 {
+
   "files.associations": {
+
     "**/snowflake_sandbox/*.sql": "snowflake-sql",
+
     "*.sql": "sql"
+
   }
+
 }
 ```
 

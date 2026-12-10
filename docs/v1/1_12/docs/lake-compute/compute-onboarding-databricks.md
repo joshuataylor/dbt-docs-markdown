@@ -33,6 +33,7 @@ Create the catalog and the schema before the first run, from the workspace or an
 
 ```sql
 CREATE CATALOG IF NOT EXISTS CATALOG;
+
 CREATE SCHEMA IF NOT EXISTS CATALOG.SCHEMA;
 ```
 
@@ -50,15 +51,25 @@ The credential needs an AWS Identity and Access Management (IAM) role that can r
 
 ```json
 {
+
   "Effect": "Allow",
+
   "Principal": {
+
     "AWS": [
+
       "UNITY_CATALOG_IAM_ARN",
+
       "BUCKET_ROLE_ARN"
+
     ]
+
   },
+
   "Action": "sts:AssumeRole",
+
   "Condition": { "StringEquals": { "sts:ExternalId": "EXTERNAL_ID" } }
+
 }
 ```
 
@@ -76,10 +87,15 @@ Grant it the following, replacing the names:
 
 ```sql
 GRANT USE CATALOG ON CATALOG CATALOG TO `PRINCIPAL`;
+
 GRANT USE SCHEMA, CREATE TABLE, MODIFY, SELECT, EXTERNAL USE SCHEMA
+
   ON SCHEMA CATALOG.SCHEMA TO `PRINCIPAL`;
 
+
+
 GRANT CREATE EXTERNAL TABLE, EXTERNAL USE LOCATION, READ FILES, WRITE FILES, BROWSE
+
   ON EXTERNAL LOCATION `LOCATION_NAME` TO `PRINCIPAL`;
 ```
 
@@ -93,6 +109,7 @@ Update dbt and check the version:
 
 ```bash
 dbt system update
+
 dbt --version
 ```
 
@@ -104,7 +121,9 @@ The profile reads three environment variables, so export them first:
 
 ```bash
 export DATABRICKS_HOST=https://dbc-abc123.cloud.databricks.com
+
 export DATABRICKS_HTTP_PATH=/sql/1.0/warehouses/0123456789abcdef
+
 export DATABRICKS_TOKEN=...
 ```
 
@@ -114,22 +133,39 @@ Databricks stays the default adapter, and the Lake Compute output publishes into
 
 ```yaml
 profile_name:
+
   target: prod
+
   outputs:
+
     prod:
+
       - type: databricks
+
         default: true
+
         host: "{{ env_var('DATABRICKS_HOST') }}"
+
         http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+
         token: "{{ env_var('DATABRICKS_TOKEN') }}"
+
         database: CATALOG
+
         schema: SCHEMA
+
         threads: 4
 
+
+
       - type: lakecompute
+
         method: fivetran
+
         fivetran_credential: "{{ env_var('LAKE_COMPUTE_TOKEN') }}"
+
         database: CATALOG
+
         schema: SCHEMA
 ```
 
@@ -143,6 +179,7 @@ The project needs a `dbt_project.yml` whose `profile:` names this profile, and n
 
 ```yaml
 name: YOUR_PROJECT_NAME
+
 profile: profile_name
 ```
 
@@ -150,8 +187,11 @@ Quoting reaches a Lake Compute model through an `adapters:` block, so leave this
 
 ```yaml
 adapters:
+
   lakecompute:
+
     quoting:
+
       identifier: true
 ```
 
@@ -163,13 +203,21 @@ A Lake Compute model can only read a Databricks upstream that it can attach as a
 
 ```yaml
 catalogs:
+
   - name: databricks_cat
+
     type: unity
+
     table_format: iceberg
+
     config:
+
       lakecompute:
+
         catalog_database: CATALOG
+
         region: us-east-1        # The workspace's region, from metastore_summary
+
         host: dbc-abc123.cloud.databricks.com
 ```
 
@@ -205,7 +253,9 @@ Before you move a whole project, read [What works on Lake Compute](#what-works-o
 
 ```yaml
 models:
+
   YOUR_PROJECT_NAME:
+
     +adapter: lakecompute
 ```
 
@@ -215,6 +265,7 @@ Publication creates an external Delta table over the lake path. Check it from th
 
 ```sql
 show create table CATALOG.SCHEMA.MODEL_NAME;
+
 select * from CATALOG.SCHEMA.MODEL_NAME;
 ```
 
@@ -237,7 +288,9 @@ Seeds load into the Databricks output like any other model. A seed that uses the
 
 ```yaml
 seeds:
+
   YOUR_PROJECT_NAME:
+
     +adapter: lakecompute
 ```
 

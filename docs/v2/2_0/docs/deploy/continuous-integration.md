@@ -26,7 +26,7 @@ dbt builds and tests models, semantic models, metrics, and saved queries affecte
 
 When the CI run completes, you can view the run status directly from within the pull request. dbt updates the pull request in GitHub, GitLab, or Azure DevOps with a status message indicating the results of the run. The status message states whether the models and tests ran successfully or not.
 
-dbt deletes the temporary schema from your data warehouse when you close or merge the pull request. If your project has schema customization using the [generate\_schema\_name](../build/custom-schemas.md#how-does-dbt-generate-a-models-schema-name) macro, dbt might not drop the temporary schema from your data warehouse. For more information, refer to [Troubleshooting](./ci-jobs.md#troubleshooting).
+dbt deletes the temporary schema from your data warehouse when you close or merge the pull request. If your project has schema customization using the [generate_schema_name](../build/custom-schemas.md#how-does-dbt-generate-a-models-schema-name) macro, dbt might not drop the temporary schema from your data warehouse. For more information, refer to [Troubleshooting](./ci-jobs.md#troubleshooting).
 
 ## Availability of features by Git provider
 

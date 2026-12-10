@@ -56,9 +56,13 @@ profiles.yml
 
 ```yaml
 default:
+
   outputs:
+
     dev:
+
       type: duckdb
+
   target: dev
 ```
 
@@ -70,12 +74,19 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: './my_project.duckdb'
+
       schema: main   # optional; defaults to main
+
       threads: 4     # optional
 ```
 
@@ -89,11 +100,17 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: "md:my_db?motherduck_token={{ env_var('MOTHERDUCK_TOKEN') }}"
+
       threads: 4
 ```
 
@@ -107,20 +124,35 @@ profiles.yml
 
 ```yaml
 default:
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: /tmp/dbt.duckdb
+
       attach:
+
         - path: /tmp/other.duckdb
+
         - path: ./yet/another.duckdb
+
           alias: yet_another
+
         - path: s3://yep/even/this/works.duckdb
+
           read_only: true
+
         - path: sqlite.db
+
           type: sqlite
+
         - path: postgresql://username@hostname/dbname
+
           type: postgres
+
   target: dev
 ```
 
@@ -136,17 +168,29 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: 'file_path/database_name.duckdb'
+
       extensions:
+
         - httpfs
+
         - parquet
+
       settings:
+
         s3_region: my-aws-region
+
         s3_access_key_id: "{{ env_var('S3_ACCESS_KEY_ID') }}"
+
         s3_secret_access_key: "{{ env_var('S3_SECRET_ACCESS_KEY') }}"
 ```
 
@@ -154,11 +198,17 @@ You can also configure extensions from outside the core extension repository (su
 
 ```yml
 extensions:
+
   - httpfs
+
   - parquet
+
   - name: h3
+
     repo: community
+
   - name: uc_catalog
+
     repo: core_nightly
 ```
 

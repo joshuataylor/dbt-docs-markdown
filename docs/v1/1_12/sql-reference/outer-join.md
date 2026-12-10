@@ -10,9 +10,13 @@ Like all joins, you need some database objects (ie tables/views), keys to join o
 
 ```text
 select
+
     <fields>
+
 from <table_1> as t1
+
 full outer join <table_1> as t2
+
 on t1.id = t2.id 
 ```
 
@@ -24,43 +28,50 @@ A note on full outer joins: it may sound obvious, but because full outer joins c
 
 Table A `car_type`
 
-| user\_id | car\_type |
-| -------- | --------- |
-| 1        | van       |
-| 2        | sedan     |
-| 3        | truck     |
+| user_id | car_type |
+| ------- | -------- |
+| 1       | van      |
+| 2       | sedan    |
+| 3       | truck    |
 
 Table B `car_color`
 
-| user\_id | car\_color |
-| -------- | ---------- |
-| 1        | red        |
-| 3        | green      |
-| 4        | yellow     |
+| user_id | car_color |
+| ------- | --------- |
+| 1       | red       |
+| 3       | green     |
+| 4       | yellow    |
 
 ```sql
 select
+
    car_type.user_id as user_id,
+
    car_type.car_type as type,
+
    car_color.car_color as color
+
 from {{ ref('car_type') }} as car_type
+
 full outer join {{ ref('car_color') }} as car_color
+
 on car_type.user_id = car_color.user_id
+
 order by 1
 ```
 
 This simple query will return all rows from tables A and B, regardless of `user_id` match success between the two tables:
 
-| user\_id | type  | color  |
-| -------- | ----- | ------ |
-| 1        | van   | red    |
-| 2        | sedan | null   |
-| 3        | truck | green  |
-| 4        | null  | yellow |
+| user_id | type  | color  |
+| ------- | ----- | ------ |
+| 1       | van   | red    |
+| 2       | sedan | null   |
+| 3       | truck | green  |
+| 4       | null  | yellow |
 
 ## SQL full outer join use cases
 
 There will inevitably be valid use cases for full outer joins in your dbt project. However, because of the nature of dbt, which heavily encourages modularity and DRY dryness, the necessity for full outer joins may go down (slightly). Regardless, the two primary cases for full outer joins we typically see are around consolidating or merging multiple entities together and data validation.
 
 * Merging tables together: A full outer join between two tables can bring those entities together, regardless of join key match. This type of joining can often be bypassed by using different joins, unions, pivots, and a combination of these, but hey, sometimes the full outer join is a little less work 🤷
-* Data validation: Full outer joins can be incredibly useful when performing data validation; for example, in the [dbt-audit-helper package](https://github.com/dbt-labs/dbt-audit-helper), a full outer join is used in the [compare\_column\_values test](https://github.com/dbt-labs/dbt-audit-helper/blob/main/macros/compare_column_values.sql) to help determine where column values are mismatched between two dbt models.
+* Data validation: Full outer joins can be incredibly useful when performing data validation; for example, in the [dbt-audit-helper package](https://github.com/dbt-labs/dbt-audit-helper), a full outer join is used in the [compare_column_values test](https://github.com/dbt-labs/dbt-audit-helper/blob/main/macros/compare_column_values.sql) to help determine where column values are mismatched between two dbt models.

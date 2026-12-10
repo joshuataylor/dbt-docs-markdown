@@ -18,10 +18,16 @@ You can specify the `environmentId` and "model" as the resource to see all dbt p
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       packages(resource: "model")
+
     }
+
   }
+
 }
 ```

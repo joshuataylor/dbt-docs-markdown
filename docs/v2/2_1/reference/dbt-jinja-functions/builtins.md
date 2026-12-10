@@ -25,27 +25,51 @@ Note that the `ref`, `source`, and `config` functions can't be overridden with a
 ```text
 {% macro ref() %}
 
+
+
 -- extract user-provided positional and keyword arguments
+
 {% set version = kwargs.get('version') or kwargs.get('v') %}
+
 {% set packagename = none %}
+
 {%- if (varargs | length) == 1 -%}
+
     {% set modelname = varargs[0] %}
+
 {%- else -%}
+
     {% set packagename = varargs[0] %}
+
     {% set modelname = varargs[1] %}
+
 {% endif %}
+
+
 
 -- call builtins.ref based on provided positional arguments
+
 {% set rel = None %}
+
 {% if packagename is not none %}
+
     {% set rel = builtins.ref(packagename, modelname, version=version) %}
+
 {% else %}
+
     {% set rel = builtins.ref(modelname, version=version) %}
+
 {% endif %}
 
+
+
 -- finally, override the database name with "dev"
+
 {% set newrel = rel.replace_path(database="dev") %}
+
 {% do return(newrel) %}
+
+
 
 {% endmacro %}
 ```
@@ -56,6 +80,8 @@ Logic within the ref macro can also be used to control which elements of the mod
 
 ```text
 
+
   -- render identifiers without a database
+
   {% do return(rel.include(database=false)) %}
 ```

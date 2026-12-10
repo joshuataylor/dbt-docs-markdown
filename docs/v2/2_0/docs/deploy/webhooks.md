@@ -92,8 +92,11 @@ An example for verifying the authenticity of the webhook in Python:
 
 ```python
 auth_header = request.headers.get('authorization', None)
+
 app_secret = os.environ['MY_DBT_CLOUD_AUTH_TOKEN'].encode('utf-8')
+
 signature = hmac.new(app_secret, request_body, hashlib.sha256).hexdigest()
+
 return signature == auth_header
 ```
 
@@ -113,27 +116,49 @@ An example of a webhook payload for a run that's started:
 
 ```json
 {
+
   "accountId": 1,
+
   "webhookId": "wsu_12345abcde",
+
   "eventId": "wev_2L6Z3l8uPedXKPq9D2nWbPIip7Z",
+
   "timestamp": "2023-01-31T19:28:15.742843678Z",
+
   "eventType": "job.run.started",
+
   "webhookName": "test",
+
   "data": {
+
     "jobId": "123",
+
     "jobName": "Daily Job (dbt build)",
+
     "runId": "12345",
+
     "environmentId": "1234",
+
     "environmentName": "Production",
+
     "dbtVersion": "1.0.0",
+
     "projectName": "Snowflake Github Demo",
+
     "projectId": "167194",
+
     "runStatus": "Running",
+
     "runStatusCode": 3,
+
     "runStatusMessage": "None",
+
     "runReason": "Kicked off from the UI by test@test.com",
+
     "runStartedAt": "2023-01-31T19:28:07Z"
+
   }
+
 }
 ```
 
@@ -141,28 +166,51 @@ An example of a webhook payload for a completed run:
 
 ```json
 {
+
   "accountId": 1,
+
   "webhookId": "wsu_12345abcde",
+
   "eventId": "wev_2L6ZDoilyiWzKkSA59Gmc2d7FDD",
+
   "timestamp": "2023-01-31T19:29:35.789265936Z",
+
   "eventType": "job.run.completed",
+
   "webhookName": "test",
+
   "data": {
+
     "jobId": "123",
+
     "jobName": "Daily Job (dbt build)",
+
     "runId": "12345",
+
     "environmentId": "1234",
+
     "environmentName": "Production",
+
     "dbtVersion": "1.0.0",
+
     "projectName": "Snowflake Github Demo",
+
     "projectId": "167194",
+
     "runStatus": "Success",
+
     "runStatusCode": 10,
+
     "runStatusMessage": "None",
+
     "runReason": "Kicked off from the UI by test@test.com",
+
     "runStartedAt": "2023-01-31T19:28:07Z",
+
     "runFinishedAt": "2023-01-31T19:29:32Z"
+
   }
+
 }
 ```
 
@@ -170,28 +218,51 @@ An example of a webhook payload for an errored run:
 
 ```json
 {
+
   "accountId": 1,
+
   "webhookId": "wsu_12345abcde",
+
   "eventId": "wev_2L6m5BggBw9uPNuSmtg4MUiW4Re",
+
   "timestamp": "2023-01-31T21:15:20.419714619Z",
+
   "eventType": "job.run.errored",
+
   "webhookName": "test",
+
   "data": {
+
     "jobId": "123",
+
     "jobName": "dbt Vault",
+
     "runId": "12345",
+
     "environmentId": "1234",
+
     "environmentName": "dbt Vault Demo",
+
     "dbtVersion": "1.0.0",
+
     "projectName": "Snowflake Github Demo",
+
     "projectId": "167194",
+
     "runStatus": "Errored",
+
     "runStatusCode": 20,
+
     "runStatusMessage": "None",
+
     "runReason": "Kicked off from the UI by test@test.com",
+
     "runStartedAt": "2023-01-31T21:14:41Z",
+
     "runErroredAt": "2023-01-31T21:15:20Z"
+
   }
+
 }
 ```
 
@@ -224,59 +295,113 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 
 ```json
 {
+
     "data": [
+
         {
+
             "id": "wsu_12345abcde",
+
             "account_identifier": "act_12345abcde",
+
             "name": "Webhook for jobs",
+
             "description": "A webhook for when jobs are started",
+
             "job_ids": [
+
                 "123",
+
                 "321"
+
             ],
+
             "event_types": [
+
                 "job.run.started"
+
             ],
+
             "client_url": "https://test.com",
+
             "active": true,
+
             "created_at": "1675735768491774",
+
             "updated_at": "1675787482826757",
+
             "account_id": "123",
+
             "http_status_code": "0"
+
         },
+
         {
+
             "id": "wsu_12345abcde",
+
             "account_identifier": "act_12345abcde",
+
             "name": "Notification Webhook",
+
             "description": "Webhook used to trigger notifications in Slack",
+
             "job_ids": [],
+
             "event_types": [
+
                 "job.run.completed",
+
                 "job.run.started",
+
                 "job.run.errored"
+
             ],
+
             "client_url": "https://test.com",
+
             "active": true,
+
             "created_at": "1674645300282836",
+
             "updated_at": "1675786085557224",
+
             "http_status_code": "410",
+
             "dispatched_at": "1675786085548538",
+
             "account_id": "123"
+
         }
+
     ],
+
     "status": {
+
         "code": 200
+
     },
+
     "extra": {
+
         "pagination": {
+
             "total_count": 2,
+
             "count": 2
+
         },
+
         "filters": {
+
             "offset": 0,
+
             "limit": 10
+
         }
+
     }
+
 }
 ```
 
@@ -321,26 +446,47 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 
 ```json
 {
+
     "data": {
+
         "id": "wsu_12345abcde",
+
         "account_identifier": "act_12345abcde",
+
         "name": "Webhook for jobs",
+
         "description": "A webhook for when jobs are started",
+
         "event_types": [
+
             "job.run.started"
+
         ],
+
         "client_url": "https://test.com",
+
         "active": true,
+
         "created_at": "1675789619690830",
+
         "updated_at": "1675793192536729",
+
         "dispatched_at": "1675793192533160",
+
         "account_id": "123",
+
         "job_ids": [],
+
         "http_status_code": "0"
+
     },
+
     "status": {
+
         "code": 200
+
     }
+
 }
 ```
 
@@ -374,17 +520,29 @@ POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptio
 
 ```json
 {
+
 	"event_types": [
+
 			"job.run.started"
+
 	],
+
 	"name": "Webhook for jobs",
+
 	"client_url": "https://test.com",
+
 	"active": true,
+
 	"description": "A webhook for when jobs are started",
+
 	"job_ids": [
+
 			123,
+
 			321
+
 	]
+
 }
 ```
 
@@ -410,29 +568,53 @@ POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptio
 
 ```json
 {
+
     "data": {
+
         "id": "wsu_12345abcde",
+
         "account_identifier": "act_12345abcde",
+
         "name": "Webhook for jobs",
+
         "description": "A webhook for when jobs are started",
+
         "job_ids": [
+
             "123",
+
 						"321"
+
         ],
+
         "event_types": [
+
             "job.run.started"
+
         ],
+
         "client_url": "https://test.com",
+
         "hmac_secret": "12345abcde",
+
         "active": true,
+
         "created_at": "1675795644808877",
+
         "updated_at": "1675795644808877",
+
         "account_id": "123",
+
         "http_status_code": "0"
+
     },
+
     "status": {
+
         "code": 201
+
     }
+
 }
 ```
 
@@ -466,17 +648,29 @@ PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 
 ```json
 {
+
 	"event_types": [
+
 			"job.run.started"
+
 	],
+
 	"name": "Webhook for jobs",
+
 	"client_url": "https://test.com",
+
 	"active": true,
+
 	"description": "A webhook for when jobs are started",
+
 	"job_ids": [
+
 			123,
+
 			321
+
 	]
+
 }
 ```
 
@@ -503,27 +697,49 @@ PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 
 ```json
 {
+
     "data": {
+
         "id": "wsu_12345abcde",
+
         "account_identifier": "act_12345abcde",
+
         "name": "Webhook for jobs",
+
         "description": "A webhook for when jobs are started",
+
         "job_ids": [
+
             "123"
+
         ],
+
         "event_types": [
+
             "job.run.started"
+
         ],
+
         "client_url": "https://test.com",
+
         "active": true,
+
         "created_at": "1675798888416144",
+
         "updated_at": "1675804719037018",
+
         "http_status_code": "200",
+
         "account_id": "123"
+
     },
+
     "status": {
+
         "code": 200
+
     }
+
 }
 ```
 
@@ -566,13 +782,21 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 
 ```json
 {
+
     "data": {
+
         "verification_error": null,
+
         "verification_status_code": "200"
+
     },
+
     "status": {
+
         "code": 200
+
     }
+
 }
 ```
 
@@ -598,13 +822,21 @@ DELETE https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscript
 
 ```json
 {
+
     "data": {
+
         "id": "wsu_12345abcde"
+
     },
+
     "status": {
+
         "code": 200,
+
         "is_success": true
+
     }
+
 }
 ```
 

@@ -95,12 +95,19 @@ Where the magic happens :). Jon “Natty” Natkins is developing a very robust 
 
 ```sql
 IF OBJECT_ID('tempdb..#temp_orders') IS NOT NULL DROP TABLE #temp_orders
+
    SELECT  messageid
+
            ,orderid
+
            ,sk_id
+
            ,client
+
    FROM    some_raw_table
+
    WHERE   . . .
+
    INTO   #temp_orders
 ```
 
@@ -108,10 +115,15 @@ IF OBJECT_ID('tempdb..#temp_orders') IS NOT NULL DROP TABLE #temp_orders
 
 ```sql
    INSERT INTO #temp_orders(messageid,orderid,sk_id, client)
+
    SELECT   messageid
+
            ,orderid
+
    FROM    another_raw_table
+
    WHERE   . . .
+
    INTO    #temp_orders
 ```
 
@@ -119,17 +131,22 @@ IF OBJECT_ID('tempdb..#temp_orders') IS NOT NULL DROP TABLE #temp_orders
 
 ```sql
    DELETE tmp
+
    FROM #temp_orders AS tmp
+
    INNER JOIN
+
      criteria_table cwo WITH (NOLOCK)
+
    ON tmp.orderid = cwo.orderid
+
    WHERE ISNULL(tmp.is_test_record,'false') = 'true'
 ```
 
 We often see this process go on for quite some time (think: 1,000s of lines of code). To recap, the issues with this approach are:
 
 * Tracing the data flow becomes REALLY hard because the code is a) really long and b) not documented automatically.
-* The process is stateful - Our example #temp\_orders table evolves throughout the process, which means we have to juggle several different factors if we want to adjust it.
+* The process is stateful - Our example #temp_orders table evolves throughout the process, which means we have to juggle several different factors if we want to adjust it.
 * It’s not easy to test.
 
 #### dbt approach
@@ -138,26 +155,47 @@ We often see this process go on for quite some time (think: 1,000s of lines of c
 
 ```sql
 — orders_staging_model_a.sql
+
 {{
+
     config(
+
         materialized='view'
+
     )
+
 }}
+
  
+
 with raw_data as (
+
     select * 
+
     from {{ source('raw', 'some_raw_table')}}
+
     where is_test_record = false
+
 ),
+
  
+
 cleaned as (
+
     select messageid,
+
            orderid::int as orderid,
+
            sk_id,
+
            case when client_name in ['a', 'b', 'c'] then clientid else -1 end
+
     from   raw_data
+
 )
+
  
+
 select * from cleaned
 ```
 
@@ -165,13 +203,21 @@ select * from cleaned
 
 ```sql
 version: 2
+
  
+
 models:
+
   - name: stg_orders
+
     columns:
+
       - name: orderid
+
         tests:
+
           - unique
+
           - not_null
 ```
 
@@ -179,20 +225,35 @@ models:
 
 ```sql
 {{
+
     config(
+
         materialized='table'
+
     )
+
 }}
+
  
+
 with a as ( select * from {{ ref('stg_orders_a') }} ),
+
 b as (select * from {{ ref('stg_orders_b') }} ),
+
  
+
 unioned as (
+
     select * from a 
+
     union all
+
     select * from b
+
 )
+
  
+
 select * from unioned
 ```
 

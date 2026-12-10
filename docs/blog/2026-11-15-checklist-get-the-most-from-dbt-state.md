@@ -2,7 +2,7 @@ On this page
 
 # A checklist for getting the most out of dbt State
 
-November 15, 2026 · 13 min read
+November 15, 2026 · 14 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 
@@ -51,7 +51,7 @@ To measure your improvements, make sure you have control measurements for compar
 
 ### Self-hosted
 
-Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](../reference/resource-configs/bigquery-configs.md#applying-labels-to-jobs), Snowflake's [query\_tag](../reference/resource-configs/snowflake-configs.md#query-tags), and Databricks' [automatically attached tags](../reference/resource-configs/databricks-configs.md#default-query-tags).
+Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](../reference/resource-configs/bigquery-configs.md#applying-labels-to-jobs), Snowflake's [query_tag](../reference/resource-configs/snowflake-configs.md#query-tags), and Databricks' [automatically attached tags](../reference/resource-configs/databricks-configs.md#default-query-tags).
 
 To precisely track which models were reused or rebuilt, check `run_results.json`.
 

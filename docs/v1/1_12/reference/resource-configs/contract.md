@@ -43,15 +43,21 @@ dbt uses built-in type aliasing for the `data_type` defined in your YAML. For ex
 
 Example for disabling:
 
-FOLDER\_NAME/FILE\_NAME.yml
+FOLDER_NAME/FILE_NAME.yml
 
 ```yml
 
+
 models:
+
   - name: my_model
+
     config:
+
       contract:
+
         enforced: true
+
         alias_types: false  # true by default
 ```
 
@@ -63,33 +69,49 @@ Note that you need to specify a varchar size or numeric scale, otherwise dbt rel
 
 ### Examples
 
-models/dim\_customers.yml
+models/dim_customers.yml
 
 ```yml
 models:
+
   - name: dim_customers
+
     config:
+
       materialized: table
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: customer_id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
       - name: customer_name
+
         data_type: string
+
       - name: non_integer
+
         data_type: numeric(38,3)
 ```
 
 Let's say your model is defined as:
 
-models/dim\_customers.sql
+models/dim_customers.sql
 
 ```sql
 select
+
   'abc123' as customer_id,
+
   'My Best Customer' as customer_name
 ```
 
@@ -97,14 +119,23 @@ When you `dbt run` your model, *before* dbt has materialized it as a table in th
 
 ```txt
 20:53:45  Compilation Error in model dim_customers (models/dim_customers.sql)
+
 20:53:45    This model has an enforced contract that failed.
+
 20:53:45    Please ensure the name, data_type, and number of columns in your contract match the columns in your model's definition.
+
 20:53:45
+
 20:53:45    | column_name | definition_type | contract_type | mismatch_reason    |
+
 20:53:45    | ----------- | --------------- | ------------- | ------------------ |
+
 20:53:45    | customer_id | TEXT            | INT           | data type mismatch |
+
 20:53:45
+
 20:53:45
+
 20:53:45    > in macro assert_columns_equivalent (macros/materializations/models/table/columns_spec_ddl.sql)
 ```
 
@@ -114,9 +145,13 @@ Use a contract enforcement in your `dbt_project.yml` to enforce contracts consis
 
 ```yml
 
+
 models:
+
   property_management:  # replace with your dbt project name
+
     +contract:
+
       enforced: true
 ```
 
@@ -126,17 +161,29 @@ Define a model’s contract in a `properties.yml` by specifying the expected col
 
 ```yml
 
+
 models:
+
   - name: stg_rental_applications  # replace with your model name
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: column_1_id  # example id column. Replace with your column
+
         data_type: int    # replace with your column's data type
+
       - name: column_2_created_at  # example column tracking when something was created
+
         data_type: timestamp
+
       - name: column_3_status      # example status column, which typically store text values ("active", "pending", "completed", etc.)
+
         data_type: string
 ```
 
@@ -146,14 +193,23 @@ Enforce a contract in a model SQL file when you want to apply it to a single mod
 
 ```sql
 
+
 {{ config(
+
   contract = { "enforced": true }  -- Enables contract enforcement for this model
+
 ) }}
 
+
+
 select
+
   column_1_id,          -- replace with your column
+
   column_2_created_at,  -- replace with your column
+
   column_3_status       -- replace with your column
+
 from {{ source('property_management', 'rental_applications') }}  -- replace with your source name and table
 ```
 

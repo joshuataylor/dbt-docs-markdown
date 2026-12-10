@@ -96,6 +96,7 @@ The output would look something like this:
 
 ```bash
 Polling for export status - query_id: 2c1W6M6qGklo1LR4QqzsH7ASGFs..
+
 Export completed.
 ```
 
@@ -137,10 +138,16 @@ The output would look something like this:
 
 ```bash
 Exports completed:
+
 - Created TABLE at `DBT_SL_TEST.new_customer_orders`
+
 - Created VIEW at `DBT_SL_TEST.new_customer_orders_export_alias`
+
 - Created TABLE at `DBT_SL_TEST.order_data_key_metrics`
+
 - Created TABLE at `DBT_SL_TEST.weekly_revenue`
+
+
 
 Polling completed
 ```
@@ -208,7 +215,7 @@ You can run a job that includes both models using `dbt build`. This runs both th
 
 No, you won't be able to reference an export using `ref`. Exports are treated as leaf nodes in your DAG. Modifying an export could lead to inconsistencies with the original metrics from the Semantic Layer.
 
- How can I select saved\_queries by their resource type?
+ How can I select saved_queries by their resource type?
 
 To include all saved queries in the dbt build run, use the [`--resource-type` flag](../../reference/global-configs/resource-type.md) and run the command `dbt build --resource-type saved_query`.
 

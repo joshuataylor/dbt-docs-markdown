@@ -4,8 +4,11 @@ Simply cast the column to the correct type in your model:
 
 ```sql
 select
+
     id,
+
     created::timestamp as created
+
 from some_other_table
 ```
 
@@ -13,11 +16,17 @@ You might have this question if you're used to running statements like this:
 
 ```sql
 create table dbt_alice.my_table
+
   id integer,
+
   created timestamp;
 
+
+
 insert into dbt_alice.my_table (
+
   select id, created from some_other_table
+
 )
 ```
 
@@ -25,7 +34,9 @@ In comparison, dbt would build this table using a `create table as` statement:
 
 ```sql
 create table dbt_alice.my_table as (
+
   select id, created from some_other_table
+
 )
 ```
 

@@ -2,7 +2,7 @@ On this page
 
 # dbt Core v2 is here: still open source, now rebuilt for what's next
 
-June 1, 2026 · 9 min read
+June 1, 2026 · 10 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 

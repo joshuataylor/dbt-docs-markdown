@@ -2,7 +2,7 @@ On this page
 
 # Test smarter not harder: Where should tests go in your pipeline?
 
-December 9, 2024 · 8 min read
+December 9, 2024 · 9 min read
 
 [![Faith McKenna](/img/blog/authors/faith_pic.png)](./authors/faith-mckenna.md)
 
@@ -66,7 +66,7 @@ Here’s our recommendation for what tests belong on your sources.
 
 In the staging layer, your models should be cleaning up or mitigating data issues that can't be fixed at the source. Your tests should be focused on business anomaly detection.
 
-* Data cleanup and issue mitigation: Use our [best practices around staging layers](https://docs.getdbt.com/best-practices/how-we-structure/2-staging) to clean things up. Don’t add tests to your cleanup efforts. If you’re filtering out nulls in a column, adding a not\_null test is repetitive! 🌶️
+* Data cleanup and issue mitigation: Use our [best practices around staging layers](https://docs.getdbt.com/best-practices/how-we-structure/2-staging) to clean things up. Don’t add tests to your cleanup efforts. If you’re filtering out nulls in a column, adding a not_null test is repetitive! 🌶️
 
 * Business-focused anomaly examples: these are data quality issues you *should* test for in your staging layer, because they fall outside of your business’s defined norms. These might be:
 
@@ -87,9 +87,9 @@ In your intermediate layer, focus on data hygiene and anomaly tests for new colu
 
   * Add simple anomaly tests to verify the behavior of your sets of joins and aggregations. This may look like:
 
-    * An [accepted\_values](../reference/resource-properties/data-tests.md#accepted_values) test on a newly calculated categorical column.
-    * A [mutually\_exclusive\_ranges](https://github.com/dbt-labs/dbt-utils#mutually_exclusive_ranges-source) test on two columns whose values behave in relation to one another (ex: asserting age ranges do not overlap).
-    * A [not\_constant](https://github.com/dbt-labs/dbt-utils#not_constant-source) test on a column whose value should be continually changing (ex: page view counts on website analytics).
+    * An [accepted_values](../reference/resource-properties/data-tests.md#accepted_values) test on a newly calculated categorical column.
+    * A [mutually_exclusive_ranges](https://github.com/dbt-labs/dbt-utils#mutually_exclusive_ranges-source) test on two columns whose values behave in relation to one another (ex: asserting age ranges do not overlap).
+    * A [not_constant](https://github.com/dbt-labs/dbt-utils#not_constant-source) test on a column whose value should be continually changing (ex: page view counts on website analytics).
 
 * Intermediate models may isolate complex operations.
 

@@ -12,20 +12,25 @@ Any query begins with a simple SELECT statement:
 
 ```sql
 select
+
 	order_id, --your first column you want selected
+
 	customer_id, --your second column you want selected
+
 	order_date --your last column you want selected (and so on)
+
 from {{ ref('orders') }} --the table/view/model you want to select from
+
 limit 3
 ```
 
 This basic query is selecting three columns from the [jaffle shop’s](https://github.com/dbt-labs/jaffle_shop/blob/main/models/orders.sql) `orders` table and returning three rows. If you execute this query in your data warehouse, it will return a result looking like this:
 
-| order\_id | customer\_id | order\_date |
-| --------- | ------------ | ----------- |
-| 1         | 1            | 2018-01-01  |
-| 2         | 3            | 2018-01-02  |
-| 3         | 95           | 2018-01-04  |
+| order_id | customer_id | order_date |
+| -------- | ----------- | ---------- |
+| 1        | 1           | 2018-01-01 |
+| 2        | 3           | 2018-01-02 |
+| 3        | 95          | 2018-01-04 |
 
 You may also commonly see queries that `select * from table_name`. The asterisk or star is telling the compiler to select all columns from a specified table or view.
 

@@ -38,17 +38,29 @@ Configure your Spark connection in `profiles.yml`:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: spark
+
       method: CONNECTION_METHOD # thrift, http, or livy
+
       port: PORT_NUMBER
+
       auth: AUTH_METHOD
+
       schema: SCHEMA_NAME
+
       host: HOSTNAME
+
       platform_hint: PLATFORM_HINT # optional; aws_emr_serverless or aws_emr_eks
+
       server_side_parameters: # optional; required keys depend on platform_hint
+
         livy.server.session.ttl: SESSION_TTL_SECONDS # optional when using method: livy
 ```
 
@@ -70,14 +82,23 @@ your_profile_name:
 
 ```yaml
 spark-local-thrift-binary:
+
   target: spark
+
   outputs:
+
     spark:
+
       type: spark
+
       method: thrift
+
       port: 10000
+
       auth: NOSASL
+
       host: localhost
+
       schema: my_schema
 ```
 
@@ -87,15 +108,25 @@ spark-local-thrift-binary:
 
 ```yaml
 spark-local-thrift-http:
+
   target: spark
+
   outputs:
+
     spark:
+
       type: spark
+
       method: http
+
       port: 443
+
       auth: NOSASL
+
       # Omit the protocol scheme to use HTTPS. For HTTP, use a host like http://localhost
+
       host: localhost
+
       schema: my_schema
 ```
 
@@ -105,22 +136,39 @@ spark-local-thrift-http:
 
 ```yaml
 spark-emr-serverless:
+
   target: spark
+
   outputs:
+
     spark:
+
       type: spark
+
       method: livy
+
       auth: AWS_SIGV4
+
       port: 443
+
       host: "YOUR_APPLICATION_ID.livy.emr-serverless-services.us-east-1.amazonaws.com"
+
       schema: my_schema
+
       platform_hint: aws_emr_serverless
+
       server_side_parameters:
+
         "spark.driver.memory": "1g"
+
         "spark.driver.cores": 1
+
         "spark.executor.memory": "1g"
+
         "spark.executor.cores": 1
+
         # Required by EMR Serverless when using platform_hint: aws_emr_serverless
+
         "emr-serverless.session.executionRoleArn": "arn:aws:iam::YOUR_AWS_ACCOUNT:role/YOUR_ROLE"
 ```
 
@@ -130,22 +178,39 @@ spark-emr-serverless:
 
 ```yaml
 spark-emr-eks:
+
   target: spark
+
   outputs:
+
     spark:
+
       type: spark
+
       method: livy
+
       auth: AWS_SIGV4
+
       port: 443
+
       host: "https://my-spark-cluster.com"
+
       schema: my_schema
+
       platform_hint: aws_emr_eks
+
       server_side_parameters:
+
         # Required by EMR on EKS when using platform_hint: aws_emr_eks
+
         "spark.kubernetes.namespace": "emr-jobs"
+
         "spark.driver.memory": "1g"
+
         "spark.driver.cores": 1
+
         "spark.executor.memory": "8g"
+
         "spark.executor.cores": 4
 ```
 

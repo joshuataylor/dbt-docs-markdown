@@ -12,15 +12,25 @@ You can use your production environment's `id`:
 
 ```graphql
 query Example {
+
 	environment(id: 834){ # Get the latest state of the production environment
+
 		definition { # The logical state of a given project node given its most recent manifest generated
+
 			models(first: 100, filter:{access:public}){ # Filter on model access (or other properties)
+
 				edges { node {
+
 					rawCode, # Compare to see if/how the model has changed since the last build
+
 					jobDefinitionId, runGeneratedAt,	# When the code was last compiled or run
+
 					contractEnforced, group, version}}} # Model governance
+
 		}
+
 	}
+
 }
 ```
 

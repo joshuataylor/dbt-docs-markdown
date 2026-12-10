@@ -1,4 +1,4 @@
-# About run\_query macro
+# About run_query macro
 
 The `run_query` macro provides a convenient way to run queries and fetch their results. It is a wrapper around the [statement block](./statement-blocks.md), which is more flexible, but also more complicated to use. If you are new to `run_query`, refer to the [using Jinja guide](../../guides/using-jinja.md?step=8) for an example of working with the results of the `run_query` macro (step 8).
 
@@ -18,7 +18,7 @@ Snowflake `BINARY` columns
 
 With dbt-snowflake v1.12.5 and later, `BINARY` values can look different in your results. Cast `BINARY` columns to text in your query to get the same result in all versions. Refer to [Binary values in query results](../../docs/local/connect-data-platform/snowflake-setup.md#binary-values-in-query-results).
 
-Using run\_query for the first time?
+Using run_query for the first time?
 
 Check out the section of the Getting Started guide on [using Jinja](../../guides/using-jinja.md#dynamically-retrieve-the-list-of-payment-methods) for an example of working with the results of the `run_query` macro!
 
@@ -26,77 +26,123 @@ Check out the section of the Getting Started guide on [using Jinja](../../guides
 
 ### Examples
 
-models/my\_model.sql
+models/my_model.sql
 
 ```jinja2
 {% if execute %}
+
 {% set results = run_query('select 1 as id') %}
+
 {% else %}
+
 {% set results = none %}
+
 {% endif %}
 
+
+
 {% if results is not none %}
+
   {{ log(results.print_table(), info=True) }}
+
 {% endif %}
+
+
 
 {# do something with `results` here... #}
 ```
 
-macros/run\_grants.sql
+macros/run_grants.sql
 
 ```jinja2
 {% macro run_vacuum(table) %}
 
+
+
   {% set query %}
+
     vacuum table {{ table }}
+
   {% endset %}
 
+
+
   {% do run_query(query) %}
+
 {% endmacro %}
 ```
 
-Here's an example of using this (though if you're using `run_query` to return the values of a column, check out the [get\_column\_values](https://github.com/dbt-labs/dbt-utils#get_column_values-source) macro in the dbt-utils package).
+Here's an example of using this (though if you're using `run_query` to return the values of a column, check out the [get_column_values](https://github.com/dbt-labs/dbt-utils#get_column_values-source) macro in the dbt-utils package).
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 
+
 {% set payment_methods_query %}
+
 select distinct payment_method from app_data.payments
+
 order by 1
+
 {% endset %}
+
+
 
 {% set results = run_query(payment_methods_query) %}
 
+
+
 {% if execute %}
+
 {# Return the first column #}
+
 {% set results_list = results.columns[0].values() %}
+
 {% else %}
+
 {% set results_list = [] %}
+
 {% endif %}
 
+
+
 select
+
 order_id,
+
 {% for payment_method in results_list %}
+
 sum(case when payment_method = '{{ payment_method }}' then amount end) as {{ payment_method }}_amount,
+
 {% endfor %}
+
 sum(amount) as total_amount
+
 from {{ ref('raw_payments') }}
+
 group by 1
 ```
 
 You can also use `run_query` to perform SQL queries that aren't select statements.
 
-macros/run\_vacuum.sql
+macros/run_vacuum.sql
 
 ```sql
 {% macro run_vacuum(table) %}
 
+
+
   {% set query %}
+
     vacuum table {{ table }}
+
   {% endset %}
 
+
+
   {% do run_query(query) %}
+
 {% endmacro %}
 ```
 
@@ -104,12 +150,19 @@ Use the `length` filter to verify whether `run_query` returned any rows or not. 
 
 ```sql
 {% if execute %}
+
 {% set results = run_query(payment_methods_query) %}
+
 {% if results|length > 0 %}
+
     -- do something with `results` here...
+
 {% else %}
+
     -- do fallback here...
+
 {% endif %}
+
 {% endif %}
 ```
 
@@ -131,7 +184,9 @@ Combine [`execute`](./execute.md) with [`flags.WHICH`](./flags.md#flagswhich) so
 
 ```sql
 {% if execute and flags.WHICH in ['run', 'build'] %}
+
   {% do run_query('delete from my_scratch_table where session_id = ...') %}
+
 {% endif %}
 ```
 

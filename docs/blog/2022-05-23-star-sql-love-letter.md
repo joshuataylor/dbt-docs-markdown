@@ -14,10 +14,15 @@ We’ve likely been here: Table A has 56 columns and we want to select all but o
 
 ```sql
 select
+
 	column_1,
+
 	column_2,
+
 	column_3,
+
 	please_save_me…
+
 from {{ ref('table_a') }}
 ```
 
@@ -27,7 +32,7 @@ But what if there was a way to make these 56+ lines of code come down to a handf
 
 ## The `star` dbt macro
 
-dbt supports [dbt\_utils](https://github.com/dbt-labs/dbt-utils), a [package of macros and tests](https://docs.getdbt.com/docs/build/packages) that data folks can use to help them write more DRY code in their dbt project. One of the macros dbt utils offers is the `star` generator.
+dbt supports [dbt_utils](https://github.com/dbt-labs/dbt-utils), a [package of macros and tests](https://docs.getdbt.com/docs/build/packages) that data folks can use to help them write more DRY code in their dbt project. One of the macros dbt utils offers is the `star` generator.
 
 This macro:
 
@@ -39,7 +44,9 @@ So what does this mean for the example from above? Instead of writing out all 55
 
 ```sql
 select
+
 	{{ dbt_utils.star(from=ref('table_a'), except=['column_56']) }}
+
 from {{ ref('table_a') }}
 ```
 
@@ -47,10 +54,15 @@ This dbt model compiles to:
 
 ```sql
 select
+
 	column_1,
+
 	column_2,
+
 	…, --imagine we weren’t lazy and wrote out all other columns
+
 	column_55
+
 from table_a
 ```
 
@@ -60,13 +72,15 @@ If you want to alias all fields in a model with the same alias without having to
 
 ```sql
 select
+
 	{{ dbt_utils.star(from=ref('table_a'), relation_alias='my_new_alias') }}
+
 from {{ ref('table_a') }}
 ```
 
 Now, this will return all fields from `table_a` with the `my_new_alias.field_name` naming format.
 
-[Under the hood](https://github.com/dbt-labs/dbt-utils/blob/main/macros/sql/star.sql), the `star` macro is actually using another dbt utils macro ([get\_filtered\_columns\_in\_relation](https://github.com/dbt-labs/dbt-utils#get_filtered_columns_in_relation-source)) to loop through fields to either select, alias, and/or append some string values to them.
+[Under the hood](https://github.com/dbt-labs/dbt-utils/blob/main/macros/sql/star.sql), the `star` macro is actually using another dbt utils macro ([get_filtered_columns_in_relation](https://github.com/dbt-labs/dbt-utils#get_filtered_columns_in_relation-source)) to loop through fields to either select, alias, and/or append some string values to them.
 
 ## Why we love the `star` macro
 

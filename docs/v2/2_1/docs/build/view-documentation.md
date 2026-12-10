@@ -60,6 +60,7 @@ To include model column types inferred from your SQL and column-level lineage, r
 
 ```shell
 dbt build --generate-info-schema --static-analysis strict
+
 dbt docs generate --no-compile
 ```
 

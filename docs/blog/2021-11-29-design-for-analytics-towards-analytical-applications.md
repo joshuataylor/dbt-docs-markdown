@@ -2,7 +2,7 @@ On this page
 
 # The (Missing) Role of Design in Analytics
 
-November 29, 2021 · 6 min read
+November 29, 2021 · 7 min read
 
 [![Seth Rosen](/img/blog/authors/seth-rosen.jpeg)](./authors/seth-rosen.md)
 

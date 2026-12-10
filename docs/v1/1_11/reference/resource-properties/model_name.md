@@ -1,10 +1,12 @@
-# model\_name
+# model_name
 
 models/\<schema>.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
 ```
 

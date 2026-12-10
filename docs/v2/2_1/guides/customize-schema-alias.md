@@ -89,38 +89,55 @@ The most common use case is using the custom schema without concatenating it wit
 
 To do so, you can create a new file called `generate_schema_name.sql` under your macros folder with the following code:
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```jinja
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- elif  env_var('DBT_ENV_TYPE','DEV') == 'PROD' -%}
+
         
+
         {{ custom_schema_name | trim }}
+
+
 
     {%- else -%}
 
+
+
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
 
 This will generate the following outputs for a model called `my_model` with a custom schema of `marketing`, preventing any overlap of objects between dbt runs from different contexts.
 
-| Context     | Target database | Target schema | Resulting object                     |
-| ----------- | --------------- | ------------- | ------------------------------------ |
-| Developer 1 | dev             | dbt\_dev1     | dev.dbt\_dev1\_marketing.my\_model   |
-| Developer 2 | dev             | dbt\_dev2     | dev.dbt\_dev2\_marketing.my\_model   |
-| CI PR 123   | ci              | dbt\_pr\_123  | ci.dbt\_pr\_123\_marketing.my\_model |
-| CI PR 234   | ci              | dbt\_pr\_234  | ci.dbt\_pr\_234\_marketing.my\_model |
-| Production  | prod            | analytics     | prod.marketing.my\_model             |
+| Context     | Target database | Target schema | Resulting object                 |
+| ----------- | --------------- | ------------- | -------------------------------- |
+| Developer 1 | dev             | dbt_dev1      | dev.dbt_dev1_marketing.my_model  |
+| Developer 2 | dev             | dbt_dev2      | dev.dbt_dev2_marketing.my_model  |
+| CI PR 123   | ci              | dbt_pr_123    | ci.dbt_pr_123_marketing.my_model |
+| CI PR 234   | ci              | dbt_pr_234    | ci.dbt_pr_234_marketing.my_model |
+| Production  | prod            | analytics     | prod.marketing.my_model          |
 
 note
 
@@ -132,7 +149,7 @@ Occasionally, we run into instances where the security posture of the organizati
 
 In this case, we can:
 
-* Create a new file called generate\_schema\_name.sql under your macros folder with the following code:
+* Create a new file called generate_schema_name.sql under your macros folder with the following code:
 
 * Change `generate_schema_name()` to use a single schema for all developers, even if a custom schema is set.
 
@@ -140,82 +157,137 @@ In this case, we can:
 
   * This method is not ideal, as it can cause long table names, but it will let developers see in which schema the model will be created in production.
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```jinja
 
+
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- elif  env_var('DBT_ENV_TYPE','DEV') != 'CI' -%}
+
         
+
         {{ custom_schema_name | trim }}
+
+
 
     {%- else -%}
 
+
+
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
 
-macros/generate\_alias\_name.sql
+macros/generate_alias_name.sql
 
 ```jinja
 
+
 {% macro generate_alias_name(custom_alias_name=none, node=none) -%}
+
+
 
     {%- if  env_var('DBT_ENV_TYPE','DEV') == 'DEV' -%}
 
+
+
         {%- if custom_alias_name -%}
+
+
 
             {{ target.schema }}__{{ custom_alias_name | trim }}
 
+
+
         {%- elif node.version -%}
+
+
 
             {{ target.schema }}__{{ node.name ~ "_v" ~ (node.version | replace(".", "_")) }}
 
+
+
         {%- else -%}
+
+
 
             {{ target.schema }}__{{ node.name }}
 
+
+
         {%- endif -%}
+
     
+
     {%- else -%}
+
+
 
         {%- if custom_alias_name -%}
 
+
+
             {{ custom_alias_name | trim }}
+
+
 
         {%- elif node.version -%}
 
+
+
             {{ return(node.name ~ "_v" ~ (node.version | replace(".", "_"))) }}
+
+
 
         {%- else -%}
 
+
+
             {{ node.name }}
+
+
 
         {%- endif -%}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
 
 This will generate the following outputs for a model called `my_model` with a custom schema of `marketing`, preventing any overlap of objects between dbt runs from different contexts.
 
-| Context     | Target database | Target schema | Resulting object                     |
-| ----------- | --------------- | ------------- | ------------------------------------ |
-| Developer 1 | dev             | dbt\_dev1     | dev.marketing.dbt\_dev1\_my\_model   |
-| Developer 2 | dev             | dbt\_dev2     | dev.marketing.dbt\_dev2\_my\_model   |
-| CI PR 123   | ci              | dbt\_pr\_123  | ci.dbt\_pr\_123\_marketing.my\_model |
-| CI PR 234   | ci              | dbt\_pr\_234  | ci.dbt\_pr\_234\_marketing.my\_model |
-| Production  | prod            | analytics     | prod.marketing.my\_model             |
+| Context     | Target database | Target schema | Resulting object                 |
+| ----------- | --------------- | ------------- | -------------------------------- |
+| Developer 1 | dev             | dbt_dev1      | dev.marketing.dbt_dev1_my_model  |
+| Developer 2 | dev             | dbt_dev2      | dev.marketing.dbt_dev2_my_model  |
+| CI PR 123   | ci              | dbt_pr_123    | ci.dbt_pr_123_marketing.my_model |
+| CI PR 234   | ci              | dbt_pr_234    | ci.dbt_pr_234_marketing.my_model |
+| Production  | prod            | analytics     | prod.marketing.my_model          |
 
 ### 3. Use branch name as schema prefix
 
@@ -229,48 +301,74 @@ We’ve also seen some organizations prefer to organize their dev databases by b
 
 Refer to the [Tips and tricks](./customize-schema-alias.md?step=5) section to learn more.
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```jinja
 
+
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if  env_var('DBT_ENV_TYPE','DEV') == 'DEV' -%}
+
     
+
         {#- we replace characters not allowed in the schema names by "_" -#}
+
         {%- set re = modules.re -%}
+
         {%- set cleaned_branch = re.sub("\W", "_", env_var('DBT_CLOUD_GIT_BRANCH')) -%}
+
         
+
         {%- if custom_schema_name is none -%}
+
+
 
             {{ cleaned_branch }}
 
+
+
         {%- else -%}
+
+
 
              {{ cleaned_branch }}_{{ custom_schema_name | trim }}
 
+
+
         {%- endif -%}
+
         
+
     {%- else -%}
+
+
 
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
 
 This will generate the following outputs for a model called `my_model` with a custom schema of `marketing`, preventing any overlap of objects between dbt runs from different contexts.
 
-| Context     | Branch       | Target database | Target schema | Resulting object                     |
-| ----------- | ------------ | --------------- | ------------- | ------------------------------------ |
-| Developer 1 | `featureABC` | dev             | dbt\_dev1     | dev.featureABC\_marketing.my\_model  |
-| Developer 2 | `featureABC` | dev             | dbt\_dev2     | dev.featureABC\_marketing.my\_model  |
-| Developer 1 | `feature123` | dev             | dbt\_dev1     | dev.feature123\_marketing.my\_model  |
-| CI PR 123   |              | ci              | dbt\_pr\_123  | ci.dbt\_pr\_123\_marketing.my\_model |
-| CI PR 234   |              | ci              | dbt\_pr\_234  | ci.dbt\_pr\_234\_marketing.my\_model |
-| Production  |              | prod            | analytics     | prod.marketing.my\_model             |
+| Context     | Branch       | Target database | Target schema | Resulting object                  |
+| ----------- | ------------ | --------------- | ------------- | --------------------------------- |
+| Developer 1 | `featureABC` | dev             | dbt_dev1      | dev.featureABC_marketing.my_model |
+| Developer 2 | `featureABC` | dev             | dbt_dev2      | dev.featureABC_marketing.my_model |
+| Developer 1 | `feature123` | dev             | dbt_dev1      | dev.feature123_marketing.my_model |
+| CI PR 123   |              | ci              | dbt_pr_123    | ci.dbt_pr_123_marketing.my_model  |
+| CI PR 234   |              | ci              | dbt_pr_234    | ci.dbt_pr_234_marketing.my_model  |
+| Production  |              | prod            | analytics     | prod.marketing.my_model           |
 
 When developer 1 and developer 2 are checked out on the same branch, they will generate the same object in the data warehouse. This shouldn't be a problem as being on the same branch means the model's code will be the same for both developers.
 
@@ -280,94 +378,155 @@ Some organizations prefer to write their CI jobs to a single schema with the PR 
 
 To do so, you can create a new file called `generate_schema_name.sql` under your macros folder with the following code:
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```jinja
 
+
 {% macro generate_schema_name(custom_schema_name=none, node=none) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     
+
     {# If the CI Job does not exist in its own environment, use the target.name variable inside the job instead #}
+
     {# {%- if target.name == 'CI' -%} #} 
+
     
+
     {%- if env_var('DBT_ENV_TYPE','DEV') == 'CI' -%}
+
         
+
         ci_schema
+
         
+
     {%- elif custom_schema_name is none -%}
+
         
+
         {{ default_schema }}
+
     
+
     {%- else -%}
+
         
+
         {{ default_schema }}_{{ custom_schema_name | trim }}
+
     
+
     {%- endif -%}    
+
+
 
 {%- endmacro %}
 ```
 
-macros/generate\_alias\_name.sql
+macros/generate_alias_name.sql
 
 ```jinja
 
+
 {% macro generate_alias_name(custom_alias_name=none, node=none) -%}
 
+
+
     {# If the CI Job does not exist in its own environment, use the target.name variable inside the job instead #}
+
     {# {%- if target.name == 'CI' -%} #}   
+
     {%- if  env_var('DBT_ENV_TYPE','DEV') == 'CI' -%}
 
+
+
         {%- if custom_alias_name -%}
+
+
 
             {{ target.schema }}__{{ node.config.schema }}__{{ custom_alias_name | trim }}
 
+
+
         {%- elif node.version -%}
+
+
 
             {{ target.schema }}__{{ node.config.schema }}__{{ node.name ~ "_v" ~ (node.version | replace(".", "_")) }}
 
+
+
         {%- else -%}
+
+
 
             {{ target.schema }}__{{ node.config.schema }}__{{ node.name }}
 
+
+
         {%- endif -%}
+
     
+
     {%- else -%}
+
+
 
         {%- if custom_alias_name -%}
 
+
+
             {{ custom_alias_name | trim }}
+
+
 
         {%- elif node.version -%}
 
+
+
             {{ return(node.name ~ "_v" ~ (node.version | replace(".", "_"))) }}
+
+
 
         {%- else -%}
 
+
+
             {{ node.name }}
+
+
 
         {%- endif -%}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
 
 This will generate the following outputs for a model called `my_model` with a custom schema of `marketing`, preventing any overlap of objects between dbt runs from different contexts.
 
-| Context     | Target database | Target schema | Resulting object                                 |
-| ----------- | --------------- | ------------- | ------------------------------------------------ |
-| Developer 1 | dev             | dbt\_dev1     | dev.dbt\_dev1\_marketing.my\_model               |
-| Developer 2 | dev             | dbt\_dev2     | dev.dbt\_dev2\_marketing.my\_model               |
-| CI PR 123   | ci              | dbt\_pr\_123  | ci.ci\_schema.dbt\_pr\_123\_marketing\_my\_model |
-| CI PR 234   | ci              | dbt\_pr\_234  | ci.ci\_schema.dbt\_pr\_234\_marketing\_my\_model |
-| Production  | prod            | analytics     | prod.marketing.my\_model                         |
+| Context     | Target database | Target schema | Resulting object                           |
+| ----------- | --------------- | ------------- | ------------------------------------------ |
+| Developer 1 | dev             | dbt_dev1      | dev.dbt_dev1_marketing.my_model            |
+| Developer 2 | dev             | dbt_dev2      | dev.dbt_dev2_marketing.my_model            |
+| CI PR 123   | ci              | dbt_pr_123    | ci.ci_schema.dbt_pr_123_marketing_my_model |
+| CI PR 234   | ci              | dbt_pr_234    | ci.ci_schema.dbt_pr_234_marketing_my_model |
+| Production  | prod            | analytics     | prod.marketing.my_model                    |
 
 ## What not to do
 
 This section will provide an outline of what users should avoid doing when customizing their schema and alias due to the issues that may arise.
 
-### Update generate\_schema\_name() to always use the custom schema
+### Update generate_schema_name() to always use the custom schema
 
 Some people prefer to only use the custom schema when it is set instead of concatenating the default schema with the custom one, as it happens in the out of the box behavior.
 
@@ -375,22 +534,36 @@ Some people prefer to only use the custom schema when it is set instead of conca
 
 When modifying the default macro for `generate_schema_name()`, this might result in creating this new version.
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```jinja
 
+
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- else -%}
+
     # The following is incorrect as it omits {{ default_schema }} before {{ custom_schema_name | trim }}. 
+
         {{ custom_schema_name | trim }} 
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
@@ -399,13 +572,13 @@ While it may provide the expected output for production, where a dedicated datab
 
 Let’s look at the example of a model called `my_model` with a custom schema of `marketing`.
 
-| Context     | Target database | Target schema | Resulting object         |
-| ----------- | --------------- | ------------- | ------------------------ |
-| Production  | prod            | analytics     | prod.marketing.my\_model |
-| Developer 1 | dev             | dbt\_dev1     | dev.marketing.my\_model  |
-| Developer 2 | dev             | dbt\_dev2     | dev.marketing.my\_model  |
-| CI PR 123   | ci              | dbt\_pr\_123  | ci.marketing.my\_model   |
-| CI PR 234   | ci              | dbt\_pr\_234  | ci.marketing.my\_model   |
+| Context     | Target database | Target schema | Resulting object        |
+| ----------- | --------------- | ------------- | ----------------------- |
+| Production  | prod            | analytics     | prod.marketing.my_model |
+| Developer 1 | dev             | dbt_dev1      | dev.marketing.my_model  |
+| Developer 2 | dev             | dbt_dev2      | dev.marketing.my_model  |
+| CI PR 123   | ci              | dbt_pr_123    | ci.marketing.my_model   |
+| CI PR 234   | ci              | dbt_pr_234    | ci.marketing.my_model   |
 
 We can see that both developer 1 and developer 2 get the same object for `my_model`. This means that if they both work on this model at the same time, it will be impossible to know if the version currently in the data warehouse is the one from developer 1 and developer 2.
 
@@ -443,32 +616,56 @@ We prefer to use [environment variables](../docs/build/environment-variables.md)
 
 Some users prefer to enforce custom schemas on all objects within their projects. This avoids writing to unintended “default” locations. You can add this logic to your `generate_schema_name()` macro to [raise a compilation error](../reference/dbt-jinja-functions/exceptions.md) if a custom schema is not defined for an object.
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```jinja
 
+
  {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- set node_custom_schema = node.config.get('schema') -%}
+
     
+
     {%- if custom_schema_name is none and node_custom_schema is none and node.resource_type == 'model' -%}
+
         
+
         {{ exceptions.raise_compiler_error("Error: No Custom Schema Defined for the model " ~ node.name ) }}
+
     
+
     {%- elif custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- elif env_var('DBT_ENV_TYPE','DEV') == 'PROD' -%}
+
         
+
         {{ custom_schema_name | trim }}
+
+
 
     {%- else -%}
 
+
+
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```

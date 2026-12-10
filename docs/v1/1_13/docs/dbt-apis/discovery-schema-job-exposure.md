@@ -18,39 +18,73 @@ The example below queries information about an exposure including the owner's na
 
 ```graphql
 {
+
   job(id: 123) {
+
     exposure(name: "my_awesome_exposure") {
+
       runId
+
       projectId
+
       name
+
       uniqueId
+
       resourceType
+
       ownerName
+
       url
+
       ownerEmail
+
       parentsSources {
+
         uniqueId
+
         sourceName
+
         name
+
         state
+
         maxLoadedAt
+
         criteria {
+
           warnAfter {
+
             period
+
             count
+
           }
+
           errorAfter {
+
             period
+
             count
+
           }
+
         }
+
         maxLoadedAtTimeAgoInS
+
       }
+
       parentsModels {
+
         uniqueId
+
       }
+
     }
+
   }
+
 }
 ```
 

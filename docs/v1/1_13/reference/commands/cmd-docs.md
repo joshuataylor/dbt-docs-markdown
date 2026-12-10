@@ -72,9 +72,13 @@ Use `dbt docs serve` if you're developing locally with the [dbt platform CLI](..
 
 ```shell
 dbt docs serve [--profiles-dir PROFILES_DIR]
+
                [--profile PROFILE] [--target TARGET]
+
                [--host HOST]
+
                [--port PORT]
+
                [--no-browser]
 ```
 

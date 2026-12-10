@@ -10,10 +10,15 @@ The syntax for using WHERE clause in a SELECT statement looks like the following
 
 ```sql
 select
+
 	order_id,
+
 	customer_id,
+
 	amount
+
 from {{ ref('orders') }}
+
 where status != 'returned'
 ```
 

@@ -23,19 +23,23 @@ Let’s dive into a practical example using the ANY operator now.
 
 ```sql
 select
+
     order_id,
+
     status
+
 from {{ ref('orders') }}
+
 where status like any ('return%', 'ship%')
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return orders whose status is like the patterns `start with 'return'` or `start with 'ship'`:
 
-| order\_id | status          |
-| --------- | --------------- |
-| 18        | returned        |
-| 23        | return\_pending |
-| 74        | shipped         |
+| order_id | status         |
+| -------- | -------------- |
+| 18       | returned       |
+| 23       | return_pending |
+| 74       | shipped        |
 
 Because LIKE is case-sensitive, it would not return results in this query for orders whose status were say `RETURNED` or `SHIPPED`. If you have a mix of uppercase and lowercase strings in your data, consider standardizing casing for strings using the [UPPER](./upper.md) and [LOWER](./lower.md) functions or use the more flexible ILIKE operator.
 

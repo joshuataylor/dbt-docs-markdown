@@ -37,31 +37,57 @@ models/groups.yml
 
 ```yml
 
+
 groups:
+
   - name: finance
+
     owner:
+
       # Email is required to receive model-level notifications, additional properties are also allowed.
+
       name: "Finance team"
+
       email: finance@dbtlabs.com
 
+
+
   - name: marketing
+
     owner:
+
       name: "Marketing team"
+
       email: marketing@dbtlabs.com
+
     config:
+
       meta:
+
         slack: '#marketing-team'
 
+
+
 # Example of multiple emails supported
+
   - name: documentation team
+
     owner:
+
       name: "Docs team"
+
       email: 
+
         - docs@dbtlabs.com
+
         - community@dbtlabs.com
+
         - product@dbtlabs.com
+
     config:
+
       meta:
+
         slack: '#docs-fox'
 ```
 
@@ -81,15 +107,25 @@ models/marts.yml
 
 ```yml
 
+
 models:
+
   - name: sales
+
     description: "Sales data model"
+
     config:
+
       group: finance
 
+
+
   - name: campaigns
+
     description: "Campaigns data model"
+
     config:
+
       group: marketing
 ```
 
@@ -97,23 +133,37 @@ By assigning groups in the `dbt_project.yml` file, you can capture all models in
 
 In this example, model notifications related to staging models go to the data engineering group, `marts/sales` models to the finance team, and `marts/campaigns` models to the marketing team.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 config-version: 2
+
 name: "jaffle_shop"
+
+
 
 [...]
 
+
+
 models:
+
   jaffle_shop:
+
     staging:
+
       +group: data_engineering
+
     marts:
+
       sales:
+
         +group: finance
+
       campaigns:
+
         +group: marketing
+
     
 ```
 

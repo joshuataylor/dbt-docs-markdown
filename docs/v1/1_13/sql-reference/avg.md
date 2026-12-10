@@ -8,25 +8,30 @@ The AVG function is a part of the group of mathematical or aggregate functions (
 
 ### AVG function example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle\_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select
+
 	date_trunc('month', order_date) as order_month,
+
 	round(avg(amount)) as avg_order_amount
+
 from {{ ref('orders') }}
+
 where status not in ('returned', 'return_pending')
+
 group by 1
 ```
 
 This query using the Jaffle Shop’s `orders` table will return the rounded order amount per each order month:
 
-| order\_month | avg\_order\_amount |
-| ------------ | ------------------ |
-| 2018-01-01   | 18                 |
-| 2018-02-01   | 15                 |
-| 2018-03-01   | 18                 |
-| 2018-04-01   | 17                 |
+| order_month | avg_order_amount |
+| ----------- | ---------------- |
+| 2018-01-01  | 18               |
+| 2018-02-01  | 15               |
+| 2018-03-01  | 18               |
+| 2018-04-01  | 17               |
 
 The AVG function, like many other mathematical functions, is an aggregate function. Aggregate functions operate across all rows, or a group of rows, to return a singular value. When calculating the average of a column across a dimension (or group of dimensions)—in our example above, `order_month`—you need a GROUP BY statement; the query above would not successfully run without it.
 

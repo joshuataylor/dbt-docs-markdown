@@ -14,11 +14,17 @@ Inline SQL comments will begin with two dashes (--) in front of them in a query 
 
 ```sql
 /* these lines form a multi-line SQL comment; if it’s uncommented, 
+
 it will make this query error out */
+
 select
+
 	customer_id,
+
 	-- order_id, this row is commented out
+
 	order_date
+
 from {{ ref ('orders') }}
 ```
 
@@ -30,7 +36,7 @@ For comments *on* database objects, such as views and tables, there’s a differ
 comment on [database object type] <database object name> is 'comment text here';
 ```
 
-These database object-level comments are more useful for adding additional context or metadata to these objects versus inline comments being useful for explaining code functionality. Alternatively, these table and view-level comments can be easily abstracted out and version-controlled using [model descriptions in dbt](../reference/resource-properties/description.md) and persisted in the objects using the [persist\_docs config](../reference/resource-configs/persist_docs.md) in dbt.
+These database object-level comments are more useful for adding additional context or metadata to these objects versus inline comments being useful for explaining code functionality. Alternatively, these table and view-level comments can be easily abstracted out and version-controlled using [model descriptions in dbt](../reference/resource-properties/description.md) and persisted in the objects using the [persist_docs config](../reference/resource-configs/persist_docs.md) in dbt.
 
 ## SQL comments in Snowflake, Databricks, BigQuery, and Redshift
 

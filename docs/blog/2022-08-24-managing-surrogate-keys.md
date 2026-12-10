@@ -18,24 +18,24 @@ Sometimes, we are lucky enough to have data sources with these keys built right 
 
 Before the advent of the analytical warehouse tools we use today, the data warehouse architecture had a few key constraints that led to the rise of the Kimball-style warehouse with a snowflake schema. This was because storage was expensive — it was more efficient to store data as few times as possible, and rely on joins to connect data tog ether when a report required it. And to make those joins efficient, it became standard practice to use **monotonically increasing integer surrogate keys (MIISKs)**, a fancy way to say “count each record starting at one” so that your data model would look something like this (you are a cheesemonger):
 
-| product\_id | product\_name | created\_by | created\_at |
-| ----------- | ------------- | ----------- | ----------- |
-| 1           | mozzarella    | 23          | 0001-05-05  |
-| 2           | cheddar       | 24          | 1150-02-03  |
-| 3           | gruyere       | 25          | 1655-04-03  |
+| product_id | product_name | created_by | created_at |
+| ---------- | ------------ | ---------- | ---------- |
+| 1          | mozzarella   | 23         | 0001-05-05 |
+| 2          | cheddar      | 24         | 1150-02-03 |
+| 3          | gruyere      | 25         | 1655-04-03 |
 
-| order\_line\_id | order\_id | product\_id | amount | created\_at |
-| --------------- | --------- | ----------- | ------ | ----------- |
-| 1               | 1         | 3           | 40     | 2022-07-01  |
-| 2               | 2         | 1           | 50     | 2022-07-05  |
-| 3               | 3         | 1           | 10     | 2022-07-07  |
-| 4               | 3         | 2           | 30     | 2022-07-07  |
+| order_line_id | order_id | product_id | amount | created_at |
+| ------------- | -------- | ---------- | ------ | ---------- |
+| 1             | 1        | 3          | 40     | 2022-07-01 |
+| 2             | 2        | 1          | 50     | 2022-07-05 |
+| 3             | 3        | 1          | 10     | 2022-07-07 |
+| 4             | 3        | 2          | 30     | 2022-07-07 |
 
-| order\_id | customer\_id | created\_at |
-| --------- | ------------ | ----------- |
-| 1         | 5            | 2022-07-01  |
-| 2         | 8            | 2022-07-05  |
-| 3         | 10           | 2022-07-07  |
+| order_id | customer_id | created_at |
+| -------- | ----------- | ---------- |
+| 1        | 5           | 2022-07-01 |
+| 2        | 8           | 2022-07-05 |
+| 3        | 10          | 2022-07-07 |
 
 There are some clear benefits here!
 
@@ -57,13 +57,22 @@ Here’s an example configuration:
 ```yaml
 # assign the surrogate key config to your model
 
+
+
 version: 2
 
+
+
 models:
+
   - name: dim_customers
+
 	description: all customers
+
     config:
+
       meta:
+
         surrogate_key: true
 ```
 
@@ -72,37 +81,70 @@ This metadata can then be leveraged in a macro in an `on-run-start` operation to
 ```yaml
 # in macros/generate_sequences.sql
 
+
+
 {% macro generate_sequences() %}
 
+
+
     {% if execute %}
+
       
+
     {% set models = graph.nodes.values() | selectattr('resource_type', 'eq', 'model') %}
+
     {# parse through the graph object, find all models with the meta surrogate key config #}
+
     {% set sk_models = [] %}
+
     {% for model in models %}
+
         {% if model.config.meta.surrogate_key %}
+
           {% do sk_models.append(model) %}
+
         {% endif %}
+
     {% endfor %}
+
+
 
     {% endif %}
 
+
+
     {% for model in sk_models %}
 
+
+
         {% if flags.FULL_REFRESH or model.config.materialized == 'table' %}
+
         {# regenerate sequences if necessary #}
+
+
 
         create or replace sequence {{ model.database }}.{{ model.schema }}.{{ model.name }}_seq;
 
+
+
         {% else %}
+
         {# create only if not exists for incremental models #}
+
     
+
         create sequence if not exists {{ model.database }}.{{ model.schema }}.{{ model.name }}_seq;
+
         
+
         {% endif %}
+
     
+
     {% endfor %}
+
   
+
 {% endmacro %}
 ```
 
@@ -111,9 +153,15 @@ You can see in the above macro that we’re baking a naming convention here — 
 ```yaml
 # in macros/increment_sequence.sql
 
+
+
 {%- macro increment_sequence() -%}
+
   
+
   {{ this.name }}_seq.nextval
+
+
 
 {%- endmacro -%}
 ```
@@ -122,20 +170,36 @@ So your model code looks like:
 
 ```yaml
 # in dim_customers
+
 ...
 
+
+
 with cte_name as (
+
 		...
+
 )
+
 ...
+
+
 
 select
 
+
+
 	{{ increment_sequence() }} as customer_id, 
+
 	first_name, 
+
 	last_name
 
+
+
 from cte_name
+
+
 
 ...
 ```
@@ -146,20 +210,20 @@ Despite the relative simplicity of this strategy, there are a handful of drawbac
 
 * **dbt Run errors -** If an incremental model that has surrogate keys maintained in this way *fails* due to some SQL error, we may end up with gaps in our surrogate key. When dbt goes to execute the model, the sequence is queried, and therefore incremented, but the model failure prevents changes to the target table model. That means the next time we run the model, the incremental model will start on the wrong value, and we may end up with a column that looks like this:
 
-  | surrogate\_key\_id |
-  | ------------------ |
-  | 1                  |
-  | 2                  |
-  | 3                  |
-  | 4                  |
-  | 5                  |
-  | 8                  |
+  | surrogate_key_id |
+  | ---------------- |
+  | 1                |
+  | 2                |
+  | 3                |
+  | 4                |
+  | 5                |
+  | 8                |
 
   In fact, most cloud platforms [can’t guarantee](https://docs.snowflake.com/en/user-guide/querying-sequences.html#:~:text=Snowflake%20does%20not%20guarantee%20generating%20sequence%20numbers%20without%20gaps.%20The%20generated%20numbers%20consistently%20increase%20in%20value%20\(or%20decrease%20in%20value%20if%20the%20step%20size%20is%20negative\)%20but%20are%20not%20necessarily%20contiguous) that sequences will be generated without gaps because of their use of parallel processing, even if we *don’t* have a dbt run error — because queries will be spread across multiple compute clusters, each step might query the sequence at different times, which makes it possible to have an out of order sequence result. This is a major consideration in using sequences — if that’s a deal breaker, you may need additional SQL logic in our models (like a `row_number()` function) to guarantee your keys are monotonically increasing.
 
 * **Views -** Because sequences in Snowflake increment on every query, using them as the surrogate keys for views would mean every time the view is queried, the sequence would increment and therefore change. This strategy would only work for table or incremental models.
 
-* **Ordering -** Since sequences will be regenerated on every run for tables, and every time an incremental model is regenerated, the order of the resulting query determines which records get assigned to each key. In order to maintain referential integrity (i.e. product\_id 1 always means mozzarella), you need to build in `ORDER BY` statements to your models. This can cause adverse performance during table builds.
+* **Ordering -** Since sequences will be regenerated on every run for tables, and every time an incremental model is regenerated, the order of the resulting query determines which records get assigned to each key. In order to maintain referential integrity (i.e. product_id 1 always means mozzarella), you need to build in `ORDER BY` statements to your models. This can cause adverse performance during table builds.
 
 * **“Load your dims before your facts” -** This strategy can also lead to some very messy DAGs in order to keep relationships intact in your project. As mentioned above, it’s imperative that each product record results in the same surrogate key value every time dbt is run. Additionally, this means that any table that needs to read from this table needs to run downstream of that initial process. This can lead to bottlenecks at runtime.
 
@@ -171,35 +235,66 @@ An alternative to using the traditional MIISK strategy is to use cryptographic h
 
 ```sql
 # in models/reports/daily_user_orders.sql
+
 with 
 
+
+
 orders as (
+
 	select * from {{ ref('fct_orders') }} 
+
 ),
+
+
 
 agg as (
 
+
+
 	select 
+
 		date_trunc(day, order_date) as report_date 	
+
 		user_id, 
+
 		count(*) as total_orders
+
   from orders
+
   group by 1,2
+
+
 
 ),
 
+
+
 final as (
+
 	
+
 	select
+
 		{{ dbt_utils.generate_surrogate_key([
+
 				'report_date', 
+
 				'user_id'
+
 			])
+
 		}} as unique_key, 
+
 		*
+
 	from agg
 
+
+
 )
+
+
 
 select * from final
 ```

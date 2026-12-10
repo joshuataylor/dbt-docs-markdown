@@ -8,8 +8,11 @@ functions/\<filename>.yml
 
 ```yml
 functions:
+
   - name: function_name
+
     config:
+
       type: scalar | aggregate 
 ```
 
@@ -51,14 +54,23 @@ functions/properties.yml
 
 ```yml
 functions:
+
   - name: is_positive_int
+
     description: Determines if a string represents a positive integer
+
     config:
+
       type: scalar
+
     arguments:
+
       - name: input_string
+
         data_type: STRING
+
     returns:
+
       data_type: BOOLEAN
 ```
 
@@ -80,15 +92,25 @@ functions/properties.yml
 
 ```yml
 functions:
+
   - name: double_total
+
     description: Sums values and doubles the result
+
     config:
+
       type: aggregate
+
     arguments:
+
       - name: values
+
         data_type: FLOAT
+
         description: A sequence of numbers to aggregate
+
     returns:
+
       data_type: FLOAT
 ```
 

@@ -14,17 +14,19 @@ A dbt model can be created as a [ClickHouse view](https://clickhouse.com/docs/en
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: view
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(materialized = "view") }}
@@ -36,29 +38,41 @@ A dbt model can be created as a [ClickHouse table](https://clickhouse.com/docs/e
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: table
+
     +order_by: [ <column-name>, ... ]
+
     +engine: <engine-type>
+
     +partition_by: [ <column-name>, ... ]
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized = "table",
+
     engine = "<engine-type>",
+
     order_by = [ "<column-name>", ... ],
+
     partition_by = [ "<column-name>", ... ],
+
       ...
+
     ]
+
 ) }}
 ```
 
@@ -79,33 +93,49 @@ Table model will be reconstructed for each dbt execution. This may be infeasible
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: incremental
+
     +order_by: [ <column-name>, ... ]
+
     +engine: <engine-type>
+
     +partition_by: [ <column-name>, ... ]
+
     +unique_key: [ <column-name>, ... ]
+
     +inserts_only: [ True|False ]
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized = "incremental",
+
     engine = "<engine-type>",
+
     order_by = [ "<column-name>", ... ],
+
     partition_by = [ "<column-name>", ... ],
+
     unique_key = [ "<column-name>", ... ],
+
     inserts_only = [ True|False ],
+
       ...
+
     ]
+
 ) }}
 ```
 
@@ -130,16 +160,23 @@ dbt snapshots allow a record to be made of changes to a mutable model over time.
 
 (Applies to dbt v1.9 and later)
 
-snapshots/\<model\_name>.sql
+snapshots/\<model_name>.sql
 
 ```jinja
 {{
+
    config(
+
      schema = "<schema-name>",
+
      unique_key = "<column-name>",
+
      strategy = "<strategy>",
+
      updated_at = "<updated-at-column-name>",
+
    )
+
 }}
 ```
 

@@ -24,9 +24,13 @@ The Studio IDE will display:
 
 ```text
 <<<<<< HEAD
+
     your current code
+
 ======
+
     conflicting code
+
 >>>>>> (some branch identifier)
 ```
 

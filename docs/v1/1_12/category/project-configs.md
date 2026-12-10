@@ -5,13 +5,13 @@
 
 The list of project configs available in dbt.
 
-## [dbt\_project.yml](../reference/dbt_project.yml.md)
+## [dbt_project.yml](../reference/dbt_project.yml.md)
 
-[Reference guide for configuring the dbt\_project.yml file.](../reference/dbt_project.yml.md)
+[Reference guide for configuring the dbt_project.yml file.](../reference/dbt_project.yml.md)
 
-## [dbt\_cloud.yml](../reference/dbt_cloud.yml.md)
+## [dbt_cloud.yml](../reference/dbt_cloud.yml.md)
 
-[Reference for the dbt\_cloud.yml credentials file used by the dbt platform CLI and dbt VS Code extension to connect to the dbt platform.](../reference/dbt_cloud.yml.md)
+[Reference for the dbt_cloud.yml credentials file used by the dbt platform CLI and dbt VS Code extension to connect to the dbt platform.](../reference/dbt_cloud.yml.md)
 
 ## [.dbtignore](../reference/dbtignore.md)
 
@@ -111,4 +111,4 @@ The list of project configs available in dbt.
 
 [Next](../reference/dbt_project.yml.md)
 
-[dbt\_project.yml](../reference/dbt_project.yml.md)
+[dbt_project.yml](../reference/dbt_project.yml.md)

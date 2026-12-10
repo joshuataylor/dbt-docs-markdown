@@ -2,12 +2,15 @@
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
 
+
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
@@ -15,9 +18,13 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: MODEL_NAME
+
     config:
+
       group: GROUP # changed to config in v1.10
 ```
 
@@ -25,20 +32,27 @@ models/\<modelname>.sql
 
 ```sql
 
+
 {{ config(
+
   group='GROUP_NAME'
+
 ) }}
+
+
 
 select ...
 ```
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
@@ -46,18 +60,23 @@ seeds/properties.yml
 
 ```yml
 seeds:
+
   - name: [SEED_NAME]
+
     config:
+
       group: GROUP_NAME # changed to config in v1.10
 ```
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
@@ -67,9 +86,13 @@ snapshots/properties.yml
 
 ```yaml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       group: GROUP_NAME
 ```
 
@@ -78,22 +101,32 @@ snapshots/\<filename>.sql
 ```sql
 {% snapshot snapshot_name %}
 
+
+
 {{ config(
+
   group='GROUP_NAME'
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endsnapshot %}
 ```
 
 ## Tests
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
@@ -101,11 +134,17 @@ tests/properties.yml
 
 ```yml
 
+
 <resource_type>:
+
   - name: <resource_name>
+
     data_tests:
+
       - <test_name>:
+
           config:
+
             group: GROUP_NAME
 ```
 
@@ -114,11 +153,19 @@ tests/\<filename>.sql
 ```sql
 {% test <testname>() %}
 
+
+
 {{ config(
+
   group='GROUP_NAME'
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
@@ -127,7 +174,9 @@ tests/\<filename>.sql
 
 ```sql
 {{ config(
+
   group='GROUP_NAME'
+
 ) }}
 ```
 
@@ -137,19 +186,25 @@ analyses/\<filename>.yml
 
 ```yml
 
+
 analyses:
+
   - name: ANALYSIS_NAME
+
     config:
+
       group: GROUP_NAME # changed to config in v1.10
 ```
 
 ## Metrics
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 metrics:
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
@@ -157,49 +212,63 @@ models/metrics.yml
 
 ```yaml
 
+
 metrics:
+
   - name: [METRIC_NAME]
+
     config:
+
       group: GROUP_NAME
 ```
 
 ## Semantic models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 semantic-models:
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
 (Applies to dbt v1.11 and earlier)
 
-models/semantic\_models.yml
+models/semantic_models.yml
 
 ```yaml
 semantic_models:
+
   - name: SEMANTIC_MODEL_NAME
+
     config:
+
       group: GROUP_NAME
 ```
 
 ## Saved queries
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 saved-queries:
+
   <resource-path>:
+
     +group: GROUP_NAME
 ```
 
-models/semantic\_models.yml
+models/semantic_models.yml
 
 ```yaml
 saved_queries:
+
   - name: SAVED_QUERY_NAME
+
     config:
+
       group: GROUP_NAME
 ```
 
@@ -221,16 +290,23 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: finance_model
+
     config:
+
       group: finance # changed to config in v1.10
+
       access: private # changed to config in v1.10
+
   - name: marketing_model
+
     config:
+
       group: marketing # changed to config in v1.10
 ```
 
-models/marketing\_model.sql
+models/marketing_model.sql
 
 ```sql
 select * from {{ ref('finance_model') }}
@@ -238,9 +314,13 @@ select * from {{ ref('finance_model') }}
 
 ```shell
 $ dbt run -s marketing_model
+
 ...
+
 dbt.exceptions.DbtReferenceError: Parsing Error
+
   Node model.jaffle_shop.marketing_model attempted to reference node model.jaffle_shop.finance_model, 
+
   which is not allowed because the referenced node is private to the finance group.
 ```
 

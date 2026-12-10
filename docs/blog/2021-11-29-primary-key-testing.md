@@ -61,24 +61,37 @@ Today, you can add two simple [dbt tests](../docs/build/data-tests.md) onto your
 
 Not surprisingly, these two tests correspond to the two most common errors found on your primary keys, and are usually the first tests that teams testing data with dbt implement:
 
-* [Not\_null](https://docs.getdbt.com/reference/resource-properties/tests#not_null)
+* [Not_null](https://docs.getdbt.com/reference/resource-properties/tests#not_null)
 * [Unique](https://docs.getdbt.com/reference/resource-properties/tests#unique)
 
 These tests are specified inline in your models’ .yml configuration files, so you can define a batch of tests across models from one file. Put together, a `not_null` + `unique` test would look like so:
 
 ```text
 
+
 models:
+
+
 
   - name: orders
 
+
+
     columns:
+
+
 
       - name: order_id
 
+
+
         tests:
 
+
+
           - unique
+
+
 
           - not_null
 ```

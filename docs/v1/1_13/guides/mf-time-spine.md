@@ -27,7 +27,7 @@ Before you start, make sure you have:
 
 ## Add a time spine SQL model
 
-Let's get started by assuming you're creating a time spine from scratch. If you have a dbt project set up already and have your own time spine (like a `dim_date` type model), you can skip this step and go to [Use an existing dim\_date model](https://docs.getdbt.com/guides/mf-time-spine?step=3#using-an-existing-dim_date-model).
+Let's get started by assuming you're creating a time spine from scratch. If you have a dbt project set up already and have your own time spine (like a `dim_date` type model), you can skip this step and go to [Use an existing dim_date model](https://docs.getdbt.com/guides/mf-time-spine?step=3#using-an-existing-dim_date-model).
 
 The time spine is a dbt model that generates a series of dates (or timestamps) at a specific granularity. In this example, let's create a daily time spine — `time_spine_daily.sql`.
 
@@ -35,36 +35,63 @@ The time spine is a dbt model that generates a series of dates (or timestamps) a
 
 2. Add a new SQL file named `time_spine_daily.sql` with the following content:
 
-   models/marts/time\_spine\_daily.sql
+   models/marts/time_spine_daily.sql
 
    ```sql
    {{
+
        config(
+
            materialized = 'table',
+
        )
+
    }}
+
+
 
    with
 
+
+
    base_dates as (
+
        {{
+
            dbt.date_spine(
+
                'day',
+
                "DATE('2000-01-01')",
+
                "DATE('2030-01-01')"
+
            )
+
        }}
+
    ),
 
+
+
    final as (
+
        select
+
            cast(date_day as date) as date_day
+
        from base_dates
+
    )
 
+
+
    select *
+
    from final
+
    where date_day > dateadd(year, -5, current_date())  -- Keep recent dates only
+
      and date_day < dateadd(day, 30, current_date())
    ```
 
@@ -74,6 +101,7 @@ The time spine is a dbt model that generates a series of dates (or timestamps) a
 
    ```bash
    dbt run --select time_spine_daily 
+
    dbt show --select time_spine_daily # Use this command to preview the model if developing locally
    ```
 
@@ -93,13 +121,21 @@ Now that you've created the SQL file, configure it in YAML so MetricFlow can rec
 
    ```yaml
    models:
+
      - name: time_spine_daily
+
        description: A time spine with one row per day, ranging from 5 years in the past to 30 days into the future.
+
        time_spine:
+
          standard_granularity_column: date_day  # The base column used for time joins
+
        columns:
+
          - name: date_day
+
            description: The base date column for daily granularity
+
            granularity: day
    ```
 
@@ -108,7 +144,7 @@ This time spine YAML file:
 * Defines `date_day` as the base column for daily granularity.
 * Configures `time_spine` properties so MetricFlow can use the model.
 
-### Using an existing dim\_date model
+### Using an existing dim_date model
 
 This optional approach reuses an existing model, saving you the effort of creating a new one. However if you created a time spine from scratch, you can skip this section.
 
@@ -122,16 +158,27 @@ If your project already includes a `dim_date` or similar model, you can configur
 
    ```yaml
    models:
+
      - name: dim_date
+
        description: An existing date dimension model used as a time spine.
+
        time_spine:
+
          standard_granularity_column: date_day
+
        columns:
+
          - name: date_day
+
            granularity: day
+
          - name: day_of_week
+
            granularity: day
+
          - name: full_date
+
            granularity: day
    ```
 
@@ -145,6 +192,7 @@ For the time spine you created, let's run it and preview the output if you haven
 
    ```bash
    dbt run --select time_spine_daily
+
    dbt show --select time_spine_daily # Use this command to preview the model if developing locally
    ```
 
@@ -184,35 +232,61 @@ To support multiple granularities (like hourly, yearly, monthly), create additio
 
 1. Add a new SQL file named `time_spine_yearly.sql` with the following content:
 
-   models/marts/time\_spine\_yearly.sql
+   models/marts/time_spine_yearly.sql
 
    ```sql
    {{
+
        config(
+
            materialized = 'table',
+
        )
+
    }}
+
+
 
    with years as (
 
+
+
        {{
+
            dbt.date_spine(
+
                'year',
+
                "to_date('01/01/2000','mm/dd/yyyy')",
+
                "to_date('01/01/2025','mm/dd/yyyy')"
+
            )
+
        }}
+
+
 
    ),
 
+
+
    final as (
+
        select cast(date_year as date) as date_year
+
        from years
+
    )
 
+
+
    select * from final
+
    -- filter the time spine to a specific range
+
    where date_year >= date_trunc('year', dateadd(year, -4, current_timestamp())) 
+
      and date_year < date_trunc('year', dateadd(year, 1, current_timestamp()))
    ```
 
@@ -222,15 +296,25 @@ To support multiple granularities (like hourly, yearly, monthly), create additio
 
    ```yaml
    models:
+
      - name: time_spine_daily
+
        ... rest of the daily time spine config ...
 
+
+
      - name: time_spine_yearly
+
        description: time spine one row per house
+
        time_spine:
+
          standard_granularity_column: date_year
+
        columns:
+
          - name: date_year
+
            granularity: year
    ```
 
@@ -238,6 +322,7 @@ To support multiple granularities (like hourly, yearly, monthly), create additio
 
    ```bash
    dbt run --select time_spine_yearly
+
    dbt show --select time_spine_yearly # Use this command to preview the model if developing locally
    ```
 
@@ -265,37 +350,66 @@ To support custom calendars (like fiscal years, fiscal quarters, and so on), cre
 
 1. Add a new SQL file named `fiscal_calendar.sql` with the following content (or use your own custom calendar and configure it in YAML):
 
-   models/marts/fiscal\_calendar.sql
+   models/marts/fiscal_calendar.sql
 
    ```sql
        with date_spine as (
 
+
+
        select 
+
            date_day,
+
            extract(year from date_day) as calendar_year,
+
            extract(week from date_day) as calendar_week
+
+
 
        from {{ ref('time_spine_daily') }}
 
+
+
    ),
+
+
 
    fiscal_calendar as (
 
+
+
        select
+
            date_day,
+
            -- Define custom fiscal year starting in October
+
            case 
+
                when extract(month from date_day) >= 10 
+
                    then extract(year from date_day) + 1
+
                else extract(year from date_day) 
+
            end as fiscal_year,
 
+
+
            -- Define fiscal weeks (e.g., shift by 1 week)
+
            extract(week from date_day) + 1 as fiscal_week
+
+
 
        from date_spine
 
+
+
    )
+
+
 
    select * from fiscal_calendar
    ```
@@ -306,24 +420,43 @@ To support custom calendars (like fiscal years, fiscal quarters, and so on), cre
 
    ```yaml
    models:
+
      - name: time_spine_yearly
+
        ... rest of the yearly time spine config ...  
+
        
+
      - name: fiscal_calendar
+
        description: A custom fiscal calendar with fiscal year and fiscal week granularities.
+
        time_spine:
+
          standard_granularity_column: date_day
+
          custom_granularities:
+
            - name: fiscal_year
+
              column_name: fiscal_year
+
            - name: fiscal_week
+
              column_name: fiscal_week
+
        columns:
+
          - name: date_day
+
            granularity: day
+
          - name: fiscal_year
+
            description: "Custom fiscal year starting in October"
+
          - name: fiscal_week
+
            description: "Fiscal week, shifted by 1 week from standard calendar"
    ```
 
@@ -331,6 +464,7 @@ To support custom calendars (like fiscal years, fiscal quarters, and so on), cre
 
    ```bash
    dbt run --select fiscal_calendar
+
    dbt show --select fiscal_calendar # Use this command to preview the model if developing locally
    ```
 

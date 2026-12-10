@@ -18,16 +18,27 @@ The example query below pulls relevant information about a given seed. For insta
 
 ```graphql
 {
+
   job(id: 123) {
+
     seed(uniqueId: "seed.jaffle_shop.raw_customers") {
+
       database
+
       schema
+
       uniqueId
+
       name
+
       status
+
       error
+
     }
+
   }
+
 }
 ```
 

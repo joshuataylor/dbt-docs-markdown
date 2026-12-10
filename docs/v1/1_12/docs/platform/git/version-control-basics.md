@@ -53,7 +53,9 @@ dbt implements a global [`.gitignore file`](https://github.com/dbt-labs/dbt-star
 
 ```text
 dbt_packages/
+
 logs/
+
 target/
 ```
 

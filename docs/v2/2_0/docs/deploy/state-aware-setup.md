@@ -123,16 +123,16 @@ You can use the following optional parameters to customize your state-aware orch
 Some notes when using `loaded_at_field` or `loaded_at_query`:
 
 * You can either define `loaded_at_field` or `loaded_at_query` but not both.
-
 * To use a multi-line SQL query for a `loaded_at_query` configuration, include your query as a YAML block so dbt can execute it as the custom freshness query. For example:
-
   ```yaml
   loaded_at_query: |
+
     select max(ingested_at)
+
     from {{ this }}
+
     where ingested_at >= current_timestamp - interval '3 days'
   ```
-
 * If a source is a view in the data warehouse, the available metadata is usually insufficient to discern freshness, and dbt emits a warning during freshness checks. To determine freshness for sources that are views, add a `loaded_at_field` or `loaded_at_query` to your configuration.
 
 To learn more about model freshness and `build_after`, refer to [model `freshness` config](../../reference/resource-configs/freshness.md). To learn more about source and upstream model freshness configs, refer to [resource `freshness` config](../../reference/resource-configs/freshness.md).
@@ -160,7 +160,7 @@ You can optionally configure state-aware orchestration when you want to fine-tun
 
   The following examples show how to configure a source so that state-aware orchestration detects new upstream data only when your custom condition is met.
 
-  #### loaded\_at\_field
+  #### loaded_at_field
 
   State-aware orchestration treats the source as fresh when the maximum value of the `loaded_at_field` column changes since the previous run:
 
@@ -168,15 +168,21 @@ You can optionally configure state-aware orchestration when you want to fine-tun
 
   ```yaml
   sources:
+
     - name: jaffle_shop
+
       config:
+
         freshness:
+
           warn_after: {count: 12, period: hour}
+
           error_after: {count: 24, period: hour}
+
         loaded_at_field: _etl_loaded_at
   ```
 
-  #### loaded\_at\_query
+  #### loaded_at_query
 
   To define freshness with custom SQL, use `loaded_at_query`. State-aware orchestration runs the query to get a single timestamp. When that value changes compared to the previous run, the source is considered fresh.
 
@@ -184,12 +190,19 @@ You can optionally configure state-aware orchestration when you want to fine-tun
 
   ```yaml
   sources:
+
     - name: raw_orders
+
       tables:
+
         - name: orders
+
           loaded_at_query: |
+
             select max(ingested_at)
+
             from {{ this }}
+
             where ingested_at >= current_timestamp - interval '3 days'
   ```
 
@@ -227,28 +240,45 @@ To ensure late-arriving data is detected by state-aware orchestration, use `load
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='order_id'
+
     )
+
 }}
+
+
 
 select * from {{ source('raw_orders', 'orders') }}
 
+
+
 {% if is_incremental() %}
 
+
+
 where
+
   ingested_at > (select max(ingested_at) from {{ this }}) - interval '3 days'
+
+
 
 {% endif %}
 ```
 
-#### loaded\_at\_query
+#### loaded_at_query
 
 ```yaml
 loaded_at_query: |
+
   select max(ingested_at)
+
   from {{ this }}
+
   where ingested_at >= current_timestamp - interval '3 days'
 ```
 
@@ -270,33 +300,53 @@ models/model.yml
 
 ```yaml
 models:
+
   - name: dim_wizards
+
     config:
+
       freshness: 
+
         build_after:
+
           count: 4         # how long to wait before rebuilding
+
           period: hour     # unit of time
+
           updates_on: all  # only rebuild if all upstream dependencies have new data
+
   - name: dim_worlds
+
     config:
+
       freshness:
+
         build_after:
+
           count: 4
+
           period: hour
+
           updates_on: all
 ```
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +freshness:
+
       build_after: 
+
         count: 4
+
         period: hour
+
         updates_on: all 
 ```
 
@@ -306,15 +356,25 @@ models/\<filename>.sql
 
 ```jinja
 {{
+
     config(
+
         freshness={
+
             "build_after": {
+
                 "count": 4,
+
                 "period": "hour",
+
                 "updates_on": "all"
+
             }
+
         }
+
     )
+
 }}
 ```
 
@@ -327,35 +387,53 @@ If any new data is available *and* at least 4 hours have passed, dbt rebuilds th
 
 You can override freshness rules set at higher levels in your dbt project. For example, in the project YAML file, you set:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +freshness:
+
     build_after:
+
       count: 4
+
       period: hour
+
   jaffle_shop: # this needs to match your project `name:` in dbt_project.yml
+
     staging:
+
       +materialized: view
+
     marts:
+
       +materialized: table
 ```
 
 This configuration means that every model in the project has a `build_after` of 4 hours. To change this for specific models or groups of models, you could set:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +freshness:
+
     build_after:
+
       count: 4
+
       period: hour
+
   marts: # only applies to models inside the marts folder
+
     +freshness:
+
       build_after:
+
         count: 1
+
         period: hour
 ```
 
@@ -371,9 +449,13 @@ models/model.yml
 
 ```yaml
     freshness:
+
       build_after:
+
         count: 1
+
         period: hour
+
         updates_on: any
 ```
 

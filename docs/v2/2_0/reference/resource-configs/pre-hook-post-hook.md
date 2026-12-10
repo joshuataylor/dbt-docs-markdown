@@ -4,24 +4,34 @@
 
 In these examples, we use the `|` symbol to separate two different formatting options for SQL statements in pre-hooks and post-hooks. The first option (without brackets) accepts a single SQL statement as a string, while the second (with brackets) accepts multiple SQL statements as an array of strings. Replace `SQL-STATEMENT` with your SQL.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 models:
+
   <resource-path>:
+
     +pre-hook: SQL-statement | [SQL-statement]
+
     +post-hook: SQL-statement | [SQL-statement]
 ```
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 
+
 {{ config(
+
     pre_hook="SQL-statement" | ["SQL-statement"],
+
     post_hook="SQL-statement" | ["SQL-statement"],
+
 ) }}
+
+
 
 select ...
 ```
@@ -30,9 +40,13 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: [<model_name>]
+
     config:
+
       pre_hook: <sql-statement> | [<sql-statement>]
+
       post_hook: <sql-statement> | [<sql-statement>]
 ```
 
@@ -40,13 +54,17 @@ models:
 
 In these examples, we use the `|` symbol to separate two different formatting options for SQL statements in pre-hooks and post-hooks. The first option (without brackets) accepts a single SQL statement as a string, while the second (with brackets) accepts multiple SQL statements as an array of strings. Replace `SQL-STATEMENT` with your SQL.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 seeds:
+
   <resource-path>:
+
     +pre-hook: SQL-statement | [SQL-statement]
+
     +post-hook: SQL-statement | [SQL-statement]
 ```
 
@@ -54,9 +72,13 @@ seeds/properties.yml
 
 ```yml
 seeds:
+
   - name: [<seed_name>]
+
     config:
+
       pre_hook: <sql-statement> | [<sql-statement>]
+
       post_hook: <sql-statement> | [<sql-statement>]
 ```
 
@@ -64,13 +86,17 @@ seeds:
 
 In these examples, we use the `|` symbol to separate two different formatting options for SQL statements in pre-hooks and post-hooks. The first option (without brackets) accepts a single SQL statement as a string, while the second (with brackets) accepts multiple SQL statements as an array of strings. Replace `SQL-STATEMENT` with your SQL.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 snapshots:
+
   <resource-path>:
+
     +pre-hook: SQL-statement | [SQL-statement]
+
     +post-hook: SQL-statement | [SQL-statement]
 ```
 
@@ -78,9 +104,13 @@ snapshots/snapshot.yml
 
 ```yml
 snapshots:
+
   - name: [<snapshot_name>]
+
     config:
+
       pre_hook: <sql-statement> | [<sql-statement>]
+
       post_hook: <sql-statement> | [<sql-statement>]
 ```
 
@@ -104,10 +134,16 @@ models.sql
 
 ```jinja
 {{ config(
+
     pre_hook = [
+
         "alter external table {{ source('sys', 'customers').render() }} refresh"
+
     ]
+
 ) }}
+
+
 
 select ...
 ```
@@ -120,8 +156,12 @@ model.sql
 
 ```sql
 {{ config(
+
   post_hook = "unload ('select from {{ this }}') to 's3:/bucket_name/{{ this }}"
+
 ) }}
+
+
 
 select ...
 ```
@@ -130,18 +170,27 @@ See: [Redshift docs on `UNLOAD`](https://docs.aws.amazon.com/redshift/latest/dg/
 
 ### \[Apache Spark] Analyze tables after creation
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 models:
+
   jaffle_shop: # this is the project name
+
     marts:
+
       finance:
+
         +post-hook:
+
           # this can be a list
+
           - "analyze table {{ this }} compute statistics for all columns"
+
           # or call a macro instead
+
           - "{{ analyze_table() }}"
 ```
 
@@ -178,7 +227,7 @@ To achieve this behavior, you can use one of the following syntaxes:
 
 * Important note: Do not use this syntax if you are using a database where dbt does not support transactions. This includes databases like Snowflake, BigQuery, and Spark or Databricks.
 
-#### Use before\_begin and after\_commit
+#### Use before_begin and after_commit
 
 #### Config block: use the `before_begin` and `after_commit` helper macros
 
@@ -186,11 +235,18 @@ models/\<modelname>.sql
 
 ```sql
 {{
+
   config(
+
     pre_hook=before_begin("SQL-statement"),
+
     post_hook=after_commit("SQL-statement")
+
   )
+
 }}
+
+
 
 select ...
 ```
@@ -203,34 +259,54 @@ models/\<modelname>.sql
 
 ```sql
 {{
+
   config(
+
     pre_hook={
+
       "sql": "SQL-statement",
+
       "transaction": False
+
     },
+
     post_hook={
+
       "sql": "SQL-statement",
+
       "transaction": False
+
     }
+
   )
+
 }}
+
+
 
 select ...
 ```
 
-#### Use dbt\_project.yml
+#### Use dbt_project.yml
 
 #### `dbt_project.yml`: Use a dictionary
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 models:
+
   +pre-hook:
+
     sql: "SQL-statement"
+
     transaction: false
+
   +post-hook:
+
     sql: "SQL-statement"
+
     transaction: false
 ```

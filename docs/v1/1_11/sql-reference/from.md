@@ -12,10 +12,15 @@ Any query begins with a simple SELECT statement and wrapped up with a FROM state
 
 ```sql
 select
+
 	order_id, --select your columns
+
 	customer_id,
+
 	order_date
+
 from {{ ref('orders') }} --the table/view/model you want to select from
+
 limit 3
 ```
 
@@ -25,11 +30,11 @@ Most FROM statements in the non-dbt world, such as when you’re running ad-hoc 
 
 This basic query is selecting three columns from the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop/blob/main/models/orders.sql) `orders` table and returning three rows. If you execute this query in your data warehouse, it will return a result looking like this:
 
-| **order\_id** | **customer\_id** | **order\_date** |
-| ------------- | ---------------- | --------------- |
-| 1             | 1                | 2018-01-01      |
-| 2             | 3                | 2018-01-02      |
-| 3             | 95               | 2018-01-04      |
+| **order_id** | **customer_id** | **order_date** |
+| ------------ | --------------- | -------------- |
+| 1            | 1               | 2018-01-01     |
+| 2            | 3               | 2018-01-02     |
+| 3            | 95              | 2018-01-04     |
 
 In the query above, dbt automatically compiles the `from {{ ref('orders') }}` to `from analytics.jaffle_shop.orders` when the query is sent down to the data warehouse and run in the production environment.
 

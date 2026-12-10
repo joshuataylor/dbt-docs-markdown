@@ -4,7 +4,7 @@ The following context methods are available when configuring resources in the `p
 
 **Available context methods:**
 
-* [env\_var](./env_var.md)
+* [env_var](./env_var.md)
 * [var](./var.md) (*Note: only variables defined with `--vars` are available*)
 
 ### Example usage
@@ -13,15 +13,26 @@ The following context methods are available when configuring resources in the `p
 
 ```yml
 jaffle_shop:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       host: "{{ env_var('DBT_HOST') }}"
+
       user: "{{ env_var('DBT_USER') }}"
+
       password: "{{ env_var('DBT_PASS') }}"
+
       port: 5439
+
       dbname: analytics
+
       schema: dbt_dbanin
+
       threads: 4
 ```

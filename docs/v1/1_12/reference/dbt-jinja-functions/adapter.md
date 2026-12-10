@@ -10,29 +10,29 @@ Your database communicates with dbt using an internal database adapter object. F
 For example, the adapter methods below will be translated into specific SQL statements depending on the type of adapter your project is using:
 
 * [adapter.dispatch](./dispatch.md)
-* [adapter.get\_missing\_columns](#get_missing_columns)
-* [adapter.expand\_target\_column\_types](#expand_target_column_types)
-* [adapter.get\_relation](#get_relation) or [load\_relation](#load_relation)
-* [adapter.get\_columns\_in\_relation](#get_columns_in_relation)
-* [adapter.create\_schema](#create_schema)
-* [adapter.drop\_schema](#drop_schema)
-* [adapter.drop\_relation](#drop_relation)
-* [adapter.rename\_relation](#rename_relation)
+* [adapter.get_missing_columns](#get_missing_columns)
+* [adapter.expand_target_column_types](#expand_target_column_types)
+* [adapter.get_relation](#get_relation) or [load_relation](#load_relation)
+* [adapter.get_columns_in_relation](#get_columns_in_relation)
+* [adapter.create_schema](#create_schema)
+* [adapter.drop_schema](#drop_schema)
+* [adapter.drop_relation](#drop_relation)
+* [adapter.rename_relation](#rename_relation)
 * [adapter.quote](#quote)
 
 ### Deprecated adapter functions
 
 The following adapter functions are deprecated, and will be removed in a future release.
 
-* [adapter.get\_columns\_in\_table](#get_columns_in_table) **(deprecated)**
-* [adapter.already\_exists](#already_exists) **(deprecated)**
-* [adapter\_macro](#adapter_macro) **(deprecated)**
+* [adapter.get_columns_in_table](#get_columns_in_table) **(deprecated)**
+* [adapter.already_exists](#already_exists) **(deprecated)**
+* [adapter_macro](#adapter_macro) **(deprecated)**
 
 ## dispatch
 
 Moved to separate page: [dispatch](./dispatch.md)
 
-## get\_missing\_columns
+## get_missing_columns
 
 **Args**:
 
@@ -47,17 +47,25 @@ models/example.sql
 
 ```sql
 {%- set target_relation = api.Relation.create(
+
       database='database_name',
+
       schema='schema_name',
+
       identifier='table_name') -%}
 
 
+
+
+
 {% for col in adapter.get_missing_columns(target_relation, this) %}
+
   alter table {{this}} add column "{{col.name}}" {{col.data_type}};
+
 {% endfor %}
 ```
 
-## expand\_target\_column\_types
+## expand_target_column_types
 
 **Args**:
 
@@ -72,12 +80,15 @@ example.sql
 
 ```sql
 {% set tmp_relation = adapter.get_relation(...) %}
+
 {% set target_relation = adapter.get_relation(...) %}
+
+
 
 {% do adapter.expand_target_column_types(tmp_relation, target_relation) %}
 ```
 
-## get\_relation
+## get_relation
 
 **Args**:
 
@@ -93,21 +104,27 @@ example.sql
 
 ```sql
 
+
 {%- set source_relation = adapter.get_relation(
+
       database="analytics",
+
       schema="dbt_drew",
+
       identifier="orders") -%}
+
+
 
 {{ log("Source Relation: " ~ source_relation, info=true) }}
 ```
 
-## load\_relation
+## load_relation
 
 **Args**:
 
 * `relation`: The [Relation](../dbt-classes.md#relation) to try to load
 
-A convenience wrapper for [get\_relation](#get_relation). Returns the cached version of the [Relation](../dbt-classes.md#relation) object, or `None` if the relation does not exist.
+A convenience wrapper for [get_relation](#get_relation). Returns the cached version of the [Relation](../dbt-classes.md#relation) object, or `None` if the relation does not exist.
 
 **Usage**:
 
@@ -115,15 +132,21 @@ example.sql
 
 ```sql
 
+
 {% set relation_exists = load_relation(ref('my_model')) is not none %}
+
 {% if relation_exists %}
+
       {{ log("my_model has already been built", info=true) }}
+
 {% else %}
+
       {{ log("my_model doesn't exist in the warehouse. Maybe it was dropped?", info=true) }}
+
 {% endif %}
 ```
 
-## get\_columns\_in\_relation
+## get_columns_in_relation
 
 **Args**:
 
@@ -137,14 +160,19 @@ example.sql
 
 ```sql
 
+
 {%- set columns = adapter.get_columns_in_relation(this) -%}
 
+
+
 {% for column in columns %}
+
   {{ log("Column: " ~ column, info=true) }}
+
 {% endfor %}
 ```
 
-## create\_schema
+## create_schema
 
 **Args**:
 
@@ -158,10 +186,11 @@ example.sql
 
 ```sql
 
+
 {% do adapter.create_schema(api.Relation.create(database=target.database, schema="my_schema")) %}
 ```
 
-## drop\_schema
+## drop_schema
 
 **Args**:
 
@@ -175,10 +204,11 @@ example.sql
 
 ```sql
 
+
 {% do adapter.drop_schema(api.Relation.create(database=target.database, schema="my_schema")) %}
 ```
 
-## drop\_relation
+## drop_relation
 
 **Args**:
 
@@ -194,10 +224,11 @@ example.sql
 
 ```sql
 
+
 {% do adapter.drop_relation(this) %}
 ```
 
-## rename\_relation
+## rename_relation
 
 **Args**:
 
@@ -212,15 +243,26 @@ example.sql
 
 ```sql
 
+
 {%- set old_relation = adapter.get_relation(
+
       database=this.database,
+
       schema=this.schema,
+
       identifier=this.identifier) -%}
 
+
+
 {%- set backup_relation = adapter.get_relation(
+
       database=this.database,
+
       schema=this.schema,
+
       identifier=this.identifier ~ "__dbt_backup") -%}
+
+
 
 {% do adapter.rename_relation(old_relation, backup_relation) %}
 ```
@@ -239,15 +281,17 @@ example.sql
 
 ```sql
 select 
+
       'abc' as {{ adapter.quote('table_name') }},
+
       'def' as {{ adapter.quote('group by') }} 
 ```
 
-## get\_columns\_in\_table
+## get_columns_in_table
 
 Deprecated
 
-This method is deprecated and will be removed in a future release. Please use [get\_columns\_in\_relation](#get_columns_in_relation) instead.
+This method is deprecated and will be removed in a future release. Please use [get_columns_in_relation](#get_columns_in_relation) instead.
 
 **Args**:
 
@@ -260,19 +304,25 @@ models/example.sql
 
 ```sql
 {% set dest_columns = adapter.get_columns_in_table(schema, identifier) %}
+
 {% set dest_cols_csv = dest_columns | map(attribute='quoted') | join(', ') %}
 
+
+
 insert into {{ this }} ({{ dest_cols_csv }}) (
+
   select {{ dest_cols_csv }}
+
   from {{ref('another_table')}}
+
 );
 ```
 
-## already\_exists
+## already_exists
 
 Deprecated
 
-This method is deprecated and will be removed in a future release. Please use [get\_relation](#get_relation) instead.
+This method is deprecated and will be removed in a future release. Please use [get_relation](#get_relation) instead.
 
 **Args**:
 
@@ -286,12 +336,16 @@ models/example.sql
 ```text
 select * from {{ref('raw_table')}}
 
+
+
 {% if adapter.already_exists(this.schema, this.name) %}
+
   where id > (select max(id) from {{this}})
+
 {% endif %}
 ```
 
-## adapter\_macro
+## adapter_macro
 
 Deprecated
 
@@ -303,21 +357,38 @@ macros/concat.sql
 
 ```sql
 {% macro concat(fields) -%}
+
   {{ adapter_macro('concat', fields) }}
+
 {%- endmacro %}
+
+
+
 
 
 {% macro default__concat(fields) -%}
+
     concat({{ fields|join(', ') }})
+
 {%- endmacro %}
 
 
+
+
+
 {% macro redshift__concat(fields) %}
+
     {{ fields|join(' || ') }}
+
 {% endmacro %}
 
 
+
+
+
 {% macro snowflake__concat(fields) %}
+
     {{ fields|join(' || ') }}
+
 {% endmacro %}
 ```

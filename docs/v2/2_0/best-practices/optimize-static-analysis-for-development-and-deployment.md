@@ -45,11 +45,13 @@ You can also configure [`static_analysis`](../reference/resource-configs/static-
 
 You can also drive [`static_analysis`](../reference/resource-configs/static-analysis.md) from a custom environment variable in `dbt_project.yml`. This is useful when development and deployment share the same project config but set different environment values.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_project:
+
     +static_analysis: "{{ env_var('DBT_ENV_STATIC_ANALYSIS', 'baseline') }}"
 ```
 
@@ -60,7 +62,7 @@ Then set the variable per environment:
 
 `DBT_ENV_STATIC_ANALYSIS` is a custom variable name you choose. It is separate from the built-in `DBT_STATIC_ANALYSIS` override used with the CLI flag.
 
-For more information about `env_var`, refer to [About env\_var](../reference/dbt-jinja-functions/env_var.md) and [Environment variables](../docs/build/environment-variables.md).
+For more information about `env_var`, refer to [About env_var](../reference/dbt-jinja-functions/env_var.md) and [Environment variables](../docs/build/environment-variables.md).
 
 ## Related docs
 

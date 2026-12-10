@@ -30,13 +30,15 @@ Just like the switch to dbt 1.0 last year, there are some breaking changes as we
 
 * `surrogate_key()` has been replaced by `generate_surrogate_key()`. The original treated null values and blank strings the same, which could lead to duplicate keys being created. `generate_surrogate_key()` does not have this flaw. Compare the [surrogate keys calculated for these columns](https://docs.google.com/spreadsheets/d/1qWfdbieUOSgkzdY0kmJ9iCgdqyWccA0R-6EW0EgaMQc/edit#gid=0):
 
-![A table comparing the behavior of surrogate\_key and generate\_surrogate\_key](/img/guides/migration/versions/surrogate_key_behaviour.png?v=2 "A table comparing the behavior of surrogate_key and generate_surrogate_key")A table comparing the behavior of surrogate\_key and generate\_surrogate\_key
+![A table comparing the behavior of surrogate_key and generate_surrogate_key](/img/guides/migration/versions/surrogate_key_behaviour.png?v=2 "A table comparing the behavior of surrogate_key and generate_surrogate_key")A table comparing the behavior of surrogate_key and generate_surrogate_key
 
 Changing the calculation method for surrogate keys, even for the better, could have significant consequences in downstream uses (such as snapshots and incremental models which use this column as their `unique_key`). As a result, it's possible to opt into the legacy behavior by setting the following variable in your dbt project:
 
 ```yaml
 #dbt_project.yml
+
 vars:
+
   surrogate_key_treat_nulls_as_empty_strings: true #turn on legacy behavior
 ```
 
@@ -57,19 +59,33 @@ You can not assume one behavior or the other, as each project can customize its 
 
 ```yaml
 
+
 models:
+
   - name: old_syntax
+
     tests:
+
       - dbt_utils.expression_is_true:
+
           expression: "col_a + col_b = total"
+
           #replace this...
+
           condition: "created_at > '2018-12-31'" 
 
+
+
   - name: new_syntax
+
     tests:
+
       - dbt_utils.expression_is_true:
+
           expression: "col_a + col_b = total"
+
           # ...with this...
+
           where: "created_at > '2018-12-31'"
 ```
 
@@ -87,8 +103,11 @@ models:
 
 ```yaml
 packages:
+
   - git: https://github.com/dbt-labs/dbt-labs-experimental-features
+
     subdirectory: insert_by_period
+
     revision: XXXX #optional but highly recommended. Provide a full git sha hash, e.g. 1c0bfacc49551b2e67d8579cf8ed459d68546e00. If not provided, uses the current HEAD.
 ```
 

@@ -62,15 +62,25 @@ To run each step as a command, or to use it in scripts, add `--json --quiet` for
 
 ```bash
 # Check the project offline and print a summary.
+
 dbt init lakecompute --json --quiet --dry-run --summary
 
+
+
 # Size the models using Snowflake query history.
+
 dbt init lakecompute --snowflake --history-days 1 --json --quiet --yes
 
+
+
 # Preview the switch. Remove --dry-run to write the changes.
+
 dbt init lakecompute --switch --convert-views --dry-run
 
+
+
 # Build the migrated models on Lake Compute.
+
 DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER=true dbt build --target lakecompute --select config.adapter:lakecompute
 ```
 

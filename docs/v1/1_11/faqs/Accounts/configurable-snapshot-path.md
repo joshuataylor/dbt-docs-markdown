@@ -4,7 +4,7 @@ By default, dbt expects your snapshot files to be located in the `snapshots` sub
 
 To change this, update the [snapshot-paths](../../reference/project-configs/snapshot-paths.md) configuration in your `dbt_project.yml` file, like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshot-paths: ["snapshots"]

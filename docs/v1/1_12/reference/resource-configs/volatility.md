@@ -8,8 +8,11 @@ functions/\<filename>.yml
 
 ```yml
 functions:
+
   - name: <function name>
+
     config:
+
       volatility: deterministic | stable | non-deterministic
 ```
 
@@ -58,14 +61,23 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: is_positive_int
+
     description: Check whether a string is a positive integer
+
     config:
+
       volatility: deterministic # Optional: stable | non-deterministic | deterministic
+
     arguments:
+
       - name: a_string
+
         data_type: string
+
     returns:
+
       data_type: boolean
 ```
 

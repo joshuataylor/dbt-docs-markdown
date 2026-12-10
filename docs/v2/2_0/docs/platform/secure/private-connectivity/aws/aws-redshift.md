@@ -128,11 +128,18 @@ If **Private endpoints** isn't available in your account settings, configure Red
      ```text
      Subject: New Multi-Tenant PrivateLink Request
 
+
+
      - Type: Redshift-managed
+
      - dbt platform account URL:
+
      - Redshift cluster name:
+
      - Redshift cluster AWS account ID:
+
      - Redshift cluster AWS Region (for example, us-east-1, eu-west-2):
+
      - dbt multi-tenant environment (US, EMEA, AU, JP):
      ```
 
@@ -143,11 +150,18 @@ If **Private endpoints** isn't available in your account settings, configure Red
      ```text
      Subject: New Multi-Tenant PrivateLink Request
 
+
+
      - Type: Redshift-managed - Serverless
+
      - dbt platform account URL:
+
      - Redshift workgroup name:
+
      - Redshift workgroup AWS account ID:
+
      - Redshift workgroup AWS Region (for example, us-east-1, eu-west-2):
+
      - dbt multi-tenant environment (US, EMEA, AU, JP):
      ```
 
@@ -233,10 +247,16 @@ Add the required information to the template below and submit your request to [d
 ```text
 Subject: New Multi-Tenant PrivateLink Request
 
+
+
 - Type: Redshift Interface-type
+
 - dbt platform account URL:
+
 - VPC Endpoint Service Name:
+
 - Redshift cluster AWS Region (for example, us-east-1, eu-west-2):
+
 - dbt AWS multi-tenant environment (US, EMEA, AU, JP):
 ```
 

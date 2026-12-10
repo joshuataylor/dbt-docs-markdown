@@ -76,16 +76,20 @@ Env var
 
 ```text
 
+
 $ export DBT_ENGINE_INDIRECT_SELECTION=cautious
+
 dbt run
 ```
 
 You can also run tests that only refer to selected nodes using `dbt_project.yml` project-level flags:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 flags:
+
   indirect_selection: cautious
 ```

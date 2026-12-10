@@ -19,7 +19,7 @@ Jinja expressions are how you write dynamic logic in a file. Custom macros are o
 | `.sql` snapshots (legacy `{% snapshot %}`)        | ✅                     | ✅                          | ✅                     | Prefer [YAML snapshots](../docs/build/snapshots.md).                                                                                                                                                                      |
 | `.sql` materializations (`{% materialization %}`) | ✅                     | ✅                          | ✅                     |                                                                                                                                                                                                                                                |
 | `.md` docs blocks (`{% docs %}`)                  | ✅                     | ❌                          | ❌                     | Pure Jinja only; use [`doc()`](./dbt-jinja-functions/doc.md) to reference blocks.                                                                                                                              |
-| `dbt_project.yml`                                 | ✅                     | Limited                     | v1: ❌ / v2: Limited   | Custom macros in v2 are Limited to hooks. The top-level `vars:` block is literal (not Jinja). Refer to [dbt\_project.yml context](./dbt-jinja-functions/dbt-project-yml-context.md).                           |
+| `dbt_project.yml`                                 | ✅                     | Limited                     | v1: ❌ / v2: Limited   | Custom macros in v2 are Limited to hooks. The top-level `vars:` block is literal (not Jinja). Refer to [dbt_project.yml context](./dbt-jinja-functions/dbt-project-yml-context.md).                            |
 | `profiles.yml`                                    | ✅                     | Limited                     | ❌                     | Supports the `DBT_ENV_SECRET_` prefix for [`env_var()`](./dbt-jinja-functions/env_var.md). Refer to [profiles.yml context](./dbt-jinja-functions/profiles-yml-context.md).     |
 | `packages.yml`                                    | ✅                     | Limited                     | ❌                     | Supports the `DBT_ENV_SECRET_` prefix for [`env_var()`](./dbt-jinja-functions/env_var.md). Refer to [packages.yml context](<https://docs.getdbt.com/reference/dbt-jinja-functions/packages.yml context.md>).   |
 | `properties.yml` / `schema.yml`                   | ✅                     | Limited                     | v1: ❌ / v2: ✅        | In v2 you can call custom macros in YAML values (for example `description`). `ref()` and `source()` are not available. Refer to [properties.yml context](./dbt-jinja-functions/dbt-properties-yml-context.md). |
@@ -76,7 +76,9 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: customers
+
     description: "{{ my_macro() }}"
 ```
 
@@ -86,6 +88,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "https://{{ env_var('DBT_ENV_SECRET_GIT_CREDENTIAL') }}@github.com/dbt-labs/awesome_repo.git"
 ```
 

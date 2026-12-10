@@ -10,14 +10,15 @@ Let's say your team has rules about how to name models or where tests go. You ca
 
 Agent skills install locally where your coding agent runs. Skills install only when you configure an `ai_provider`. Without one, `dbt deps` installs your packages as usual and leaves your agent directories untouched.
 
-## Set the ai\_provider flag
+## Set the ai_provider flag
 
 Set [`ai_provider` in the `flags`](../../reference/global-configs/about-global-configs.md?version=2#available-flags) block of your root project to tell dbt which directory to write skills to. For example, if you use claude as your AI provider, you'd set it as such:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 flags:
+
   ai_provider: claude
 ```
 
@@ -38,12 +39,15 @@ If you use dbt Wizard, set `wizard` even if you [bring your own key](./wizard-by
 
 You can also list more than one provider, which installs the same skills into each provider's directory:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 flags:
+
   ai_provider:
+
     - wizard
+
     - claude
 ```
 
@@ -67,9 +71,13 @@ Create one directory per skill under your project's `skills` directory, each con
 
 ```text
 skills/
+
   naming-conventions/
+
     SKILL.md
+
   add-a-data-test/
+
     SKILL.md
 ```
 
@@ -81,16 +89,27 @@ skills/naming-conventions/SKILL.md
 
 ```markdown
 ---
+
 name: naming-conventions
+
 description: Use when creating or renaming a model, so that staging, intermediate, and mart models follow the house naming convention.
+
 ---
+
+
 
 # Naming conventions
 
+
+
 Apply these prefixes when adding a new model:
 
+
+
 - Staging models use the prefix `stg_` and live in `models/staging/`.
+
 - Intermediate models use the prefix `int_` and live in `models/intermediate/`.
+
 - Mart models use no prefix and are named for the business concept they expose.
 ```
 
@@ -108,6 +127,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - local: "../packages/demo_skills"
 ```
 
@@ -119,10 +139,15 @@ dbt deps
 
 ```text
 Installing packages
+
 Installing demo_skills
+
  Installed demo_skills
+
  Installed 1 package
+
 Installing add-a-data-test (demo_skills) -> .agents/skills
+
 Installing naming-conventions (demo_skills) -> .agents/skills
 ```
 
@@ -130,6 +155,7 @@ With more than one provider set, dbt writes a copy per directory:
 
 ```text
 Installing add-a-data-test (demo_skills) -> .agents/skills
+
 Installing add-a-data-test (demo_skills) -> .claude/skills
 ```
 
@@ -147,15 +173,25 @@ When dbt installs a skill, it records what it did in the installed copy's frontm
 
 ```markdown
 ---
+
 name: naming-conventions
+
 description: Use when creating or renaming a model, so that staging, intermediate, and mart models follow the house naming convention.
+
 metadata:
+
   dbt.managed_by: dbt
+
   dbt.source: package
+
   dbt.package: demo_skills
+
   dbt.source_path: skills/naming-conventions
+
   dbt.source_hash: sha256:fbdd25363736f004d0599b754323c661ddf79d8ffb76f54c0b8c263e7bc52def
+
   dbt.installed_at: 2026-09-09T19:21:14.595255+00:00
+
 ---
 ```
 
@@ -173,12 +209,15 @@ If the skill's author included their own `metadata` entries, dbt preserves them 
 
 Use the `skills` config in your root project, keyed by the package that ships the skill:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skills:
+
   demo_skills:
+
     naming-conventions:
+
       +enabled: false
 ```
 
@@ -190,49 +229,65 @@ Set `+enabled` at the package level to control a whole package, or nest it under
 
 Disable every skill from one package, and leave all others enabled:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skills:
+
   demo_skills:
+
     +enabled: false
 ```
 
 Enable skills from only one package, and disable them from all others:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skills:
+
   +enabled: false
+
   demo_skills:
+
     +enabled: true
 ```
 
 Enable just two skills, and disable everything else:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skills:
+
   demo_skills:
+
     +enabled: false
+
     naming-conventions:
+
       +enabled: true
+
     adding-exposures:
+
       +enabled: true
 ```
 
 Disable just two skills, and leave everything else enabled:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 skills:
+
   demo_skills:
+
     naming-conventions:
+
       +enabled: false
+
     adding-exposures:
+
       +enabled: false
 ```
 
@@ -242,7 +297,9 @@ Because skills install under their own name, two enabled skills with the same na
 
 ```text
 Two or more agent skills are named 'naming-conventions' (this project, package
+
 'demo_skills'), so they would install into the same directory. Skill names must
+
 be unique across your project and its packages.
 ```
 
@@ -258,6 +315,7 @@ dbt clean
 
 ```text
   Removing add-a-data-test -> .agents/skills
+
   Removing naming-conventions -> .agents/skills
 ```
 

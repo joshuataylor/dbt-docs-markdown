@@ -35,16 +35,28 @@ To connect dbt with IBM Db2, you need to configure a profile in your `profiles.y
 
 ```yaml
 my_db2_project:
+
   outputs:
+
     dev:
+
       type: db2
+
       host: [hostname]
+
       port: 50000
+
       database: [database name]
+
       schema: [schema name]
+
       username: [username]
+
       password: [password]
+
       threads: [1 or more]
+
+
 
   target: dev
 ```
@@ -57,21 +69,38 @@ For secure connections, you can configure SSL/TLS parameters:
 
 ```yaml
 my_db2_project:
+
   outputs:
+
     prod:
+
       type: db2
+
       host: [hostname]
+
       port: 50001
+
       database: [database name]
+
       schema: [schema name]
+
       username: [username]
+
       password: [password]
+
       threads: [1 or more]
+
       # SSL/TLS settings
+
       security: SSL
+
       ssl_server_certificate: /path/to/server-ca.crt
+
       ssl_client_hostname_validation: true
+
       retries: 3
+
+
 
   target: prod
 ```
@@ -84,12 +113,20 @@ Alternatively, you can use a Data Source Name (DSN) configured in your Db2 clien
 
 ```yaml
 my_db2_project:
+
   outputs:
+
     dev:
+
       type: db2
+
       dsn: MY_DB2_DSN
+
       schema: [schema name]
+
       threads: [1 or more]
+
+
 
   target: dev
 ```
@@ -148,18 +185,18 @@ When selecting the database and the schema, make sure you have read and write ac
 
 The adapter maps dbt data types to Db2 types:
 
-| dbt Type  | Db2 Type             |
-| --------- | -------------------- |
-| string    | VARCHAR              |
-| text      | VARCHAR(max\_length) |
-| integer   | INTEGER              |
-| bigint    | BIGINT               |
-| float     | FLOAT                |
-| numeric   | DECIMAL              |
-| boolean   | BOOLEAN              |
-| timestamp | TIMESTAMP            |
-| date      | DATE                 |
-| time      | TIME                 |
+| dbt Type  | Db2 Type            |
+| --------- | ------------------- |
+| string    | VARCHAR             |
+| text      | VARCHAR(max_length) |
+| integer   | INTEGER             |
+| bigint    | BIGINT              |
+| float     | FLOAT               |
+| numeric   | DECIMAL             |
+| boolean   | BOOLEAN             |
+| timestamp | TIMESTAMP           |
+| date      | DATE                |
+| time      | TIME                |
 
 ## Incremental models
 
@@ -172,16 +209,27 @@ Example incremental model:
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='id',
+
     incremental_strategy='merge'
+
   )
+
 }}
 
+
+
 SELECT * FROM source_table
+
 {% if is_incremental() %}
+
 WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})
+
 {% endif %}
 ```
 

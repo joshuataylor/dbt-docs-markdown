@@ -21,29 +21,54 @@ models/\<filename>.yml
 ```yaml
 
 
+
+
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     config:
+
       freshness: # changed to config in v1.9
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
+
 
       loaded_at_field: _etl_loaded_at # changed to config in v1.10
 
+
+
     tables:
+
       - name: customers
 
+
+
       - name: orders
+
         config:
+
           freshness: 
+
             warn_after: {count: 6, period: hour}
+
             error_after: {count: 12, period: hour}
+
             filter: datediff('day', _etl_loaded_at, current_timestamp) < 2
 
+
+
       - name: product_skus
+
         config:
+
           freshness: null 
+
           
 ```
 
@@ -73,9 +98,13 @@ By default, `dbt source freshness` will calculate freshness information for all 
 
 ```bash
 # Check freshness for all Snowplow tables:
+
 $ dbt source freshness --select "source:snowplow"
 
+
+
 # Check freshness for a particular source table:
+
 $ dbt source freshness --select "source:snowplow.event"
 ```
 
@@ -89,28 +118,51 @@ target/sources.json
 
 ```json
 {
+
     "meta": {
+
         "generated_at": "2019-02-15T00:53:03.971126Z",
+
         "elapsed_time": 0.21452808380126953
+
     },
+
     "sources": {
+
         "source.project_name.source_name.table_name": {
+
             "max_loaded_at": "2019-02-15T00:45:13.572836+00:00Z",
+
             "snapshotted_at": "2019-02-15T00:53:03.880509+00:00Z",
+
             "max_loaded_at_time_ago_in_s": 481.307673,
+
             "state": "pass",
+
             "criteria": {
+
                 "warn_after": {
+
                     "count": 12,
+
                     "period": "hour"
+
                 },
+
                 "error_after": {
+
                     "count": 1,
+
                     "period": "day"
+
                 }
+
             }
+
         }
+
     }
+
 }
 ```
 
@@ -118,6 +170,7 @@ To override the destination for this `sources.json` file, use the `-o` (or `--ou
 
 ```text
 # Output source freshness info to a different path
+
 $ dbt source freshness --output target/source_freshness.json
 ```
 

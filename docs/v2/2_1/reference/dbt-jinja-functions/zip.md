@@ -11,19 +11,25 @@ You can use the `zip` context method to return an iterator of tuples, where the 
 
 ```text
 {% set my_list_a = [1, 2] %}
+
 {% set my_list_b = ['alice', 'bob'] %}
+
 {% set my_zip = zip(my_list_a, my_list_b) | list %}
+
 {% do log(my_zip) %}  {# [(1, 'alice'), (2, 'bob')] #}
 ```
 
 ```text
 {% set my_list_a = 12 %}
+
 {% set my_list_b = ['alice', 'bob'] %}
+
 {% set my_zip = zip(my_list_a, my_list_b, default = []) | list %}
+
 {% do log(my_zip) %}  {# [] #}
 ```
 
-### zip\_strict
+### zip_strict
 
 You can use the `zip_strict` context to return an iterator of tuples, just like `zip`. The difference to the `zip` context method is that the `zip_strict` method will raise an exception on a `TypeError`, if one of the provided values is not a valid iterable.
 
@@ -33,16 +39,24 @@ You can use the `zip_strict` context to return an iterator of tuples, just like 
 
 ```text
 {% set my_list_a = [1, 2] %}
+
 {% set my_list_b = ['alice', 'bob'] %}
+
 {% set my_zip = zip_strict(my_list_a, my_list_b) | list %}
+
 {% do log(my_zip) %}  {# [(1, 'alice'), (2, 'bob')] #}
 ```
 
 ```text
 {% set my_list_a = 12 %}
+
 {% set my_list_b = ['alice', 'bob'] %}
+
 {% set my_zip = zip_strict(my_list_a, my_list_b) %}
 
+
+
 Compilation Error in ... (...)
+
   'int' object is not iterable
 ```

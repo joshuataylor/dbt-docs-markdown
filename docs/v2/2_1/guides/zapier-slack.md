@@ -63,7 +63,9 @@ Choose **Run Python** as the Event. Run the following code:
 
 ```python
 store = StoreClient('abc123') #replace with your UUID secret
+
 store.set('DBT_WEBHOOK_KEY', 'abc123') #replace with webhook secret
+
 store.set('DBT_CLOUD_SERVICE_TOKEN', 'abc123') #replace with your dbt API token
 ```
 
@@ -75,7 +77,7 @@ Select **Code by Zapier** as the App, and **Run Python** as the Event.
 
 In the **Set up action** section, add two items to **Input Data**: `raw_body` and `auth_header`. Map those to the `1. Raw Body` and `1. Headers Http Authorization` fields from the previous **Catch Raw Hook** step.
 
-![Screenshot of the Zapier UI, showing the mappings of raw\_body and auth\_header](/img/guides/orchestration/webhooks/zapier-common/run-python.png?v=2 "Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header")Screenshot of the Zapier UI, showing the mappings of raw\_body and auth\_header
+![Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header](/img/guides/orchestration/webhooks/zapier-common/run-python.png?v=2 "Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header")Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header
 
 In the **Code** field, paste the following code, replacing `YOUR_SECRET_HERE` with the secret you created when setting up the Storage by Zapier integration. Remember that this is not your dbt secret.
 
@@ -83,95 +85,185 @@ This example code validates the authenticity of the request, extracts the run lo
 
 ````python
 import hashlib
+
 import hmac
+
 import json
+
 import re
 
 
+
+
+
 auth_header = input_data['auth_header']
+
 raw_body = input_data['raw_body']
 
+
+
 # Access secret credentials
+
 secret_store = StoreClient('YOUR_SECRET_HERE')
+
 hook_secret = secret_store.get('DBT_WEBHOOK_KEY')
+
 api_token = secret_store.get('DBT_CLOUD_SERVICE_TOKEN')
 
+
+
 # Validate the webhook came from dbt
+
 signature = hmac.new(hook_secret.encode('utf-8'), raw_body.encode('utf-8'), hashlib.sha256).hexdigest()
 
+
+
 if signature != auth_header:
+
   raise Exception("Calculated signature doesn't match contents of the Authorization header. This webhook may not have been sent from dbt.")
 
+
+
 full_body = json.loads(raw_body)
+
 hook_data = full_body['data'] 
 
+
+
 # Steps derived from these commands won't have their error details shown inline, as they're messy
+
 commands_to_skip_logs = ['dbt source', 'dbt docs']
 
+
+
 # When testing, you will want to hardcode run_id and account_id to IDs that exist; the sample webhook won't work. 
+
 run_id = hook_data['runId']
+
 account_id = full_body['accountId']
 
+
+
 # Fetch run info from the dbt Admin API
+
 url = f'https://YOUR_ACCESS_URL/api/v2/accounts/{account_id}/runs/{run_id}/?include_related=["run_steps"]'
+
 headers = {'Authorization': f'Token {api_token}'}
+
 run_data_response = requests.get(url, headers=headers)
+
 run_data_response.raise_for_status()
+
 run_data_results = run_data_response.json()['data']
 
+
+
 # Overall run summary
+
 step_summary_post = f"""
+
 *<{run_data_results['href']}|{hook_data['runStatus']} for Run #{run_id} on Job \"{hook_data['jobName']}\">*
+
+
 
 *Environment:* {hook_data['environmentName']} | *Trigger:* {hook_data['runReason']} | *Duration:* {run_data_results['duration_humanized']}
 
+
+
 """
+
+
 
 threaded_errors_post = ""
 
+
+
 # Step-specific summaries
+
 for step in run_data_results['run_steps']:
+
   if step['status_humanized'] == 'Success':
+
     step_summary_post += f"""
+
 ✅ {step['name']} ({step['status_humanized']} in {step['duration_humanized']})
+
 """
+
   else:
+
     step_summary_post += f"""
+
 ❌ {step['name']} ({step['status_humanized']} in {step['duration_humanized']})
+
 """
+
+
 
     # Don't try to extract info from steps that don't have well-formed logs
+
     show_logs = not any(cmd in step['name'] for cmd in commands_to_skip_logs)
+
     if show_logs:
+
       full_log = step['logs']
+
       # Remove timestamp and any colour tags
+
       full_log = re.sub('\x1b?\[[0-9]+m[0-9:]*', '', full_log)
+
     
+
       summary_start = re.search('(?:Completed with \d+ error.* and \d+ warnings?:|Database Error|Compilation Error|Runtime Error)', full_log)
+
     
+
       line_items = re.findall('(^.*(?:Failure|Error) in .*\n.*\n.*)', full_log, re.MULTILINE)
 
+
+
       if not summary_start:
+
         continue
+
       
+
       threaded_errors_post += f"""
+
 *{step['name']}*
+
 """    
+
       # If there are no line items, the failure wasn't related to dbt nodes, and we want the whole rest of the message. 
+
       # If there are, then we just want the summary line and then to log out each individual node's error.
+
       if len(line_items) == 0:
+
         relevant_log = f'```{full_log[summary_start.start():]}```'
+
       else:
+
         relevant_log = summary_start[0]
+
         for item in line_items:
+
           relevant_log += f'\n```\n{item.strip()}\n```\n'
+
       threaded_errors_post += f"""
+
 {relevant_log}
+
 """
+
+
 
 send_error_thread = len(threaded_errors_post) > 0
 
+
+
 # Zapier looks for the `output` dictionary for use in subsequent steps
+
 output = {'step_summary_post': step_summary_post, 'send_error_thread': send_error_thread, 'threaded_errors_post': threaded_errors_post}
 ````
 
@@ -253,6 +345,7 @@ Choose **Run Python** as the Event. Run the following code:
 
 ```python
 store = StoreClient('abc123') #replace with your UUID secret
+
 store.set('DBT_CLOUD_SERVICE_TOKEN', 'abc123') #replace with your dbt API token
 ```
 
@@ -266,7 +359,7 @@ This step is very similar to the one described in the main example, but you can 
 
 In the **Action** section, add two items to **Input Data**: `run_id` and `account_id`. Map those to the `3. Output` property and your hardcoded dbt Account ID, respectively.
 
-![Screenshot of the Zapier UI, showing the mappings of raw\_body and auth\_header](/img/guides/orchestration/webhooks/zapier-slack/code-example-alternate.png?v=2 "Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header")Screenshot of the Zapier UI, showing the mappings of raw\_body and auth\_header
+![Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header](/img/guides/orchestration/webhooks/zapier-slack/code-example-alternate.png?v=2 "Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header")Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header
 
 In the **Code** field, paste the following code, replacing `YOUR_SECRET_HERE` with the secret you created when setting up the Storage by Zapier integration. Remember that this is not your dbt secret.
 
@@ -275,51 +368,99 @@ This example code extracts the run logs for the completed job from the Admin API
 ````python
 import re
 
+
+
 # Access secret credentials
+
 secret_store = StoreClient('YOUR_SECRET_HERE')
+
 api_token = secret_store.get('DBT_CLOUD_SERVICE_TOKEN')
 
+
+
 # Steps derived from these commands won't have their error details shown inline, as they're messy
+
 commands_to_skip_logs = ['dbt source', 'dbt docs']
+
 run_id = input_data['run_id']
+
 account_id = input_data['account_id']
+
 url = f'https://YOUR_ACCESS_URL/api/v2/accounts/{account_id}/runs/{run_id}/?include_related=["run_steps"]'
+
 headers = {'Authorization': f'Token {api_token}'}
 
+
+
 response = requests.get(url, headers=headers)
+
 response.raise_for_status()
+
 results = response.json()['data']
 
+
+
 threaded_errors_post = ""
+
 for step in results['run_steps']:
+
   show_logs = not any(cmd in step['name'] for cmd in commands_to_skip_logs)
+
   if not show_logs:
+
     continue
+
   if step['status_humanized'] != 'Success':
+
     full_log = step['logs']
+
     # Remove timestamp and any colour tags
+
     full_log = re.sub('\x1b?\[[0-9]+m[0-9:]*', '', full_log)
+
     
+
     summary_start = re.search('(?:Completed with \d+ error.* and \d+ warnings?:|Database Error|Compilation Error|Runtime Error)', full_log)
+
     
+
     line_items = re.findall('(^.*(?:Failure|Error) in .*\n.*\n.*)', full_log, re.MULTILINE)
+
     if not summary_start:
+
       continue
+
       
+
     threaded_errors_post += f"""
+
 *{step['name']}*
+
 """    
+
     # If there are no line items, the failure wasn't related to dbt nodes, and we want the whole rest of the message. 
+
     # If there are, then we just want the summary line and then to log out each individual node's error.
+
     if len(line_items) == 0:
+
       relevant_log = f'```{full_log[summary_start.start():]}```'
+
     else:
+
       relevant_log = summary_start[0]
+
       for item in line_items:
+
         relevant_log += f'\n```\n{item.strip()}\n```\n'
+
     threaded_errors_post += f"""
+
 {relevant_log}
+
 """
+
+
 
 output = {'threaded_errors_post': threaded_errors_post}
 ````

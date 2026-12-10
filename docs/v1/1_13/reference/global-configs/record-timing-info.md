@@ -6,7 +6,10 @@ Usage
 
 ```text
 $ dbt run -r timing.txt
+
 ...
+
+
 
 $ snakeviz timing.txt
 ```
@@ -15,5 +18,6 @@ Alternatively, you can use [`py-spy`](https://github.com/benfred/py-spy) to coll
 
 ```shell
 python -m pip install py-spy
+
 sudo py-spy record -s -f speedscope -- dbt parse
 ```

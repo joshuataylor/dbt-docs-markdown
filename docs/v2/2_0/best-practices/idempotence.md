@@ -41,12 +41,19 @@ This example filters incrementally but doesn't define a `unique_key`, so rows at
 
 ```sql
 -- ❌ Not idempotent: re-runs can duplicate rows 
+
 {{ config(materialized='incremental') }}
+
+
 
 select * from {{ source('events', 'raw_events') }}
 
+
+
 {% if is_incremental() %}
+
   where event_at >= (select max(event_at) from {{ this }})
+
 {% endif %}
 ```
 
@@ -56,15 +63,25 @@ This example adds a `unique_key`, so matching rows are updated or replaced inste
 
 ```sql
 -- ✅ Idempotent when event_id is unique
+
 {{ config(
+
   materialized='incremental',
+
   unique_key='event_id'
+
 ) }}
+
+
 
 select * from {{ source('events', 'raw_events') }}
 
+
+
 {% if is_incremental() %}
+
   where event_at >= (select max(event_at) from {{ this }})
+
 {% endif %}
 ```
 

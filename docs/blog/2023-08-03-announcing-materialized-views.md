@@ -36,15 +36,19 @@ Materialized views are now an out of the box materialization in your dbt project
 
 \*These adapters have supported materialized views in their adapter prior 1.6.
 
-Just like you would materialize your SQL model as  `table` or `view`  today, you can use `materialized_view` in your model configuration, dbt\_project.yml, and resources.yml files. At release, python models will not be supported.
+Just like you would materialize your SQL model as  `table` or `view`  today, you can use `materialized_view` in your model configuration, dbt_project.yml, and resources.yml files. At release, python models will not be supported.
 
 For Postgres/Redshift/Databricks/Bigquery
 
 ```sql
 {{
+
 config(
+
     materialized = 'materialized_view',
+
 )
+
 }}
 ```
 
@@ -52,9 +56,13 @@ For Snowflake:
 
 ```sql
 {{
+
 config(
+
     materialized = 'dynamic_table',
+
 )
+
 }}
 ```
 
@@ -118,10 +126,15 @@ Every time you run a `dbt run`, that will result in a manual refresh unless you 
 
 ```sql
 {{
+
 config(
+
     materialized = 'materialized_view',
+
     on_configuration_change = 'apply',
+
 )
+
 }}
 ```
 
@@ -129,11 +142,17 @@ For Redshift:
 
 ```sql
 {{
+
 config(
+
     materialized = 'materialized_view',
+
     on_configuration_change = 'apply',
+
     auto_refresh = False
+
 )
+
 }}
 ```
 
@@ -141,13 +160,21 @@ For Bigquery
 
 ```sql
 {{
+
 config(
+
     materialized = 'materialized_view',
+
     on_configuration_change = 'apply',
+
     enable_refresh = True,
+
     refresh_interval_minutes = 30
+
     max_staleness = 'INTERVAL 60 MINUTE'
+
 )
+
 }}
 ```
 
@@ -155,9 +182,13 @@ For Databricks:
 
 ```sql
 {{
+
 config(
+
      materialized='materialized_view',
+
 )
+
 }}
 ```
 
@@ -171,12 +202,19 @@ For Snowflake:
 
 ```sql
 {{
+
 config(
+
     materialized = 'dynamic_table',
+
     snowflake_warehouse = '<warehouse>',
+
     target_lag = '<desired_lag>',
+
     on_configuration_change = 'apply',
+
 )
+
 }}
 ```
 
@@ -186,7 +224,7 @@ Now if you do need to more fully build out your development pipeline (making sur
 
 Now let’s dive into the second question: how do you test? In development and QA, this will look the same as any tests you might have while developing your batch pipelines. You can run `dbt build` or  `dbt test` and then have the tests run after execution as validation. But in production, what changes?
 
-I recommend that you update any tests applied to a materialized view/dynamic table with the [store\_failures\_as](../reference/resource-configs/store_failures_as.md) configuration set to true and materialized as a view. This allows you to create a view that will provide all the rows that failed your test at time of query. Please note that this does not provide a historical look. You can also create alerting onto the view if it fails your expectations.
+I recommend that you update any tests applied to a materialized view/dynamic table with the [store_failures_as](../reference/resource-configs/store_failures_as.md) configuration set to true and materialized as a view. This allows you to create a view that will provide all the rows that failed your test at time of query. Please note that this does not provide a historical look. You can also create alerting onto the view if it fails your expectations.
 
 In order to promote materialized views into production, the process will look very much like it did with your incremental models. Use [CI jobs](https://docs.getdbt.com/docs/deploy/ci-jobs) with defer so you can build them into your QA environment. For existing MVs without changes, we can skip and defer to the production objects.
 
@@ -194,23 +232,33 @@ In order to promote materialized views into production, the process will look ve
 
 When you feel satisfied with your development and testing, for data platforms that offer scheduling via our dbt configurations, you have two options: hardcode the refresh cadence or write in conditional logic based on the environment for the refresh cadence. I recommend using the latter.
 
-The code for having a conditional in your config block looks like this if you want to include in a macro for either the lag or other fields (snowflake\_warehouse, auto\_refresh,etc):
+The code for having a conditional in your config block looks like this if you want to include in a macro for either the lag or other fields (snowflake_warehouse, auto_refresh,etc):
 
 ```sql
 {% macro target_lag_environment() %}
+
 {% set lag = '1 minute' if target.name == "prod" else '35 days' %}
+
 {{ return(lag) }}
+
 {% endmacro %}
 ```
 
 ```sql
 {{
+
 config(
+
     materialized = 'dynamic_table',
+
     snowflake_warehouse = 'transforming',
+
     target_lag = target_lag_environment(),
+
     on_configuration_change = 'apply',
+
 )
+
 }}
 ```
 

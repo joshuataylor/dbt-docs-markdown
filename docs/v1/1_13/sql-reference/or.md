@@ -12,23 +12,31 @@ The OR operator is technically a boolean operator—meaning it returns results t
 
 ```sql
 select
+
 	order_id,
+
 	customer_id,
+
 	order_date,
+
 	status,
+
 	amount
+
 from {{ ref('orders') }}
+
 where status = 'shipped' or status = 'completed'
+
 limit 3
 ```
 
 This query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return results where the order status is shipped or completed:
 
-| order\_id | customer\_id | order\_date | status    | amount  |
-| --------- | ------------ | ----------- | --------- | ------- |
-| 2         | 3            | 2018-01-02  | completed | 20.0000 |
-| 3         | 94           | 2018-01-04  | completed | 1.00000 |
-| 4         | 50           | 2018-01-05  | completed | 25.0000 |
+| order_id | customer_id | order_date | status    | amount  |
+| -------- | ----------- | ---------- | --------- | ------- |
+| 2        | 3           | 2018-01-02 | completed | 20.0000 |
+| 3        | 94          | 2018-01-04 | completed | 1.00000 |
+| 4        | 50          | 2018-01-05 | completed | 25.0000 |
 
 ## OR operator syntax in Snowflake, Databricks, BigQuery, and Redshift
 

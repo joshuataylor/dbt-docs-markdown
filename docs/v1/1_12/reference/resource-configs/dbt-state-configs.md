@@ -10,17 +10,25 @@ Use the following configs to control how dbt State makes these decisions.
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     lag_tolerance: <duration>
+
     compare_unrendered_code: true | false
+
     require_fresh_data_from: any | all
+
     evaluate_volatile_sql: true | false
+
     pre_clone: never | if_missing | always
+
     execute_hooks_on_any_reuse: true | false
+
     ignore_external_modifications: true | false
 ```
 
@@ -30,15 +38,25 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: <model_name>
+
     config:
+
       state:
+
         lag_tolerance: <duration>
+
         compare_unrendered_code: true | false
+
         require_fresh_data_from: any | all
+
         evaluate_volatile_sql: true | false
+
         pre_clone: never | if_missing | always
+
         execute_hooks_on_any_reuse: true | false
+
         ignore_external_modifications: true | false
 ```
 
@@ -48,15 +66,25 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
         "lag_tolerance": "<duration>",
+
         "compare_unrendered_code": true | false,
+
         "require_fresh_data_from": "any" | "all",
+
         "evaluate_volatile_sql": true | false,
+
         "pre_clone": "never" | "if_missing" | "always",
+
         "execute_hooks_on_any_reuse": true | false,
+
         "ignore_external_modifications": true | false
+
     }
+
 ) }}
 ```
 
@@ -66,16 +94,27 @@ profiles.yml
 
 ```yaml
 my_project:
+
   outputs:
+
     dev:
+
       type: snowflake
+
       # ... dev connection settings
+
       defer_to_target: prod  # self-managed only
+
     prod:
+
       type: snowflake
+
       # ... prod connection settings
+
       allow_clones: true | false
+
       metadata_warehouse: <warehouse_name>  # Snowflake only
+
   target: dev
 ```
 

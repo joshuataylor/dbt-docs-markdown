@@ -64,13 +64,21 @@ catalogs.yml
 
 ```yaml
 
+
 catalogs:
+
   - name: unity_catalog
+
     type: unity
+
     table_format: iceberg
+
     config:
+
       databricks:
+
         # optional
+
         location_root: s3://cloud-storage-uri
 ```
 
@@ -80,15 +88,25 @@ catalogs.yml
 
 ```yaml
 
+
 catalogs:
+
   - name: unity_catalog
+
     active_write_integration: unity_catalog_integration
+
     write_integrations:
+
       - name: unity_catalog_integration
+
         table_format: iceberg
+
         catalog_type: unity
+
         file_format: delta   
+
         adapter_properties:
+
           location_root: s3://cloud-storage-uri
 ```
 
@@ -98,13 +116,22 @@ An example of `iceberg_model.sql`:
 
 ```yaml
 
+
 {{
+
     config(
+
         materialized = 'table',
+
         catalog_name = 'unity_catalog'
 
+
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```

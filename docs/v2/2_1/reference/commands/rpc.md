@@ -20,13 +20,21 @@ For more details, see the [`dbt-rpc` repository](https://github.com/dbt-labs/dbt
 
 ```text
 
+
 $ dbt-rpc serve
+
 Running with dbt=1.5.0
 
+
+
 16:34:31 | Concurrency: 8 threads (target='dev')
+
 16:34:31 |
+
 16:34:31 | Done.
+
 Serving RPC server at 0.0.0.0:8580
+
 Send requests to http://localhost:8580/jsonrpc
 ```
 
@@ -41,12 +49,19 @@ rpc-spec.json
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "{ a valid rpc server command }",
+
     "id": "{ a unique identifier for this query }",
+
     "params": {
+
         "timeout": { timeout for the query in seconds, optional },
+
     }
+
 }
 ```
 
@@ -60,9 +75,13 @@ The `status` method will return the status of the rpc server. This method respon
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "status",
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d"
+
 }
 ```
 
@@ -70,15 +89,25 @@ The `status` method will return the status of the rpc server. This method respon
 
 ```json
 {
+
     "result": {
+
         "status": "ready",
+
         "error": null,
+
         "logs": [..],
+
         "timestamp": "2019-10-07T16:30:09.875534Z",
+
         "pid": 76715
+
     },
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "jsonrpc": "2.0"
+
 }
 ```
 
@@ -96,14 +125,23 @@ The `poll` endpoint will return the status, logs, and results (if available) for
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "poll",
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "params": {
+
         "request_token": "f86926fa-6535-4891-8d24-2cfc65d2a347",
+
         "logs": true,
+
         "logs_start": 0
+
     }
+
 }
 ```
 
@@ -111,19 +149,33 @@ The `poll` endpoint will return the status, logs, and results (if available) for
 
 ```json
 {
+
     "result": {
+
         "results": [],
+
         "generated_at": "2019-10-11T18:25:22.477203Z",
+
         "elapsed_time": 0.8381369113922119,
+
         "logs": [],
+
         "tags": {
+
             "command": "run --select my_model",
+
             "branch": "abc123"
+
         },
+
         "status": "success"
+
     },
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "jsonrpc": "2.0"
+
 }
 ```
 
@@ -139,12 +191,19 @@ The `ps` methods lists running and completed processes executed by the RPC serve
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "ps",
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "params": {
+
         "completed": true
+
     }
+
 }
 ```
 
@@ -152,27 +211,49 @@ The `ps` methods lists running and completed processes executed by the RPC serve
 
 ```json
 {
+
     "result": {
+
         "rows": [
+
             {
+
                 "task_id": "561d4a02-18a9-40d1-9f01-cd875c3ec56d",
+
                 "request_id": "3db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
                 "request_source": "127.0.0.1",
+
                 "method": "run",
+
                 "state": "success",
+
                 "start": "2019-10-07T17:09:49.865976Z",
+
                 "end": null,
+
                 "elapsed": 1.107261,
+
                 "timeout": null,
+
                 "tags": {
+
                     "command": "run --select my_model",
+
                     "branch": "feature/add-models"
+
                 }
+
             }
+
         ]
+
     },
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "jsonrpc": "2.0"
+
 }
 ```
 
@@ -184,12 +265,19 @@ The `kill` method will terminate a running task. You can find a `task_id` for a 
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "kill",
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "params": {
+
         "task_id": "{ the task id to terminate }"
+
     }
+
 }
 ```
 
@@ -212,16 +300,27 @@ All RPC requests accept the following parameters in addition to the parameters l
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "cli_args",
+
     "id": "<request id>",
+
     "params": {
+
         "cli": "run --select abc+ --exclude +def",
+
         "task_tags": {
+
             "branch": "feature/my-branch",
+
             "commit": "c0ff33b01"
+
         }
+
     }
+
 }
 ```
 
@@ -237,16 +336,27 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "compile",
+
 	"id": "<request id>",
+
 	"params": {
+
             "threads": "<int> (optional)",
+
             "select": "<str> (optional)",
+
             "exclude": "<str> (optional)",
+
             "selector": "<str> (optional)",
+
             "state": "<str> (optional)"
+
         }
+
 }
 ```
 
@@ -258,17 +368,29 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "run",
+
 	"id": "<request id>",
+
 	"params": {
+
             "threads": "<int> (optional)",
+
             "select": "<str> (optional)",
+
             "exclude": "<str> (optional)",
+
             "selector": "<str> (optional)",
+
             "state": "<str> (optional)",
+
             "defer": "<bool> (optional)"
+
         }
+
 }
 ```
 
@@ -281,18 +403,31 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "test",
+
 	"id": "<request id>",
+
 	"params": {
+
             "threads": "<int> (optional)",
+
             "select": "<str> (optional)",
+
             "exclude": "<str> (optional)",
+
             "selector": "<str> (optional)",
+
             "state": "<str> (optional)",
+
             "data": "<bool> (optional)",
+
             "schema": "<bool> (optional)"
+
         }
+
 }
 ```
 
@@ -304,17 +439,29 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "seed",
+
 	"id": "<request id>",
+
 	"params": {
+
             "threads": "<int> (optional)",
+
             "select": "<str> (optional)",
+
             "exclude": "<str> (optional)",
+
             "selector": "<str> (optional)",
+
             "show": "<bool> (optional)",
+
             "state": "<str> (optional)"
+
         }
+
 }
 ```
 
@@ -322,16 +469,27 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "snapshot",
+
 	"id": "<request id>",
+
 	"params": {
+
             "threads": "<int> (optional)",
+
             "select": "<str> (optional)",
+
             "exclude": "<str> (optional)",
+
             "selector": "<str> (optional)",
+
             "state": "<str> (optional)"
+
         }
+
 }
 ```
 
@@ -339,17 +497,29 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "build",
+
 	"id": "<request id>",
+
 	"params": {
+
             "threads": "<int> (optional)",
+
             "select": "<str> (optional)",
+
             "exclude": "<str> (optional)",
+
             "selector": "<str> (optional)",
+
             "state": "<str> (optional)",
+
             "defer": "<str> (optional)"
+
         }
+
 }
 ```
 
@@ -362,16 +532,27 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "ls",
+
 	"id": "<request id>",
+
 	"params": {
+
         "select": "<str> (optional)",
+
         "exclude": "<str> (optional)",
+
         "selector": "<str> (optional)",
+
         "resource_types": ["<list> (optional)"],
+
         "output_keys": ["<list> (optional)"],
+
     }
+
 }
 ```
 
@@ -383,13 +564,21 @@ Several of the following request types accept these additional parameters:
 
 ```json
 {
+
 	"jsonrpc": "2.0",
+
 	"method": "docs.generate",
+
 	"id": "<request id>",
+
 	"params": {
+
             "compile": "<bool> (optional)",
+
             "state": "<str> (optional)"
+
         }
+
 }
 ```
 
@@ -403,14 +592,23 @@ rpc-spec.json
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "compile_sql",
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "params": {
+
         "timeout": 60,
+
         "sql": "c2VsZWN0IHt7IDEgKyAxIH19IGFzIGlk",
+
         "name": "my_first_query"
+
     }
+
 }
 ```
 
@@ -424,14 +622,23 @@ rpc-run.json
 
 ```json
 {
+
     "jsonrpc": "2.0",
+
     "method": "run_sql",
+
     "id": "2db9a2fe-9a39-41ef-828c-25e04dd6b07d",
+
     "params": {
+
         "timeout": 60,
+
         "sql": "c2VsZWN0IHt7IDEgKyAxIH19IGFzIGlk",
+
         "name": "my_first_query"
+
     }
+
 }
 ```
 
@@ -447,6 +654,7 @@ To find the server PID, either fetch the `.result.pid` value from the `status` m
 
 ```text
 # Find the server PID using `ps`:
+
 ps aux | grep 'dbt-rpc serve' | grep -v grep
 ```
 

@@ -31,31 +31,57 @@ Here’s how you can query and compare the definition vs. applied state of a mod
 
 ```graphql
 query Compare($environmentId: Int!, $first: Int!) {
+
 	environment(id: $environmentId) {
+
 		definition {
+
 			models(first: $first) {
+
 				edges {
+
 					node {
+
 						name
+
 						rawCode
+
 					}
+
 				}
+
 			}
+
 		}
+
 		applied {
+
 			models(first: $first) {
+
 				edges {
+
 					node {
+
 						name
+
 						rawCode 
+
 						executionInfo {
+
 							executeCompletedAt
+
 						}
+
 					}
+
 				}
+
 			}
+
 		}
+
 	}
+
 }
 ```
 

@@ -14,17 +14,19 @@ This function:
 
 The most important function in dbt is `ref()`; it's impossible to build even moderately complex models without it. `ref()` is how you reference one model within another. This is a very common behavior, as typically models are built to be "stacked" on top of one another. Here is how this looks in practice:
 
-model\_a.sql
+model_a.sql
 
 ```sql
 select *
+
 from public.raw_data
 ```
 
-model\_b.sql
+model_b.sql
 
 ```sql
 select *
+
 from {{ref('model_a')}}
 ```
 
@@ -48,21 +50,29 @@ models/\<schema>.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
+
     latest_version: 2
+
     versions:
+
       - v: 2
+
       - v: 1
 ```
 
 ```sql
  -- returns the `Relation` object corresponding to version 1 of model_name
+
 select * from {{ ref('model_name', version=1) }}
 ```
 
 ```sql
  -- returns the `Relation` object corresponding to version 2 (the latest version) of model_name
+
 select * from {{ ref('model_name') }}
 ```
 
@@ -88,22 +98,36 @@ We especially recommend using two-argument `ref` to avoid ambiguity, in cases wh
 
 In normal usage, dbt knows the proper order to run all models based on the use of the `ref` function, because it discovers them all during its parse phase. dbt will throw an error if it discovers an "unexpected" `ref` at run time (meaning it was hidden during the parsing phase). The most common cause for this is that the `ref` is inside a branch of an `if` statement that wasn't evaluated during parsing.
 
-conditional\_ref.sql
+conditional_ref.sql
 
 ```sql
 --This macro already has its own `if execute` check, so this one is redundant and introduced solely to cause an error
+
 {% if execute %}
+
   {% set sql_statement %}
+
       select max(created_at) from {{ ref('processed_orders') }}
+
   {% endset %}
 
+
+
   {%- set newest_processed_order = dbt_utils.get_single_value(sql_statement, default="'2020-01-01'") -%}
+
 {% endif %}
+
+
 
 select
 
+
+
     *,
+
     last_order_at > '{{ newest_processed_order }}' as has_unprocessed_order
+
+
 
 from {{ ref('users') }}
 ```
@@ -111,24 +135,40 @@ from {{ ref('users') }}
 * In this case, dbt doesn't know that `processed_orders` is a dependency because `execute` is false during parsing.
 * To address this, use a SQL comment along with the `ref` function — dbt will understand the dependency and the compiled query will still be valid:
 
-conditional\_ref.sql
+conditional_ref.sql
 
 ```sql
 --Now that this ref is outside of the if block, it will be detected during parsing
+
 --depends_on: {{ ref('processed_orders') }}
 
+
+
 {% if execute %}
+
   {% set sql_statement %}
+
       select max(created_at) from {{ ref('processed_orders') }}
+
   {% endset %}
 
+
+
   {%- set newest_processed_order = dbt_utils.get_single_value(sql_statement, default="'2020-01-01'") -%}
+
 {% endif %}
+
+
 
 select
 
+
+
     *,
+
     last_order_at > '{{ newest_processed_order }}' as has_unprocessed_order
+
+
 
 from {{ ref('users') }}
 ```

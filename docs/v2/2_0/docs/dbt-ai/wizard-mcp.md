@@ -101,14 +101,23 @@ Instead of the `wizard mcp add` command, you can edit `config.toml` yourself. db
 
 ```toml
 # STDIO server (runs locally)
+
 [mcp_servers.filesystem]
+
 command = "npx"
+
 args = ["-y", "@modelcontextprotocol/server-filesystem", "/Users/you/my-project"]
 
+
+
 # Streamable HTTP server
+
 [mcp_servers.github]
+
 url = "https://api.githubcopilot.com/mcp/"
+
 bearer_token_env_var = "GITHUB_MCP_TOKEN"
+
 http_headers = { "X-Region" = "us-east-1" }
 ```
 
@@ -143,6 +152,7 @@ Set per-tool approvals with a `[mcp_servers.NAME.tools.TOOL_NAME]` block and an 
 
 ```toml
 [mcp_servers.github.tools.create_pull_request]
+
 approval_mode = "approve"
 ```
 
@@ -152,6 +162,7 @@ If a streamable HTTP server uses OAuth, you must authenticate from the CLI befor
 
 ```bash
 wizard mcp login SERVER_NAME
+
 wizard mcp logout SERVER_NAME
 ```
 
@@ -204,6 +215,7 @@ Hosted on dbt platform. Build the URL from your platform host (`https://YOUR_DBT
 
 ```bash
 wizard mcp add dbt --url https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/
+
 wizard mcp login dbt
 ```
 
@@ -213,6 +225,7 @@ Then prompt dbt Wizard:
 
 ```text
 Use the dbt MCP server to find the most recent failed run for the
+
 nightly job and summarize the error.
 ```
 
@@ -222,6 +235,7 @@ Connect dbt Wizard to the [Fivetran Agent Context MCP server](https://fivetran.c
 
 ```bash
 wizard mcp add AgentContext \
+
   --url "https://api.fivetran.ai/mcp"
 ```
 
@@ -231,6 +245,7 @@ If your organization uses system keys, set your API key as an environment variab
 
 ```bash
 export FIVETRAN_AI_API_KEY=YOUR_API_KEY
+
 wizard mcp add AgentContext --url "https://api.fivetran.ai/mcp" --bearer-token-env-var FIVETRAN_AI_API_KEY
 ```
 
@@ -242,9 +257,13 @@ Connect a GitHub MCP server so dbt Wizard can read a pull request and post revie
 
 ```toml
 [mcp_servers.github]
+
 url = "https://api.githubcopilot.com/mcp/"
+
 # This is the NAME of an environment variable, not the token itself.
+
 # Keep your real token out of this file.
+
 bearer_token_env_var = "GITHUB_MCP_TOKEN"
 ```
 
@@ -258,6 +277,7 @@ At runtime, dbt Wizard reads the token from the environment and sends it as `Aut
 
 ```text
 Review the dbt model changes in PR #482 — check for missing tests on
+
 new columns and confirm downstream refs still resolve.
 ```
 

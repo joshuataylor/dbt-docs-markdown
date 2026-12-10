@@ -125,6 +125,7 @@ To connect to an MCP server, run the following commands, replacing `MCP_NAME` wi
 
 ```bash
 wizard mcp add MCP_NAME --url https://YOUR_MCP_URL
+
 wizard mcp login MCP_NAME
 ```
 
@@ -183,14 +184,23 @@ Choose the sandbox profile and approval behavior that match the task:
 
 ```bash
 # Restrict shell commands to read-only access.
+
 wizard --sandbox read-only
 
+
+
 # Never prompt for approval during this session.
+
 # Useful for trusted tasks where you want Wizard to iterate without stopping.
+
 wizard --ask-for-approval never
 
+
+
 # Allow shell commands to write inside your workspace directory.
+
 # Useful for commands that generate files.
+
 wizard --sandbox workspace-write
 ```
 
@@ -218,6 +228,7 @@ Resume a previous session with:
 
 ```bash
 wizard resume        # choose from a list of saved sessions
+
 wizard resume --last # resume the most recent session
 ```
 

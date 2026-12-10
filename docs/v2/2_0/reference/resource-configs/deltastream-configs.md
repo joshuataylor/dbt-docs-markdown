@@ -48,7 +48,9 @@ Creates a traditional batch table for aggregated data:
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: table
 ```
 
@@ -57,10 +59,16 @@ models:
 ```sql
 {{ config(materialized = "table") }}
 
+
+
 SELECT 
+
     date,
+
     SUM(amount) as daily_total
+
 FROM {{ ref('transactions') }}
+
 GROUP BY date
 ```
 
@@ -72,13 +80,21 @@ Creates a continuous streaming transformation:
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: stream
+
     +parameters:
+
       topic: 'stream_topic'
+
       value.format: 'json'
+
       key.format: 'primitive'
+
       key.type: 'VARCHAR'
+
       timestamp: 'event_time'
 ```
 
@@ -86,21 +102,37 @@ models:
 
 ```sql
 {{ config(
+
     materialized='stream',
+
     parameters={
+
         'topic': 'purchase_events',
+
         'value.format': 'json',
+
         'key.format': 'primitive',
+
         'key.type': 'VARCHAR',
+
         'timestamp': 'event_time'
+
     }
+
 ) }}
 
+
+
 SELECT 
+
     event_time,
+
     user_id,
+
     action
+
 FROM {{ ref('source_stream') }}
+
 WHERE action = 'purchase'
 ```
 
@@ -123,11 +155,17 @@ Captures changes in the data stream:
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: changelog
+
     +parameters:
+
       topic: 'changelog_topic'
+
       value.format: 'json'
+
     +primary_key: [column_name]
 ```
 
@@ -135,18 +173,31 @@ models:
 
 ```sql
 {{ config(
+
     materialized='changelog',
+
     parameters={
+
         'topic': 'order_updates',
+
         'value.format': 'json'
+
     },
+
     primary_key=['order_id']
+
 ) }}
 
+
+
 SELECT 
+
     order_id,
+
     status,
+
     updated_at
+
 FROM {{ ref('orders_stream') }}
 ```
 
@@ -168,10 +219,16 @@ Creates a continuously updated view:
 ```sql
 {{ config(materialized='materialized_view') }}
 
+
+
 SELECT 
+
     product_id,
+
     COUNT(*) as purchase_count
+
 FROM {{ ref('purchase_events') }}
+
 GROUP BY product_id
 ```
 
@@ -193,111 +250,217 @@ Managed resources are automatically included in the dbt DAG and defined as model
 
 ```yaml
 version: 2
+
 models:
+
   - name: my_kafka_store
+
     config:
+
       materialized: store
+
       parameters:
+
         type: KAFKA
+
         access_region: "AWS us-east-1"
+
         uris: "kafka.broker1.url:9092,kafka.broker2.url:9092"
+
         tls.ca_cert_file: "@/certs/us-east-1/self-signed-kafka-ca.crt"
+
   
+
   - name: ps_store
+
     config:
+
       materialized: store
+
       parameters:
+
         type: POSTGRESQL
+
         access_region: "AWS us-east-1"
+
         uris: "postgresql://mystore.com:5432/demo"
+
         postgres.username: "user"
+
         postgres.password: "password"
+
   
+
   - name: user_events_stream
+
     config:
+
       materialized: stream
+
       columns:
+
         event_time:
+
           type: TIMESTAMP
+
           not_null: true
+
         user_id:
+
           type: VARCHAR
+
         action:
+
           type: VARCHAR
+
       parameters:
+
         topic: 'user_events'
+
         value.format: 'json'
+
         key.format: 'primitive'
+
         key.type: 'VARCHAR'
+
         timestamp: 'event_time'
+
   
+
   - name: order_changes
+
     config:
+
       materialized: changelog
+
       columns:
+
         order_id:
+
           type: VARCHAR
+
           not_null: true
+
         status:
+
           type: VARCHAR
+
         updated_at:
+
           type: TIMESTAMP
+
       primary_key:
+
         - order_id
+
       parameters:
+
         topic: 'order_updates'
+
         value.format: 'json'
+
   
+
   - name: pv_kinesis
+
     config:
+
       materialized: entity
+
       store: kinesis_store
+
       parameters:
+
         'kinesis.shards': 3
+
   
+
   - name: my_compute_pool
+
     config:
+
       materialized: compute_pool
+
       parameters:
+
         'compute_pool.size': 'small'
+
         'compute_pool.timeout_min': 5
+
   
+
   - name: my_function_source
+
     config:
+
       materialized: function_source
+
       parameters:
+
         file: '@/path/to/my-functions.jar'
+
         description: 'Custom utility functions'
+
   
+
   - name: my_descriptor_source
+
     config:
+
       materialized: descriptor_source
+
       parameters:
+
         file: '@/path/to/schemas.desc'
+
         description: 'Protocol buffer schemas for data structures'
+
   
+
   - name: my_custom_function
+
     config:
+
       materialized: function
+
       parameters:
+
         args:
+
           - name: input_text
+
             type: VARCHAR
+
         returns: VARCHAR
+
         language: JAVA
+
         source.name: 'my_function_source'
+
         class.name: 'com.example.TextProcessor'
+
   
+
   - name: my_schema_registry
+
     config:
+
       materialized: schema_registry
+
       parameters:
+
         type: "CONFLUENT"
+
         access_region: "AWS us-east-1"
+
         uris: "https://url.to.schema.registry.listener:8081"
+
         'confluent.username': 'fake_username'
+
         'confluent.password': 'fake_password'
+
         'tls.client.cert_file': '@/path/to/tls/client_cert_file'
+
         'tls.client.key_file': '@/path/to/tls_key'
 ```
 
@@ -313,113 +476,221 @@ Unmanaged resources are defined as sources and created on-demand using specific 
 
 ```yaml
 version: 2
+
 sources:
+
   - name: infrastructure
+
     tables:
+
       - name: my_kafka_store
+
         config:
+
           materialized: store
+
           parameters:
+
             type: KAFKA
+
             access_region: "AWS us-east-1"
+
             uris: "kafka.broker1.url:9092,kafka.broker2.url:9092"
+
             tls.ca_cert_file: "@/certs/us-east-1/self-signed-kafka-ca.crt"
+
       
+
       - name: ps_store
+
         config:
+
           materialized: store
+
           parameters:
+
             type: POSTGRESQL
+
             access_region: "AWS us-east-1"
+
             uris: "postgresql://mystore.com:5432/demo"
+
             postgres.username: "user"
+
             postgres.password: "password"
+
       
+
       - name: user_events_stream
+
         config:
+
           materialized: stream
+
           columns:
+
             event_time:
+
               type: TIMESTAMP
+
               not_null: true
+
             user_id:
+
               type: VARCHAR
+
             action:
+
               type: VARCHAR
+
           parameters:
+
             topic: 'user_events'
+
             value.format: 'json'
+
             key.format: 'primitive'
+
             key.type: 'VARCHAR'
+
             timestamp: 'event_time'
+
       
+
       - name: order_changes
+
         config:
+
           materialized: changelog
+
           columns:
+
             order_id:
+
               type: VARCHAR
+
               not_null: true
+
             status:
+
               type: VARCHAR
+
             updated_at:
+
               type: TIMESTAMP
+
           primary_key:
+
             - order_id
+
           parameters:
+
             topic: 'order_updates'
+
             value.format: 'json'
+
       
+
       - name: pv_kinesis
+
         config:
+
           materialized: entity
+
           store: kinesis_store
+
           parameters:
+
             'kinesis.shards': 3
+
       
+
       - name: compute_pool_small
+
         config:
+
           materialized: compute_pool
+
           parameters:
+
             'compute_pool.size': 'small'
+
             'compute_pool.timeout_min': 5
+
       
+
       - name: my_function_source
+
         config:
+
           materialized: function_source
+
           parameters:
+
             file: '@/path/to/my-functions.jar'
+
             description: 'Custom utility functions'
+
       
+
       - name: my_descriptor_source
+
         config:
+
           materialized: descriptor_source
+
           parameters:
+
             file: '@/path/to/schemas.desc'
+
             description: 'Protocol buffer schemas for data structures'
+
       
+
       - name: my_custom_function
+
         config:
+
           materialized: function
+
           parameters:
+
             args:
+
               - name: input_text
+
                 type: VARCHAR
+
             returns: VARCHAR
+
             language: JAVA
+
             source.name: 'my_function_source'
+
             class.name: 'com.example.TextProcessor'
+
       
+
       - name: my_schema_registry
+
         config:
+
           materialized: schema_registry
+
           parameters:
+
             type: "CONFLUENT"
+
             access_region: "AWS us-east-1"
+
             uris: "https://url.to.schema.registry.listener:8081"
+
             'confluent.username': 'fake_username'
+
             'confluent.password': 'fake_password'
+
             'tls.client.cert_file': '@/path/to/tls/client_cert_file'
+
             'tls.client.key_file': '@/path/to/tls_key'
 ```
 
@@ -427,9 +698,13 @@ To create unmanaged resources:
 
 ```bash
 # Create all sources
+
 dbt run-operation create_sources
 
+
+
 # Create a specific source
+
 dbt run-operation create_source_by_name --args '{source_name: infrastructure}'
 ```
 
@@ -439,12 +714,19 @@ dbt run-operation create_source_by_name --args '{source_name: infrastructure}'
 
 ```yaml
 - name: my_kafka_store
+
   config:
+
     materialized: store
+
     parameters:
+
       type: KAFKA
+
       access_region: "AWS us-east-1"
+
       uris: "kafka.broker1.url:9092,kafka.broker2.url:9092"
+
       tls.ca_cert_file: "@/certs/us-east-1/self-signed-kafka-ca.crt"
 ```
 
@@ -452,13 +734,21 @@ dbt run-operation create_source_by_name --args '{source_name: infrastructure}'
 
 ```yaml
 - name: postgres_store
+
   config:
+
     materialized: store
+
     parameters:
+
       type: POSTGRESQL
+
       access_region: "AWS us-east-1"
+
       uris: "postgresql://mystore.com:5432/demo"
+
       postgres.username: "user"
+
       postgres.password: "password"
 ```
 
@@ -466,10 +756,15 @@ dbt run-operation create_source_by_name --args '{source_name: infrastructure}'
 
 ```yaml
 - name: kinesis_entity
+
   config:
+
     materialized: entity
+
     store: kinesis_store
+
     parameters:
+
       'kinesis.shards': 3
 ```
 
@@ -477,10 +772,15 @@ dbt run-operation create_source_by_name --args '{source_name: infrastructure}'
 
 ```yaml
 - name: processing_pool
+
   config:
+
     materialized: compute_pool
+
     parameters:
+
       'compute_pool.size': 'small'
+
       'compute_pool.timeout_min': 5
 ```
 
@@ -533,16 +833,27 @@ Seeds must be configured in YAML with the following properties:
 
 ```yaml
 # seeds.yml
+
 version: 2
 
+
+
 seeds:
+
   - name: user_data_with_store_quoted
+
     config:
+
       entity: 'user_events'
+
       store: 'kafka_store'
+
       with_params:
+
         kafka.topic.retention.ms: '86400000'
+
         partitioned: true
+
       quote_columns: true  # Quote all columns
 ```
 
@@ -577,12 +888,20 @@ Creates a function source from a JAR file containing Java functions:
 
 ```sql
 {{ config(
+
     materialized='function_source',
+
     parameters={
+
         'file': '@/path/to/my-functions.jar',
+
         'description': 'Custom utility functions'
+
     }
+
 ) }}
+
+
 
 SELECT 1 as placeholder
 ```
@@ -595,12 +914,20 @@ Creates a descriptor source from compiled protocol buffer descriptor files:
 
 ```sql
 {{ config(
+
     materialized='descriptor_source',
+
     parameters={
+
         'file': '@/path/to/schemas.desc',
+
         'description': 'Protocol buffer schemas for data structures'
+
     }
+
 ) }}
+
+
 
 SELECT 1 as placeholder
 ```
@@ -621,17 +948,30 @@ Creates a user-defined function that references a function source:
 
 ```sql
 {{ config(
+
     materialized='function',
+
     parameters={
+
         'args': [
+
             {'name': 'input_text', 'type': 'VARCHAR'}
+
         ],
+
         'returns': 'VARCHAR',
+
         'language': 'JAVA',
+
         'source.name': 'my_function_source',
+
         'class.name': 'com.example.TextProcessor'
+
     }
+
 ) }}
+
+
 
 SELECT 1 as placeholder
 ```
@@ -644,17 +984,30 @@ Creates a schema registry connection:
 
 ```sql
 {{ config(
+
     materialized='schema_registry',
+
     parameters={
+
         'type': 'CONFLUENT',
+
         'access_region': 'AWS us-east-1',
+
         'uris': 'https://url.to.schema.registry.listener:8081',
+
         'confluent.username': 'fake_username',
+
         'confluent.password': 'fake_password',
+
         'tls.client.cert_file': '@/path/to/tls/client_cert_file',
+
         'tls.client.key_file': '@/path/to/tls_key'
+
     }
+
 ) }}
+
+
 
 SELECT 1 as placeholder
 ```
@@ -711,12 +1064,19 @@ The `application` macro allows you to execute multiple DeltaStream SQL statement
 
 ```bash
 dbt run-operation application --args '{
+
   application_name: "my_data_pipeline",
+
   statements: [
+
     "USE DATABASE my_db",
+
     "CREATE STREAM user_events WITH (topic='"'"'events'"'"', value.format='"'"'json'"'"')",
+
     "CREATE MATERIALIZED VIEW user_counts AS SELECT user_id, COUNT(*) FROM user_events GROUP BY user_id"
+
   ]
+
 }'
 ```
 

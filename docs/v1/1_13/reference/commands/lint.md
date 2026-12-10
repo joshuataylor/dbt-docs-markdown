@@ -48,6 +48,7 @@ dbt lint [FILE] [flags]
 
 ```ini
 [sqlfluff]
+
 templater = dbt
 ```
 
@@ -67,8 +68,11 @@ These rules are off by default and to turn them on, add a `rules` line to your `
 
 ```ini
 [sqlfluff]
+
 templater = dbt
+
 dialect = your_dialect
+
 rules = DBT02,DBT03,DBT04,DBT05
 ```
 
@@ -102,7 +106,9 @@ For example, a model that loops over the result of an introspective call:
 
 ```jinja
 {% set cols = adapter.get_columns_in_relation(ref('orders')) %}
+
 select {{ cols | map(attribute='name') | join(', ') }}
+
 from {{ ref('orders') }}
 ```
 
@@ -110,6 +116,7 @@ renders, for linting purposes, as something like:
 
 ```sql
 select your_columns
+
 from orders
 ```
 
@@ -121,6 +128,7 @@ Executes your Jinja against parse-time stub values. Introspective adapter calls 
 
 ```sql
 select
+
 from orders
 ```
 
@@ -132,6 +140,7 @@ Never executes your Jinja. It reads the template syntactically, keeps the litera
 
 ```sql
 select your_expression
+
 from your_expression
 ```
 
@@ -143,6 +152,7 @@ Set the mode for a single run with `--jinja-render-mode`. The flag works with bo
 
 ```shell
 dbt lint --jinja-render-mode rendered
+
 dbt format --jinja-render-mode turbo
 ```
 
@@ -150,6 +160,7 @@ Set it for the whole project in the `[dbt]` section of your `.sqlfluff` file:
 
 ```ini
 [dbt]
+
 jinja_render_mode = rendered
 ```
 
@@ -163,6 +174,7 @@ In `symbolic` and `turbo` modes, a single model can produce more than one candid
 
 ```ini
 [sqlfluff]
+
 render_variant_limit = 10
 ```
 
@@ -176,8 +188,11 @@ Use a `.sqlfluffignore` file at your project root to exclude paths you aren't re
 
 ```text
 # .sqlfluffignore
+
 dbt_packages/
+
 models/legacy/
+
 snapshots/
 ```
 
@@ -231,8 +246,11 @@ If you want to report a rule violation as an error instead of a warning, add the
 
 ```yaml
 flags:
+
   warn_error_options:
+
     error:
+
       - PreferCTE
 ```
 
@@ -240,7 +258,9 @@ If you set `error: all` instead, dbt promotes every warning, including warnings 
 
 ```yaml
 flags:
+
   warn_error_options:
+
     error: all
 ```
 

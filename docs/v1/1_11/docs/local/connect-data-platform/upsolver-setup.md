@@ -37,17 +37,29 @@ Upsolver can be configured using basic user/token authentication as shown below.
 
 ```yaml
 my-upsolver-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: upsolver
+
       api_url: https://mt-api-prod.upsolver.com
 
+
+
       user: [username]
+
       token: [token]
 
+
+
       database: [database name]
+
       schema: [schema name]
+
       threads: [1 or more]
 ```
 
@@ -63,4 +75,4 @@ The configs for Upsolver targets are shown below.
 | user     | Yes       | The user to log in as                                                                                      |
 | database | Yes       | The database that dbt should create models in                                                              |
 | schema   | Yes       | The schema to build models into by default                                                                 |
-| api\_url | Yes       | The API url to connect. Common value `https://mt-api-prod.upsolver.com`                                    |
+| api_url  | Yes       | The API url to connect. Common value `https://mt-api-prod.upsolver.com`                                    |

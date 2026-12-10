@@ -8,15 +8,17 @@ dbt offers ways to optimize your model’s built usage and warehouse costs.
 
 #### Use `lag_tolerance` to reduce unnecessary model execution
 
-You can save even more time and compute by defining how old your data can be before a model should be triggered. We’ve introduced lag\_tolerance so that you can do things like differentiate development needs vs prod.
+You can save even more time and compute by defining how old your data can be before a model should be triggered. We’ve introduced lag_tolerance so that you can do things like differentiate development needs vs prod.
 
 For example:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     lag_tolerance: "{{ '4h' if target.name == 'prod' else '7d' }}"
 ```
 
@@ -58,20 +60,35 @@ Running tests for views in every job run can help keep data quality intact and s
 
    ```yaml
     selectors:
+
       - name: skip_views_but_test_views
+
         description: >
+
           A default selector that will exclude materializing views
+
           without skipping tests on views.
+
         default: true
+
         definition:
+
           union:
+
             - union: 
+
               - method: path
+
                 value: "*"
+
               - exclude: 
+
                 - method: config.materialized
+
                   value: view
+
             - method: resource_type
+
               value: test
    ```
 

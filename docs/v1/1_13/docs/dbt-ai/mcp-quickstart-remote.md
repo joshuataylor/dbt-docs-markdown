@@ -114,12 +114,19 @@ Add this to `.mcp.json` at your project root:
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "type": "http",
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
     }
+
   }
+
 }
 ```
 
@@ -129,11 +136,17 @@ Add this to `.cursor/mcp.json` (or use the Cursor deeplink in [Integrate Cursor 
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
     }
+
   }
+
 }
 ```
 
@@ -143,12 +156,19 @@ Add this to `mcp.json` (run **MCP: Open Workspace Folder MCP Configuration** fro
 
 ```json
 {
+
   "servers": {
+
     "dbt": {
+
       "type": "http",
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
     }
+
   }
+
 }
 ```
 
@@ -164,18 +184,31 @@ Set the server `url` to `https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/` and add the r
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "type": "http",
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -183,17 +216,29 @@ Set the server `url` to `https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/` and add the r
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -203,18 +248,31 @@ VS Code uses the `servers` key, not `mcpServers`:
 
 ```json
 {
+
   "servers": {
+
     "dbt": {
+
       "type": "http",
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -224,17 +282,29 @@ Gemini uses the `httpUrl` key instead of `url`:
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "httpUrl": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 

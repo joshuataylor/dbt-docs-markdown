@@ -59,15 +59,21 @@ You can choose to:
 
 In the following example, we're silencing the [`NoNodesForSelectionCriteria` warning](https://github.com/dbt-labs/dbt/blob/main/core/dbt/events/types.py#L1227) in the `dbt_project.yml` file by adding it to the `silence` parameter:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 ...
+
 flags:
+
   warn_error_options:
+
     error: # Previously called "include"
+
     warn: # Previously called "exclude"
+
     silence: # To silence or ignore warnings
+
       - NoNodesForSelectionCriteria
 ```
 
@@ -109,16 +115,23 @@ Values for `error`, `warn`, and/or `silence` should be passed on as arrays. For 
 
 The following example shows how to promote all warnings to errors, except for the `NoNodesForSelectionCriteria` warning using the `silence` and `warn` parameters in the `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 ...
+
 flags:
+
   warn_error_options:
+
     error: all # Previously called "include"
+
     warn:      # Previously called "exclude"
+
       - NoNodesForSelectionCriteria
+
     silence:   # To silence or ignore warnings
+
       - NoNodesForSelectionCriteria
 ```
 
@@ -130,7 +143,9 @@ Some examples of how to promote all warnings to errors:
 
 ```bash
 dbt run --warn-error
+
 dbt run --warn-error-options '{"error": "all"}'
+
 dbt run --warn-error-options '{"error": "*"}'
 ```
 
@@ -140,7 +155,9 @@ dbt run --warn-error-options '{"error": "*"}'
 
 ```bash
 WARN_ERROR=true dbt run 
+
 DBT_ENGINE_WARN_ERROR_OPTIONS='{"error": "all"}' dbt run 
+
 DBT_ENGINE_WARN_ERROR_OPTIONS='{"error": "*"}' dbt run 
 ```
 

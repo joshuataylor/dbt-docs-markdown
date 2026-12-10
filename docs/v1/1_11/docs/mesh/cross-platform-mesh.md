@@ -22,42 +22,67 @@ So long as the `jaffle_finance` project writes its public models to an Iceberg c
 
 ```yaml
 # jaffle_finance/dbt_project.yml
+
 flags:
+
   use_catalogs_v2: true
 
+
+
 models:
+
   jaffle_finance:
+
     marts:
+
       access: public
+
       catalog_name: finance_db
 ```
 
 ```yaml
 # jaffle_finance/catalogs.yml
+
 catalogs:
+
   - name: finance_db
+
     type: unity
+
     config:
+
       databricks:
+
         # where jaffle_finance project will write its public models to
+
         catalog_database: finance_db
 ```
 
 ```yaml
 # jaffle_marketing/dbt_project.yml
+
 flags:
+
   use_catalogs_v2: true
 ```
 
 ```yaml
 # jaffle_marketing/catalogs.yml
+
 catalogs:
+
   - name: finance_db
+
     type: unity
+
     config:
+
       snowflake:
+
         # catalog-linked database pointing to same Unity catalog
+
         # where jaffle_marketing project will read jaffle_finance public models from
+
         catalog_database: snowflake_cld__finance_db
 ```
 
@@ -73,11 +98,18 @@ What's going on here?
 
 ```sql
 -- marketing/models/marts/roi_by_channel.sql
+
 with monthly_revenue as (
+
+
 
     select * from {{ ref('jaffle_finance', 'monthly_revenue') }}
 
+
+
 ),
+
+
 
 ...
 ```
@@ -93,7 +125,9 @@ This works for [both ways of resolving cross-project references](./govern/projec
 
 ```yaml
 # dependencies.yml
+
 packages:
+
   - git: https://github.com/dbt-labs/jaffle-shop-mesh-finance
 ```
 
@@ -103,7 +137,9 @@ The upstream package model `jaffle_finance.monthly_revenue` is configured with `
 
 ```yaml
 # dependencies.yml
+
 projects:
+
   - name: jaffle_finance
 ```
 
@@ -113,12 +149,20 @@ Instead, dbt now **matches up the `catalog_name`** for the referenced model with
 
 ```sql
 
+
 -- marketing/target/compiled/models/marts/roi_by_channel.sql
+
 with monthly_revenue as (
+
+
 
     select * from snowflake_cld__finance_db."jaffle_finance"."monthly_revenue"
 
+
+
 ),
+
+
 
 ...
 ```
@@ -139,24 +183,44 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: finance_unity
+
     type: unity
+
     config:
+
       databricks:
+
         # catalog where jaffle_finance project will write its public models to
+
         catalog_database: finance_db
+
       snowflake:
+
          # name of catalog-linked database
+
          # where jaffle_marketing will read jaffle_finance's public models
+
          catalog_database: snowflake_cld__finance_db
+
   - name: marketing_horizon
+
     type: horizon
+
     config:
+
       snowflake:
+
         # database where jaffle_marketing will write its public models to
+
         catalog_database: horizon_db
+
       databricks:
+
          # name of federated catalog in Unity
+
          # where jaffle_finance will read jaffle_marketing's public models
+
         catalog_database: dbx_federation__horizon_db
 ```

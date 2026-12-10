@@ -1,13 +1,18 @@
 # Configuring quoting in projects
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 quoting:
+
   database: true | false
+
   schema: true | false
+
   identifier: true | false
+
   snowflake_ignore_case: true | false  # v2-only config. Aligns with Snowflake's session parameter QUOTED_IDENTIFIERS_IGNORE_CASE behavior. 
+
                                        # Ignored by dbt v1 and other adapters.
 ```
 
@@ -32,12 +37,15 @@ For most adapters, quoting is set to `true` by default.
 
 Why? It's equally easy to select from relations with quoted or unquoted identifiers. Quoting allows you to use reserved words and special characters in those identifiers, though we recommend avoiding reserved words and special characters in identifiers whenever possible.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 quoting:
+
   database: true
+
   schema: true
+
   identifier: true
 ```
 
@@ -47,14 +55,19 @@ For Snowflake, quoting is set to `false` by default.
 
 Creating relations with quoted identifiers also makes those identifiers case sensitive. It's much more difficult to select from them. You can re-enable quoting for relations identifiers that are case sensitive, reserved words, or contain special characters, but we recommend you avoid this as much as possible.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 quoting:
+
   database: false
+
   schema: false
+
   identifier: false
+
   snowflake_ignore_case: false  # v2-only config. Aligns with Snowflake's session parameter QUOTED_IDENTIFIERS_IGNORE_CASE behavior. 
+
                                 # Ignored by dbt v1 and other adapters.
 ```
 
@@ -62,14 +75,19 @@ quoting:
 
 Set quoting to `false` for a project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 quoting:
+
   database: false
+
   schema: false
+
   identifier: false      
+
   snowflake_ignore_case: false  # v2-only config. Aligns with Snowflake's session parameter QUOTED_IDENTIFIERS_IGNORE_CASE behavior. 
+
                                 # Ignored by dbt v1 and other adapters.
 ```
 
@@ -93,10 +111,15 @@ If you're using Snowflake, we recommend:
 
   ```yml
   quoting:
+
     database: true
+
     schema: true
+
     identifier: true
+
     snowflake_ignore_case: true  # v2-only config. Aligns with Snowflake's session parameter QUOTED_IDENTIFIERS_IGNORE_CASE behavior. 
+
                                  # Ignored by dbt v1 and other adapters.
   ```
 
@@ -114,45 +137,82 @@ Unlike most databases (which lowercase unquoted identifiers), Snowflake uppercas
 
 Because dbt conventions use lowercase model and file names, quoting them in Snowflake risks breaking downstream queries in BI tools or ad-hoc SQL. If dbt instead used uppercase names by convention, the safe defaults for other databases would be at risk of breaking downstream queries.
 
-snowflake\_casing.sql
+snowflake_casing.sql
 
 ```sql
 /*
+
   Run these queries to understand how Snowflake handles casing and quoting.
+
 */
 
+
+
 -- This is the output of an example `orders.sql` model with quoting enabled
+
 create table "analytics"."orders" as (
+
+
 
   select 1 as id
 
+
+
 );
 
+
+
 /*
+
     These queries WILL NOT work! Since the table above was created with quotes,
+
     Snowflake created the orders table with a lowercase schema and identifier.
 
+
+
     Since unquoted identifiers are automatically uppercased, both of the
+
     following queries are equivalent, and neither will work correctly.
+
 */
+
+
 
 select * from analytics.orders;
+
 select * from ANALYTICS.ORDERS;
 
+
+
 /*
+
     To query this table, you'll need to quote the schema and table. This
+
     query should indeed complete without error.
+
 */
+
+
 
 select * from "analytics"."orders";
 
 
+
+
+
 /*
+
     To avoid this quoting madness, you can disable quoting for schemas
+
     and identifiers in your dbt_project.yml file. This means that you
+
     won't be able to use reserved words as model names, but you should avoid that anyway! Assuming schema and identifier quoting is
+
     disabled, the following query would indeed work:
+
 */
+
+
 
 select * from analytics.orders;
 ```
@@ -170,32 +230,56 @@ You can set this parameter to `true` for a cluster or workgroup. A `SET` command
 
 The following example shows the difference between setting the parameter to `false` or `true` when run in a Redshift session:
 
-redshift\_casing.sql
+redshift_casing.sql
 
 ```sql
 -- Default: quoted names are still lowercased
+
 SET enable_case_sensitive_identifier TO false;
 
+
+
 CREATE TABLE "MixedCasedTable" ("MixedCasedColumn" int);
+
 INSERT INTO "MixedCasedTable" VALUES (1);
 
+
+
 -- These work. Redshift stored the names in lowercase.
+
 SELECT mixedcasedcolumn FROM mixedcasedtable;
+
 SELECT "MixedCasedColumn" FROM "MixedCasedTable";
+
+
 
 DROP TABLE mixedcasedtable;
 
+
+
 -- With the setting on, quoted names keep their case.
+
 SET enable_case_sensitive_identifier TO true;
 
+
+
 CREATE TABLE "MixedCasedTable" ("MixedCasedColumn" int);
+
 INSERT INTO "MixedCasedTable" ("MixedCasedColumn") VALUES (1);
 
+
+
 -- This works. You must quote the names and match the case.
+
 SELECT "MixedCasedColumn" FROM "MixedCasedTable";
 
+
+
 -- This fails: relation "mixedcasedtable" does not exist
+
 SELECT mixedcasedcolumn FROM mixedcasedtable;
+
+
 
 DROP TABLE "MixedCasedTable";
 ```

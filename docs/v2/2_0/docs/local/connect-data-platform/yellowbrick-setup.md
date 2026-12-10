@@ -31,19 +31,33 @@ Yellowbrick targets should be set up using the following configuration in your `
 
 ```yaml
 company-name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: yellowbrick
+
       host: [hostname]
+
       user: [username]
+
       password: [password]
+
       port: [port]
+
       dbname: [database name]
+
       schema: [dbt schema]
+
       role: [optional, set the role dbt assumes when executing queries]
+
       sslmode: [optional, set the sslmode used to connect to the database]
+
       sslrootcert: [optional, set the sslrootcert config value to a new file path to customize the file location that contains root certificates]
+
   
 ```
 

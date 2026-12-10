@@ -20,24 +20,43 @@ models/\<filename>.yml
 
 ```yaml
 
+
 exposures:
 
+
+
   - name: weekly_jaffle_metrics
+
     label: Jaffles by the Week
+
     type: dashboard
+
     maturity: high
+
     url: https://bi.tool/dashboards/1
+
     description: >
+
       Did someone say "exponential growth"?
 
+
+
     depends_on:
+
       - ref('fct_orders')
+
       - ref('dim_customers')
+
       - source('gsheets', 'goals')
+
       - metric('count_orders')
 
+
+
     owner:
+
       name: Callum McData
+
       email: data@jaffleshop.com
 ```
 
@@ -51,7 +70,7 @@ exposures:
 
 *Expected:*
 
-* **depends\_on**: list of refable nodes, including `metric`, `ref`, and `source`. While possible, it is highly unlikely you will ever need an `exposure` to depend on a `source` directly.
+* **depends_on**: list of refable nodes, including `metric`, `ref`, and `source`. While possible, it is highly unlikely you will ever need an `exposure` to depend on a `source` directly.
 
   tip
 
@@ -76,6 +95,7 @@ Once an exposure is defined, you can run commands that reference it:
 
 ```text
 dbt run -s +exposure:weekly_jaffle_report
+
 dbt test -s +exposure:weekly_jaffle_report
 ```
 

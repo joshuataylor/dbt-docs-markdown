@@ -49,7 +49,9 @@ Do not mix both modes for the same toolset. For example avoid this pattern:
 
 ```bash
 # ❌ Mixing modes leads to unpredictable behavior
+
 DISABLE_SEMANTIC_LAYER=false
+
 DBT_MCP_ENABLE_SEMANTIC_LAYER=true
 ```
 

@@ -15,13 +15,17 @@ You can use this optional seed configuration to customize how you separate value
 
 Specify a delimiter in your `dbt_project.yml` file to customize the global separator for all seed values:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   <project_name>:
+
      +delimiter: "|" # default project delimiter for seeds will be "|"
+
     <seed_subdirectory>:
+
       +delimiter: "," # delimiter for seeds in seed_subdirectory will be ","
 ```
 
@@ -31,9 +35,13 @@ seeds/properties.yml
 
 ```yml
 
+
 seeds:
+
   - name: <seed_name>
+
     config: 
+
       delimiter: "|"
 ```
 
@@ -48,33 +56,43 @@ For a project with:
 
 You can set a default behavior for all seeds with an exception for one seed, `seed_a`, which uses a comma:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop: 
+
     +delimiter: "|" # default delimiter for seeds in jaffle_shop project will be "|"
+
     seed_a:
+
       +delimiter: "," # delimiter for seed_a will be ","
 ```
 
 Your corresponding seed files would be formatted like this:
 
-seeds/my\_seed.csv
+seeds/my_seed.csv
 
 ```text
 col_a|col_b|col_c
+
 1|2|3
+
 4|5|6
+
 ...
 ```
 
-seeds/seed\_a.csv
+seeds/seed_a.csv
 
 ```text
 name,id
+
 luna,1
+
 doug,2
+
 ...
 ```
 
@@ -84,20 +102,28 @@ seeds/properties.yml
 
 ```yml
 
+
 seeds:
+
   - name: country_codes
+
     config:
+
       delimiter: ";"
 ```
 
 The `country_codes` seed file would be formatted like this:
 
-seeds/country\_codes.csv
+seeds/country_codes.csv
 
 ```text
 country_code;country_name
+
 US;United States
+
 CA;Canada
+
 GB;United Kingdom
+
 ...
 ```

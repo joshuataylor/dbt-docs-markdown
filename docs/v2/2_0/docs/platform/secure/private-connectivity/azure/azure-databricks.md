@@ -36,13 +36,22 @@ Confirm your workspace uses VNet injection before you submit the request. If it 
    ```text
    Subject: New Azure Multi-Tenant Private Link Request
 
+
+
    - Type: Databricks
+
    - dbt platform account URL:
+
    - Databricks instance name:
+
    - Azure Databricks Workspace URL (for example, adb-################.##.azuredatabricks.net)
+
    - Databricks Azure resource ID: /subscriptions/SUB_ID/resourceGroups/RG/providers/Microsoft.Databricks/workspaces/WORKSPACE_NAME
+
      - Use the full ARM resource ID, replacing SUB_ID, RG, and WORKSPACE_NAME with your values
+
    - dbt Azure multi-tenant environment (US or EMEA):
+
    - Azure Databricks workspace region (for example, WestEurope, NorthEurope)
    ```
 

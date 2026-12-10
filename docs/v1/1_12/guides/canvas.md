@@ -197,8 +197,8 @@ Multiple options for transforming your data include custom formulas, filters, an
 5. Configure the next three fields with the following:
 
    * **Function:** Count
-   * **Column:** PRODUCT\_ID
-   * **Alias:** count\_PRODUCT\_ID
+   * **Column:** PRODUCT_ID
+   * **Alias:** count_PRODUCT_ID
 
    ![The configured aggregation operator tile.](/img/docs/dbt-platform/canvas/aggregation.png?v=2 "The configured aggregation operator tile.")The configured aggregation operator tile.
 
@@ -210,7 +210,7 @@ As your model grows, you can zoom in and out to view your needs. Click and hold 
 
 ### Add some order
 
-There's a lot of data there. Dozens of customers are buying hundreds of products. You will sort it so that the customers are listed ascending by their CUSTOMER\_ID number, with the most purchased products listed in descending order.
+There's a lot of data there. Dozens of customers are buying hundreds of products. You will sort it so that the customers are listed ascending by their CUSTOMER_ID number, with the most purchased products listed in descending order.
 
 1. From **Transform**, drag the **Order** operator over to the right of the **Aggregation** tile and connect them.
 

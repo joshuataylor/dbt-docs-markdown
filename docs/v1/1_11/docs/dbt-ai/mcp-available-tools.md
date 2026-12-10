@@ -68,7 +68,7 @@ To learn more about the dbt Discovery API, click [here](https://docs.getdbt.com/
 * `get_model_health`: Gets health signals: run status, test results, and upstream source freshness.
 * `get_model_parents`: *(deprecated — use `get_lineage` instead)*
 * `get_model_performance`: Gets execution history for a model; option to include test results.
-* `get_node_details`: Gets full details for any dbt resource type (model, source, exposure, test, seed, snapshot, macro, semantic\_model).
+* `get_node_details`: Gets full details for any dbt resource type (model, source, exposure, test, seed, snapshot, macro, semantic_model).
 * `get_related_models`: Finds similar models using semantic search.
 * `get_seed_details`: *(deprecated — use `get_node_details` instead)*
 * `get_semantic_model_details`: *(deprecated — use `get_node_details` instead)*
@@ -100,7 +100,7 @@ To learn more about the dbt Administrative API, click [here](https://docs.getdbt
 
 * `cancel_job_run`: Cancels a running job.
 * `get_job_details`: Gets job configuration including triggers, schedule, and dbt commands.
-* `get_job_run_artifacts`: Downloads a specific artifact from a job run; large artifacts return a guidance message to retry with a jq\_filter; supports jq filtering for targeted extraction.
+* `get_job_run_artifacts`: Downloads a specific artifact from a job run; large artifacts return a guidance message to retry with a jq_filter; supports jq filtering for targeted extraction.
 * `get_job_run_details`: Gets run details including status, timing, steps, and artifacts.
 * `get_job_run_error`: Gets error and/or warning details for a job run; option to include or show warnings only.
 * `list_job_run_artifacts`: Lists available artifacts from a job run.
@@ -131,7 +131,7 @@ A set of tools that leverage the Fusion engine for advanced SQL compilation and 
 Tools for searching and fetching content from the official dbt documentation at docs.getdbt.com.
 
 * `get_product_doc_pages`: Fetches the full Markdown content of one or more docs.getdbt.com pages by path or URL.
-* `search_product_docs`: Searches docs.getdbt.com for pages matching a query; returns titles, URLs, and descriptions ranked by relevance. Use get\_product\_doc\_pages to fetch full content.
+* `search_product_docs`: Searches docs.getdbt.com for pages matching a query; returns titles, URLs, and descriptions ranked by relevance. Use get_product_doc_pages to fetch full content.
 
 ### MCP Server Metadata
 
@@ -177,7 +177,7 @@ dbt MCP tools are generally built for AI agents, so their structure can change w
 
 ## FAQs
 
- What does execute\_sql do?
+ What does execute_sql do?
 
 `execute_sql` lets your AI assistant run a SQL query against your data warehouse and read the results. It's part of the SQL toolset and runs on dbt platform, so you don't need dbt installed locally.
 
@@ -188,9 +188,9 @@ Here's what happens when your assistant calls it:
 3. dbt platform compiles the SQL (including any `ref()` calls) and runs it in your warehouse using your development credentials.
 4. The results come back to your assistant as a table.
 
-![The AI assistant calls execute\_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.](/img/docs/dbt-ai/mcp-execute-sql-flow.svg?v=2 "The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.")The AI assistant calls execute\_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.
+![The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.](/img/docs/dbt-ai/mcp-execute-sql-flow.svg?v=2 "The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.")The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.
 
- Is execute\_sql read-only?
+ Is execute_sql read-only?
 
 Yes. `execute_sql` runs a single read-only `SELECT` query, and rejects anything else before it reaches your warehouse. It doesn't accept:
 
@@ -202,7 +202,7 @@ Rejected queries return an error, for example `execute_sql accepts a single SELE
 
 Use the least-privileged warehouse role for each user's development credentials. A `SELECT` statement can still call functions or read from views, and the permissions of the warehouse credentials running the query determine what those functions and views can do.
 
- Whose warehouse credentials does execute\_sql use?
+ Whose warehouse credentials does execute_sql use?
 
 Your personal development credentials for the project's development environment, not your production deployment credentials.
 

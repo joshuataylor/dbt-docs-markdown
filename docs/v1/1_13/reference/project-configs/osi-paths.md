@@ -4,7 +4,7 @@ Did you know\...
 
 Available from dbt v1.12 or with the [dbt "v1 Latest" release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 osi-paths: [directorypath]
@@ -23,7 +23,6 @@ Paths specified in `osi-paths` must be relative to the location of your `dbt_pro
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     osi-paths: ["OSI"]
     ```
@@ -31,7 +30,6 @@ Paths specified in `osi-paths` must be relative to the location of your `dbt_pro
 * ❌ **Don't:**
 
   * Avoid absolute paths:
-
     ```yml
     osi-paths: ["/Users/username/project/OSI"]
     ```
@@ -40,7 +38,7 @@ Paths specified in `osi-paths` must be relative to the location of your `dbt_pro
 
 Use a subdirectory named `semantic_interchange` instead of `OSI`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 osi-paths: ["semantic_interchange"]
@@ -48,7 +46,7 @@ osi-paths: ["semantic_interchange"]
 
 Use multiple directories to organize your Ossie documents:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 osi-paths: ["OSI", "external_osi"]

@@ -4,6 +4,7 @@ If you're seeing the following error when you launch the Studio IDE, it could be
 
 ```shell
 
+
 Your Studio IDE session experienced an unknown error and was terminated. Please contact support.
 ```
 

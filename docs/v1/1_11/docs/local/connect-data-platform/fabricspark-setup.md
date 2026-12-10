@@ -45,19 +45,33 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabricspark
+
       method: livy
+
       endpoint: https://api.fabric.microsoft.com/v1
+
       workspaceid: WORKSPACE_ID
+
       lakehouseid: LAKEHOUSE_ID
+
       lakehouse: LAKEHOUSE_NAME
+
       schema: LAKEHOUSE_OR_SCHEMA_NAME
+
       threads: 1
 
+
+
       # Authentication (CLI for self-hosted dbt installations)
+
       authentication: CLI
 ```
 
@@ -76,22 +90,39 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabricspark
+
       method: livy
+
       endpoint: https://api.fabric.microsoft.com/v1
+
       workspaceid: WORKSPACE_ID
+
       lakehouseid: LAKEHOUSE_ID
+
       lakehouse: LAKEHOUSE_NAME
+
       schema: LAKEHOUSE_OR_SCHEMA_NAME
+
       threads: 1
 
+
+
       # Authentication (SPN for CI/CD)
+
       authentication: SPN
+
       client_id: SPN_CLIENT_ID
+
       tenant_id: MICROSOFT_ENTRA_TENANT_ID
+
       client_secret: SPN_CLIENT_SECRET
 ```
 
@@ -107,19 +138,33 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabricspark
+
       method: livy
+
       endpoint: https://api.fabric.microsoft.com/v1
+
       workspaceid: WORKSPACE_ID
+
       lakehouseid: LAKEHOUSE_ID
+
       lakehouse: LAKEHOUSE_NAME
+
       schema: LAKEHOUSE_OR_SCHEMA_NAME
+
       threads: 1
 
+
+
       # Authentication (fabric_notebook for execution from a Fabric notebook)
+
       authentication: fabric_notebook
 ```
 
@@ -133,22 +178,39 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabricspark
+
       method: livy
+
       endpoint: https://api.fabric.microsoft.com/v1
+
       workspaceid: WORKSPACE_ID
+
       lakehouseid: LAKEHOUSE_ID
+
       lakehouse: LAKEHOUSE_NAME
+
       schema: LAKEHOUSE_OR_SCHEMA_NAME
+
       threads: 1
 
+
+
       # Authentication (custom TokenCredential)
+
       authentication: token_credential
+
       credential_class: my_package.auth.ExternalTokenCredential
+
       credential_kwargs:
+
         tenant_id: MICROSOFT_ENTRA_TENANT_ID
 ```
 
@@ -173,36 +235,67 @@ To share the session state among jobs and reduce the overhead of session managem
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabricspark
+
       method: livy
+
       authentication: CLI
+
       endpoint: https://api.fabric.microsoft.com/v1
+
       workspaceid: [Fabric Workspace GUID]
+
       lakehouseid: [Lakehouse GUID]
+
       lakehouse: [Lakehouse Name]
+
       schema: [Lakehouse Name]
+
       spark_config:
+
         name: [Application Name]
+
         # optional
+
         archives:
+
           - "example-archive.zip"
+
         conf:
+
             spark.executor.memory: "2g"
+
             spark.executor.cores: "2"
+
         tags:
+
           project: [Project Name]
+
           user: [User Email]
+
           driverMemory: "2g"
+
           driverCores: 2
+
           executorMemory: "4g"
+
           executorCores: 4
+
           numExecutors: 3
+
       # optional
+
       connect_retries: 0
+
       connect_timeout: 10
+
       retry_all: true
 ```
 
@@ -218,7 +311,9 @@ For instance, this will instruct dbt to retry all failed queries up to 3 times, 
 
 ```yaml
 retry_all: true
+
 connect_timeout: 5
+
 connect_retries: 3
 ```
 

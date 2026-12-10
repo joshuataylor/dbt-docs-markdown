@@ -2,7 +2,7 @@ On this page
 
 # The new dbt VS Code extension: The experience we've all been waiting for
 
-June 25, 2025 · 7 min read
+June 25, 2025 · 8 min read
 
 [![Bruno Souza de Lima](/img/blog/authors/bruno-lima.png)](./authors/bruno-lima.md)
 
@@ -66,7 +66,7 @@ This is the greatest improvement of this engine, IMHO.
 
 My next favorite feature is the lineage view. If you were a dbt platform user, you would feel at home. And if you were using dbt Core, finally, no more generating `dbt docs` to visualize lineage.
 
-Now there's a tab lineage tab that shows your project’s lineage directly in VS Code. It’s interactive and live. You can use the lenses feature, that's pretty cool to have a good visualization of your project by different attributes like resource\_type, or materialization.
+Now there's a tab lineage tab that shows your project’s lineage directly in VS Code. It’s interactive and live. You can use the lenses feature, that's pretty cool to have a good visualization of your project by different attributes like resource_type, or materialization.
 
 ![Project Lineage.](/img/blog/2025-06-16-the-new-dbt-vscode-extension/vs_code_extension_project_lineage.png?v=2 "Project Lineage.")Project Lineage.
 

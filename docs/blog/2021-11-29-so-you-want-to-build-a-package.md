@@ -1,6 +1,6 @@
 # So You Want to Build a dbt Package
 
-November 29, 2021 · 11 min read
+November 29, 2021 · 12 min read
 
 [![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
 
@@ -16,19 +16,24 @@ So I challenge you after reading this article to test out your skillsets, think 
 
 **What is a package even?**
 
-If you’re considering making a package, you probably already know what one is but let’s take a quick review to help structure our thinking. A dbt package is basically a mini-dbt project. The only mandatory file that it requires is a dbt\_project.yml to validate that it’s a dbt package (same as any dbt project). It can contain macros that help you write something in SQL in significantly less lines. It could contain models that help you model your SaaS dataset in a manner of minutes (I’m looking at you, Fivetran Salesforce package). But in dbt land, you could literally take one project (say Jaffle shop) and install it as a package to your project, regardless of whether it's from the Hub or not.
+If you’re considering making a package, you probably already know what one is but let’s take a quick review to help structure our thinking. A dbt package is basically a mini-dbt project. The only mandatory file that it requires is a dbt_project.yml to validate that it’s a dbt package (same as any dbt project). It can contain macros that help you write something in SQL in significantly less lines. It could contain models that help you model your SaaS dataset in a manner of minutes (I’m looking at you, Fivetran Salesforce package). But in dbt land, you could literally take one project (say Jaffle shop) and install it as a package to your project, regardless of whether it's from the Hub or not.
 
 Packages are a way to share code in dbt without ever having to copy and paste (or *email* :screaming face:).
 
-Let’s break down the [dateadd macro](https://github.com/dbt-labs/dbt-utils/blob/0.1.20/macros/cross_db_utils/dateadd.sql) from the dbt\_utils macro to show you the process that created this fantastic macro.
+Let’s break down the [dateadd macro](https://github.com/dbt-labs/dbt-utils/blob/0.1.20/macros/cross_db_utils/dateadd.sql) from the dbt_utils macro to show you the process that created this fantastic macro.
 
 The problem: Analysts often need to add an interval to a timestamp/date. To make this cross-database and standardized across a project, a macro is needed.
 
 ```sql
 
+
 {% macro dateadd(datepart, interval, from_date_or_timestamp) %}
 
+
+
   {{ return(adapter.dispatch('dateadd', 'dbt_utils')(datepart, interval, from_date_or_timestamp)) }}
+
+
 
 {% endmacro %}
 ```
@@ -37,17 +42,30 @@ In this section, we are using the [dispatch](../reference/dbt-jinja-functions/di
 
 ```sql
 
+
 {% macro default__dateadd(datepart, interval, from_date_or_timestamp) %}
+
+
 
     dateadd(
 
+
+
         {{ datepart }},
+
+
 
         {{ interval }},
 
+
+
         {{ from_date_or_timestamp }}
 
+
+
         )
+
+
 
 {% endmacro %}
 ```
@@ -56,29 +74,54 @@ In this macro, we are providing a default way to create a dateadd. This is the f
 
 ```sql
 
+
 {% macro bigquery__dateadd(datepart, interval, from_date_or_timestamp) %}
+
+
 
         datetime_add(
 
+
+
             cast( {{ from_date_or_timestamp }} as datetime),
+
+
 
         interval {{ interval }} {{ datepart }}
 
+
+
         )
 
+
+
 {% endmacro %}
+
+
 
 {% macro postgres__dateadd(datepart, interval, from_date_or_timestamp) %}
 
+
+
     {{ from_date_or_timestamp }} + ((interval '1 {{ datepart }}') * ({{ interval }}))
+
+
 
 {% endmacro %}
 
+
+
 {# redshift should use default instead of postgres #}
+
+
 
 {% macro redshift__dateadd(datepart, interval, from_date_or_timestamp) %}
 
+
+
     {{ return(dbt_utils.default__dateadd(datepart, interval, from_date_or_timestamp)) }}
+
+
 
 {% endmacro %}
 ```
@@ -93,17 +136,17 @@ Before embarking on any great adventure, you should always have an idea of why y
 
 Technically, you have something reusable that you want to share. Awesome things that fit in that bucket can look like:
 
-* Macros that you use very often for your projects: [dbt\_utils](https://github.com/dbt-labs/dbt-utils/blob/0.7.3/macros/cross_db_utils/dateadd.sql)
+* Macros that you use very often for your projects: [dbt_utils](https://github.com/dbt-labs/dbt-utils/blob/0.7.3/macros/cross_db_utils/dateadd.sql)
 
-* Tests that you find valuable: [dbt\_expectations](https://hub.getdbt.com/calogica/dbt_expectations/latest)
+* Tests that you find valuable: [dbt_expectations](https://hub.getdbt.com/calogica/dbt_expectations/latest)
 
-* Methods to expand on dbt’s core functionality: [dbt\_artifacts](https://hub.getdbt.com/tailsdotcom/dbt_artifacts/latest)
+* Methods to expand on dbt’s core functionality: [dbt_artifacts](https://hub.getdbt.com/tailsdotcom/dbt_artifacts/latest)
 
-* Ways to push dbt transformations outside of the box: [dbt\_ml](https://hub.getdbt.com/kristeligt-dagblad/dbt_ml/latest)
+* Ways to push dbt transformations outside of the box: [dbt_ml](https://hub.getdbt.com/kristeligt-dagblad/dbt_ml/latest)
 
 * Standard methods of modeling a SaaS data source: [Salesforce](https://hub.getdbt.com/fivetran/salesforce/latest)
 
-I’ve even written a macro that alters the union\_relations macro to a specific use case (unioning two massive tables in an incremental manner). Analytics often means that there is a lot of reusable code, across organizations and verticals.
+I’ve even written a macro that alters the union_relations macro to a specific use case (unioning two massive tables in an incremental manner). Analytics often means that there is a lot of reusable code, across organizations and verticals.
 
 Socially, you want to contribute to dbt. By using dbt, you are inherently part of our open source community. This means you are benefiting from the community contributions made from those prior to you and those after. So what better way to show your appreciation than contributing your knowledge, to help dbt continuously improve. Contributions help you validate your dbt expertise, both to yourself and the greater community. Creating a dbt package is a great vehicle to provide an opinionated way to use dbt. You can help define industry standards across projects, for yourself and the community. And all of this done without requiring python knowledge.
 
@@ -131,7 +174,7 @@ dbt Packages can come in a variety of flavors; let’s break down your options:
 
 * **Public vs Private**
 
-Now, generally speaking, we encourage contributions to our open source community so we always want to recommend sharing your package publicly. You can host your package on our[ Packages Hub](https://hub.getdbt.com/) to showcase alongside your fellow experts. But we understand sometimes there is the knowledge that you might want to share in a more controlled manner. You can make your package private in git so only those you have granted access to it can install the package in their dbt project. This often means including additional credentials during installation via using env\_vars.
+Now, generally speaking, we encourage contributions to our open source community so we always want to recommend sharing your package publicly. You can host your package on our[ Packages Hub](https://hub.getdbt.com/) to showcase alongside your fellow experts. But we understand sometimes there is the knowledge that you might want to share in a more controlled manner. You can make your package private in git so only those you have granted access to it can install the package in their dbt project. This often means including additional credentials during installation via using env_vars.
 
 * **Content**
 
@@ -159,7 +202,7 @@ This is where you create the foundation.
 
 1. Start out with creating a dbt Project in Github (you can use other git providers if you plan to make a private package). All it needs to include is a `dbt_project.yml` to be installed as a package.
 
-2. Add in your package contents. This means your models and macros. Don’t forget to declare the vars in your dbt\_project.yml file if you have any specific configurations.
+2. Add in your package contents. This means your models and macros. Don’t forget to declare the vars in your dbt_project.yml file if you have any specific configurations.
 
 As you’re going through these steps, keep in mind how configurable you want your code to be. Does your code follow [dbt best practices](https://discourse.getdbt.com/t/your-essential-dbt-project-checklist/1377)? If it’s cross-platform, have you taken into account the various SQL dialects? Also if your package relies on any existing dbt packages, are you tying it to a specific version? [For more information on developing your package, check out our docs site. ](https://docs.getdbt.com/docs/guides/building-packages#3-develop-your-package)If you want assistance from the community, the [#packages-ecosystem](https://getdbt.slack.com/archives/CU4MRJ7QB) channel is a fantastic place to start.
 

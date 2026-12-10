@@ -31,20 +31,20 @@ Click the event card to see the details about the activity that triggered the ev
 
 The event details provide the key factors of an event:
 
-| Name           | Description                                                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| account\_id    | Account ID of where the event occurred                                                                                                                 |
-| actor          | Actor that carried out the event - User or Service                                                                                                     |
-| actor\_id      | Unique ID of the actor                                                                                                                                 |
-| actor\_ip      | IP address of the actor                                                                                                                                |
-| actor\_name    | Identifying name of the actor                                                                                                                          |
-| actor\_type    | Whether the action was done by a user or an API request                                                                                                |
-| created\_at    | UTC timestamp of when the event occurred                                                                                                               |
-| event\_type    | Unique key identifying the event                                                                                                                       |
-| event\_context | This key will be different for each event and will match the event\_type. This data will include all the details about the object(s) that was changed. |
-| id             | Unique ID of the event                                                                                                                                 |
-| service        | Service that carried out the action                                                                                                                    |
-| source         | Source of the event - dbt UI or API                                                                                                                    |
+| Name          | Description                                                                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account_id    | Account ID of where the event occurred                                                                                                                |
+| actor         | Actor that carried out the event - User or Service                                                                                                    |
+| actor_id      | Unique ID of the actor                                                                                                                                |
+| actor_ip      | IP address of the actor                                                                                                                               |
+| actor_name    | Identifying name of the actor                                                                                                                         |
+| actor_type    | Whether the action was done by a user or an API request                                                                                               |
+| created_at    | UTC timestamp of when the event occurred                                                                                                              |
+| event_type    | Unique key identifying the event                                                                                                                      |
+| event_context | This key will be different for each event and will match the event_type. This data will include all the details about the object(s) that was changed. |
+| id            | Unique ID of the event                                                                                                                                |
+| service       | Service that carried out the action                                                                                                                   |
+| source        | Source of the event - dbt UI or API                                                                                                                   |
 
 ## Audit log events
 
@@ -54,10 +54,10 @@ The audit log supports various events for different objects in dbt. You will fin
 
 | Event name                 | Event type               | Description                                                                                                             |
 | -------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Access Token Issued        | access\_token.issued     | dbt issued an access token after OAuth sign-in (for example, VS Code extension or Model Context Protocol (MCP) server). |
-| Auth Provider Changed      | auth\_provider.changed   | Authentication provider settings changed                                                                                |
+| Access Token Issued        | access_token.issued      | dbt issued an access token after OAuth sign-in (for example, VS Code extension or Model Context Protocol (MCP) server). |
+| Auth Provider Changed      | auth_provider.changed    | Authentication provider settings changed                                                                                |
 | Credential Login Succeeded | login.password.succeeded | User successfully logged in with username and password                                                                  |
-| Refresh Token Issued       | refresh\_token.issued    | dbt issued a refresh token after OAuth sign-in (for example, VS Code extension or MCP server).                          |
+| Refresh Token Issued       | refresh_token.issued     | dbt issued a refresh token after OAuth sign-in (for example, VS Code extension or MCP server).                          |
 | SSO Login Failed           | login.sso.failed         | User sign-in through SSO failed                                                                                         |
 | SSO Login Succeeded        | login.sso.succeeded      | User successfully signed in through SSO                                                                                 |
 
@@ -65,13 +65,13 @@ The audit log supports various events for different objects in dbt. You will fin
 
 These events cover the lifecycle of OAuth clients registered in **Account settings** → **Integrations** → **App integrations** (refer to [Connect apps with OAuth](./connect-apps-oauth.md)). Actions a user performs through an OAuth-connected client (for example, creating a job) are logged under the relevant event (such as `job_definition.added`) with the user as the actor.
 
-| Event name                    | Event type                            | Description                                                                                                                                   |
-| ----------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Client Authorization Approved | oauth\_client.authorization\_approved | A user approved an OAuth consent request for a client.                                                                                        |
-| Client Authorization Denied   | oauth\_client.authorization\_denied   | A user denied an OAuth consent request for a client.                                                                                          |
-| Client Authorized             | oauth\_client.authorized              | A user completed the OAuth consent flow and authorized a client to access dbt on their behalf.                                                |
-| Client Registered             | oauth\_client.registered              | An OAuth client was registered, either manually by an admin or dynamically through [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591). |
-| Client Removed                | oauth\_client.removed                 | An OAuth client was removed from **Account settings** → **Integrations** → **App integrations**.                                              |
+| Event name                    | Event type                          | Description                                                                                                                                   |
+| ----------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Client Authorization Approved | oauth_client.authorization_approved | A user approved an OAuth consent request for a client.                                                                                        |
+| Client Authorization Denied   | oauth_client.authorization_denied   | A user denied an OAuth consent request for a client.                                                                                          |
+| Client Authorized             | oauth_client.authorized             | A user completed the OAuth consent flow and authorized a client to access dbt on their behalf.                                                |
+| Client Registered             | oauth_client.registered             | An OAuth client was registered, either manually by an admin or dynamically through [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591). |
+| Client Removed                | oauth_client.removed                | An OAuth client was removed from **Account settings** → **Integrations** → **App integrations**.                                              |
 
 ### Environment
 
@@ -83,18 +83,18 @@ These events cover the lifecycle of OAuth clients registered in **Account settin
 
 ### Jobs
 
-| Event name  | Event type              | Description                  |
-| ----------- | ----------------------- | ---------------------------- |
-| Job Added   | job\_definition.added   | New Job successfully created |
-| Job Changed | job\_definition.changed | Job settings changed         |
-| Job Removed | job\_definition.removed | Job definition removed       |
+| Event name  | Event type             | Description                  |
+| ----------- | ---------------------- | ---------------------------- |
+| Job Added   | job_definition.added   | New Job successfully created |
+| Job Changed | job_definition.changed | Job settings changed         |
+| Job Removed | job_definition.removed | Job definition removed       |
 
 ### Service Token
 
-| Event name            | Event type             | Description                                |
-| --------------------- | ---------------------- | ------------------------------------------ |
-| Service Token Created | service\_token.created | New Service Token was successfully created |
-| Service Token Revoked | service\_token.revoked | Service Token was revoked                  |
+| Event name            | Event type            | Description                                |
+| --------------------- | --------------------- | ------------------------------------------ |
+| Service Token Created | service_token.created | New Service Token was successfully created |
+| Service Token Revoked | service_token.revoked | Service Token was revoked                  |
 
 ### Group
 
@@ -114,8 +114,8 @@ These events cover the lifecycle of OAuth clients registered in **Account settin
 | User Added to Group          | group.user.added         | An existing user was added to a group               |
 | User Removed from Account    | user.removed             | User removed from the account                       |
 | User Removed from Group      | group.user.removed       | An existing user was removed from a group           |
-| User License Created         | user\_license.added      | A new user license was consumed                     |
-| User License Removed         | user\_license.removed    | A user license was removed from the seat count      |
+| User License Created         | user_license.added       | A new user license was consumed                     |
+| User License Removed         | user_license.removed     | A user license was removed from the seat count      |
 | Verification Email Confirmed | user.jit.email.confirmed | Email verification confirmed by user                |
 | Verification Email Sent      | user.jit.email.sent      | Email verification sent to user created through JIT |
 
@@ -136,11 +136,11 @@ These events cover the lifecycle of OAuth clients registered in **Account settin
 
 ### License
 
-| Event name              | Event type           | Description                               |
-| ----------------------- | -------------------- | ----------------------------------------- |
-| License Mapping Added   | license\_map.added   | New user license mapping is added         |
-| License Mapping Changed | license\_map.changed | User license mapping settings are changed |
-| License Mapping Removed | license\_map.removed | User license mapping is removed           |
+| Event name              | Event type          | Description                               |
+| ----------------------- | ------------------- | ----------------------------------------- |
+| License Mapping Added   | license_map.added   | New user license mapping is added         |
+| License Mapping Changed | license_map.changed | User license mapping settings are changed |
+| License Mapping Removed | license_map.removed | User license mapping is removed           |
 
 ### Connection
 
@@ -168,62 +168,62 @@ These events cover the lifecycle of OAuth clients registered in **Account settin
 
 ### Git integration
 
-| Event name                 | Event type                  | Description                         |
-| -------------------------- | --------------------------- | ----------------------------------- |
-| GitLab Application Changed | gitlab\_application.changed | GitLab configuration in dbt changed |
+| Event name                 | Event type                 | Description                         |
+| -------------------------- | -------------------------- | ----------------------------------- |
+| GitLab Application Changed | gitlab_application.changed | GitLab configuration in dbt changed |
 
 ### Webhooks
 
-| Event name                    | Event type                    | Description                            |
-| ----------------------------- | ----------------------------- | -------------------------------------- |
-| Webhook Subscriptions Added   | webhook\_subscription.added   | New webhook configured in settings     |
-| Webhook Subscriptions Changed | webhook\_subscription.changed | Existing webhook configuration altered |
-| Webhook Subscriptions Removed | webhook\_subscription.removed | Existing webhook deleted               |
+| Event name                    | Event type                   | Description                            |
+| ----------------------------- | ---------------------------- | -------------------------------------- |
+| Webhook Subscriptions Added   | webhook_subscription.added   | New webhook configured in settings     |
+| Webhook Subscriptions Changed | webhook_subscription.changed | Existing webhook configuration altered |
+| Webhook Subscriptions Removed | webhook_subscription.removed | Existing webhook deleted               |
 
 ### Semantic Layer
 
-| Event name                         | Event type                           | Description                                                                          |
-| ---------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------ |
-| Semantic Layer Config Added        | semantic\_layer\_config.added        | Semantic Layer config added                                                          |
-| Semantic Layer Config Changed      | semantic\_layer\_config.changed      | Semantic Layer config (not related to credentials) changed                           |
-| Semantic Layer Config Removed      | semantic\_layer\_config.removed      | Semantic Layer config removed                                                        |
-| Semantic Layer Credentials Added   | semantic\_layer\_credentials.added   | Semantic Layer credentials added                                                     |
-| Semantic Layer Credentials Changed | semantic\_layer\_credentials.changed | Semantic Layer credentials changed. Does not trigger `semantic_layer_config.changed` |
-| Semantic Layer Credentials Removed | semantic\_layer\_credentials.removed | Semantic Layer credentials removed                                                   |
+| Event name                         | Event type                         | Description                                                                          |
+| ---------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------ |
+| Semantic Layer Config Added        | semantic_layer_config.added        | Semantic Layer config added                                                          |
+| Semantic Layer Config Changed      | semantic_layer_config.changed      | Semantic Layer config (not related to credentials) changed                           |
+| Semantic Layer Config Removed      | semantic_layer_config.removed      | Semantic Layer config removed                                                        |
+| Semantic Layer Credentials Added   | semantic_layer_credentials.added   | Semantic Layer credentials added                                                     |
+| Semantic Layer Credentials Changed | semantic_layer_credentials.changed | Semantic Layer credentials changed. Does not trigger `semantic_layer_config.changed` |
+| Semantic Layer Credentials Removed | semantic_layer_credentials.removed | Semantic Layer credentials removed                                                   |
 
 ### Extended attributes
 
-| Event name                 | Event type                   | Description                           |
-| -------------------------- | ---------------------------- | ------------------------------------- |
-| Extended Attribute Added   | extended\_attributes.added   | Extended attribute added to a project |
-| Extended Attribute Changed | extended\_attributes.changed | Extended attribute changed or removed |
+| Event name                 | Event type                  | Description                           |
+| -------------------------- | --------------------------- | ------------------------------------- |
+| Extended Attribute Added   | extended_attributes.added   | Extended attribute added to a project |
+| Extended Attribute Changed | extended_attributes.changed | Extended attribute changed or removed |
 
 ### Account-scoped personal access token
 
-| Event name                                   | Event type                   | Description                       |
-| -------------------------------------------- | ---------------------------- | --------------------------------- |
-| Account Scoped Personal Access Token Created | account\_scoped\_pat.created | An account-scoped PAT was created |
-| Account Scoped Personal Access Token Deleted | account\_scoped\_pat.deleted | An account-scoped PAT was deleted |
+| Event name                                   | Event type                 | Description                       |
+| -------------------------------------------- | -------------------------- | --------------------------------- |
+| Account Scoped Personal Access Token Created | account_scoped_pat.created | An account-scoped PAT was created |
+| Account Scoped Personal Access Token Deleted | account_scoped_pat.deleted | An account-scoped PAT was deleted |
 
 ### IP restrictions
 
-| Event name                   | Event type                    | Description                                 |
-| ---------------------------- | ----------------------------- | ------------------------------------------- |
-| IP Restrictions Toggled      | ip\_restrictions.toggled      | IP restrictions feature enabled or disabled |
-| IP Restrictions Rule Added   | ip\_restrictions.rule.added   | IP restriction rule created                 |
-| IP Restrictions Rule Changed | ip\_restrictions.rule.changed | IP restriction rule edited                  |
-| IP Restrictions Rule Removed | ip\_restrictions.rule.removed | IP restriction rule deleted                 |
+| Event name                   | Event type                   | Description                                 |
+| ---------------------------- | ---------------------------- | ------------------------------------------- |
+| IP Restrictions Toggled      | ip_restrictions.toggled      | IP restrictions feature enabled or disabled |
+| IP Restrictions Rule Added   | ip_restrictions.rule.added   | IP restriction rule created                 |
+| IP Restrictions Rule Changed | ip_restrictions.rule.changed | IP restriction rule edited                  |
+| IP Restrictions Rule Removed | ip_restrictions.rule.removed | IP restriction rule deleted                 |
 
 ### SCIM
 
-| Event name     | Event type                          | Description                                  |
-| -------------- | ----------------------------------- | -------------------------------------------- |
-| User Creation  | v1.events.account.UserAdded         | New user created by SCIM service             |
-| User Update    | v1.events.account.UserUpdated       | User record updated by SCIM service          |
-| User Removal   | v1.events.account.UserRemoved       | User deleted by the SCIM service             |
-| Group Creation | v1.events.user\_group.Added         | New group created by SCIM service            |
-| Group Update   | v1.events.user\_group\_user.Changed | Group membership was updated by SCIM service |
-| Group Removal  | v1.events.user\_group.Removed       | Group removed by SCIM service                |
+| Event name     | Event type                        | Description                                  |
+| -------------- | --------------------------------- | -------------------------------------------- |
+| User Creation  | v1.events.account.UserAdded       | New user created by SCIM service             |
+| User Update    | v1.events.account.UserUpdated     | User record updated by SCIM service          |
+| User Removal   | v1.events.account.UserRemoved     | User deleted by the SCIM service             |
+| Group Creation | v1.events.user_group.Added        | New group created by SCIM service            |
+| Group Update   | v1.events.user_group_user.Changed | Group membership was updated by SCIM service |
+| Group Removal  | v1.events.user_group.Removed      | Group removed by SCIM service                |
 
 ## Searching the audit log
 
@@ -265,8 +265,11 @@ To fetch audit log events as JSON, send a `GET` request to `/api/v3/accounts/ACC
 
 ```shell
 curl --request GET \
+
   --url 'https://YOUR_ACCESS_URL/api/v3/accounts/ACCOUNT_ID/audit-logs/?logged_at_start=2024-01-01&logged_at_end=2024-01-31&limit=10&offset=0' \
+
   --header 'Accept: application/json' \
+
   --header 'Authorization: Bearer YOUR_TOKEN'
 ```
 
@@ -278,8 +281,11 @@ To download audit log events as a CSV file, send a `GET` request to `/api/v3/acc
 
 ```shell
 curl --request GET \
+
   --url 'https://YOUR_ACCESS_URL/api/v3/accounts/ACCOUNT_ID/audit-logs/download/?logged_at_start=2024-01-01&logged_at_end=2024-01-31' \
+
   --header 'Authorization: Bearer YOUR_TOKEN' \
+
   --output audit-log.csv
 ```
 
@@ -293,7 +299,9 @@ To export your full audit log history through the API, use the same workflow as 
 
 ```shell
 curl --request POST \
+
   --url 'https://YOUR_ACCESS_URL/api/v3/accounts/ACCOUNT_ID/audit-logs/export/' \
+
   --header 'Authorization: Bearer YOUR_TOKEN'
 ```
 
@@ -301,8 +309,11 @@ curl --request POST \
 
 ```shell
 curl --request GET \
+
   --url 'https://YOUR_ACCESS_URL/api/v3/accounts/ACCOUNT_ID/audit-logs/export/' \
+
   --header 'Accept: application/json' \
+
   --header 'Authorization: Bearer YOUR_TOKEN'
 ```
 
@@ -310,8 +321,11 @@ curl --request GET \
 
 ```shell
 curl --request GET \
+
   --url 'https://YOUR_ACCESS_URL/api/v3/accounts/ACCOUNT_ID/audit-logs/export/JOB_ID/download/' \
+
   --header 'Accept: application/json' \
+
   --header 'Authorization: Bearer YOUR_TOKEN'
 ```
 
@@ -319,7 +333,9 @@ curl --request GET \
 
 ```shell
 curl --request GET \
+
   --url 'DOWNLOAD_URL' \
+
   --output audit-log-full.csv
 ```
 

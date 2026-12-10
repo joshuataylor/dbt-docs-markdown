@@ -24,54 +24,72 @@ Let's say you have three metrics:
 
 On the days when there are no conversions, you can set the value for leads to zero by adding the `fill_nulls_with` parameter to the measure input on the leads metric:
 
-models/metrics/website\_vists.yml
+models/metrics/website_vists.yml
 
 ```yaml
 metrics:
+
   - name: website_visits
+
     type: simple
+
     type_params:
+
       measure:
+
         name: bookings
+
   - name: leads
+
     type: simple
+
     type_params:
+
       measure:
+
         name: bookings
+
         fill_nulls_with: 0 # This fills null values with zero
+
   - name: leads_to_website_visit
+
     type: derived
+
     type_params:
+
       expr: leads/website_visits
+
       metrics:
+
         - name: leads
+
         - name: website_visits
 ```
 
 The `website_visits` and `leads` metrics have the following data:
 
-| metric\_time | website\_visits |
-| ------------ | --------------- |
-| 2024-01-01   | 50              |
-| 2024-01-02   | 37              |
-| 2024-01-03   | 79              |
+| metric_time | website_visits |
+| ----------- | -------------- |
+| 2024-01-01  | 50             |
+| 2024-01-02  | 37             |
+| 2024-01-03  | 79             |
 
-| metric\_time | leads |
-| ------------ | ----- |
-| 2024-01-01   | 5     |
-| 2024-01-03   | 8     |
+| metric_time | leads |
+| ----------- | ----- |
+| 2024-01-01  | 5     |
+| 2024-01-03  | 8     |
 
 * Note that there is no data for `2024-01-02` in the `leads` metric.
 
 Although there are no days without visits, there are days without leads. After applying `fill_nulls_with: 0` to the `leads` metric, querying these metrics together shows zero for leads on days with no conversions:
 
-| metric\_time | website\_visits | leads |
-| ------------ | --------------- | ----- |
-| 2024-01-01   | 50              | 5     |
-| 2024-01-02   | 37              | 0     |
-| 2024-01-03   | 79              | 8     |
+| metric_time | website_visits | leads |
+| ----------- | -------------- | ----- |
+| 2024-01-01  | 50             | 5     |
+| 2024-01-02  | 37             | 0     |
+| 2024-01-03  | 79             | 8     |
 
-### Use join\_to\_timespine for derived and ratio metrics
+### Use join_to_timespine for derived and ratio metrics
 
 (Applies to dbt v1.11 and earlier)
 
@@ -90,11 +108,11 @@ To fill null values for derived and ratio metrics, you can link them with a time
 
 For example, the following structure leaves nulls in the final results (`leads_to_website_visit` column) because `COALESCE` isn't applied at the third outer rendering layer for the final metric calculation in `derived` metrics:
 
-| metric\_time | website\_visits | leads | leads\_to\_website\_visit |
-| ------------ | --------------- | ----- | ------------------------- |
-| 2024-01-01   | 50              | 5     | .1                        |
-| 2024-01-02   | 37              | 0     | null                      |
-| 2024-01-03   | 79              | 8     | .1                        |
+| metric_time | website_visits | leads | leads_to_website_visit |
+| ----------- | -------------- | ----- | ---------------------- |
+| 2024-01-01  | 50             | 5     | .1                     |
+| 2024-01-02  | 37             | 0     | null                   |
+| 2024-01-03  | 79             | 8     | .1                     |
 
 To display a zero value for `leads_to_website_visit` for `2024-01-02`, you would join the `leads` metric to a time spine model to ensure a value for each day. You can do this by adding `join_to_timespine` to the (Applies to dbt v1.11 and earlier) `measure` parameter in the `leads` metric configuration:
 
@@ -104,21 +122,27 @@ models/metrics/leads.yml
 
 ```yaml
 - name: leads
+
   type: simple
+
   type_params:
+
     measure:
+
       name: bookings
+
       fill_nulls_with: 0
+
       join_to_timespine: true
 ```
 
 Once you do this, if you query the `leads` metric after the timespine join, there will be a record for each day and any null values will get filled with zero.
 
-| metric\_time | leads | leads\_to\_website\_visit |
-| ------------ | ----- | ------------------------- |
-| 2024-01-01   | 5     | .1                        |
-| 2024-01-02   | 0     | 0                         |
-| 2024-01-03   | 8     | .1                        |
+| metric_time | leads | leads_to_website_visit |
+| ----------- | ----- | ---------------------- |
+| 2024-01-01  | 5     | .1                     |
+| 2024-01-02  | 0     | 0                      |
+| 2024-01-03  | 8     | .1                     |
 
 Now, if you combine the metrics in a `derived` metric, there will be a zero value for `leads_to_website_visit` on `2024-01-02` and the final result set will not have any null values.
 

@@ -31,14 +31,24 @@ CrateDB targets should be set up using a configuration like this minimal sample 
 
 ```yaml
 cratedb_analytics:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: cratedb
+
       host: [clustername].aks1.westeurope.azure.cratedb.net
+
       port: 5432
+
       user: [username]
+
       pass: [password]
+
       dbname: crate         # Do not change this value. CrateDB's only catalog is `crate`.
+
       schema: doc           # Define the schema name. CrateDB's default schema is `doc`.
 ```

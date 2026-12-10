@@ -74,9 +74,13 @@ models/sources.yml
 
 ```yaml
 sources:
+
   - name: sensitive_source
+
     database: "{{ env_var('SENSITIVE_SOURCE_DATABASE') }}"
+
     tables:
+
       - name: table_with_pii
 ```
 

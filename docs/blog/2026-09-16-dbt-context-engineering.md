@@ -1,6 +1,6 @@
 On this page
 
-# dbt\_context\_engineering: modeling the context your AI agents read
+# dbt_context_engineering: modeling the context your AI agents read
 
 September 16, 2026 · 14 min read
 
@@ -14,7 +14,7 @@ Every company is trying to put AI to work on its own data right now, and most ar
 
 As a community, we've traditionally been asked to build the analytical systems our teams need to understand measurable performance, and that work already serves AI: an agent can pull a governed, tested metric through the semantic layer today. But the reasons behind the numbers sit in call transcripts, support threads, and contracts that analytics tooling has never been able to reach. Shaping that data so AI can retrieve it, trust it, and cite it has a name: context engineering. It's a practice we believe the dbt community is unusually well positioned to lead.
 
-That belief comes from the observation that context engineering isn't a new discipline you have to learn from scratch. It's analytics engineering, pointed at a new consumer. The habits that made your metrics trustworthy (version control, testing, documentation, lineage) are exactly what AI context is missing today. So we're releasing [dbt\_context\_engineering](https://github.com/dbt-labs/dbt-context-engineering), an open source package that brings the first set of context engineering patterns into the framework you already use. This post walks through what's in the package, what it unlocks, and why we want to work out the rest of the practice with the community.
+That belief comes from the observation that context engineering isn't a new discipline you have to learn from scratch. It's analytics engineering, pointed at a new consumer. The habits that made your metrics trustworthy (version control, testing, documentation, lineage) are exactly what AI context is missing today. So we're releasing [dbt_context_engineering](https://github.com/dbt-labs/dbt-context-engineering), an open source package that brings the first set of context engineering patterns into the framework you already use. This post walks through what's in the package, what it unlocks, and why we want to work out the rest of the practice with the community.
 
 ## Why dbt, why now?
 
@@ -77,7 +77,9 @@ Add the package to `packages.yml` and run `dbt deps`:
 
 ```yaml
 packages:
+
   - package: dbt-labs/dbt_context_engineering
+
     version: 0.1.0
 ```
 
@@ -85,9 +87,13 @@ Chunking is plain SQL and costs nothing, so it's the easiest place to start. Thi
 
 ```sql
 {{ dbt_context_engineering.chunk(
+
   relation = ref('stg_gong__transcripts'), id_column = 'utterance_id',
+
   order_column = 'turn_index', text_column = 'utterance_text',
+
   partition_column = 'call_id', label_column = 'speaker'
+
 ) }}
 ```
 
@@ -122,10 +128,15 @@ What fixed it was a label. `classify()` tags each chunk with one category from a
 
 ```sql
 select
+
   chunk_id,
+
   {{ dbt_context_engineering.classify('chunk_text',
+
      dbt_context_engineering.prompt('signal_classify', 'v3'),
+
      dbt_context_engineering.schema_def('signal_classify', 'v3')) }} as classification
+
 from {{ ref('stg_chunks') }}
 ```
 
@@ -139,9 +150,13 @@ Metrics earned trust by being tested, and context has to clear the same bar. The
 
 ```yaml
 columns:
+
   - name: evidence
+
     data_tests:
+
       - dbt_context_engineering.grounded:
+
           source_text_column: chunk_text
 ```
 

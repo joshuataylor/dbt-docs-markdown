@@ -41,7 +41,7 @@ Our Frequently Asked Questions (FAQs) section is a space where you can find an a
 
 [25 items](../category/projects.md)
 
-## [Project\_ref](../faqs/Project_ref/define-private-packages.md)
+## [Project_ref](../faqs/Project_ref/define-private-packages.md)
 
 [2 items](../faqs/Project_ref/define-private-packages.md)
 

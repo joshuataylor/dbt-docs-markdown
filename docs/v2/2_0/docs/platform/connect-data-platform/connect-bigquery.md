@@ -103,7 +103,7 @@ The following are required for fundamental dbt features:
 | Get table stats  | Query `INFORMATION_SCHEMA`  | `bigquery.tables.get`                            |
 | Create dataset   | `CREATE SCHEMA`             | `bigquery.datasets.create`                       |
 
-### INFORMATION\_SCHEMA and metadata views
+### INFORMATION_SCHEMA and metadata views
 
 dbt v2 queries these BigQuery system views:
 
@@ -320,19 +320,33 @@ For a project, you will first create an environment variable to store the secret
 
    ```shell
    curl --request POST \
+
    --url https://cloud.getdbt.com/api/v3/accounts/XXXXX/projects/YYYYY/environment-variables/bulk/ \
+
    --header 'Accept: application/json' \
+
    --header 'Authorization: Bearer ZZZZZ' \
+
    --header 'Content-Type: application/json' \
+
    --data '{
+
    "env_var": [
+
    {
+
        "new_name": "DBT_ENV_SECRET_PROJECTXXX_PRIVATE_KEY",
+
        "project": "Value by default for the entire project",
+
        "ENVIRONMENT_NAME_1": "Optional, if wanted, value for environment name 1",
+
        "ENVIRONMENT_NAME_2": "Optional, if wanted, value for environment name 2"
+
    }
+
    ]
+
    }'
    ```
 
@@ -342,15 +356,25 @@ For a project, you will first create an environment variable to store the secret
 
    ```yaml
    keyfile_json:
+
      type: service_account
+
      project_id: xxx
+
      private_key_id: xxx
+
      private_key: '{{ env_var(''DBT_ENV_SECRET_PROJECTXXX_PRIVATE_KEY'') }}'
+
      client_email: xxx
+
      client_id: xxx
+
      auth_uri: xxx
+
      token_uri: xxx
+
      auth_provider_x509_cert_url: xxx
+
      client_x509_cert_url: xxx
    ```
 
@@ -358,17 +382,29 @@ For a project, you will first create an environment variable to store the secret
 
    ```yaml
    priority: interactive
+
    keyfile_json:
+
      type: xxx
+
      project_id: xxx
+
      private_key_id: xxx
+
      private_key: '{{ env_var(''DBT_ENV_SECRET_PROJECTXXX_PRIVATE_KEY'') }}'
+
      client_email: xxx
+
      client_id: xxx
+
      auth_uri: xxx
+
      token_uri: xxx
+
      auth_provider_x509_cert_url: xxx
+
      client_x509_cert_url: xxx
+
    execution_project: buck-stops-here-456
    ```
 
@@ -376,14 +412,23 @@ For a project, you will first create an environment variable to store the secret
 
    ```shell
    curl --request POST \
+
    --url https://cloud.getdbt.com/api/v3/accounts/XXXXX/projects/YYYYY/extended-attributes/ \
+
    --header 'Accept: application/json' \
+
    --header 'Authorization: Bearer ZZZZZ' \
+
    --header 'Content-Type: application/json' \
+
    --data '{
+
    "id": null,
+
    "extended_attributes": {"type":"service_account","project_id":"xxx","private_key_id":"xxx","private_key":"{{ env_var('DBT_ENV_SECRET_PROJECTXXX_PRIVATE_KEY')    }}","client_email":"xxx","client_id":xxx,"auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_x509_cert_url":"xxx"},
+
    "state": 1
+
    }'
    ```
 
@@ -391,11 +436,18 @@ For a project, you will first create an environment variable to store the secret
 
    ```shell
    curl --request POST \
+
    --url https://cloud.getdbt.com/api/v3/accounts/XXXXX/projects/YYYYY/environments/EEEEE/ \
+
    --header 'Accept: application/json' \
+
    --header 'Authorization: Bearer ZZZZZZ' \
+
    --header 'Content-Type: application/json' \
+
    --data '{
+
      "extended_attributes_id": FFFFF
+
    }'
    ```

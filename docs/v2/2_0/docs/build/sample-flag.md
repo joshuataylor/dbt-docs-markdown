@@ -47,21 +47,37 @@ On each model, source, seed, or snapshot you want sampled, set [`event_time`](..
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     tables:
+
       - name: customers
+
         config:
+
           event_time: customer_created_at
+
       - name: orders
+
         config:
+
           event_time: order_placed_at
 
+
+
 models:
+
   - name: stg_customers
+
     config:
+
       event_time: customer_created_at
+
   - name: stg_orders
+
     config:
+
       event_time: order_placed_at
 ```
 
@@ -95,7 +111,9 @@ In `fct_orders`, you might keep `stg_customers` unfiltered while still sampling 
 
 ```sql
 select *
+
 from {{ ref('stg_orders') }}
+
 left join {{ ref('stg_customers').render() }} as stg_customers using (customer_id)
 ```
 

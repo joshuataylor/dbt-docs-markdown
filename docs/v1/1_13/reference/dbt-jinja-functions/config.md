@@ -6,7 +6,9 @@ For example, code in the `incremental` materialization like this:
 
 ```text
 {% materialization incremental, default -%}
+
   {%- set unique_key = config.get('unique_key') -%}
+
   ...
 ```
 
@@ -14,10 +16,15 @@ is responsible for handling model code that looks like this:
 
 ```text
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='id'
+
   )
+
 }}
 ```
 
@@ -51,17 +58,29 @@ Example usage:
 
 ```sql
 {% materialization incremental, default -%}
+
   -- Example w/ no default. unique_key will be None if the user does not provide this configuration
+
   {%- set unique_key = config.get('unique_key') -%}
 
+
+
   -- Example w/ alternate value. Use alternative of 'id' if 'unique_key' config is provided, but it is None
+
   {%- set unique_key = config.get('unique_key') or 'id' -%}
 
+
+
   -- Example w/ default value. Default to 'id' if the 'unique_key' config does not exist
+
   {%- set unique_key = config.get('unique_key', default='id') -%}
 
+
+
   -- For custom configs under `meta`, use config.meta_get()
+
   {% set my_custom_config = config.meta_get('custom_config_key') %}
+
   ...
 ```
 
@@ -81,11 +100,13 @@ Example usage:
 
 ```sql
 {% materialization incremental, default -%}
+
   {%- set unique_key = config.require('unique_key') -%}
+
   ...
 ```
 
-## config.meta\_get
+## config.meta_get
 
 This functionality is available in dbt v1.10 and up.
 
@@ -104,11 +125,17 @@ Example usage:
 
 ```sql
 {% materialization custom_materialization, default -%}
+
   -- Retrieve a custom config from meta, returns None if not found
+
   {%- set custom_setting = config.meta_get('custom_setting') -%}
 
+
+
   -- Retrieve with a default value
+
   {%- set custom_setting = config.meta_get('custom_setting', default='default_value') -%}
+
   ...
 ```
 
@@ -116,13 +143,17 @@ Example model configuration:
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       meta:
+
         custom_setting: "my_value"
 ```
 
-## config.meta\_require
+## config.meta_require
 
 This functionality is available in dbt v1.10 and up.
 
@@ -140,8 +171,11 @@ Example usage:
 
 ```sql
 {% materialization custom_materialization, default -%}
+
   -- Require a custom config from meta, throws error if not found
+
   {%- set required_setting = config.meta_require('required_setting') -%}
+
   ...
 ```
 
@@ -149,8 +183,12 @@ Example model configuration:
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       meta:
+
         required_setting: "my_value"
 ```

@@ -31,15 +31,25 @@ profiles.yml
 
 ```yaml
 dbt-exasol:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: exasol
+
       threads: 1
+
       dsn: HOST:PORT
+
       user: USERNAME
+
       password: PASSWORD
+
       dbname: db
+
       schema: SCHEMA
 ```
 
@@ -51,16 +61,27 @@ profiles.yml
 
 ```yaml
 dbt-exasol:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: exasol
+
       threads: 1
+
       dsn: HOST:PORT
+
       user: USERNAME
+
       access_token: YOUR_ACCESS_TOKEN  # or use refresh_token
+
       dbname: db
+
       schema: SCHEMA
+
       encryption: True  # required for SaaS
 ```
 

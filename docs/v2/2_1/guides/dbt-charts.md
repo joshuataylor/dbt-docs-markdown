@@ -41,6 +41,7 @@ dbt Charts queries tables that already exist in your data platform, so build the
 
    ```bash
    git clone https://github.com/matthewshaver/jaffle-shop-multi-adapter.git
+
    cd fusion-jaffle-shop
    ```
 
@@ -84,13 +85,17 @@ The sample project doesn't ship any dbt Charts files, so you create them yoursel
 
 2. Create `dbt_charts.yml` in the project root. Locally, dbt Charts reuses your dbt connection — there's no separate credential setup. Declare a source that points at a dbt profile and target, and boards reference it by name:
 
-   dbt\_charts.yml
+   dbt_charts.yml
 
    ```yaml
    sources:
+
      analytics:
+
        type: dbt_profile
+
        profile: default
+
        target: dev
    ```
 
@@ -102,6 +107,7 @@ The sample project doesn't ship any dbt Charts files, so you create them yoursel
 
    ```yaml
    title: "Jaffle Shop overview"
+
    source: analytics
    ```
 
@@ -121,20 +127,35 @@ Line charts show trends over time. This query aggregates revenue by month from t
 
 ```yaml
 queries:
+
   revenue_by_month:
+
     sql: |
+
       SELECT date_trunc('month', ordered_at) AS month,
+
              sum(product_price) AS revenue
+
       FROM MY_DATABASE.MY_SCHEMA.order_items
+
       GROUP BY 1
+
       ORDER BY 1
 
+
+
 charts:
+
   revenue_trend:
+
     type: line
+
     query: revenue_by_month
+
     x: month
+
     y: revenue
+
     title: "Revenue by month"
 ```
 
@@ -144,19 +165,33 @@ Bar charts compare a value across categories. This query reads pre-aggregated re
 
 ```yaml
 queries:
+
   revenue_by_location:
+
     sql: |
+
       SELECT location_name,
+
              total_revenue AS revenue
+
       FROM MY_DATABASE.MY_SCHEMA.location_performance
+
       ORDER BY total_revenue DESC
 
+
+
 charts:
+
   revenue_by_location:
+
     type: bar
+
     query: revenue_by_location
+
     x: location_name
+
     y: revenue
+
     title: "Revenue by location"
 ```
 
@@ -166,24 +201,43 @@ Area charts emphasize accumulation over time. This query uses a window function 
 
 ```yaml
 queries:
+
   cumulative_revenue:
+
     sql: |
+
       SELECT month,
+
              sum(revenue) OVER (ORDER BY month) AS cumulative_revenue
+
       FROM (
+
         SELECT date_trunc('month', ordered_at) AS month,
+
                sum(product_price) AS revenue
+
         FROM MY_DATABASE.MY_SCHEMA.order_items
+
         GROUP BY 1
+
       )
+
       ORDER BY month
 
+
+
 charts:
+
   cumulative_revenue:
+
     type: area
+
     query: cumulative_revenue
+
     x: month
+
     y: cumulative_revenue
+
     title: "Cumulative revenue"
 ```
 
@@ -193,20 +247,35 @@ Pie (sector) charts show part-to-whole comparisons. This query splits revenue in
 
 ```yaml
 queries:
+
   revenue_by_type:
+
     sql: |
+
       SELECT CASE WHEN is_food_item
+
                   THEN 'Food' ELSE 'Drink' END AS product_type,
+
              sum(product_price) AS revenue
+
       FROM MY_DATABASE.MY_SCHEMA.order_items
+
       GROUP BY 1
 
+
+
 charts:
+
   revenue_by_type:
+
     type: pie
+
     query: revenue_by_type
+
     theta: revenue
+
     color: product_type
+
     title: "Revenue by product type"
 ```
 
@@ -216,19 +285,33 @@ Tables show detailed values. This query lists several columns per location for a
 
 ```yaml
 queries:
+
   location_kpis:
+
     sql: |
+
       SELECT location_name,
+
              total_revenue,
+
              total_orders,
+
              avg_order_value
+
       FROM MY_DATABASE.MY_SCHEMA.location_performance
+
       ORDER BY total_revenue DESC
 
+
+
 charts:
+
   location_kpis_table:
+
     type: table
+
     query: location_kpis
+
     title: "Location KPIs"
 ```
 
@@ -242,90 +325,175 @@ charts/analytics.yml
 
 ```yaml
 title: "Jaffle Shop overview"
+
 source: analytics
 
+
+
 queries:
+
   revenue_by_month:
+
     sql: |
+
       SELECT date_trunc('month', ordered_at) AS month,
+
              sum(product_price) AS revenue
+
       FROM MY_DATABASE.MY_SCHEMA.order_items
+
       GROUP BY 1
+
       ORDER BY 1
+
   revenue_by_location:
+
     sql: |
+
       SELECT location_name,
+
              total_revenue AS revenue
+
       FROM MY_DATABASE.MY_SCHEMA.location_performance
+
       ORDER BY total_revenue DESC
+
   cumulative_revenue:
+
     sql: |
+
       SELECT month,
+
              sum(revenue) OVER (ORDER BY month) AS cumulative_revenue
+
       FROM (
+
         SELECT date_trunc('month', ordered_at) AS month,
+
                sum(product_price) AS revenue
+
         FROM MY_DATABASE.MY_SCHEMA.order_items
+
         GROUP BY 1
+
       )
+
       ORDER BY month
+
   revenue_by_type:
+
     sql: |
+
       SELECT CASE WHEN is_food_item
+
                   THEN 'Food' ELSE 'Drink' END AS product_type,
+
              sum(product_price) AS revenue
+
       FROM MY_DATABASE.MY_SCHEMA.order_items
+
       GROUP BY 1
+
   location_kpis:
+
     sql: |
+
       SELECT location_name,
+
              total_revenue,
+
              total_orders,
+
              avg_order_value
+
       FROM MY_DATABASE.MY_SCHEMA.location_performance
+
       ORDER BY total_revenue DESC
+
+
 
 charts:
+
   revenue_trend:
+
     type: line
+
     query: revenue_by_month
+
     x: month
+
     y: revenue
+
     title: "Revenue by month"
+
   revenue_by_location:
+
     type: bar
+
     query: revenue_by_location
+
     x: location_name
+
     y: revenue
+
     title: "Revenue by location"
+
   cumulative_revenue:
+
     type: area
+
     query: cumulative_revenue
+
     x: month
+
     y: cumulative_revenue
+
     title: "Cumulative revenue"
+
   revenue_by_type:
+
     type: pie
+
     query: revenue_by_type
+
     theta: revenue
+
     color: product_type
+
     title: "Revenue by product type"
+
   location_kpis_table:
+
     type: table
+
     query: location_kpis
+
     title: "Location KPIs"
 
+
+
 rows:
+
   - title: "Trends"
+
     cols:
+
       - revenue_trend
+
       - cumulative_revenue
+
   - title: "Locations"
+
     cols:
+
       - revenue_by_location
+
       - revenue_by_type
+
   - title: "Detail"
+
     rows:
+
       - location_kpis_table
 ```
 
@@ -333,12 +501,19 @@ Your project root should now contain:
 
 ```shell
 fusion-jaffle-shop/
+
 ├── charts/
+
 │   └── analytics.yml      # Your board
+
 ├── dbt_charts.yml         # dbt Charts project config
+
 ├── dbt_project.yml
+
 ├── models/
+
 ├── profiles.yml
+
 └── seeds/
 ```
 

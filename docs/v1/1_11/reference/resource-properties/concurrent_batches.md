@@ -1,4 +1,4 @@
-# concurrent\_batches
+# concurrent_batches
 
 Did you know\...
 
@@ -6,26 +6,35 @@ Available from dbt v1.9 or with the [dbt "v1 Latest" release track](../../docs/d
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +concurrent_batches: true
 ```
 
 ## SQL file config
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     concurrent_batches=true,
+
     incremental_strategy='microbatch'
+
         ...
+
   )
+
 }}
+
 select ...
 ```
 
@@ -44,24 +53,34 @@ By default, dbt auto-detects whether batches can run in parallel for microbatch 
 
 Set `concurrent_batches` config to `false` to ensure batches are processed sequentially. For example:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     cumulative_metrics_model:
+
       +concurrent_batches: false
 ```
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     incremental_strategy='microbatch'
+
     concurrent_batches=false
+
   )
+
 }}
+
 select ...
 ```

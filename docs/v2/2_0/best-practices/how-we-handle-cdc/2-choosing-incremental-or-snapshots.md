@@ -22,14 +22,14 @@ Choose this approach when you only need each row's current values. Your source m
 
 These examples follow two customers, Alice and Bob. After the first run, both have a `trial` status:
 
-| id | name  | status | updated\_at         |
+| id | name  | status | updated_at          |
 | -- | ----- | ------ | ------------------- |
 | 1  | Alice | trial  | 2026-01-01 00:00:00 |
 | 2  | Bob   | trial  | 2026-01-01 00:00:00 |
 
 Alice then becomes an `active` customer the next day. With a `merge` strategy and `id` as the `unique_key`, the next run updates her existing row:
 
-| id | name  | status | updated\_at         |
+| id | name  | status | updated_at          |
 | -- | ----- | ------ | ------------------- |
 | 1  | Alice | active | 2026-01-02 00:00:00 |
 | 2  | Bob   | trial  | 2026-01-01 00:00:00 |
@@ -50,7 +50,7 @@ Choose this approach when your source overwrites rows and you need the history t
 
 Using the same example, run a snapshot before and after Alice's status changes. With the `timestamp` strategy, the snapshot keeps both versions:
 
-| id | name  | status | updated\_at         | dbt\_valid\_from    | dbt\_valid\_to      |
+| id | name  | status | updated_at          | dbt_valid_from      | dbt_valid_to        |
 | -- | ----- | ------ | ------------------- | ------------------- | ------------------- |
 | 1  | Alice | trial  | 2026-01-01 00:00:00 | 2026-01-01 00:00:00 | 2026-01-02 00:00:00 |
 | 1  | Alice | active | 2026-01-02 00:00:00 | 2026-01-02 00:00:00 | `null`              |
@@ -82,29 +82,49 @@ The source includes two timestamps:
 
 Create an incremental staging model that uses `_loaded_at` to find recently loaded rows and `id` to update the matching customer.
 
-models/staging/stg\_customers.sql
+models/staging/stg_customers.sql
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='id',
+
     incremental_strategy='merge'
+
   )
+
 }}
 
+
+
 select
+
     id,
+
     name,
+
     status,
+
     updated_at,
+
     _loaded_at
+
 from {{ source('raw', 'customers') }}
+
 {% if is_incremental() %}
+
 where _loaded_at >= (
+
     select coalesce(max(_loaded_at), '1970-01-01')
+
     from {{ this }}
+
 )
+
 {% endif %}
 ```
 
@@ -114,15 +134,21 @@ The first run reads all rows. Later runs read rows at or after the latest stored
 
 Create a snapshot of the staging model. It uses `updated_at` to detect changes to each customer's data.
 
-snapshots/customers\_snapshot.yml
+snapshots/customers_snapshot.yml
 
 ```yaml
 snapshots:
+
   - name: customers_snapshot
+
     relation: ref('stg_customers')
+
     config:
+
       strategy: timestamp
+
       unique_key: id
+
       updated_at: updated_at
 ```
 
@@ -132,15 +158,21 @@ Snapshot sources or lightly transformed staging models. Keep business logic in d
 
 Create a model that selects the current version of each customer:
 
-models/marts/dim\_customers\_current.sql
+models/marts/dim_customers_current.sql
 
 ```sql
 select
+
     id,
+
     name,
+
     status,
+
     updated_at
+
 from {{ ref('customers_snapshot') }}
+
 where dbt_valid_to is null
 ```
 

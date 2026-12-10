@@ -60,13 +60,17 @@ For more information about when hooks can be triggered, see reference sections f
 
 You can use hooks to provide database-specific functionality not available out-of-the-box with dbt. For example, you can use a `config` block to run an `ALTER TABLE` statement right after building an individual model using a `post-hook`:
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 {{ config(
+
     post_hook=[
+
       "alter table {{ this }} ..."
+
     ]
+
 ) }}
 ```
 
@@ -74,13 +78,17 @@ models/\<model\_name>.sql
 
 You can also use a [macro](./jinja-macros.md#macros) to bundle up hook logic. Check out some of the examples in the reference sections for [on-run-start and on-run-end hooks](../../reference/project-configs/on-run-start-on-run-end.md) and [pre- and post-hooks](../../reference/resource-configs/pre-hook-post-hook.md).
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 {{ config(
+
     pre_hook=[
+
       "{{ some_macro() }}"
+
     ]
+
 ) }}
 ```
 
@@ -88,18 +96,25 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: <model_name>
+
     config:
+
       pre_hook:
+
         - "{{ some_macro() }}"
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <project_name>:
+
     +pre-hook:
+
       - "{{ some_macro() }}"
 ```
 
@@ -109,22 +124,31 @@ Operations are [macros](./jinja-macros.md#macros) that you can run using the [`r
 
 Explicitly execute the SQL in an operation
 
-Unlike hooks, you need to explicitly execute a query within a macro, by using either a [statement block](../../reference/dbt-jinja-functions/statement-blocks.md) or a helper macro like the [run\_query](../../reference/dbt-jinja-functions/run_query.md) macro. Otherwise, dbt will return the query as a string without executing it.
+Unlike hooks, you need to explicitly execute a query within a macro, by using either a [statement block](../../reference/dbt-jinja-functions/statement-blocks.md) or a helper macro like the [run_query](../../reference/dbt-jinja-functions/run_query.md) macro. Otherwise, dbt will return the query as a string without executing it.
 
 This macro performs a similar action as the above hooks:
 
-macros/grant\_select.sql
+macros/grant_select.sql
 
 ```sql
 {% macro grant_select(role) %}
+
 {% set sql %}
+
     grant usage on schema {{ target.schema }} to role {{ role }};
+
     grant select on all tables in schema {{ target.schema }} to role {{ role }};
+
     grant select on all views in schema {{ target.schema }} to role {{ role }};
+
 {% endset %}
 
+
+
 {% do run_query(sql) %}
+
 {% do log("Privileges granted", info=True) %}
+
 {% endmacro %}
 ```
 
@@ -132,7 +156,9 @@ To invoke this macro as an operation, execute `dbt run-operation grant_select --
 
 ```text
 $ dbt run-operation grant_select --args '{role: reporter}'
+
 Running with dbt=1.6.0
+
 Privileges granted
 ```
 

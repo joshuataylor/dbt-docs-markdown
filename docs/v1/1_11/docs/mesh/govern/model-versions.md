@@ -1,11 +1,11 @@
 # Model versions
 
-Model versions, dbt\_project.yml versions, and .yml versions
+Model versions, dbt_project.yml versions, and .yml versions
 
 The word "version" appears in multiple places in docs site and with different meanings:
 
 * [Model versions](./model-versions.md) — A dbt Mesh feature that enables better governance and data model management by allowing you to track changes and updates to models over time.
-* [dbt\_project.yml version](../../../reference/project-configs/version.md#dbt_projectyml-versions)(optional) — `dbt_project.yml` version is unrelated to Mesh and refers to the compatibility of the dbt project with a specific version of dbt.
+* [dbt_project.yml version](../../../reference/project-configs/version.md#dbt_projectyml-versions)(optional) — `dbt_project.yml` version is unrelated to Mesh and refers to the compatibility of the dbt project with a specific version of dbt.
 * [.yml property file version](../../../reference/project-configs/version.md#yml-property-file-versions)(optional) — Version numbers within .yml property files inform how dbt parses those YAML files. Unrelated to Mesh.
 
 Evolving APIs is a hard problem in software engineering. The root of the challenge is that the producers and consumers of an API have competing incentives:
@@ -110,13 +110,21 @@ selectors.yml
 
 ```yml
 selectors:
+
   - name: exclude_old_versions
+
     default: "{{ target.name == 'dev' }}"
+
     definition:
+
       method: fqn
+
       value: "*"
+
       exclude:
+
         - method: version
+
           value: old
 ```
 
@@ -124,11 +132,17 @@ Because dbt knows that these models are *actually the same model*, it can notify
 
 ```bash
 Found an unpinned reference to versioned model 'dim_customers'.
+
 Resolving to latest version: my_model.v2
+
 A prerelease version 3 is available. It has not yet been marked 'latest' by its maintainer.
+
 When that happens, this reference will resolve to my_model.v3 instead.
 
+
+
   Try out v3: {{ ref('my_dbt_project', 'my_model', v='3') }}
+
   Pin to  v2: {{ ref('my_dbt_project', 'my_model', v='2') }}
 ```
 
@@ -136,19 +150,30 @@ When that happens, this reference will resolve to my_model.v3 instead.
 
 Most often, you'll start with a model that is not yet versioned. Let's go back in time to when `dim_customers` was a simple standalone model, with an enforced contract. For simplicity, let's pretend it has only two columns, `customer_id` and `country_name`, though most mature models will have many more.
 
-models/dim\_customers.sql
+models/dim_customers.sql
 
 ```sql
 -- lots of sql
 
+
+
 final as (
+
   
+
     select
+
         customer_id,
+
         country_name
+
     from ...
 
+
+
 )
+
+
 
 select * from final
 ```
@@ -157,17 +182,29 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: dim_customers
+
     config:
+
       materialized: table
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: customer_id
+
         description: This is the primary key
+
         data_type: int
+
       - name: country_name
+
         description: Where this customer lives
+
         data_type: varchar
 ```
 
@@ -175,19 +212,30 @@ Let's say you need to make a breaking change to the model: Removing the `country
 
 The default convention is naming the new file with a `_v<version>` suffix. Let's make a new file, named `dim_customers_v2.sql`. (We don't need to rename the existing model file just yet, while it's still the "latest" version.)
 
-models/dim\_customers\_v2.sql
+models/dim_customers_v2.sql
 
 ```sql
 -- lots of sql
 
+
+
 final as (
+
   
+
     select
+
         customer_id
+
         -- country_name has been removed!
+
     from ...
 
+
+
 )
+
+
 
 select * from final
 ```
@@ -200,31 +248,57 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: dim_customers
+
     latest_version: 1
+
     config:
+
       materialized: table
+
       contract: {enforced: true}
+
     columns:
+
       - name: customer_id
+
         description: This is the primary key
+
         data_type: int
+
       - name: country_name
+
         description: Where this customer lives
+
         data_type: varchar
+
     
+
     # Declare the versions, and highlight the diffs
+
     versions:
+
     
+
       - v: 1
+
         # Matches what's above -- nothing more needed
+
     
+
       - v: 2
+
         # Removed a column -- this is the breaking change!
+
         columns:
+
           # This means: use the 'columns' list from above, but exclude country_name
+
           - include: all
+
             exclude: [country_name]
+
       
 ```
 
@@ -234,31 +308,57 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: dim_customers
+
     latest_version: 1
+
     
+
     # declare the versions, and fully specify them
+
     versions:
+
       - v: 2
+
         config:
+
           materialized: table
+
           contract: {enforced: true}
+
         columns:
+
           - name: customer_id
+
             description: This is the primary key
+
             data_type: int
+
           # no country_name column
+
       
+
       - v: 1
+
         config:
+
           materialized: table
+
           contract: {enforced: true}
+
         columns:
+
           - name: customer_id
+
             description: This is the primary key
+
             data_type: int
+
           - name: country_name
+
             description: Where this customer lives
+
             data_type: varchar
 ```
 
@@ -280,11 +380,17 @@ models/schema.yml
 
 ```yml
 versions:
+
   - v: 2
+
     config:
+
       materialized: table
+
   - v: 1
+
     config:
+
       materialized: view
 ```
 
@@ -300,7 +406,9 @@ models/schema.yml
 
 ```yml
       - v: 1
+
         config:
+
           alias: dim_customers   # keep v1 in its original database location
 ```
 
@@ -310,49 +418,83 @@ models/schema.yml
 
 You can implement this pattern yourself with a custom macro and post-hook:
 
-macros/create\_latest\_version\_view\.sql
+macros/create_latest_version_view\.sql
 
 ```sql
 {% macro create_latest_version_view() %}
 
+
+
     -- this hook will run only if the model is versioned, and only if it's the latest version
+
     -- otherwise, it's a no-op
+
     {% if model.get('version') and model.get('version') == model.get('latest_version') %}
+
+
 
         {% set new_relation = this.incorporate(path={"identifier": model['name']}) %}
 
+
+
         {% set existing_relation = load_relation(new_relation) %}
 
+
+
         {% if existing_relation and not existing_relation.is_view %}
+
             {{ drop_relation_if_exists(existing_relation) }}
+
         {% endif %}
+
         
+
         {% set create_view_sql -%}
+
             -- this syntax may vary by data platform
+
             create or replace view {{ new_relation }}
+
               as select * from {{ this }}
+
         {%- endset %}
+
         
+
         {% do log("Creating view " ~ new_relation ~ " pointing to " ~ this, info = true) if execute %}
+
         
+
         {{ return(create_view_sql) }}
+
         
+
     {% else %}
+
     
+
         -- no-op
+
         select 1 as id
+
     
+
     {% endif %}
+
+
 
 {% endmacro %}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 # dbt_project.yml
+
 models:
+
   post-hook:
+
     - "{{ create_latest_version_view() }}"
 ```
 
@@ -364,10 +506,15 @@ Your existing implementation of `generate_alias_name` should not encounter any e
 
 ```sh
 dbt.exceptions.AmbiguousAliasError: Compilation Error
+
   dbt found two resources with the database representation "database.schema.model_name".
+
   dbt cannot create two resources with identical database representations. To fix this,
+
   change the configuration of one of these resources:
+
   - model.project_name.model_name.v1 (models/.../model_name.sql)
+
   - model.project_name.model_name.v2 (models/.../model_name_v2.sql)
 ```
 
@@ -389,6 +536,7 @@ To run a model with multiple versions, you can use the [`--select` flag](../../.
 
   ```bash
     dbt run --select dim_customers.v2 # Run a specific version of the model
+
     dbt run --select dim_customers_v2 # Alternative syntax for the specific version
   ```
 
@@ -406,15 +554,21 @@ How you define each model version is completely up to you. While it's easy to st
 
 For example, if your new model version is only renaming or removing certain columns, you could define one version as a view on top of the other one:
 
-models/dim\_customers\_v2.sql
+models/dim_customers_v2.sql
 
 ```sql
 {{ config(materialized = 'view') }}
 
+
+
 {% set dim_customers_v1 = ref('dim_customers', v=1) %}
 
+
+
 select
+
 {{ dbt_utils.star(from=dim_customers_v1, except=["country_name"]) }}
+
 from {{ dim_customers_v1 }}
 ```
 

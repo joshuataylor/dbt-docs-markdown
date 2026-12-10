@@ -1,4 +1,4 @@
-# About as\_number filter
+# About as_number filter
 
 The `as_number` Jinja filter will coerce Jinja-compiled output into a numeric value (integer or float), or return an error if it cannot be represented as a number.
 
@@ -10,8 +10,12 @@ profiles.yml
 
 ```yml
 my_profile:
+
   outputs:
+
     dev:
+
       type: postgres
+
       port: "{{ env_var('PGPORT') | as_number }}"
 ```

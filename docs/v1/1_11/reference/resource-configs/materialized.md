@@ -2,13 +2,17 @@
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 config-version: 2
 
+
+
 models:
+
   <resource-path>:
+
     +materialized: <materialization_name>
 ```
 
@@ -18,20 +22,28 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: <model_name>
+
     config:
+
       materialized: <materialization_name>
 ```
 
 ## SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
   materialized="<materialization_name>"
+
 ) }}
+
+
 
 select ...
 ```

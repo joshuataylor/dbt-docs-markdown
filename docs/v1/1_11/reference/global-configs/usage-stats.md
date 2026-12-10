@@ -19,10 +19,11 @@ dbt v1 has telemetry enabled by default. For full transparency, you can see all 
 
 You can opt out of event tracking at any time by adding the following configuration to your `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   send_anonymous_usage_stats: false
 ```
 

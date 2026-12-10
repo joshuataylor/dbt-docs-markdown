@@ -125,10 +125,15 @@ Create an app in Entra where dbt will request access tokens when authenticating 
 
    ```bash
    curl -X POST -H "Content-Type: application/x-www-form-urlencoded" \
+
      -d 'client_id=<client-id> \
+
      &scope=<application-ID-URI>/.default \
+
      &client_secret=<client-secret> \
+
      &grant_type=client_credentials' \
+
      'https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token'
    ```
 
@@ -140,7 +145,7 @@ Workload Identity Federation utilizes a machine-to-machine OAuth flow that is un
 
 ### 2. Create a Workpool and Workpool Provider in GCP
 
-1. In your GCP account's main menu, navigate to **IAM & Admin** and click the **Workload Identity Federation** option (not to be confused with the **Work\_force\_ Identity Federation** option directly adjacent).
+1. In your GCP account's main menu, navigate to **IAM & Admin** and click the **Workload Identity Federation** option (not to be confused with the **Work_force\_ Identity Federation** option directly adjacent).
 
 2. If you haven’t created a workpool yet, click **Get started** or create a new workpool (use button near the top of the page).
 
@@ -194,10 +199,15 @@ Once you've created the service account, navigate back to the workpool you creat
 
    ```bash
    curl -X POST -H "Content-Type: application/x-www-form-urlencoded" \
+
      -d 'client_id=<client-id> \
+
      &scope=<application-ID-URI>/.default \
+
      &client_secret=<client-secret> \
+
      &grant_type=client_credentials' \
+
      'https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token'
    ```
 

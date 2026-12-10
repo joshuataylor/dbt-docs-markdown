@@ -10,8 +10,11 @@ To limit the number of rows returned from a query, you would pass the LIMIT in t
 
 ```sql
 select
+
 	some_rows
+
 from my_data_source
+
 limit <integer>
 ```
 
@@ -21,23 +24,29 @@ Let’s take a look at a practical example using LIMIT below.
 
 ```sql
 select
+
 	order_id,
+
 	order_date,
+
 	rank () over (order by order_date) as order_rnk
+
 from {{ ref('orders') }}
+
 order by 2
+
 limit 5
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return these exact 5 rows:
 
-| order\_id | order\_date | order\_rnk |
-| --------- | ----------- | ---------- |
-| 1         | 2018-01-01  | 1          |
-| 2         | 2018-01-02  | 2          |
-| 3         | 2018-01-04  | 3          |
-| 4         | 2018-01-05  | 4          |
-| 5         | 2018-01-05  | 4          |
+| order_id | order_date | order_rnk |
+| -------- | ---------- | --------- |
+| 1        | 2018-01-01 | 1         |
+| 2        | 2018-01-02 | 2         |
+| 3        | 2018-01-04 | 3         |
+| 4        | 2018-01-05 | 4         |
+| 5        | 2018-01-05 | 4         |
 
 After ensuring that this is the result you want from this query, you can omit the LIMIT in your final data model.
 

@@ -221,7 +221,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **BigQuery incremental models**: BigQuery [incremental models](../build/incremental-models.md) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
 
-* **BigQuery cluster\_by quoting and case**: BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](../../reference/resource-configs/bigquery-configs.md#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
+* **BigQuery cluster_by quoting and case**: BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](../../reference/resource-configs/bigquery-configs.md#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
 
 * **BigQuery Iceberg tables**: BigQuery Iceberg tables that use a [lakehouse catalog](../build/iceberg/adapters/bigquery-iceberg-support.md#lakehouse-runtime-catalog-lrc) no longer fail to build.
 
@@ -237,7 +237,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **Databricks `WITH RECURSIVE` syntax**: Databricks now recognizes `WITH RECURSIVE` as valid SQL in `dbt lint` and `dbt compile`.
 
-* **Missing Databricks hive\_metastore tables**: A missing Databricks `hive_metastore` table no longer causes an error.
+* **Missing Databricks hive_metastore tables**: A missing Databricks `hive_metastore` table no longer causes an error.
 
 * **Databricks Python models**: Databricks [Python models](../build/python-models.md) wait until the cluster is running before they start, and a cluster failure shows a clearer error.
 
@@ -261,7 +261,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **Unit test variable overrides**: Unit tests that set [`overrides.vars`](../../reference/resource-properties/unit-tests.md) can still see the variables from your project.
 
-* **Custom create\_schema macros**: If your project defines its own adapter macros, such as `create_schema`, dbt uses those macros.
+* **Custom create_schema macros**: If your project defines its own adapter macros, such as `create_schema`, dbt uses those macros.
 
 * **Auto-exposures on other warehouses**: [Auto-exposures](../platform-integrations/downstream-exposures.md) from business intelligence tools no longer fail with a `dbt1005` error on warehouses other than Snowflake.
 
@@ -445,7 +445,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **Filter jobs by ID list**: The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
 
-* **ClickHouse available in the Administrative API (private beta)**: You can now specify `clickhouse_v0` as the adapter\_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
+* **ClickHouse available in the Administrative API (private beta)**: You can now specify `clickhouse_v0` as the adapter_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
 
 #### Semantic Layer
 

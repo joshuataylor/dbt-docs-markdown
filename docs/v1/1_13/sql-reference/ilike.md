@@ -29,21 +29,26 @@ Let’s dive into a practical example using the ILIKE operator now.
 
 ```sql
 select
+
    payment_id,
+
    order_id,
+
    payment_method,
+
    case when payment_method ilike '%card' then 'card_payment' else 'non_card_payment' end as was_card
+
 from {{ ref('payments') }}
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `payments` table is creating a new column to determine if a payment used a type of card (ex. debit card, credit card, gift card) payment based on if the `payment_method` value ends in `card`:
 
-| **payment\_id** | **order\_id** | **payment\_method** | **was\_card**      |
-| --------------- | ------------- | ------------------- | ------------------ |
-| 1               | 1             | credit\_card        | card\_payment      |
-| 9               | 9             | gift\_card          | card\_payment      |
-| 3               | 3             | coupon              | non\_card\_payment |
-| 4               | 4             | coupon              | non\_card\_payment |
+| **payment_id** | **order_id** | **payment_method** | **was_card**     |
+| -------------- | ------------ | ------------------ | ---------------- |
+| 1              | 1            | credit_card        | card_payment     |
+| 9              | 9            | gift_card          | card_payment     |
+| 3              | 3            | coupon             | non_card_payment |
+| 4              | 4            | coupon             | non_card_payment |
 
 ## ILIKE syntax in Snowflake, Databricks, BigQuery, and Redshift
 

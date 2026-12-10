@@ -122,28 +122,53 @@ In the following query, you’re joining an `orders` and a `customers` table:
 ```sql
 with
 
+
+
 orders as (
+
+
 
     select * from {{ ref('orders') }}
 
+
+
 ),
+
+
 
 customers as (
 
+
+
     select * from {{ ref('customers') }}
+
+
 
 ),
 
+
+
 joined as (
 
+
+
     select
+
         customers.customer_id as customer_id,
+
         orders.order_id as order_id
+
     from customers
+
     left join orders
+
         on orders.customer_id = customers.customer_id
 
+
+
 )
+
+
 
 select * from joined
 ```
@@ -160,12 +185,19 @@ The following section lists some considerations when using Efficient testing in 
 
   ```yaml
   config:
+
     fail_calc: <string>
+
     limit: <integer>
+
     severity: error | warn
+
     error_if: <string>
+
     warn_if: <string>
+
     store_failures: true | false
+
     where: <string>
   ```
 

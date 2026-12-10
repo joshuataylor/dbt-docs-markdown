@@ -8,11 +8,17 @@ models/\<filename>.yml
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: postgres_backend_public_schema
+
     tables:
+
       - name: orders
+
         identifier: api_orders
 ```
 

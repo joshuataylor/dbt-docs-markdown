@@ -14,26 +14,39 @@ models/example.sql
 
 ```sql
 {{
+
     config(
+
         index='HEAP',
+
         dist='ROUND_ROBIN'
+
         )
+
 }}
 
+
+
 select *
+
 from ...
 ```
 
 #### Project config
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   your_project_name:
+
     materialized: view
+
     staging:
+
       materialized: table
+
       index: HEAP
 ```
 

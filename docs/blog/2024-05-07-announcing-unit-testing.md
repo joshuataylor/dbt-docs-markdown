@@ -2,7 +2,7 @@ On this page
 
 # Unit testing in dbt for test-driven development
 
-May 7, 2024 · 9 min read
+May 7, 2024 · 10 min read
 
 [![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
 
@@ -53,6 +53,8 @@ First, create this trivial model:
 ```sql
 -- models/hello_world.sql
 
+
+
 select 'world' as hello
 ```
 
@@ -61,19 +63,34 @@ Then, add a simple unit test for that model:
 ```yaml
 # models/_properties.yml
 
+
+
 unit_tests:
+
   - name: test_hello_world
 
+
+
     # Always only one transformation to test
+
     model: hello_world
 
+
+
     # No inputs needed this time!
+
     # Most unit tests will have inputs -- see the "real world example" section below
+
     given: []
 
+
+
     # Expected output can have zero to many rows
+
     expect:
+
       rows:
+
         - {hello: world}
 ```
 
@@ -122,7 +139,7 @@ When we were trying out the developer experience and ergonomics of unit testing 
 
 The first scenario we considered was counting the number of food items and drink items within an order. One natural edge case is an order without any drinks. Our success criteria in this case is for `count_drink_items` to be 0 in the `order_items_summary` model.
 
-To implement the unit test, we started by starting with a "model-inputs-output" (MIO) structure above. The relevant **model** was `orders` with **given** inputs were from `order_items` and `stg_orders`. In this case, we **expect** our output for order\_id 2 to be `count_drink_items: 0`.
+To implement the unit test, we started by starting with a "model-inputs-output" (MIO) structure above. The relevant **model** was `orders` with **given** inputs were from `order_items` and `stg_orders`. In this case, we **expect** our output for order_id 2 to be `count_drink_items: 0`.
 
 Here's what the unit test YAML looked like:
 
@@ -131,35 +148,66 @@ Here's what the unit test YAML looked like:
 ```yaml
 unit_tests:
 
+
+
   - name: test_order_items_count_drink_items_with_zero_drinks
+
     description: >
+
       Scenario: Order without any drinks
+
         When the `order_items_summary` table is built
+
         Given an order with nothing but 1 food item
+
         Then the count of drink items is 0
 
+
+
     # Model
+
     model: order_items_summary
 
+
+
     # Inputs
+
     given:
+
       - input: ref('order_items')
+
         rows:
+
           - {
+
               order_id: 76,
+
               order_item_id: 3,
+
               is_drink_item: false,
+
             }
+
       - input: ref('stg_orders')
+
         rows:
+
           - { order_id: 76 }
 
+
+
     # Output
+
     expect:
+
       rows:
+
         - {
+
             order_id: 76,
+
             count_drink_items: 0,
+
           }
 ```
 
@@ -174,32 +222,61 @@ If you're curious about what the model looked like before and the code changes f
 ```sql
 with
 
+
+
 order_items as (
+
+
 
     select * from {{ ref('order_items') }}
 
+
+
 )
 
+
+
 select
+
     order_id,
 
+
+
     sum(supply_cost) as order_cost,
+
     sum(product_price) as order_items_subtotal,
+
     count(order_item_id) as count_order_items,
+
     count(
+
         case
+
             when is_food_item then 1
+
             else 0
+
         end
+
     ) as count_food_items,
+
     count(
+
         case
+
             when is_drink_item then 1
+
             else 0
+
         end
+
     ) as count_drink_items
 
+
+
 from order_items
+
+
 
 group by 1
 ```

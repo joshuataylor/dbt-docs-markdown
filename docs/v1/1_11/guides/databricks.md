@@ -84,9 +84,9 @@ If you get a session error and don’t get redirected to this page, you can go b
 
 1. Download these CSV files (the Jaffle Shop sample data) that you will need for this guide:
 
-   * [jaffle\_shop\_customers.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_customers.csv)
-   * [jaffle\_shop\_orders.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_orders.csv)
-   * [stripe\_payments.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/stripe_payments.csv)
+   * [jaffle_shop_customers.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_customers.csv)
+   * [jaffle_shop_orders.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_orders.csv)
+   * [stripe_payments.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/stripe_payments.csv)
 
 2. First we need a SQL warehouse. Find the drop down menu and toggle into the SQL space.
 
@@ -106,17 +106,17 @@ If you get a session error and don’t get redirected to this page, you can go b
 
 7. Update the Table Attributes at the top:
 
-   * **data\_catalog** = hive\_metastore
+   * **data_catalog** = hive_metastore
 
    * **database** = default
 
-   * **table** = jaffle\_shop\_customers
+   * **table** = jaffle_shop_customers
 
    * Make sure that the column data types are correct. The way you can do this is by hovering over the datatype icon next to the column name.
 
      * **ID** = bigint
-     * **FIRST\_NAME** = string
-     * **LAST\_NAME** = string
+     * **FIRST_NAME** = string
+     * **LAST_NAME** = string
 
    ![Load jaffle shop customers](/img/databricks_tutorial/images/jaffle_shop_customers_upload.png?v=2 "Load jaffle shop customers")Load jaffle shop customers
 
@@ -134,7 +134,9 @@ If you get a session error and don’t get redirected to this page, you can go b
 
     ```sql
     select * from default.jaffle_shop_customers
+
     select * from default.jaffle_shop_orders
+
     select * from default.stripe_payments
     ```
 
@@ -178,18 +180,18 @@ To connect dbt to Databricks using Partner Connect, do the following:
 
    Partner Connect creates the following resources in your workspace:
 
-   * A Databricks service principal named **DBT\_CLOUD\_USER**.
-   * A Databricks personal access token that is associated with the **DBT\_CLOUD\_USER** service principal.
+   * A Databricks service principal named **DBT_CLOUD_USER**.
+   * A Databricks personal access token that is associated with the **DBT_CLOUD_USER** service principal.
 
-   Partner Connect also grants the following privileges to the **DBT\_CLOUD\_USER** service principal:
+   Partner Connect also grants the following privileges to the **DBT_CLOUD_USER** service principal:
 
    * (Unity Catalog) **USE CATALOG**: Required to interact with objects within the selected catalog.
    * (Unity Catalog) **USE SCHEMA**: Required to interact with objects within the selected schema.
    * (Unity Catalog) **CREATE SCHEMA**: Grants the ability to create schemas in the selected catalog.
-   * (Hive metastore) **USAGE**: Required to grant the **SELECT** and **READ\_METADATA** privileges for the schemas you selected.
+   * (Hive metastore) **USAGE**: Required to grant the **SELECT** and **READ_METADATA** privileges for the schemas you selected.
    * **SELECT**: Grants the ability to read the schemas you selected.
-   * (Hive metastore) **READ\_METADATA**: Grants the ability to read metadata for the schemas you selected.
-   * **CAN\_USE**: Grants permissions to use the SQL warehouse you selected.
+   * (Hive metastore) **READ_METADATA**: Grants the ability to read metadata for the schemas you selected.
+   * **CAN_USE**: Grants permissions to use the SQL warehouse you selected.
 
 7. Click **Next**.
 
@@ -227,11 +229,9 @@ Now that you have a repository configured, you can initialize your project and s
 4. You can now directly query data from your warehouse and execute `dbt run`. You can try this out now:
 
    * Click **+ Create new file**, add this query to the new file, and click **Save as** to save the new file:
-
      ```sql
      select * from default.jaffle_shop_customers
      ```
-
    * In the command line bar at the bottom, enter `dbt run` and click **Enter**. You should see a `dbt run succeeded` message.
 
 ## Build your first model
@@ -252,57 +252,111 @@ Name the new branch `add-customers-model`.
 ```sql
 with customers as (
 
+
+
     select
+
         id as customer_id,
+
         first_name,
+
         last_name
+
+
 
     from jaffle_shop_customers
 
+
+
 ),
+
+
 
 orders as (
 
+
+
     select
+
         id as order_id,
+
         user_id as customer_id,
+
         order_date,
+
         status
+
+
 
     from jaffle_shop_orders
 
+
+
 ),
+
+
 
 customer_orders as (
 
+
+
     select
+
         customer_id,
 
+
+
         min(order_date) as first_order_date,
+
         max(order_date) as most_recent_order_date,
+
         count(order_id) as number_of_orders
+
+
 
     from orders
 
+
+
     group by 1
+
+
 
 ),
 
+
+
 final as (
 
+
+
     select
+
         customers.customer_id,
+
         customers.first_name,
+
         customers.last_name,
+
         customer_orders.first_order_date,
+
         customer_orders.most_recent_order_date,
+
         coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
     from customers
 
+
+
     left join customer_orders using (customer_id)
 
+
+
 )
+
+
 
 select * from final
 ```
@@ -353,21 +407,38 @@ If there's a mistake in your SQL, dbt will return the error that your database r
 
 ```shell
 $ dbt run --select customers
+
 Running with dbt=1.9.0
+
 Found 3 models, 9 tests, 0 snapshots, 0 analyses, 133 macros, 0 operations, 0 seed files, 0 sources
 
+
+
 14:04:12 | Concurrency: 1 threads (target='dev')
+
 14:04:12 |
+
 14:04:12 | 1 of 1 START view model dbt_alice.customers.......................... [RUN]
+
 14:04:13 | 1 of 1 ERROR creating view model dbt_alice.customers................. [ERROR in 0.81s]
+
 14:04:13 |
+
 14:04:13 | Finished running 1 view model in 1.68s.
+
+
 
 Completed with 1 error and 0 warnings:
 
+
+
 Database Error in model customers (models/customers.sql)
+
   Syntax error: Expected ")" but got identifier `your-info-12345` at [13:15]
+
   compiled SQL at target/run/jaffle_shop/customers.sql
+
+
 
 Done. PASS=0 WARN=0 ERROR=1 SKIP=0 TOTAL=1
 ```
@@ -400,7 +471,7 @@ By default, everything gets created as a view. You can override that at the dire
 
    * Update your project `name` to:
 
-     dbt\_project.yml
+     dbt_project.yml
 
      ```yaml
      name: 'jaffle_shop'
@@ -408,13 +479,17 @@ By default, everything gets created as a view. You can override that at the dire
 
    * Configure `jaffle_shop` so everything in it will be materialized as a table; and configure `example` so everything in it will be materialized as a view. Update your `models` config in the project YAML file to:
 
-     dbt\_project.yml
+     dbt_project.yml
 
      ```yaml
      models:
+
        jaffle_shop:
+
          +materialized: table
+
          example:
+
            +materialized: view
      ```
 
@@ -432,16 +507,28 @@ By default, everything gets created as a view. You can override that at the dire
 
    ```sql
    {{
+
      config(
+
        materialized='view'
+
      )
+
    }}
+
+
 
    with customers as (
 
+
+
        select
+
            id as customer_id
+
            ...
+
+
 
    )
    ```
@@ -486,23 +573,31 @@ You can now delete the files that dbt created when you initialized the project:
 
 2. Delete the `example:` key from your `dbt_project.yml` file, and any configurations that are listed under it.
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    # before
+
    models:
+
      jaffle_shop:
+
        +materialized: table
+
        example:
+
          +materialized: view
    ```
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    # after
+
    models:
+
      jaffle_shop:
+
        +materialized: table
    ```
 
@@ -536,25 +631,36 @@ Now you can experiment by separating the logic out into separate models and usin
 
 2. Create a second new SQL file, `models/stg_orders.sql`, with the SQL from the `orders` CTE in our original query.
 
-   models/stg\_customers.sql
+   models/stg_customers.sql
 
    ```sql
    select
+
        id as customer_id,
+
        first_name,
+
        last_name
+
+
 
    from jaffle_shop_customers
    ```
 
-   models/stg\_orders.sql
+   models/stg_orders.sql
 
    ```sql
    select
+
        id as order_id,
+
        user_id as customer_id,
+
        order_date,
+
        status
+
+
 
    from jaffle_shop_orders
    ```
@@ -566,46 +672,89 @@ Now you can experiment by separating the logic out into separate models and usin
    ```sql
    with customers as (
 
+
+
        select * from {{ ref('stg_customers') }}
 
+
+
    ),
+
+
 
    orders as (
 
+
+
        select * from {{ ref('stg_orders') }}
 
+
+
    ),
+
+
 
    customer_orders as (
 
+
+
        select
+
            customer_id,
 
+
+
            min(order_date) as first_order_date,
+
            max(order_date) as most_recent_order_date,
+
            count(order_id) as number_of_orders
+
+
 
        from orders
 
+
+
        group by 1
+
+
 
    ),
 
+
+
    final as (
 
+
+
        select
+
            customers.customer_id,
+
            customers.first_name,
+
            customers.last_name,
+
            customer_orders.first_order_date,
+
            customer_orders.most_recent_order_date,
+
            coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
        from customers
 
+
+
        left join customer_orders using (customer_id)
 
+
+
    )
+
+
 
    select * from final
    ```
@@ -655,38 +804,72 @@ To add data tests to your project:
    ```yaml
    version: 2
 
+
+
    models:
+
      - name: customers
+
        columns:
+
          - name: customer_id
+
            data_tests:
+
              - unique
+
              - not_null
+
+
 
      - name: stg_customers
+
        columns:
+
          - name: customer_id
+
            data_tests:
+
              - unique
+
              - not_null
 
+
+
      - name: stg_orders
+
        columns:
+
          - name: order_id
+
            data_tests:
+
              - unique
+
              - not_null
+
          - name: status
+
            data_tests:
+
              - accepted_values:
+
                  arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                    values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
          - name: customer_id
+
            data_tests:
+
              - not_null
+
              - relationships:
+
                  arguments:
+
                    to: ref('stg_customers')
+
                    field: customer_id
    ```
 
@@ -778,46 +961,88 @@ models/schema.yml
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: customers
+
     description: One record per customer
+
     columns:
+
       - name: customer_id
+
         description: Primary key
+
         data_tests:
+
           - unique
+
           - not_null
+
       - name: first_order_date
+
         description: NULL when a customer has not yet placed an order.
 
+
+
   - name: stg_customers
+
     description: This model cleans up customer data
+
     columns:
+
       - name: customer_id
+
         description: Primary key
+
         data_tests:
+
           - unique
+
           - not_null
 
+
+
   - name: stg_orders
+
     description: This model cleans up order data
+
     columns:
+
       - name: order_id
+
         description: Primary key
+
         data_tests:
+
           - unique
+
           - not_null
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
       - name: customer_id
+
         data_tests:
+
           - not_null
+
           - relationships:
+
               arguments:
+
                 to: ref('stg_customers')
+
                 field: customer_id
 ```
 
@@ -867,11 +1092,17 @@ If you need more than a sentence to explain a model, you can:
 
 ```yml
 models:
+
   - name: customers
+
     description: >
+
       Lorem ipsum **dolor** sit amet, consectetur adipisicing elit, sed do eiusmod
+
       tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+
       quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+
       consequat.
 ```
 
@@ -879,11 +1110,17 @@ models:
 
 ```yml
 models:
+
   - name: customers
+
     description: |
+
       ### Lorem ipsum
 
+
+
       * dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+
       * tempor incididunt ut labore et dolore magna aliqua.
 ```
 

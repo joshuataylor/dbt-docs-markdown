@@ -16,25 +16,30 @@ Let’s take a look at a practical example using COUNT, DISTINCT, and GROUP BY b
 
 ### COUNT example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle\_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select
+
 	date_part('month', order_date) as order_month,
+
 	count(order_id) as count_all_orders,
+
 	count(distinct(customer_id)) as count_distinct_customers
+
 from {{ ref('orders') }}
+
 group by 1
 ```
 
 This simple query is something you may do while doing initial exploration of your data; it will return the count of `order_ids` and count of distinct `customer_ids` per order month that appear in the Jaffle Shop’s `orders` table:
 
-| order\_month | count\_all\_orders | count\_distinct\_customers |
-| ------------ | ------------------ | -------------------------- |
-| 1            | 29                 | 24                         |
-| 2            | 27                 | 25                         |
-| 3            | 35                 | 31                         |
-| 4            | 8                  | 8                          |
+| order_month | count_all_orders | count_distinct_customers |
+| ----------- | ---------------- | ------------------------ |
+| 1           | 29               | 24                       |
+| 2           | 27               | 25                       |
+| 3           | 35               | 31                       |
+| 4           | 8                | 8                        |
 
 An analyst or analytics engineer may want to perform a query like this to understand the ratio of orders to customers and see how it changes seasonally.
 
@@ -42,7 +47,7 @@ An analyst or analytics engineer may want to perform a query like this to unders
 
 All modern data warehouses support the ability to use the COUNT function (and follow the same syntax!).
 
-Some data warehouses, such as Snowflake and Google BigQuery, additionally support a COUNT\_IF/COUNTIF function that allows you to pass in a boolean expression to determine whether to count a row or not.
+Some data warehouses, such as Snowflake and Google BigQuery, additionally support a COUNT_IF/COUNTIF function that allows you to pass in a boolean expression to determine whether to count a row or not.
 
 ## COUNT use cases
 

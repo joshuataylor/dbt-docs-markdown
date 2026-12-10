@@ -32,6 +32,7 @@ CLI flags
 
 ```text
 
+
 <SUBCOMMAND> --<THIS-CONFIG>=<SETTING> 
 ```
 
@@ -41,7 +42,9 @@ CLI flags
 
 ```text
 
+
 dbt run --printer-width=80 
+
 dbt test --indirect-selection=eager
 ```
 
@@ -57,6 +60,7 @@ CLI flags
 
 ```text
 dbt <SUBCOMMAND> --<THIS-CONFIG> 
+
 dbt <SUBCOMMAND> --no-<THIS-CONFIG> 
 ```
 
@@ -66,7 +70,9 @@ CLI flags
 
 ```text
 
+
 dbt run --version-check
+
 dbt run --no-version-check 
 ```
 
@@ -85,8 +91,11 @@ Most flags can be set in all three places:
 
 ```yaml
 # dbt_project.yml
+
 flags:
+
   # set default for running this project -- anywhere, anytime, by anyone
+
   fail_fast: true
 ```
 
@@ -94,12 +103,15 @@ flags:
 
 ```bash
 # set this environment variable to 'True' (bash syntax)
+
 export DBT_ENGINE_FAIL_FAST=1
+
 dbt run
 ```
 
 ```bash
 dbt run --fail-fast # set to True for this specific invocation
+
 dbt run --no-fail-fast # set to False
 ```
 

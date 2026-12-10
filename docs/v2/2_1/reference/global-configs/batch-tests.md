@@ -48,14 +48,16 @@ Env var
 
 ```bash
 export DBT_ENGINE_BATCH_TESTS=true
+
 dbt build
 ```
 
 In your `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   batch_tests: true
 ```

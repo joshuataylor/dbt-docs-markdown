@@ -36,16 +36,27 @@ The following displays the complete specification for cumulative metrics, along 
 
 ```yaml
 metrics:
+
   - name: my_advanced_cumulative_metric # required 
+
     description: my_description # optional
+
     label: my_label # optional
+
     type: cumulative # required --  cumulative | ratio | derived | conversion
+
     # if cumulative, optionally can supply window or grain_to_date, but not both
+
     window: 1 week # (interval)
+
     # grain_to_date: hour # hour | day | week | month | year | ...
+
     input_metric: # required, must refer to metric name or metric dict
+
       name: my_metric_name_from_another_semantic_model
+
       filter: "{{ Dimension('entity__dimension_name') }} > 10"
+
       alias: my_metric_name_a_week_ago_in_another_semantic_model
 ```
 
@@ -63,28 +74,47 @@ The following example shows how to define cumulative metrics in a YAML file:
 
 * `cumulative_order_total_mtd`: Calculates the month-to-date cumulative order total. Uses `grain_to_date` parameter to specify a grain of `month`.
 
-models/marts/fct\_orders.yml
+models/marts/fct_orders.yml
 
 ```yaml
 metrics:
+
   - name: cumulative_order_total
+
     label: "Cumulative order total (All-Time)"    
+
     description: "The cumulative value of all orders"
+
     type: cumulative
+
     input_metric: order_total
+
   
+
   - name: cumulative_order_total_l1m
+
     label: "Cumulative order total (L1M)"   
+
     description: "Trailing 1-month cumulative order total"
+
     type: cumulative
+
     window: 1 month
+
     input_metric: order_total
+
   
+
   - name: cumulative_order_total_mtd
+
     label: "Cumulative order total (MTD)"
+
     description: "The month-to-date value of all orders"
+
     type: cumulative
+
     grain_to_date: month
+
     input_metric: order_total
 ```
 
@@ -100,15 +130,21 @@ Use the `period_agg` parameter with `first`, `last`, and `average` functions to 
 
 In the following example, we define a cumulative metric, `cumulative_revenue`, that calculates the cumulative revenue for all orders:
 
-models/marts/fct\_orders.yml
+models/marts/fct_orders.yml
 
 ```yaml
 metrics:
+
   - name: cumulative_revenue
+
     description: "The cumulative revenue for all orders."
+
     label: "Cumulative revenue (all-time)"
+
     type: cumulative
+
     input_metric: revenue
+
     period_agg: first # Optional. Defaults to first. Accepted values: first|last|average
 ```
 
@@ -122,57 +158,109 @@ Note the use of the `window` function to select the `first` value. For `last` an
 
 ```sql
 -- re-aggregate metric via the group by
+
 select
+
   metric_time__week,
+
   metric_time__quarter,
+
   revenue_all_time
+
 from (
+
   -- window function for metric re-aggregation
+
   select
+
     metric_time__week,
+
     metric_time__quarter,
+
     first_value(revenue_all_time) over (
+
       partition by
+
         metric_time__week,
+
         metric_time__quarter
+
       order by metric_time__day
+
       rows between unbounded preceding and unbounded following
+
     ) as revenue_all_time
+
   from (
+
     -- join self over time range
+
     -- pass only elements: ['txn_revenue', 'metric_time__week', 'metric_time__quarter', 'metric_time__day']
+
     -- aggregate measures
+
     -- compute metrics via expressions
+
     select
+
       subq_11.metric_time__day as metric_time__day,
+
       subq_11.metric_time__week as metric_time__week,
+
       subq_11.metric_time__quarter as metric_time__quarter,
+
       sum(revenue_src_28000.revenue) as revenue_all_time
+
     from (
+
       -- time spine
+
       select
+
         ds as metric_time__day,
+
         date_trunc('week', ds) as metric_time__week,
+
         date_trunc('quarter', ds) as metric_time__quarter
+
       from mf_time_spine subq_12
+
       group by
+
         ds,
+
         date_trunc('week', ds),
+
         date_trunc('quarter', ds)
+
     ) subq_11
+
     inner join fct_revenue revenue_src_28000
+
     on (
+
       date_trunc('day', revenue_src_28000.created_at) <= subq_11.metric_time__day
+
     )
+
     group by
+
       subq_11.metric_time__day,
+
       subq_11.metric_time__week,
+
       subq_11.metric_time__quarter
+
   ) subq_16
+
 ) subq_17
+
 group by
+
   metric_time__week,
+
   metric_time__quarter,
+
   revenue_all_time
 ```
 
@@ -195,17 +283,29 @@ models/marts/customers.yml
 
 ```yaml
 models:
+
   - name: customers
+
     semantic_model:
+
       enabled: true
+
       ...
 
+
+
     metrics:
+
       - name: customers
+
         description: "Unique customers making orders at the Jaffle shop"
+
         label: "Customers"
+
         type: simple
+
         agg: count_distinct
+
         expr: customer_id
 ```
 
@@ -215,12 +315,19 @@ models/marts/customers.yml
 
 ```yaml
 metrics:
+
   - name: weekly_customers
+
     description: "Weekly active customers with a 7-day sliding window"
+
     label: "Weekly Active Customers"
+
     type: cumulative
+
     input_metric: customers
+
     window: 7 days
+
     period_agg: first # When using non-default granularity with cumulative metrics, re-aggregation is required. period_agg: first selects the first value in each granularity window during re-aggregation.
 ```
 
@@ -249,19 +356,29 @@ Suppose you (a subscription-based company for the sake of this example) have an 
 
 Using cumulative metrics without specifying a window, you can calculate running totals for metrics like the count of active subscriptions and revenue at any point in time. The following YAML file shows creating a cumulative metrics to obtain current revenue and the total number of active subscriptions as a cumulative sum using the `revenue` and `subscription_count` metrics:
 
-models/marts/fct\_orders.yml
+models/marts/fct_orders.yml
 
 ```yaml
 metrics:
+
   - name: current_revenue
+
     description: "Current revenue"
+
     label: "Current Revenue"
+
     type: cumulative
+
     input_metric: revenue
+
   - name: active_subscriptions
+
     description: "Count of active subscriptions"
+
     label: "Active Subscriptions"
+
     type: cumulative
+
     input_metric: subscription_count
 ```
 
@@ -275,16 +392,27 @@ For example, let's consider an underlying simple metric `order_total` defined wi
 
 ```yaml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true
+
     
+
     # Simple metrics defined within semantic model
+
     metrics:
+
       - name: order_total
+
         description: "Sum of order total amounts"
+
         type: simple
+
         agg: sum
+
         expr: order_total
 ```
 
@@ -295,16 +423,23 @@ We can compare the difference between a 1-month window and a monthly grain to da
 
 (Applies to dbt v1.12 and later)
 
-models/marts/fct\_orders.yml
+models/marts/fct_orders.yml
 
 ```yaml
 # Top-level metrics key for cumulative metrics
+
 metrics:
+
   - name: cumulative_order_total_mtd
+
     label: "Cumulative order total (MTD)"
+
     description: "The month-to-date value of all orders"
+
     type: cumulative
+
     grain_to_date: month
+
     input_metric: order_total
 ```
 
@@ -312,16 +447,23 @@ Cumulative metric with grain to date:
 
 (Applies to dbt v1.12 and later)
 
-models/marts/fct\_orders.yml
+models/marts/fct_orders.yml
 
 ```yaml
 # Top-level metrics key for cumulative metrics
+
 metrics:
+
   - name: orders_last_month_to_date
+
     label: "Orders month to date"
+
     description: "Month-to-date count of orders"
+
     type: cumulative
+
     grain_to_date: month
+
     input_metric: order_count
 ```
 
@@ -329,41 +471,77 @@ metrics:
 
 ```sql
 with staging as (
+
     select
+
         subq_3.date_day as metric_time__day,
+
         date_trunc('week', subq_3.date_day) as metric_time__week,
+
         sum(subq_1.order_count) as orders_last_month_to_date
+
     from dbt_jstein.metricflow_time_spine subq_3
+
     inner join (
+
         select
+
             date_trunc('day', ordered_at) as metric_time__day,
+
             1 as order_count
+
         from analytics.dbt_jstein.orders orders_src_10000
+
     ) subq_1
+
     on (
+
         subq_1.metric_time__day <= subq_3.date_day
+
     ) and (
+
         subq_1.metric_time__day >= date_trunc('month', subq_3.date_day)
+
     )
+
     group by
+
         subq_3.date_day,
+
         date_trunc('week', subq_3.date_day)
+
 )
 
+
+
 select
+
     *
+
 from (
+
     select
+
         metric_time__week,
+
         first_value(orders_last_month_to_date) over (partition by date_trunc('week', metric_time__day) order by metric_time__day) as cumulative_revenue
+
     from
+
         staging
+
 )
+
 group by
+
     metric_time__week,
+
     cumulative_revenue
+
 order by
+
     metric_time__week
+
     1
 ```
 
@@ -375,47 +553,89 @@ To implement cumulative metrics, refer to the SQL code example:
 
 ```sql
 select
+
   count(distinct distinct_users) as weekly_active_users,
+
   metric_time
+
 from (
+
   select
+
     subq_3.distinct_users as distinct_users,
+
     subq_3.metric_time as metric_time
+
   from (
+
     select
+
       subq_2.distinct_users as distinct_users,
+
       subq_1.metric_time as metric_time
+
     from (
+
       select
+
         metric_time
+
       from transform_prod_schema.mf_time_spine subq_1356
+
       where (
+
         metric_time >= cast('2000-01-01' as timestamp)
+
       ) and (
+
         metric_time <= cast('2040-12-31' as timestamp)
+
       )
+
     ) subq_1
+
     inner join (
+
       select
+
         distinct_users as distinct_users,
+
         date_trunc('day', ds) as metric_time
+
       from demo_schema.transactions transactions_src_426
+
       where (
+
         (date_trunc('day', ds)) >= cast('1999-12-26' as timestamp)
+
       ) AND (
+
         (date_trunc('day', ds)) <= cast('2040-12-31' as timestamp)
+
       )
+
     ) subq_2
+
     on
+
       (
+
         subq_2.metric_time <= subq_1.metric_time
+
       ) and (
+
         subq_2.metric_time > dateadd(day, -7, subq_1.metric_time)
+
       )
+
   ) subq_3
+
 )
+
 group by
+
   metric_time,
+
 limit 100;
 ```
 
@@ -425,13 +645,21 @@ If you specify a `window` in your cumulative metric definition, you must include
 
 ```sql
 select
+
   count(distinct subq_3.distinct_users) as weekly_active_users,
+
   subq_3.metric_time
+
 from (
+
   select
+
     subq_2.distinct_users as distinct_users,
+
     subq_1.metric_time as metric_time
+
 group by
+
   subq_3.metric_time
 ```
 

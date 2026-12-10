@@ -50,16 +50,23 @@ Follow these steps to define UDFs in dbt:
 
    Define a SQL UDF in a SQL file.
 
-   functions/is\_positive\_int.sql
+   functions/is_positive_int.sql
 
    ```sql
    # syntax for BigQuery, Snowflake, and Databricks
+
    REGEXP_INSTR(a_string, '^[0-9]+$')
 
+
+
    # syntax for Redshift and Postgres
+
    SELECT REGEXP_INSTR(a_string, '^[0-9]+$')
 
+
+
    # syntax for Starburst/Trino
+
    CASE WHEN regexp_like(a_string, '^[0-9]+$') THEN 1 ELSE 0 END
    ```
 
@@ -67,24 +74,32 @@ Follow these steps to define UDFs in dbt:
 
    Define a Python UDF in a Python file.
 
-   functions/is\_positive\_int.py
+   functions/is_positive_int.py
 
    ```py
    import re
 
+
+
    def main(a_string):
+
        return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
    ```
 
    For Databricks, the contents of the `.py` file become the UDF body verbatim, and Databricks evaluates that body directly instead of calling a named entry point. Write the body so its last statement is a top-level `return` that produces the result. Because of that top-level `return`, the Databricks source is a function *body*, not a runnable `.py` module. For example:
 
-   functions/is\_positive\_int.py
+   functions/is_positive_int.py
 
    ```py
    import re
 
+
+
    def main(a_string):
+
        return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
+
+
 
    return main(a_string)
    ```
@@ -95,7 +110,7 @@ Follow these steps to define UDFs in dbt:
 
    Define a JavaScript UDF in a JavaScript file.
 
-   functions/is\_positive\_int.js
+   functions/is_positive_int.js
 
    ```js
    return /^[0-9]+$/.test(a_string) ? 1 : 0;
@@ -111,22 +126,35 @@ Follow these steps to define UDFs in dbt:
 
    #### SQL
 
-   functions/is\_positive\_int.yml
+   functions/is_positive_int.yml
 
    ```yml
    functions:
+
      - name: is_positive_int       # required
+
        description: My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed). # optional
+
        config:
+
          schema: udf_schema
+
          database: udf_db
+
          volatility: deterministic
+
        arguments:                  # optional
+
          - name: a_string          # required if arguments is specified
+
            data_type: string       # required if arguments is specified
+
            description: The string that I want to check if it's representing a positive integer (like "10") 
+
            default_value: "'1'"    # optional, available in Snowflake and Postgres
+
        returns:                    # required
+
          data_type: integer        # required
    ```
 
@@ -149,27 +177,45 @@ Follow these steps to define UDFs in dbt:
 
    The following example shows a Python UDF with the required configs (`runtime_version`, `entry_point`), the optional `packages` config, and other common configs:
 
-   functions/is\_positive\_int.yml
+   functions/is_positive_int.yml
 
    ```yml
      functions:
+
        - name: is_positive_int # required
+
          description: My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed). # optional
+
          config:
+
            runtime_version: "3.11"   # required for Snowflake and BigQuery; optional and ignored on Databricks
+
            entry_point: main         # required for Snowflake and BigQuery; optional and ignored on Databricks
+
            packages:                 # optional, Python UDFs only
+
              - numpy
+
              - pandas==1.5.0
+
            schema: udf_schema
+
            database: udf_db
+
            volatility: deterministic  
+
          arguments:                   # optional
+
            - name: a_string           # required if arguments is specified
+
              data_type: string        # required if arguments is specified
+
              description: The string that I want to check if it's representing a positive integer (like "10")
+
              default_value: "'1'"     # optional, available in Snowflake and Postgres
+
          returns:                     # required
+
            data_type: integer         # required
    ```
 
@@ -177,20 +223,31 @@ Follow these steps to define UDFs in dbt:
 
    You can optionally set [`snowflake.quote_args`](../../reference/resource-configs/quote_args.md) to control whether argument names are quoted when creating a JavaScript UDF on Snowflake.
 
-   functions/is\_positive\_int.yml
+   functions/is_positive_int.yml
 
    ```yml
    functions:
+
      - name: is_positive_int                    # required
+
        description: My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed). # optional
+
        config:
+
          snowflake:                             # optional
+
            quote_args: true                     # optional, JavaScript UDFs on Snowflake only
+
        arguments:                               # optional
+
          - name: a_string                       # required if arguments is specified
+
            data_type: string                    # required if arguments is specified
+
            description: The string to check     # optional
+
        returns:                                 # required
+
          data_type: integer                     # required
    ```
 
@@ -222,11 +279,17 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING DEFAULT '1')
+
    RETURNS INTEGER
+
    LANGUAGE SQL
+
    IMMUTABLE
+
    AS $$
+
      REGEXP_INSTR(a_string, '^[0-9]+$')
+
    $$;
    ```
 
@@ -234,10 +297,15 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string VARCHAR)
+
    RETURNS INTEGER
+
    IMMUTABLE
+
    AS $$
+
      SELECT REGEXP_INSTR(a_string, '^[0-9]+$')
+
    $$ LANGUAGE SQL;
    ```
 
@@ -245,9 +313,13 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)
+
    RETURNS INT64
+
    AS (
+
      REGEXP_INSTR(a_string, r'^[0-9]+$')
+
    );
    ```
 
@@ -255,8 +327,11 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)
+
    RETURNS INT
+
    DETERMINISTIC
+
    RETURN REGEXP_INSTR(a_string, '^[0-9]+$');
    ```
 
@@ -264,11 +339,17 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_schema.is_positive_int(a_string text DEFAULT '1')
+
    RETURNS int
+
    LANGUAGE sql
+
    IMMUTABLE
+
    AS $$
+
      SELECT regexp_instr(a_string, '^[0-9]+$')
+
    $$;
    ```
 
@@ -276,9 +357,13 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION galaxy.functions.is_positive_int(a_string VARCHAR)
+
    RETURNS INTEGER
+
    DETERMINISTIC
+
    COMMENT 'My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed).'
+
    RETURN CASE WHEN regexp_like(a_string, '^[0-9]+$') THEN 1 ELSE 0 END;
    ```
 
@@ -290,15 +375,25 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING DEFAULT '1')
+
      RETURNS INTEGER
+
      LANGUAGE PYTHON
+
      RUNTIME_VERSION = '3.11'
+
      HANDLER = 'main'
+
      PACKAGES = ('numpy', 'pandas==1.5.0')
+
    AS $$
+
    import re
+
    def main(a_string):
+
      return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
+
    $$;
    ```
 
@@ -306,17 +401,29 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)
+
    RETURNS INT64
+
    LANGUAGE python
+
    OPTIONS(
+
      runtime_version = "python-3.11",
+
      entry_point = "main",
+
      packages = ['numpy', 'pandas==1.5.0']
+
    )
+
    AS r'''
+
      import re
+
      def main(a_string):
+
        return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
+
    ''';
    ```
 
@@ -324,13 +431,21 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)
+
    RETURNS INT
+
    LANGUAGE PYTHON
+
    AS $$
+
      import re
+
      def main(a_string):
+
        return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
+
      return main(a_string)
+
    $$;
    ```
 
@@ -342,10 +457,15 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int("a_string" STRING)
+
    RETURNS INTEGER
+
    LANGUAGE JAVASCRIPT
+
    AS $$
+
    return /^[0-9]+$/.test(a_string) ? 1 : 0;
+
    $$;
    ```
 
@@ -353,21 +473,29 @@ Follow these steps to define UDFs in dbt:
 
    ```sql
    CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)
+
    RETURNS INT64
+
    LANGUAGE js
+
    AS r'''
+
    return /^[0-9]+$/.test(a_string) ? 1 : 0;
+
    ''';
    ```
 
 4. Reference the UDF in a model using the `{{ function(...) }}` macro. For example:
 
-   models/my\_model.sql
+   models/my_model.sql
 
    ```sql
    select
+
        maybe_positive_int_column,
+
        {{ function('is_positive_int') }}(maybe_positive_int_column) as is_positive_int
+
    from {{ ref('a_model_i_like') }}
    ```
 
@@ -375,12 +503,15 @@ Follow these steps to define UDFs in dbt:
 
 5. Run `dbt compile` to review how the UDF is referenced. In the following example, the `{{ function('is_positive_int') }}` is replaced by the UDF name `udf_db.udf_schema.is_positive_int`.
 
-   models/my\_model.sql
+   models/my_model.sql
 
    ```sql
    select
+
        maybe_positive_int_column,
+
        udf_db.udf_schema.is_positive_int(maybe_positive_int_column) as is_positive
+
    from analytics.dbt_schema.a_model_i_like
    ```
 
@@ -404,22 +535,35 @@ To define overloaded UDFs:
 
 1. Add an `overloads` list to the function definition in your properties YAML file. Each entry uses `defined_in` to reference a separate file, with optional `arguments` and `returns`:
 
-   functions/is\_positive\_int.yml
+   functions/is_positive_int.yml
 
    ```yml
    functions:
+
      - name: is_positive_int
+
        arguments:
+
          - name: a_string
+
            data_type: string
+
        returns:
+
          data_type: integer
+
        overloads:
+
          - defined_in: is_positive_int_numeric   # references functions/is_positive_int_numeric.sql
+
            arguments:
+
              - name: a_num
+
                data_type: numeric
+
            returns:              # optional, inherits from root function if omitted
+
              data_type: integer
    ```
 
@@ -427,19 +571,21 @@ To define overloaded UDFs:
 
    For example, the body for the root function, which accepts a `string` argument:
 
-   functions/is\_positive\_int.sql
+   functions/is_positive_int.sql
 
    ```sql
    # Snowflake syntax
+
    REGEXP_INSTR(a_string, '^[0-9]+$')
    ```
 
    And the body for the overload, which accepts a `numeric` argument:
 
-   functions/is\_positive\_int\_numeric.sql
+   functions/is_positive_int_numeric.sql
 
    ```sql
    # Snowflake syntax
+
    CASE WHEN a_num > 0 THEN 1 ELSE 0 END
    ```
 
@@ -457,25 +603,41 @@ dbt build --select "+my_model_to_test" --empty
 
 Following the example in [Defining UDFs in dbt](#defining-udfs-in-dbt), here's an example of a unit test that validates a model that calls a UDF:
 
-tests/test\_is\_positive\_int.yml
+tests/test_is_positive_int.yml
 
 ```yml
 unit_tests:
+
   - name: test_is_positive_int 
+
     description: "Check my is_positive_int logic captures edge cases"
+
     model: my_model
+
     given:
+
       - input: ref('a_model_i_like')
+
         rows:
+
           - { maybe_positive_int_column: 10 }
+
           - { maybe_positive_int_column: -4 }
+
           - { maybe_positive_int_column: +8 }
+
           - { maybe_positive_int_column: 1.0 }
+
     expect:
+
       rows:
+
         - { maybe_positive_int_column: 10,  is_positive: true }
+
         - { maybe_positive_int_column: -4,  is_positive: false }
+
         - { maybe_positive_int_column: +8,  is_positive: true }
+
         - { maybe_positive_int_column: 1.0, is_positive: true }
 ```
 
@@ -576,7 +738,9 @@ Yes! You can use a macro to call a UDF or call a macro from within a UDF, combin
 
 ```sql
 {% macro cents_to_dollars(column_name, scale=2) %}
+
   {{ function('cents_to_dollars') }}({{ column_name }}, {{scale}})
+
 {% endmacro %}
 ```
 

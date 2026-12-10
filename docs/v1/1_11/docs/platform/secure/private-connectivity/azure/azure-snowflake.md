@@ -33,7 +33,9 @@ To configure Snowflake instances hosted on Azure for [Private Link](https://lear
 
 ```sql
 
+
 USE ROLE ACCOUNTADMIN;
+
 SELECT SYSTEM$GET_PRIVATELINK_CONFIG();
 ```
 
@@ -44,11 +46,18 @@ SELECT SYSTEM$GET_PRIVATELINK_CONFIG();
 ```text
 Subject: New Azure Multi-Tenant Private Link Request
 
+
+
 - Type: Snowflake
+
 - dbt platform account URL:
+
 - The output from SYSTEM$GET_PRIVATELINK_CONFIG:
+
   - Include the privatelink-pls-id
+
   - Enable Internal Stage Private Link? Y/N (If Y, output must include privatelink-internal-stage)
+
 - dbt Azure multi-tenant environment (US or EMEA):
 ```
 
@@ -62,9 +71,13 @@ As the Snowflake administrator, call the `SYSTEM$AUTHORIZE_STAGE_PRIVATELINK_ACC
 
 ```sql
 
+
 USE ROLE ACCOUNTADMIN;
 
+
+
 -- Azure Private Link
+
 SELECT SYSTEM$AUTHORIZE_STAGE_PRIVATELINK_ACCESS ( 'AZURE_PRIVATE_ENDPOINT_RESOURCE_ID' );
 ```
 
@@ -92,13 +105,21 @@ Snowflake allows you to find the Azure Link ID of configured endpoints by runnin
 
 ```sql
 
+
 select
+
   value:linkIdentifier, REGEXP_SUBSTR(value: endpointId, '([^\/]+$)')
+
 from
+
   table(
+
     flatten(
+
       input => parse_json(system$get_privatelink_authorized_endpoints())
+
     )
+
   );
 ```
 
@@ -131,9 +152,13 @@ For quick and automated setup of network rules via SQL in Snowflake, the followi
 
 ```sql
 
+
 CREATE NETWORK RULE allow_dbt_cloud_access
+
   MODE = INGRESS
+
   TYPE = AZURELINKID
+
   VALUE_LIST = ('<Azure Link ID>'); -- Replace '<Azure Link ID>' with the actual ID obtained above
 ```
 
@@ -141,6 +166,8 @@ CREATE NETWORK RULE allow_dbt_cloud_access
 
 ```sql
 
+
 ALTER NETWORK POLICY <network_policy_name>
+
   ADD ALLOWED_NETWORK_RULE_LIST =('allow_dbt_cloud_access');
 ```

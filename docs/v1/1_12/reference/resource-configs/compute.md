@@ -22,17 +22,23 @@ models/filename.yml
 
 ```yml
 unit_tests:
+
   - name: unit_test_name
+
     model: model_name
+
     config:
+
       compute: local | remote
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 unit_tests:
+
   resource-path:
+
     +compute: local | remote
 ```
 
@@ -51,11 +57,13 @@ A config on an individual unit test overrides the project-level config. So if yo
 
 In your project file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 unit_tests:
+
   my_project:
+
     +compute: local
 ```
 
@@ -65,9 +73,13 @@ models/filename.yml
 
 ```yml
 unit_tests:
+
   - name: test_revenue_calculation
+
     model: fct_revenue
+
     config:
+
       compute: remote
 ```
 
@@ -83,4 +95,4 @@ unit_tests:
 * [Run unit tests locally](../../docs/build/unit-tests.md#run-unit-tests-locally)
 * [Unit tests](../../docs/build/unit-tests.md)
 * [About unit tests property](../resource-properties/unit-tests.md)
-* [static\_analysis](./static-analysis.md)
+* [static_analysis](./static-analysis.md)

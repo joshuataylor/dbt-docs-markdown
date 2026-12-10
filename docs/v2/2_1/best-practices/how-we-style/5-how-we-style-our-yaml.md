@@ -20,26 +20,49 @@ info
 ```yaml
 
 
+
+
 models:
+
   - name: events
+
     columns:
+
       - name: event_id
+
         description: This is a unique identifier for the event
+
         data_tests:
+
           - unique
+
           - not_null
+
+
 
       - name: event_time
+
         description: "When the event occurred in UTC (eg. 2018-01-01 12:00:00)"
+
         data_tests:
+
           - not_null
 
+
+
       - name: user_id
+
         description: The ID of the user who recorded the event
+
         data_tests:
+
           - not_null
+
           - relationships:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 to: ref('users')
+
                 field: id
 ```

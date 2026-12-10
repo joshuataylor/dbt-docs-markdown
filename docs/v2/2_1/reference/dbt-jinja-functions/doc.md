@@ -14,9 +14,13 @@ models/orders.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_total_cents
+
         description: "Total order amount in cents. This value is always a positive integer and excludes taxes and shipping."
 ```
 
@@ -34,7 +38,9 @@ models/docs/example.md
 
 ```text
 {% docs order_total_cents %}
+
 Total order amount in cents. This value is always a positive integer and excludes taxes and shipping.
+
 {% enddocs %}
 ```
 
@@ -46,9 +52,13 @@ models/orders.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_total_cents
+
         description: "{{ doc('order_total_cents') }}"
 ```
 
@@ -68,11 +78,17 @@ models/docs/example.md
 
 ```text
 {% docs order_total_cents %}
+
 Total order amount in cents. This value is always a positive integer and excludes taxes and shipping.
+
 {% enddocs %}
+
  
+
 {% docs order_total_cents %}
+
 Total order amount in cents, excluding taxes and shipping fees.
+
 {% enddocs %}
 ```
 

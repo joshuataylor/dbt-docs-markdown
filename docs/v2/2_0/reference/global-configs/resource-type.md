@@ -112,6 +112,7 @@ Usage
 
 ```text
 dbt test --select test_type:data -- dbt v1 and dbt v2
+
 dbt test --resource-type test -- dbt v1 only
 ```
 
@@ -147,5 +148,6 @@ Usage
 
 ```text
 dbt test --select test_type:data -- dbt v1 and dbt v2
+
 dbt test --exclude-resource-type unit_test -- dbt v1 only
 ```

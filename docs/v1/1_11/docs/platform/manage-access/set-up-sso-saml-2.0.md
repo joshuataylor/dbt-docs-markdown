@@ -35,7 +35,7 @@ The URI used for SSO connections will vary based on your dbt hosted region. To f
 
 Auth0 URI
 
-The Auth0 URI always contains YOUR\_AUTH0\_URI (for example, auth.cloud.getdbt.com), not your account-specific prefix URL (such as ks123.us1.dbt.com). This is because dbt uses Auth0 as a centralized authentication service across all regions and accounts. You don't need to replace this value with your cell-specific URL.
+The Auth0 URI always contains YOUR_AUTH0_URI (for example, auth.cloud.getdbt.com), not your account-specific prefix URL (such as ks123.us1.dbt.com). This is because dbt uses Auth0 as a centralized authentication service across all regions and accounts. You don't need to replace this value with your cell-specific URL.
 
 ## Generic SAML 2.0 integrations
 
@@ -73,12 +73,12 @@ When prompted for the SAML 2.0 application configurations, supply the following 
 
 Additionally, you may configure the IdP attributes passed from your identity provider into dbt. [SCIM configuration](./scim.md) requires `NameID` and `email` to associate logins with the correct user. If you're using license mapping for groups, you need to additionally configure the `groups` attribute. We recommend using the following values:
 
-| name        | name format | value            | description              |
-| ----------- | ----------- | ---------------- | ------------------------ |
-| email       | Unspecified | user.email       | The user's email address |
-| first\_name | Unspecified | user.first\_name | The user's first name    |
-| last\_name  | Unspecified | user.last\_name  | The user's last name     |
-| NameID      | Unspecified | ID               | The user's unchanging ID |
+| name       | name format | value           | description              |
+| ---------- | ----------- | --------------- | ------------------------ |
+| email      | Unspecified | user.email      | The user's email address |
+| first_name | Unspecified | user.first_name | The user's first name    |
+| last_name  | Unspecified | user.last_name  | The user's last name     |
+| NameID     | Unspecified | ID              | The user's unchanging ID |
 
 `NameID` values can be persistent (`urn:oasis:names:tc:SAML:2.0:nameid-format:persistent`) rather than unspecified if your IdP supports these values. Using an email address for `NameID` will work, but dbt creates an entirely new user if that email address changes. Configuring a value that will not change, even if the user's email address does, is a best practice.
 
@@ -106,20 +106,35 @@ After confirming your details, the IdP should show you the following values for 
 
     ```text
     -----BEGIN CERTIFICATE-----
+
     MIIC8DCCAdigAwIBAgIQSANTIKwxA1221kqhkiG9w0dbtLabsBAQsFADA0MTIwMAYDVQQD
+
     EylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMzEyMjIwMDU1
+
     MDNaFw0yNjEyMjIwMDU1MDNaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQg
+
     U1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAEFAAFRANKIEMIIBCgKCAQEAqfXQGc/D8ofK
+
     aXbPXftPotqYLEQtvqMymgvhFuUm+bQ9YSpS1zwNQ9D9hWVmcqis6gO/VFw61e0lFnsOuyx+XMKL
+
     rJjAIsuWORavFqzKFnAz7hsPrDw5lkNZaO4T7tKs+E8N/Qm4kUp5omZv/UjRxN0XaD+o5iJJKPSZ
+
     PBUDo22m+306DE6ZE8wqxT4jTq4g0uXEitD2ZyKaD6WoPRETZELSl5oiCB47Pgn/mpqae9o0Q2aQ
+
     LP9zosNZ07IjKkIfyFKMP7xHwzrl5a60y0rSIYS/edqwEhkpzaz0f8QW5pws668CpZ1AVgfP9TtD
+
     Y1EuxBSDQoY5TLR8++2eH4te0QIDAQABMA0GCSqGSIb3DmAKINgAA4IBAQCEts9ujwaokRGfdtgH
+
     76kGrRHiFVWTyWdcpl1dNDvGhUtCRsTC76qwvCcPnDEFBebVimE0ik4oSwwQJALExriSvxtcNW1b
+
     qvnY52duXeZ1CSfwHkHkQLyWBANv8ZCkgtcSWnoHELLOWORLD4aSrAAY2s5hP3ukWdV9zQscUw2b
+
     GwN0/bTxxQgA2NLZzFuHSnkuRX5dbtrun21USPTHMGmFFYBqZqwePZXTcyxp64f3Mtj3g327r/qZ
+
     squyPSq5BrF4ivguYoTcGg4SCP7qfiNRFyBUTTERFLYU0n46MuPmVC7vXTsPRQtNRTpJj/b2gGLk
+
     1RcPb1JosS1ct5Mtjs41
+
     -----END CERTIFICATE-----
     ```
 
@@ -355,11 +370,11 @@ From the Set up Single Sign-On with SAML page:
 
 6. Click **Add new claim** and add the following new claims:
 
-   | Name            | Source attribute |
-   | --------------- | ---------------- |
-   | **email**       | user.mail        |
-   | **first\_name** | user.givenname   |
-   | **last\_name**  | user.surname     |
+   | Name           | Source attribute |
+   | -------------- | ---------------- |
+   | **email**      | user.mail        |
+   | **first_name** | user.givenname   |
+   | **last_name**  | user.surname     |
 
 7. Click **Add a group claim** from **User Attributes and Claims.**
 
@@ -416,12 +431,12 @@ Users can also sign in at <https://login.dbt.com> to see accounts they have acce
 
 We recommend using the following values:
 
-| name        | name format | value       |
-| ----------- | ----------- | ----------- |
-| NameID      | Unspecified | OneLogin ID |
-| email       | Unspecified | Email       |
-| first\_name | Unspecified | First Name  |
-| last\_name  | Unspecified | Last Name   |
+| name       | name format | value       |
+| ---------- | ----------- | ----------- |
+| NameID     | Unspecified | OneLogin ID |
+| email      | Unspecified | Email       |
+| first_name | Unspecified | First Name  |
+| last_name  | Unspecified | Last Name   |
 
 dbt's [role-based access control](./about-user-access.md#role-based-access-control) relies on group mappings from the IdP to assign dbt users to dbt groups. To use role-based access control in dbt, also configure OneLogin to provide group membership information in user attribute called `groups`:
 
@@ -443,20 +458,35 @@ dbt's [role-based access control](./about-user-access.md#role-based-access-contr
 
     ```text
     -----BEGIN CERTIFICATE-----
+
     MIIC8DCCAdigAwIBAgIQSANTIKwxA1221kqhkiG9w0dbtLabsBAQsFADA0MTIwMAYDVQQD
+
     EylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMzEyMjIwMDU1
+
     MDNaFw0yNjEyMjIwMDU1MDNaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQg
+
     U1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAEFAAFRANKIEMIIBCgKCAQEAqfXQGc/D8ofK
+
     aXbPXftPotqYLEQtvqMymgvhFuUm+bQ9YSpS1zwNQ9D9hWVmcqis6gO/VFw61e0lFnsOuyx+XMKL
+
     rJjAIsuWORavFqzKFnAz7hsPrDw5lkNZaO4T7tKs+E8N/Qm4kUp5omZv/UjRxN0XaD+o5iJJKPSZ
+
     PBUDo22m+306DE6ZE8wqxT4jTq4g0uXEitD2ZyKaD6WoPRETZELSl5oiCB47Pgn/mpqae9o0Q2aQ
+
     LP9zosNZ07IjKkIfyFKMP7xHwzrl5a60y0rSIYS/edqwEhkpzaz0f8QW5pws668CpZ1AVgfP9TtD
+
     Y1EuxBSDQoY5TLR8++2eH4te0QIDAQABMA0GCSqGSIb3DmAKINgAA4IBAQCEts9ujwaokRGfdtgH
+
     76kGrRHiFVWTyWdcpl1dNDvGhUtCRsTC76qwvCcPnDEFBebVimE0ik4oSwwQJALExriSvxtcNW1b
+
     qvnY52duXeZ1CSfwHkHkQLyWBANv8ZCkgtcSWnoHELLOWORLD4aSrAAY2s5hP3ukWdV9zQscUw2b
+
     GwN0/bTxxQgA2NLZzFuHSnkuRX5dbtrun21USPTHMGmFFYBqZqwePZXTcyxp64f3Mtj3g327r/qZ
+
     squyPSq5BrF4ivguYoTcGg4SCP7qfiNRFyBUTTERFLYU0n46MuPmVC7vXTsPRQtNRTpJj/b2gGLk
+
     1RcPb1JosS1ct5Mtjs41
+
     -----END CERTIFICATE-----
     ```
 

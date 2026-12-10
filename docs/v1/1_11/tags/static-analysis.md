@@ -1,4 +1,4 @@
-# 2 docs tagged with "static\_analysis"
+# 2 docs tagged with "static_analysis"
 
 [View all tags](../tags.md)
 

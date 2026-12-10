@@ -8,18 +8,32 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     config: 
+
       freshness:
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
       loaded_at_field: _etl_loaded_at
 
+
+
     tables:
+
       - name: orders
+
       - name: product_skus
+
         config:
+
           freshness: null # do not check freshness for this table
 ```

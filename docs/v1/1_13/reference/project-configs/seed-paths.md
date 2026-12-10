@@ -1,6 +1,6 @@
 # seed-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seed-paths: [directorypath]
@@ -19,7 +19,6 @@ Paths specified in `seed-paths` must be relative to the location of your `dbt_pr
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     seed-paths: ["seed"]
     ```
@@ -27,7 +26,6 @@ Paths specified in `seed-paths` must be relative to the location of your `dbt_pr
 * ❌ **Don't:**
 
   * Avoid absolute paths:
-
     ```yml
     seed-paths: ["/Users/username/project/seed"]
     ```
@@ -36,7 +34,7 @@ Paths specified in `seed-paths` must be relative to the location of your `dbt_pr
 
 ### Use a directory named `custom_seeds` instead of `seeds`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seed-paths: ["custom_seeds"]
@@ -46,10 +44,11 @@ seed-paths: ["custom_seeds"]
 
 Note: this works because dbt is looking for different file types for seeds (`.csv` files) and models (`.sql` files).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seed-paths: ["models"]
+
 model-paths: ["models"]
 ```
 
@@ -57,7 +56,7 @@ model-paths: ["models"]
 
 Note: We recommend that you instead use two subdirectories within the `seeds/` directory to achieve a similar effect.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seed-paths: ["seeds", "custom_seeds"]

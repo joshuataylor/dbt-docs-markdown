@@ -34,24 +34,43 @@ Data teams can monitor the performance of their models, identify bottlenecks, an
 
 ```graphql
 query AppliedModels($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first) {
+
         edges {
+
           node {
+
             name
+
             uniqueId
+
             materializedType
+
             executionInfo {
+
               lastSuccessRunId
+
               executionTime
+
               executeStartedAt
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -59,27 +78,49 @@ query AppliedModels($environmentId: BigInt!, $first: Int!) {
 
 ```graphql
 query ModelHistoricalRuns(
+
   $environmentId: BigInt!
+
   $uniqueId: String
+
   $lastRunCount: Int
+
 ) {
+
   environment(id: $environmentId) {
+
     applied {
+
       modelHistoricalRuns(
+
         uniqueId: $uniqueId
+
         lastRunCount: $lastRunCount
+
       ) {
+
         name
+
         runId
+
         runElapsedTime
+
         runGeneratedAt
+
         executionTime
+
         executeStartedAt
+
         executeCompletedAt
+
         status
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -87,69 +128,133 @@ query ModelHistoricalRuns(
 
 ```python
 # Import libraries
+
 import os
+
 import matplotlib.pyplot as plt
+
 import pandas as pd
+
 import requests
 
+
+
 # Set API key
+
 auth_token = *[SERVICE_TOKEN_HERE]*
 
+
+
 # Query the API
+
 def query_discovery_api(auth_token, gql_query, variables):
+
     response = requests.post('https://metadata.cloud.getdbt.com/graphql',
+
         headers={"authorization": "Bearer "+auth_token, "content-type": "application/json"},
+
         json={"query": gql_query, "variables": variables})
+
     data = response.json()['data']
+
+
 
     return data
 
+
+
 # Get the latest run metadata for all models
+
 models_latest_metadata = query_discovery_api(auth_token, query_one, variables_query_one)['environment']
 
+
+
 # Convert to dataframe
+
 models_df = pd.DataFrame([x['node'] for x in models_latest_metadata['applied']['models']['edges']])
 
+
+
 # Unnest the executionInfo column
+
 models_df = pd.concat([models_df.drop(['executionInfo'], axis=1), models_df['executionInfo'].apply(pd.Series)], axis=1)
 
+
+
 # Sort the models by execution time
+
 models_df_sorted = models_df.sort_values('executionTime', ascending=False)
+
+
 
 print(models_df_sorted)
 
+
+
 # Get the uniqueId of the longest running model
+
 longest_running_model = models_df_sorted.iloc[0]['uniqueId']
 
+
+
 # Define second query variables
+
 variables_query_two = {
+
     "environmentId": *[ENVR_ID_HERE]*
+
     "lastRunCount": 10,
+
     "uniqueId": longest_running_model
+
 }
 
+
+
 # Get the historical run metadata for the longest running model
+
 model_historical_metadata = query_discovery_api(auth_token, query_two, variables_query_two)['environment']['applied']['modelHistoricalRuns']
 
+
+
 # Convert to dataframe
+
 model_df = pd.DataFrame(model_historical_metadata)
 
+
+
 # Filter dataframe to only successful runs
+
 model_df = model_df[model_df['status'] == 'success']
 
+
+
 # Convert the runGeneratedAt, executeStartedAt, and executeCompletedAt columns to datetime
+
 model_df['runGeneratedAt'] = pd.to_datetime(model_df['runGeneratedAt'])
+
 model_df['executeStartedAt'] = pd.to_datetime(model_df['executeStartedAt'])
+
 model_df['executeCompletedAt'] = pd.to_datetime(model_df['executeCompletedAt'])
 
+
+
 # Plot the runElapsedTime over time
+
 plt.plot(model_df['runGeneratedAt'], model_df['runElapsedTime'])
+
 plt.title('Run Elapsed Time')
+
 plt.show()
 
+
+
 # # Plot the executionTime over time
+
 plt.plot(model_df['executeStartedAt'], model_df['executionTime'])
+
 plt.title(model_df['name'].iloc[0]+" Execution Time")
+
 plt.show()
 ```
 
@@ -169,33 +274,61 @@ The API returns full identifier information (`database.schema.alias`) and the `e
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first) {
+
         edges {
+
           node {
+
             uniqueId
+
             compiledCode
+
             database
+
             schema
+
             alias
+
             materializedType
+
             executionInfo {
+
               executeCompletedAt
+
               lastJobDefinitionId
+
               lastRunGeneratedAt
+
               lastRunId
+
               lastRunStatus
+
               lastRunError
+
               lastSuccessJobDefinitionId
+
               runGeneratedAt
+
               lastSuccessRunId
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -209,14 +342,23 @@ Deprecated example:
 
 ```graphql
 query ($jobId: Int!, $runId: Int!) {
+
   models(jobId: $jobId, runId: $runId) {
+
     name
+
     status
+
     tests {
+
       name
+
       status
+
     }
+
   }
+
 }
 ```
 
@@ -224,17 +366,29 @@ New example:
 
 ```graphql
 query ($jobId: BigInt!, $runId: BigInt!) {
+
   job(id: $jobId, runId: $runId) {
+
     models(first: 10, after: "{somePaginationCursorValue}") {
+
       name
+
       status
+
       tests {
+
         name
+
         status
+
       }
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 
@@ -242,14 +396,23 @@ For jobs with many models, paginate with `first`, `after`, and `paginationCursor
 
 ```graphql
 query JobModelsPage($jobId: BigInt!, $runId: BigInt, $first: Int!, $after: String) {
+
   job(id: $jobId, runId: $runId) {
+
     models(first: $first, after: $after) {
+
       uniqueId
+
       name
+
       status
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 
@@ -263,46 +426,87 @@ With the API, you can compare the `rawCode` between the definition and applied s
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(
+
         first: $first
+
         filter: { uniqueIds: "MODEL.PROJECT.MODEL_NAME" }
+
       ) {
+
         edges {
+
           node {
+
             rawCode
+
             ancestors(types: [Source]) {
+
               ... on SourceAppliedStateNestedNode {
+
                 freshness {
+
                   maxLoadedAt
+
                 }
+
               }
+
             }
+
             executionInfo {
+
               runGeneratedAt
+
               executeCompletedAt
+
             }
+
             materializedType
+
           }
+
         }
+
       }
+
     }
+
     definition {
+
       models(
+
         first: $first
+
         filter: { uniqueIds: "MODEL.PROJECT.MODEL_NAME" }
+
       ) {
+
         edges {
+
           node {
+
             rawCode
+
             runGeneratedAt
+
             materializedType
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -322,30 +526,55 @@ Example query with code
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first, filter: { lastRunStatus: error }) {
+
         edges {
+
           node {
+
             name
+
             executionInfo {
+
               lastRunId
+
             }
+
           }
+
         }
+
       }
+
       tests(first: $first, filter: { status: "fail" }) {
+
         edges {
+
           node {
+
             name
+
             executionInfo {
+
               lastRunId
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -353,19 +582,33 @@ query ($environmentId: BigInt!, $first: Int!) {
 
 ```graphql
 query ($environmentId: BigInt!, $uniqueId: String!, $lastRunCount: Int) {
+
   environment(id: $environmentId) {
+
     applied {
+
       modelHistoricalRuns(uniqueId: $uniqueId, lastRunCount: $lastRunCount) {
+
         name
+
         executeStartedAt
+
         status
+
         tests {
+
           name
+
           status
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -379,101 +622,194 @@ Example query with code
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(
+
         first: $first
+
         filter: { uniqueIds: "MODEL.PROJECT.MODEL_NAME" }
+
       ) {
+
         edges {
+
           node {
+
             name
+
             ancestors(types: [Model, Source, Seed, Snapshot]) {
+
               ... on ModelAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
                 materializedType
+
                 executionInfo {
+
                   executeCompletedAt
+
                 }
+
               }
+
               ... on SourceAppliedStateNestedNode {
+
                 sourceName
+
                 name
+
                 resourceType
+
                 freshness {
+
                   maxLoadedAt
+
                 }
+
               }
+
               ... on SnapshotAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
                 executionInfo {
+
                   executeCompletedAt
+
                 }
+
               }
+
               ... on SeedAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
                 executionInfo {
+
                   executeCompletedAt
+
                 }
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
 ```python
 # Extract graph nodes from response
+
 def extract_nodes(data):
+
     models = []
+
     sources = []
+
     groups = []
+
     for model_edge in data["applied"]["models"]["edges"]:
+
         models.append(model_edge["node"])
+
     for source_edge in data["applied"]["sources"]["edges"]:
+
         sources.append(source_edge["node"])
+
     for group_edge in data["definition"]["groups"]["edges"]:
+
         groups.append(group_edge["node"])
+
     models_df = pd.DataFrame(models)
+
     sources_df = pd.DataFrame(sources)
+
     groups_df = pd.DataFrame(groups)
+
+
 
     return models_df, sources_df, groups_df
 
+
+
 # Construct a lineage graph with freshness info
+
 def create_freshness_graph(models_df, sources_df):
+
     G = nx.DiGraph()
+
     current_time = datetime.now(timezone.utc)
+
     for _, model in models_df.iterrows():
+
         max_freshness = pd.Timedelta.min
+
         if "meta" in models_df.columns:
+
           freshness_sla = model["meta"]["freshness_sla"]
+
         else:
+
           freshness_sla = None
+
         if model["executionInfo"]["executeCompletedAt"] is not None:
+
           model_freshness = current_time - pd.Timestamp(model["executionInfo"]["executeCompletedAt"])
+
           for ancestor in model["ancestors"]:
+
               if ancestor["resourceType"] == "SourceAppliedStateNestedNode":
+
                   ancestor_freshness = current_time - pd.Timestamp(ancestor["freshness"]['maxLoadedAt'])
+
               elif ancestor["resourceType"] == "ModelAppliedStateNestedNode":
+
                   ancestor_freshness = current_time - pd.Timestamp(ancestor["executionInfo"]["executeCompletedAt"])
 
+
+
               if ancestor_freshness > max_freshness:
+
                   max_freshness = ancestor_freshness
 
+
+
           G.add_node(model["uniqueId"], name=model["name"], type="model", max_ancestor_freshness = max_freshness, freshness = model_freshness, freshness_sla=freshness_sla)
+
     for _, source in sources_df.iterrows():
+
         if source["maxLoadedAt"] is not None:
+
           G.add_node(source["uniqueId"], name=source["name"], type="source", freshness=current_time - pd.Timestamp(source["maxLoadedAt"]))
+
     for _, model in models_df.iterrows():
+
         for parent in model["parents"]:
+
             G.add_edge(parent["uniqueId"], model["uniqueId"])
+
+
 
     return G
 ```
@@ -492,43 +828,81 @@ Example query
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       sources(
+
         first: $first
+
         filter: { freshnessChecked: true, database: "production" }
+
       ) {
+
         edges {
+
           node {
+
             sourceName
+
             name
+
             identifier
+
             loader
+
             freshness {
+
               freshnessJobDefinitionId
+
               freshnessRunId
+
               freshnessRunGeneratedAt
+
               freshnessStatus
+
               freshnessChecked
+
               maxLoadedAt
+
               maxLoadedAtTimeAgoInS
+
               snapshottedAt
+
               criteria {
+
                 errorAfter {
+
                   count
+
                   period
+
                 }
+
                 warnAfter {
+
                   count
+
                   period
+
                 }
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -542,28 +916,51 @@ For the following example, the `parents` are the nodes (code) that's being teste
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       tests(first: $first) {
+
         edges {
+
           node {
+
             name
+
             columnName
+
             parents {
+
               name
+
               resourceType
+
             }
+
             executionInfo {
+
               lastRunStatus
+
               lastRunError
+
               executeCompletedAt
+
               executionTime
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -575,31 +972,57 @@ Example query
 
 ```graphql
 query {
+
   environment(id: 123) {
+
     applied {
+
       models(first: 100, filter: { access: public }) {
+
         edges {
+
           node {
+
             name
+
             latestVersion
+
             contractEnforced
+
             constraints {
+
               name
+
               type
+
               expression
+
               columns
+
             }
+
             catalog {
+
               columns {
+
                 name
+
                 type
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -617,34 +1040,63 @@ Example query
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(
+
         first: $first
+
         filter: {
+
           database: "analytics"
+
           schema: "prod"
+
           identifier: "customers"
+
         }
+
       ) {
+
         edges {
+
           node {
+
             name
+
             description
+
             tags
+
             meta
+
             catalog {
+
               columns {
+
                 name
+
                 description
+
                 type
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -663,28 +1115,51 @@ Here's a GraphQL query example that retrieves full model-level data lineage usin
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first) {
+
         edges {
+
           node {
+
             name
+
             ancestors(types: [Model, Source, Seed, Snapshot]) {
+
               ... on ModelAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
               }
+
               ... on SourceAppliedStateNestedNode {
+
                 sourceName
+
                 name
+
                 resourceType
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -696,26 +1171,47 @@ Example query
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     definition {
+
       metrics(first: $first) {
+
         edges {
+
           node {
+
             name
+
             description
+
             type
+
             formula
+
             filter
+
             tags
+
             parents {
+
               name
+
               resourceType
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -733,36 +1229,67 @@ Example query
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first, filter: { uniqueIds: ["MODEL.PROJECT.NAME"] }) {
+
         edges {
+
           node {
+
             name
+
             description
+
             resourceType
+
             access
+
             group
+
           }
+
         }
+
       }
+
     }
+
     definition {
+
       groups(first: $first) {
+
         edges {
+
           node {
+
             name
+
             resourceType
+
             models {
+
               name
+
             }
+
             ownerName
+
             ownerEmail
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -774,18 +1301,31 @@ Example query
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     definition {
+
       models(first: $first) {
+
         edges {
+
           node {
+
             name
+
             access
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -793,17 +1333,29 @@ query ($environmentId: BigInt!, $first: Int!) {
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     definition {
+
       models(first: $first, filter: { access: public }) {
+
         edges {
+
           node {
+
             name
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -825,30 +1377,55 @@ Below is an example that reviews an exposure and the models used in it including
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       exposures(first: $first) {
+
         edges {
+
           node {
+
             name
+
             description
+
             ownerName
+
             url
+
             parents {
+
               name
+
               resourceType
+
               ... on ModelAppliedStateNestedNode {
+
                 executionInfo {
+
                   executeCompletedAt
+
                   lastRunStatus
+
                 }
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -862,30 +1439,55 @@ Review the differences in `compiledCode` or `columns` between runs or plot the â
 
 ```graphql
 query (
+
   $environmentId: BigInt!
+
   $uniqueId: String!
+
   $lastRunCount: Int!
+
   $withCatalog: Boolean!
+
 ) {
+
   environment(id: $environmentId) {
+
     applied {
+
       modelHistoricalRuns(
+
         uniqueId: $uniqueId
+
         lastRunCount: $lastRunCount
+
         withCatalog: $withCatalog
+
       ) {
+
         name
+
         compiledCode
+
         columns {
+
           name
+
         }
+
         stats {
+
           label
+
           value
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -899,29 +1501,53 @@ Example query
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       sources(
+
         first: $first
+
         filter: { uniqueIds: ["SOURCE_NAME.TABLE_NAME"] }
+
       ) {
+
         edges {
+
           node {
+
             loader
+
             children {
+
               uniqueId
+
               resourceType
+
               ... on ModelAppliedStateNestedNode {
+
                 database
+
                 schema
+
                 alias
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

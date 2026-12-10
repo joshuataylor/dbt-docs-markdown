@@ -2,7 +2,7 @@ On this page
 
 # COALESCE SQL function: Why we love it
 
-May 8, 2022 · 4 min read
+May 8, 2022 · 5 min read
 
 [![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
 
@@ -28,7 +28,7 @@ coalesce(<input_1>, <input_2>,...<input_n>)
 
 You can have as many input values/columns to the COALESCE function as you like, but remember: order is important here since the first non-null value is the one that is returned. In practice, you’ll likely only ever use the COALESCE function with two inputs: a column and the value you want to fill null values of that column with.
 
-> **See it in action:** The COALESCE function is used in the [surrogate\_key](https://docs.getdbt.com/blog/sql-surrogate-keys) macro to replace null column values.
+> **See it in action:** The COALESCE function is used in the [surrogate_key](https://docs.getdbt.com/blog/sql-surrogate-keys) macro to replace null column values.
 
 ### Data warehouse support for the COALESCE function
 
@@ -38,11 +38,11 @@ Most, if not all, modern data warehouses support the COALESCE function; [Google 
 
 Let’s look at an actual example using COALESCE. Below, we have an `orders` table with three column values: an `order_id`, `order_date`, and `order_status`.
 
-| **order\_id** | **order\_date** | **order\_status** |
-| ------------- | --------------- | ----------------- |
-| 12389         | 2022-01-02      |                   |
-| 34553         | 2020-04-23      | returned          |
-| 78411         | 2022-06-06      |                   |
+| **order_id** | **order_date** | **order_status** |
+| ------------ | -------------- | ---------------- |
+| 12389        | 2022-01-02     |                  |
+| 34553        | 2020-04-23     | returned         |
+| 78411        | 2022-06-06     |                  |
 
 If you do a little exploration on this table, you would see that there are only two unique values for `order_status`: NULL and `returned`. As we said before, null values have their time and place, but if you first look at this table, the null value for an order could mean many things–has the order been processed? Was the order successful?
 
@@ -50,19 +50,23 @@ In this `orders` table, you can assume here that any NULL `order_status` value m
 
 ```sql
 select
+
 	order_id,
+
 	order_date,
+
 	coalesce(order_status, 'not_returned') as order_status
+
 from {{ ref('orders') }}
 ```
 
 Running this query would return the following:
 
-| **order\_id** | **order\_date** | **order\_status** |
-| ------------- | --------------- | ----------------- |
-| 12389         | 2022-01-02      | not\_returned     |
-| 34553         | 2020-04-23      | returned          |
-| 78411         | 2022-06-06      | not\_returned     |
+| **order_id** | **order_date** | **order_status** |
+| ------------ | -------------- | ---------------- |
+| 12389        | 2022-01-02     | not_returned     |
+| 34553        | 2020-04-23     | returned         |
+| 78411        | 2022-06-06     | not_returned     |
 
 Now, there are no null values in the `order_status` column since any null value was replaced by a `not_returned` string. Order 34553’s `order_status` remained unchanged because its original `order_status` was the first non-null value passed in the COALESCE function. By providing more context into what these null values mean, anyone who looks at this table can quickly understand the order status for a specific order.
 

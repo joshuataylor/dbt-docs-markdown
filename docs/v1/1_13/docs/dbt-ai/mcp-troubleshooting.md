@@ -6,7 +6,7 @@ Find answers to common questions about the dbt Model Context Protocol (MCP) serv
 
 The `execute_sql` tool in the dbt MCP server lets your AI assistant run SQL in your warehouse. These FAQs cover how it works and what its limits are.
 
- What does execute\_sql do?
+ What does execute_sql do?
 
 `execute_sql` lets your AI assistant run a SQL query against your data warehouse and read the results. It's part of the SQL toolset and runs on dbt platform, so you don't need dbt installed locally.
 
@@ -17,19 +17,19 @@ Here's what happens when your assistant calls it:
 3. dbt platform compiles the SQL (including any `ref()` calls) and runs it in your warehouse using your development credentials.
 4. The results come back to your assistant as a table.
 
-![The AI assistant calls execute\_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.](/img/docs/dbt-ai/mcp-execute-sql-flow.svg?v=2 "The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.")The AI assistant calls execute\_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.
+![The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.](/img/docs/dbt-ai/mcp-execute-sql-flow.svg?v=2 "The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.")The AI assistant calls execute_sql. The dbt MCP server forwards the request to dbt platform, which compiles the SQL, runs it in the warehouse with your development credentials, and returns the results to the assistant.
 
- Is execute\_sql the same as dbt show?
+ Is execute_sql the same as dbt show?
 
 No. `dbt show` runs through the dbt platform CLI tools and previews a model's output while you develop. `execute_sql` sends SQL to dbt platform, which runs it in your warehouse.
 
- Whose warehouse credentials does execute\_sql use?
+ Whose warehouse credentials does execute_sql use?
 
 Your personal development credentials for the project's development environment take priority. If you haven't configured personal credentials, eligible read-only users can use a shared analytics credential. It doesn't use your production deployment credentials.
 
 If no suitable credentials are configured, the query fails. Refer to [Read-only users and warehouse credentials](./setup-remote-mcp.md#read-only-users-and-warehouse-credentials) for setup details.
 
- Is execute\_sql read-only?
+ Is execute_sql read-only?
 
 Yes. `execute_sql` runs a single read-only `SELECT` query, and rejects anything else before it reaches your warehouse. It doesn't accept:
 
@@ -47,7 +47,7 @@ To keep things safe:
 * **Keep tool approval prompts on.** Your assistant then asks before running SQL, so you can review it first.
 * **Don't count on disabling the tool as a security control.** You can turn off `execute_sql` with the `x-dbt-disable-tools` header, but whoever configures the MCP client sets it, so admins can't enforce it. Warehouse permissions are the control that holds.
 
- Who can use execute\_sql?
+ Who can use execute_sql?
 
 Anyone with a developer seat or a read-only seat, as long as they connect with OAuth or a [personal access token (PAT)](../dbt-apis/user-tokens.md). Service tokens don't work because development credentials belong to a person.
 
@@ -69,7 +69,7 @@ Yes. Long-running queries time out, and dbt caps large result sets. Add filters 
 
 Yes you can! Your AI tool can ask for results to show as a chart or table in the UI. Otherwise, only your assistant sees the results.
 
- When should I use something other than execute\_sql?
+ When should I use something other than execute_sql?
 
 | If you want to...                                    | Use                                                                                                                         |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -113,13 +113,21 @@ Can't find the uvx executable
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "/full/path/to/uvx",
+
       "args": ["dbt-mcp"],
+
       "env": { }
+
     }
+
   }
+
 }
 ```
 
@@ -176,7 +184,7 @@ Configure MCP in the WSL-specific settings instead of local user settings:
 2. Or select the **Remote** tab in the Settings editor.
 3. Add your MCP server configuration there.
 
-execute\_sql tool not working
+execute_sql tool not working
 
 **Symptoms:** The `execute_sql` tool returns an authentication error or is unavailable.
 
@@ -216,12 +224,19 @@ Pasting full URLs instead of IDs
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=cloud.getdbt.com            # https://cloud.getdbt.com also works
+
 DBT_PROD_ENV_ID=54321
+
 DBT_USER_ID=123
 
+
+
 # ❌ Wrong — IDs must be numeric, not full URLs
+
 DBT_PROD_ENV_ID=https://cloud.getdbt.com/deploy/12345/projects/67890/environments/54321
+
 DBT_USER_ID=https://cloud.getdbt.com/settings/profile
 ```
 
@@ -235,7 +250,9 @@ Multi-cell or static subdomain account connection issues
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=abc123.us1.dbt.com
+
 DBT_ACCOUNT_ID=12345  # required for PAT-based auth
 ```
 

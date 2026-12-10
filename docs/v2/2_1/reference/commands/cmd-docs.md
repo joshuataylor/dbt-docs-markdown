@@ -46,6 +46,7 @@ To include model column types inferred from your SQL and column-level lineage, r
 
 ```shell
 dbt build --static-analysis strict
+
 dbt docs generate --no-compile
 ```
 
@@ -130,6 +131,7 @@ Each flag targets different metadata and addresses different use cases. Find the
 
   ```shell
   dbt build --static-analysis strict
+
   dbt docs generate --no-compile
   ```
 

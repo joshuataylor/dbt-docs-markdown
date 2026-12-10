@@ -18,26 +18,47 @@ The query below pulls relevant information about a given source. For instance, y
 
 ```graphql
 {
+
   job(id: 123) {
+
     source(uniqueId: "source.jaffle_shop.snowplow.event") {
+
       uniqueId
+
       sourceName
+
       name
+
       state
+
       maxLoadedAt
+
       criteria {
+
         warnAfter {
+
           period
+
           count
+
         }
+
         errorAfter {
+
           period
+
           count
+
         }
+
       }
+
       maxLoadedAtTimeAgoInS
+
     }
+
   }
+
 }
 ```
 

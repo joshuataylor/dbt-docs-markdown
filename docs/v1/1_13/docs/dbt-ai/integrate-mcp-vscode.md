@@ -56,15 +56,25 @@ To get started, in VS Code:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "YOUR-ACCESS-URL"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -78,17 +88,29 @@ To get started, in VS Code:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "YOUR-ACCESS-URL",
+
            "DBT_PROJECT_DIR": "/path/to/project",
+
            "DBT_PATH": "/path/to/dbt/executable"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -102,27 +124,38 @@ To get started, in VS Code:
 
    ```json
    {
+
      "servers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_ENGINE_PROJECT_DIR": "/path/to/your/dbt/project",
+
            "DBT_PATH": "/path/to/your/dbt/executable"
+
          }
+
        }
+
      }
+
    }
    ```
 
    **Finding your paths:**
 
-   * (Applies to dbt v1.11 and later) **DBT\_ENGINE\_PROJECT\_DIR**: Full path to the folder containing your `dbt_project.yml` file
+   * (Applies to dbt v1.11 and later) **DBT_ENGINE_PROJECT_DIR**: Full path to the folder containing your `dbt_project.yml` file
 
      * macOS/Linux: Run `pwd` from your project folder.
      * Windows: Run `cd` from your project folder in Command Prompt.
 
-   * **DBT\_PATH**: Path to dbt executable
+   * **DBT_PATH**: Path to dbt executable
 
      * macOS/Linux: Run `which dbt`.
      * Windows: Run `where dbt`.
@@ -141,19 +174,33 @@ To get started, in VS Code:
 
    ```json
    {
+
      "servers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_ENGINE_HOST": "cloud.getdbt.com",
+
            "DBT_TOKEN": "your-token-here",
+
            "DBT_PROD_ENV_ID": "12345",
+
            "DBT_ENGINE_PROJECT_DIR": "/path/to/project",
+
            "DBT_PATH": "/path/to/dbt"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -161,16 +208,27 @@ To get started, in VS Code:
 
    ```json
    {
+
      "servers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": [
+
            "--env-file",
+
            "/absolute/path/to/your-dbt-project/.env",
+
            "dbt-mcp"
+
          ]
+
        }
+
      }
+
    }
    ```
 
@@ -224,12 +282,19 @@ Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
    ```json
    {
+
      "servers": {
+
        "dbt": {
+
          "type": "http",
+
          "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
        }
+
      }
+
    }
    ```
 
@@ -241,18 +306,31 @@ Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
    ```json
    {
+
      "servers": {
+
        "dbt": {
+
          "type": "http",
+
          "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
          "headers": {
+
            "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
            "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
            "x-dbt-user-id": "DBT_USER_ID",
+
            "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -294,13 +372,21 @@ Can't find the uvx executable
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "/full/path/to/uvx",
+
       "args": ["dbt-mcp"],
+
       "env": { }
+
     }
+
   }
+
 }
 ```
 

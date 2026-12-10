@@ -75,12 +75,19 @@ For detailed setup guidance, refer to [Integrate with Claude](../docs/dbt-ai/int
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "type": "http",
+
          "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
        }
+
      }
+
    }
    ```
 

@@ -6,12 +6,15 @@ Specify a custom database for a model in your `dbt_project.yml` file.
 
 For example, if you have a model that you want to load into a database other than the target database, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   your_project:
+
     sales_metrics:
+
       +database: reporting
 ```
 
@@ -23,12 +26,15 @@ Configure a database in your `dbt_project.yml` file.
 
 For example, to load a seed into a database called `staging` instead of the target database, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   your_project:
+
     product_categories:
+
       +database: staging
 ```
 
@@ -42,24 +48,31 @@ Specify a custom database for a snapshot in your `dbt_project.yml`, snapshot.yml
 
 For example, if you have a snapshot that you want to load into a database other than the target database, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   your_project:
+
     your_snapshot:
+
       +database: snapshots
 ```
 
 Or in a `snapshot_name.yml` file:
 
-snapshots/snapshot\_name.yml
+snapshots/snapshot_name.yml
 
 ```yaml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       database: snapshots
 ```
 
@@ -71,11 +84,13 @@ Customize the database for storing test results in your `dbt_project.yml` file.
 
 For example, to save test results in a specific database, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   +store_failures: true
+
   +database: test_results
 ```
 
@@ -87,12 +102,15 @@ Specify a custom database for a function in your `dbt_project.yml` or a properti
 
 For example, to create a function in a database called `analytics` instead of the target database:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 functions:
+
   your_project:
+
     calculate_tax:
+
       +database: analytics
 ```
 
@@ -100,8 +118,11 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: calculate_tax
+
     config:
+
       database: analytics
 ```
 

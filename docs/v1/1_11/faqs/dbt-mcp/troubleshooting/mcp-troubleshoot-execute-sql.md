@@ -1,4 +1,4 @@
-# execute\_sql tool not working
+# execute_sql tool not working
 
 **Symptoms:** The `execute_sql` tool returns an authentication error or is unavailable.
 

@@ -1,4 +1,4 @@
-# event\_time
+# event_time
 
 Did you know\...
 
@@ -6,11 +6,13 @@ Available from dbt v1.9 or with the [dbt "v1 Latest" release track](../../docs/d
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   resource-path:
+
     +event_time: my_time_field
 ```
 
@@ -18,8 +20,11 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: model_name
+
     config:
+
       event_time: my_time_field
 ```
 
@@ -27,17 +32,21 @@ models/modelname.sql
 
 ```sql
 {{ config(
+
     event_time='my_time_field'
+
 ) }}
 ```
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   resource-path:
+
     +event_time: my_time_field
 ```
 
@@ -45,18 +54,23 @@ seeds/properties.yml
 
 ```yml
 seeds:
+
   - name: seed_name
+
     config:
+
       event_time: my_time_field
 ```
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   resource-path:
+
     +event_time: my_time_field
 ```
 
@@ -66,18 +80,23 @@ snapshots/properties.yml
 
 ```yml
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       event_time: my_time_field
 ```
 
 ## Sources
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 sources:
+
   resource-path:
+
     +event_time: my_time_field
 ```
 
@@ -85,8 +104,11 @@ models/properties.yml
 
 ```yml
 sources:
+
   - name: source_name
+
     config:
+
       event_time: my_time_field
 ```
 
@@ -128,12 +150,15 @@ Here are some examples of recommended and not recommended `event_time` columns:
 
 Here's an example in the `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_project:
+
     user_sessions:
+
       +event_time: session_start_time
 ```
 
@@ -143,18 +168,23 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: user_sessions
+
     config:
+
       event_time: session_start_time
 ```
 
 Example in a config block for a model:
 
-models/user\_sessions.sql
+models/user_sessions.sql
 
 ```sql
 {{ config(
+
     event_time='session_start_time'
+
 ) }}
 ```
 
@@ -164,12 +194,15 @@ This setup sets `session_start_time` as the `event_time` for the `user_sessions`
 
 Here's an example in the `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   my_project:
+
     my_seed:
+
       +event_time: record_timestamp
 ```
 
@@ -179,8 +212,11 @@ seeds/properties.yml
 
 ```yml
 seeds:
+
   - name: my_seed
+
     config:
+
       event_time: record_timestamp
 ```
 
@@ -190,23 +226,29 @@ This setup sets `record_timestamp` as the `event_time` for `my_seed`.
 
 Here's an example in the `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   my_project:
+
     my_snapshot:
+
       +event_time: record_timestamp
 ```
 
 Example in a snapshot properties YAML:
 
-my\_project/properties.yml
+my_project/properties.yml
 
 ```yml
 snapshots:
+
   - name: my_snapshot
+
     config:
+
       event_time: record_timestamp
 ```
 
@@ -220,10 +262,15 @@ models/properties.yml
 
 ```yml
 sources:
+
   - name: source_name
+
     tables:
+
       - name: table_name
+
         config:
+
           event_time: event_timestamp
 ```
 

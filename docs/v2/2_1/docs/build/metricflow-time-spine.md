@@ -55,7 +55,7 @@ tip
 
 ### Creating a time spine table
 
-MetricFlow supports granularities ranging from milliseconds to years. Refer to the [Dimensions page](./dimensions.md?dimension=time_gran#time) (time\_granularity tab) to find the full list of supported granularities.
+MetricFlow supports granularities ranging from milliseconds to years. Refer to the [Dimensions page](./dimensions.md?dimension=time_gran#time) (time_granularity tab) to find the full list of supported granularities.
 
 To create a time spine table from scratch, you can do so by adding the following code to your dbt project. This example creates a time spine at an hourly grain and a daily grain: `time_spine_hourly` and `time_spine_daily`.
 
@@ -65,24 +65,43 @@ models/\_models.yml
 
 ```yaml
 models: 
+
 # Hourly time spine
+
   - name: time_spine_hourly 
+
     description: my favorite time spine
+
     time_spine:
+
       standard_granularity_column: date_hour # column for the standard grain of your table, must be date time type.
+
       custom_granularities:
+
         - name: fiscal_year
+
           column_name: fiscal_year_column # must refer to a column defined in the model
+
     columns:
+
       - name: date_hour
+
         granularity: hour # set granularity at column-level for standard_granularity_column
 
+
+
 # Daily time spine
+
   - name: time_spine_daily
+
     time_spine:
+
       standard_granularity_column: date_day # column for the standard grain of your table
+
     columns:
+
       - name: date_day
+
         granularity: day # set granularity at column-level for standard_granularity_column
 ```
 
@@ -110,12 +129,19 @@ models/\_models.yml
 
 ```yaml
 models:
+
   - name: all_days
+
     description: A time spine with one row per day, ranging from 2020-01-01 to 2039-12-31.
+
     time_spine:
+
       standard_granularity_column: date_day  # Column for the standard grain of your table
+
     columns:
+
       - name: date_day
+
         granularity: day  # Set the granularity of the column
 ```
 
@@ -146,88 +172,151 @@ The following examples show how to create time spine tables at different granula
 
 ### Seconds
 
-metricflow\_time\_spine.sql
+metricflow_time_spine.sql
 
 ```sql
 {{ config(materialized='table') }}
 
+
+
 with seconds as (
 
+
+
     {{
+
         dbt.date_spine(
+
             'second',
+
             "date_trunc('second', dateadd(second, -10, current_timestamp()))",
+
             "date_trunc('second', current_timestamp())"
+
         )
+
     }}
+
+
 
 ),
 
+
+
 final as (
+
     select cast(date_second as timestamp) as second_timestamp
+
     from seconds
+
 )
+
+
 
 select * from final
 ```
 
 ### Minutes
 
-metricflow\_time\_spine.sql
+metricflow_time_spine.sql
 
 ```sql
 {{ config(materialized='table') }}
 
+
+
 with minutes as (
 
+
+
     {{
+
         dbt.date_spine(
+
             'minute',
+
             "date_trunc('minute', dateadd(minute, -5, current_timestamp()))",
+
             "date_trunc('minute', current_timestamp())"
+
         )
+
     }}
+
+
 
 ),
 
+
+
 final as (
+
     select cast(date_minute as timestamp) as minute_timestamp
+
     from minutes
+
 )
+
+
 
 select * from final
 ```
 
 ### Daily
 
-metricflow\_time\_spine.sql
+metricflow_time_spine.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
     )
+
 }}
+
+
 
 with days as (
 
+
+
     {{
+
         dbt.date_spine(
+
             'day',
+
             "to_date('01/01/2000','mm/dd/yyyy')",
+
             "to_date('01/01/2025','mm/dd/yyyy')"
+
         )
+
     }}
+
+
 
 ),
 
+
+
 final as (
+
     select cast(date_day as date) as date_day
+
     from days
+
 )
 
+
+
 select * from final
+
 where date_day > dateadd(year, -4, current_timestamp()) 
+
 and date_day < dateadd(day, 30, current_timestamp())
 ```
 
@@ -235,63 +324,109 @@ and date_day < dateadd(day, 30, current_timestamp())
 
 Use this model if you're using BigQuery. BigQuery supports `DATE()` instead of `TO_DATE()`:
 
-metricflow\_time\_spine.sql
+metricflow_time_spine.sql
 
 ```sql
 
+
 {{config(materialized='table')}}
+
 with days as (
+
     {{dbt.date_spine(
+
         'day',
+
         "DATE(2000,01,01)",
+
         "DATE(2025,01,01)"
+
     )
+
     }}
+
 ),
 
+
+
 final as (
+
     select cast(date_day as date) as date_day
+
     from days
+
 )
 
+
+
 select *
+
 from final
+
 -- filter the time spine to a specific range
+
 where date_day > date_add(DATE(current_timestamp()), INTERVAL -4 YEAR)
+
 and date_day < date_add(DATE(current_timestamp()), INTERVAL 30 DAY)
 ```
 
 ### Hourly
 
-time\_spine\_hourly.sql
+time_spine_hourly.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
     )
+
 }}
+
+
 
 with hours as (
 
+
+
     {{
+
         dbt.date_spine(
+
             'hour',
+
             "to_date('01/01/2000','mm/dd/yyyy')",
+
             "to_date('01/01/2025','mm/dd/yyyy')"
+
         )
+
     }}
+
+
 
 ),
 
+
+
 final as (
+
     select cast(date_hour as timestamp) as date_hour
+
     from hours
+
 )
 
+
+
 select * from final
+
 -- filter the time spine to a specific range
+
 where date_day > dateadd(year, -4, current_timestamp()) 
+
 and date_hour < dateadd(day, 30, current_timestamp())
 ```
 
@@ -331,12 +466,19 @@ models/\_models.yml
 
 ```yaml
 models:
+
  - name: my_time_spine
+
    description: my favorite time spine
+
    time_spine:
+
       standard_granularity_column: date_day
+
       custom_granularities:
+
         - name: fiscal_year
+
           column_name: fiscal_year_column # must refer to a column defined in the model
 ```
 

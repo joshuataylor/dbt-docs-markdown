@@ -39,12 +39,20 @@ Private connection endpoints can't connect across cloud providers (AWS, Azure, a
    ```text
    Subject: New Azure Multi-Tenant Private Link Request
 
+
+
    - Type: Teradata
+
    - dbt platform account URL:
+
    - Display name (appears in the dbt connection dropdown):
+
    - Teradata Private Link Service alias:
+
    - Port: 1025 (change if not default)
+
    - Teradata Azure region:
+
    - dbt Azure multi-tenant environment (US or EMEA):
    ```
 

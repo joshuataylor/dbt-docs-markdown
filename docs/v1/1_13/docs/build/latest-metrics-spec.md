@@ -31,9 +31,13 @@ The `semantic_model` key is embedded under `models`.
 
 ```yml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true # required
+
       name: fct_orders_semantic_model # optional override; defaults to value of model.name
 ```
 
@@ -41,7 +45,9 @@ models:
 
 ```yml
 semantic_models:
+
   - name: orders
+
      model: ref('orders')
 ```
 
@@ -59,30 +65,55 @@ Entities and dimensions are defined directly under columns, creating a 1:1 relat
 
 ```yml
 models:
+
   - name: orders
+
     semantic_model:
+
       enabled: true
+
     agg_time_dimension: ordered_at
+
     columns:
+
       # entities
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order
+
       - name: customer_id
+
         entity:
+
           type: foreign
+
           name: customer
 
+
+
       # time dimension
+
       - name: ordered_at
+
         granularity: day
+
         dimension:
+
           type: time
 
+
+
       # categorical dimension
+
       - name: order_status
+
         dimension:
+
           type: categorical
 ```
 
@@ -90,22 +121,39 @@ models:
 
 ```yml
 semantic_models:
+
   - name: orders
+
     model: ref('orders')
+
     entities:
+
       - name: order
+
         type: primary
+
         expr: order_id
+
       - name: customer
+
         type: foreign
+
         expr: customer_id
+
     dimensions:
+
       - name: ordered_at
+
         type: time
+
         type_params:
+
           time_granularity: day
+
       - name: status
+
         type: categorical
+
         expr: order_status
 ```
 
@@ -118,34 +166,63 @@ semantic_models:
 
 ```yml
 models:
+
   - name: subscriptions
+
     semantic_model:
+
       enabled: true
 
+
+
     # default aggregation time dimension for metrics in this model
+
     agg_time_dimension: activated_at
 
+
+
     columns:
+
       - name: activated_at
+
         granularity: day # native grain on the column
+
         dimension:
+
           type: time
+
+
 
       - name: created_at
+
         granularity: hour # another time column with a different native grain
+
         dimension:
+
           type: time
 
+
+
     metrics:
+
       - name: active_subscriptions
+
         type: simple
+
         agg: count
+
         expr: 1 # inherits agg_time_dimension: activated_at
 
+
+
       - name: signups_by_created_day
+
         type: simple
+
         agg: count
+
         expr: 1
+
         agg_time_dimension: created_at # override to use created_at as the time dimension
 ```
 
@@ -153,30 +230,55 @@ models:
 
 ```yml
 semantic_models:
+
   - name: subscriptions
+
     model: ref('subscriptions')
 
+
+
     defaults:
+
       agg_time_dimension: activated_at
 
+
+
     dimensions:
+
       - name: activated_at
+
         type: time
+
         type_params:
+
           time_granularity: day
+
       - name: created_at
+
         type: time
+
         type_params:
+
           time_granularity: hour
 
+
+
     measures:
+
       - name: active_subscriptions
+
         agg: count
 
+
+
 metrics:
+
   - name: active_subscriptions
+
     type: simple
+
     type_params:
+
       measure: active_subscriptions
 ```
 
@@ -188,23 +290,41 @@ Measures are deprecated in the new spec and are replaced with simple metrics.
 
 ```yml
 models:
+
   - name: customers
+
     semantic_model:
+
       enabled: true
+
     agg_time_dimension: first_ordered_at
+
     columns:
+
       - name: customer_id
+
         entity:
+
           name: customer
+
           type: primary
+
       - name: first_ordered_at
+
         dimension:
+
           type: time
+
         granularity: day
+
     metrics:
+
       - name: lifetime_spend_pretax
+
         type: simple # simple metrics
+
         agg: sum
+
         expr: amount_pretax
 ```
 
@@ -212,25 +332,45 @@ models:
 
 ```yml
 semantic_models:
+
   - name: customers
+
     model: ref('customers')
+
     entities:
+
       - name: customer
+
         type: primary
+
         expr: customer_id
+
     dimensions:
+
       - name: first_ordered_at
+
         type: time
+
         type_params:
+
           time_granularity: day
+
     measures:
+
       - name: lifetime_spend_pretax
+
         agg: sum
 
+
+
 metrics:
+
   - name: lifetime_spend_pretax
+
     type: simple
+
     type_params:
+
       measure: lifetime_spend_pretax
 ```
 
@@ -242,31 +382,57 @@ Define simple metrics inside the model, and create cross‑model metrics under a
 
 ```yml
 # define simple metrics where the data lives
+
 models:
+
   - name: orders
+
     ...
+
     semantic_model:
+
       enabled: true
+
     metrics:
+
       - name: orders
+
         type: simple
+
         agg: count
+
         expr: 1
+
+
 
   - name: website
+
     semantic_model:
+
       enabled: true
+
     metrics:
+
       - name: sessions
+
         type: simple
+
         agg: count
+
         expr: 1
 
+
+
 # advanced metrics under top-level metrics key
+
 metrics:
+
   - name: orders_per_session
+
     type: ratio
+
     numerator: orders
+
     denominator: sessions
 ```
 
@@ -274,22 +440,39 @@ metrics:
 
 ```yml
 semantic_models:
+
   - name: orders
+
     model: ref('orders')
+
     measures:
+
       - name: orders
-        agg: count
-  - name: website
-    model: ref('website')
-    measures:
-      - name: sessions
+
         agg: count
 
+  - name: website
+
+    model: ref('website')
+
+    measures:
+
+      - name: sessions
+
+        agg: count
+
+
+
 metrics:
+
   - name: orders_per_session
+
     type: ratio
+
     type_params:
+
       numerator: { measure: orders }
+
       denominator: { measure: sessions }
 ```
 
@@ -308,15 +491,25 @@ The `type_params` key is deprecated. The following are direct keys on the metric
 
 ```yml
 models:
+
   - name: payments
+
     semantic_model:
+
       enabled: true
+
     metrics:
+
       - name: revenue_p95
+
         type: simple
+
         agg: percentile
+
         expr: amount
+
         percentile: 95.0
+
         percentile_type: discrete
 ```
 
@@ -324,11 +517,17 @@ models:
 
 ```yml
 metrics:
+
   - name: revenue_p95
+
     type: simple
+
     type_params:
+
       expr: amount
+
       percentile: 95.0
+
       percentile_type: discrete
 ```
 
@@ -338,16 +537,27 @@ For [derived metrics](./derived.md), `type_params.metrics` is renamed `input_met
 
 ```yaml
 metrics:
+
   - name: d7_booking_change
+
     description: Difference between bookings now and 7 days ago
+
     type: derived
+
     label: d7 bookings change
+
     expr: current_bookings - bookings_7_days_ago
+
     input_metrics:
+
       - name: bookings
+
         alias: current_bookings
+
       - name: bookings
+
         offset_window: 7 days
+
         alias: bookings_7_days_ago
 ```
 
@@ -355,16 +565,27 @@ metrics:
 
 ```yaml
 - name: d7_booking_change
+
   description: Difference between bookings now and 7 days ago
+
   type: derived
+
   label: d7 bookings change
+
   type_params:
+
     expr: bookings - bookings_7_days_ago
+
     metrics:
+
       - name: bookings
+
         alias: current_bookings
+
       - name: bookings
+
         offset_window: 7 days
+
         alias: bookings_7_days_ago
 ```
 
@@ -374,9 +595,13 @@ For [ratio metrics](./ratio.md), `numerator` and `denominator` are now direct ke
 
 ```yaml
 metrics:
+
   - name: conversion_rate
+
     type: ratio
+
     numerator: conversions
+
     denominator: sessions
 ```
 
@@ -384,10 +609,15 @@ metrics:
 
 ```yaml
 metrics:
+
   - name: conversion_rate
+
     type: ratio
+
     type_params:
+
       numerator: conversions
+
       denominator: sessions
 ```
 
@@ -400,11 +630,17 @@ For [cumulative metrics](./cumulative.md):
 
 ```yaml
 metrics:
+
   - name: revenue_mtd_cumulative
+
     type: cumulative
+
     input_metric: revenue_daily
+
     window: 30d
+
     grain_to_date: month
+
     period_agg: sum
 ```
 
@@ -412,13 +648,21 @@ metrics:
 
 ```yaml
 metrics:
+
   - name: revenue_mtd_cumulative
+
     type: cumulative
+
     type_params:
+
       measure: revenue_daily  
+
       cumulative_type_params:
+
         window: 30d
+
         grain_to_date: month
+
         period_agg: sum
 ```
 
@@ -434,14 +678,23 @@ For [conversion metrics](./conversion.md), the following `type_params.conversion
 
 ```yaml
 metrics:
+
   - name: paid_signup_conversion
+
     type: conversion
+
     entity: user_id
+
     calculation: conversion_rate
+
     base_metric: signups
+
     conversion_metric: paid_signups
+
     constant_properties:
+
       - base_property: plan
+
         conversion_property: plan
 ```
 
@@ -449,15 +702,25 @@ metrics:
 
 ```yaml
 metrics:
+
   - name: paid_signup_conversion
+
     type: conversion
+
     type_params:
+
       conversion_type_params:
+
         entity: user_id
+
         calculation: conversion_rate
+
         base_measure: signups            
+
         conversion_measure: paid_signups
+
         constant_properties:
+
           plan: pro
 ```
 
@@ -491,6 +754,7 @@ To update packages, a package maintainer should:
 
   ```bash
   dbt parse
+
   dbt sl validate
   ```
 
@@ -500,6 +764,7 @@ To update packages, a package maintainer should:
 
   ```bash
   dbt parse
+
   mf validate-configs
   ```
 
@@ -526,6 +791,7 @@ The [dbt-autofix tool](https://github.com/dbt-labs/dbt-autofix) rewrites legacy 
 
    ```bash
    dbt parse
+
    mf validate-configs
    ```
 

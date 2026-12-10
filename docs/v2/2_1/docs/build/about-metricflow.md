@@ -106,15 +106,25 @@ Using the following query creates a situation where multiple analysts working on
 
 ```sql
 select
+
     date_trunc('day',orders.ordered_at) as day, 
+
     case when customers.first_ordered_at is not null then true else false end as is_new_customer,
+
     sum(orders.order_total) as order_total
+
 from
+
   orders
+
 left join
+
   customers
+
 on
+
   orders.customer_id = customers.customer_id
+
 group by 1, 2
 ```
 
@@ -132,70 +142,135 @@ Additionally, the `customers` semantic model defines a derived categorical dimen
 
 ```yaml
 models:
+
   - name: orders    # The name of the model
+
     semantic_model:
+
       enabled: true
+
       name: orders_semantic_model
+
     
+
     agg_time_dimension: metric_time # Default aggregation time dimension
+
     
+
     columns:
+
       # Primary entity - order_id
+
       - name: order_id
+
         description: "Primary key for orders table"
+
         entity:
+
           type: primary
+
           name: order_id
+
           label: "Order ID"
+
       
+
       # Foreign entity - customer
+
       - name: customer_id
+
         description: "Foreign key linking to customers"
+
         entity:
+
           type: foreign
+
           name: customer
+
           label: "Customer"
+
       
+
       # Time dimension - metric_time
+
       - name: ordered_at
+
         granularity: day
+
         dimension:
+
           type: time
+
           label: "Order Date"
+
           description: "Date when the order was placed"
+
     
+
     metrics:
+
       # Simple metric for order total revenue
+
       - name: order_total
+
         description: "Total revenue from orders"
+
         label: "Order Total Revenue"
+
         type: simple
+
         agg: sum
+
         expr: order_total
 
+
+
   - name: customers    # The customers model with semantic layer constructs defined
+
     semantic_model:
+
       enabled: true
+
       name: customers_semantic_model
+
     
+
     agg_time_dimension: first_ordered_at
+
     
+
     columns:
+
       # Primary entity - customer
+
       - name: customer_id
+
         description: "Primary key for customers table"
+
         entity:
+
           type: primary
+
           name: customer
+
           label: "Customer"
+
       
+
       # Time dimension - first_ordered_at
+
       - name: first_ordered_at
+
         description: "Date of customer's first order"
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: first_ordered_at
+
           label: "First Order Date"
 ```
 
@@ -207,54 +282,103 @@ Similarly, you can add additional dimensions like `is_food_order` to your semant
 
 ```yaml
 models:
+
   - name: orders    # The name of the semantic model
+
     semantic_model:
+
       enabled: true
+
       name: orders_semantic_model
+
     
+
     agg_time_dimension: metric_time # Default aggregation time dimension
+
     
+
     columns:
+
       # Primary entity - order_id
+
       - name: order_id
+
         description: "Primary key for orders table"
+
         entity:
+
           type: primary
+
           name: order_id
+
           label: "Order ID"
+
       
+
       # Foreign entity - customer
+
       - name: customer_id
+
         description: "Foreign key linking to customers"
+
         entity:
+
           type: foreign
+
           name: customer
+
           label: "Customer"
+
       
+
       # Time dimension - metric_time
+
       - name: ordered_at
+
         description: "Date when the order was placed"
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: metric_time
+
           label: "Order Date"
+
       
+
       # Categorical dimension - is_food_order
+
       - name: is_food_order
+
         description: "Indicates if this is a food order"
+
         dimension:
+
           type: categorical
+
           name: is_food_order
+
           label: "Is Food Order"
+
     
+
     metrics:
+
       # Simple metric for order total revenue
+
       - name: order_total
+
         description: "Total revenue from orders"
+
         label: "Order Total Revenue"
+
         type: simple
+
         agg: sum
+
         expr: order_total
 ```
 
@@ -264,18 +388,31 @@ Imagine an even more complex metric is needed, such as the amount of money earne
 
 ```sql
 select
+
     date_trunc('day',orders.ordered_at) as day, 
+
     sum(case when is_food_order = true then order_total else null end) as food_order,
+
     sum(orders.order_total) as sum_order_total,
+
     food_order/sum_order_total
+
 from
+
   orders
+
 left join
+
   customers
+
 on
+
   orders.customer_id = customers.customer_id
+
 where
+
   case when customers.first_ordered_at is not null then true else false end = true
+
 group by 1
 ```
 
@@ -285,104 +422,203 @@ MetricFlow simplifies the SQL process through metric YAML configurations as show
 
 ```yaml
 models:
+
   - name: orders    
+
     semantic_model:
+
       enabled: true
+
       name: orders_semantic_model
+
     
+
     agg_time_dimension: ordered_at # Default aggregation time dimension
+
     
+
     columns:
+
       # Primary entity - order_id
+
       - name: order_id
+
         description: "Primary key for orders table"
+
         entity:
+
           type: primary
+
           name: order_id
+
           label: "Order ID"
+
       
+
       # Foreign entity - customer
+
       - name: customer_id
+
         description: "Foreign key linking to customers"
+
         entity:
+
           type: foreign
+
           name: customer
+
           label: "Customer"
+
       
+
       # Time dimension - ordered_at
+
       - name: ordered_at
+
         description: "Date when the order was placed"
+
         granularity: day
+
         dimension:
+
           type: time
+
           label: "Order Date"
+
       
+
       # Categorical dimension - is_food_order
+
       - name: is_food_order
+
         description: "Indicates if this is a food order"
+
         dimension:
+
           type: categorical
+
           name: is_food_order
+
           label: "Is Food Order"
+
     
+
     metrics:
+
       # Simple metric for total order revenue
+
       - name: order_total
+
         description: "Total revenue from orders"
+
         label: "Order Total Revenue"
+
         type: simple
+
         agg: sum
+
         expr: order_total
+
       
+
       # Simple metric for food order revenue
+
       - name: food_revenue
+
         description: "Revenue from food orders only"
+
         label: "Food order revenue"
+
         type: simple
+
         agg: sum
+
         expr: "case when is_food_order = true then order_total else 0 end"
 
+
+
       # Simple metric for count of distinct customers in orders
+
       - name: total_customers
+
         description: "Count of unique customers with orders"
+
         label: "Total customers"
+
         type: simple
+
         agg: count_distinct
+
         expr: customer_id
 
+
+
   - name: customers    # The name of the second semantic model
+
     semantic_model:
+
       enabled: true
+
       name: customers_semantic_model
+
     
+
     agg_time_dimension: first_ordered_at
+
     
+
     columns:
+
       # Primary entity - customer
+
       - name: customer_id
+
         description: "Primary key for customers table"
+
         entity:
+
           type: primary
+
           name: customer
+
           label: "Customer"
+
       
+
       # Time dimension - first_ordered_at
+
       - name: first_ordered_at
+
         description: "Date of customer's first order"
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: first_ordered_at
+
           label: "First Order Date"
 
+
+
 metrics:
+
   - name: food_revenue_per_customer
+
     description: "Revenue from food orders from returning customers"
+
     label: "Food % of order total"
+
     type: ratio
+
     numerator:
+
       name: food_revenue
+
     denominator:
+
       name: total_customers
 ```
 

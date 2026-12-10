@@ -19,7 +19,9 @@ If you don't know which model to use, start with the business question. For exam
 
 ```text
 We need to report gross revenue and order count by customer segment and month.
+
 Find the best models to build on, explain your choices, and propose the Semantic
+
 Layer definitions before editing files.
 ```
 
@@ -29,8 +31,11 @@ Give dbt Wizard a specific model when you know the starting point:
 
 ```text
 Build Semantic Layer definitions for fct_orders. First determine the dbt version
+
 and inspect the model grain, columns, lineage, and existing YAML. Propose the
+
 entities, dimensions, and metrics before making changes. Include total revenue,
+
 order count, and a monthly time dimension.
 ```
 
@@ -57,36 +62,67 @@ For dbt 1.12 and later and dbt v2, a generated definition can resemble the follo
 
 ```yaml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true
+
     agg_time_dimension: ordered_at
+
     columns:
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order
+
       - name: customer_id
+
         entity:
+
           type: foreign
+
           name: customer
+
       - name: ordered_at
+
         granularity: day
+
         dimension:
+
           type: time
+
       - name: order_status
+
         dimension:
+
           type: categorical
+
     metrics:
+
       - name: total_revenue
+
         type: simple
+
         label: Total Revenue
+
         agg: sum
+
         expr: order_total
+
       - name: order_count
+
         type: simple
+
         label: Order Count
+
         agg: count_distinct
+
         expr: order_id
 ```
 
@@ -94,29 +130,53 @@ For dbt 1.6 through 1.11, expect the top-level semantic model pattern:
 
 ```yaml
 semantic_models:
+
   - name: orders
+
     model: ref('fct_orders')
+
     defaults:
+
       agg_time_dimension: ordered_at
+
     entities:
+
       - name: order
+
         type: primary
+
         expr: order_id
+
     dimensions:
+
       - name: ordered_at
+
         type: time
+
         type_params:
+
           time_granularity: day
+
     measures:
+
       - name: total_revenue
+
         agg: sum
+
         expr: order_total
 
+
+
 metrics:
+
   - name: total_revenue
+
     type: simple
+
     label: Total Revenue
+
     type_params:
+
       measure: total_revenue
 ```
 
@@ -128,8 +188,11 @@ Ask dbt Wizard to validate after you approve the YAML:
 
 ```text
 Validate the Semantic Layer changes. Parse the project, run the supported
+
 Semantic Layer validation for this environment, and report errors, warnings,
+
 and any checks you couldn't complete. Don't change the definitions to silence
+
 an error without explaining the root cause.
 ```
 
@@ -149,12 +212,15 @@ After the initial definitions validate, continue with focused prompts rather tha
 
 ```text
 Add a derived average order value metric using the existing revenue and order
+
 count metrics. Explain how the metric joins and time grain will behave before
+
 editing the YAML.
 ```
 
 ```text
 Create a saved query for monthly revenue and order count grouped by customer
+
 segment. Reuse existing entities and dimensions, and validate every reference.
 ```
 

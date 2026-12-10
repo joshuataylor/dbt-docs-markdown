@@ -18,29 +18,53 @@ You can specify the `environmentId` to return model information for all models i
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       models (first: 100) {
+
         edges {
+
           node {
+
             name
+
             description
+
             access
+
             accountId
+
             catalog {
+
               owner
+
             }
+
             config
+
             environmentId
+
             tests {
+
               name
+
               description
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

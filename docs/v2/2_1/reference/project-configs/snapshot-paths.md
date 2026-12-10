@@ -1,6 +1,6 @@
 # snapshot-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshot-paths: [directorypath]
@@ -23,7 +23,6 @@ Paths specified in `snapshot-paths` must be relative to the location of your `db
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     snapshot-paths: ["snapshots"]
     ```
@@ -31,7 +30,6 @@ Paths specified in `snapshot-paths` must be relative to the location of your `db
 * ❌ **Don't:**
 
   * Avoid absolute paths:
-
     ```yml
     snapshot-paths: ["/Users/username/project/snapshots"]
     ```
@@ -40,7 +38,7 @@ Paths specified in `snapshot-paths` must be relative to the location of your `db
 
 ### Use a subdirectory named `archives` instead of `snapshots`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshot-paths: ["archives"]

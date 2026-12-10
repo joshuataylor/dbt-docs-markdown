@@ -33,7 +33,9 @@ For example, consider a table of employees with the following columns:
 
 ```sql
 employee_id (primary key)
+
 first_name
+
 last_name
 ```
 
@@ -49,8 +51,11 @@ For example, consider a table of students with the following columns:
 
 ```sql
 student_id (primary key)
+
 email (unique key)
+
 first_name
+
 last_name
 ```
 
@@ -68,6 +73,7 @@ customers table:
 
 ```sql
 customer_id (primary key)
+
 customer_name
 ```
 
@@ -75,7 +81,9 @@ orders table:
 
 ```sql
 order_id (primary key)
+
 order_date
+
 customer_id (foreign key)
 ```
 
@@ -93,22 +101,39 @@ The following is the complete spec for entities:
 
 ```yaml
 models:
+
   - name: model_name
+
     semantic_model:
+
       enabled: true
+
       name: semantic_model_name
+
       
+
     # ...rest of the semantic model config (labels, groups, etc.)
 
+
+
     columns:
+
       - name: transaction_id                 
+
         entity:
+
           type: primary # Required; primary | natural | foreign | unique
+
           name: entity_name # Optional; defaults to column name
+
           description: "A description of the field or role the entity takes in this table"
+
           # Additional configuration
+
           config: # Optional
+
             meta:
+
               owner: "Team Name"
 ```
 
@@ -118,19 +143,33 @@ Here's an example of how to define entities in a semantic model:
 
 ```yaml
 models:
+
   - name: your_model_name
+
     semantic_model:
+
       enabled: true
 
+
+
     columns:
+
       - name: id_transaction
+
         entity:
+
           type: primary
+
           name: transaction
 
+
+
       - name: id_order
+
         entity:
+
           type: foreign
+
           name: order
 ```
 
@@ -142,10 +181,15 @@ For example:
 
 ```yaml
 # Derived entities (expression-based)
+
 derived_semantics:
+
   entities:
+
     - name: user
+
       type: foreign
+
       expr: "substring(id_order from 2)" # Required
 ```
 
@@ -157,14 +201,23 @@ If a table doesn't have any key (like a primary key), use *surrogate combination
 
 ```yaml
 models:
+
   - name: your_model_name
+
     semantic_model:
+
       enabled: true
 
+
+
     derived_semantics:
+
       entities:
+
         - name: brand_target_key
+
           type: foreign
+
           expr: "date_key || '|' || brand_code"
 ```
 
@@ -176,7 +229,9 @@ Consider a `date_categories` table with the following columns:
 
 ```sql
 date_id (primary key)
+
 date_day (unique key)
+
 fiscal_year_name
 ```
 
@@ -184,8 +239,11 @@ And an `orders` table with the following columns:
 
 ```sql
 order_id (primary key)
+
 ordered_at
+
 delivered_at
+
 order_total
 ```
 
@@ -197,37 +255,69 @@ First, we need to define two `unique` entities in the `date_categories` with the
 
 ```yaml
 models:
+
   - name: date_categories
+
     semantic_model:
+
       enabled: true
+
+
 
     agg_time_dimension: date_day
 
+
+
     columns:
+
       - name: date_id
+
         entity:
+
           type: primary
+
           name: date_id
 
+
+
       - name: date_day
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: date_day
 
+
+
       - name: fiscal_year_name
+
         dimension:
+
           type: categorical
+
           name: fiscal_year_name
+
           description: "Formatted fiscal year string (e.g. 'FY2025')"
 
+
+
     derived_semantics: # Unique entities 
+
       entities:
+
         - name: ordered_at_entity
+
           type: unique
+
           expr: date_day
+
         - name: delivered_at_entity
+
           type: unique
+
           expr: date_day
 ```
 
@@ -237,37 +327,69 @@ Then, we need to add these same entities as `foreign` keys to our `orders` model
 
 ```yaml
 models:
+
   - name: orders
+
     semantic_model:
+
       enabled: true
+
+
 
     agg_time_dimension: ordered_at
 
+
+
     columns:
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order_id
 
+
+
       - name: ordered_at
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: ordered_at
 
+
+
     derived_semantics: # Foreign keys
+
       entities:
+
         - name: ordered_at_entity
+
           type: foreign
+
           expr: ordered_at
+
         - name: delivered_at_entity
+
           type: foreign
+
           expr: delivered_at
 
+
+
     metrics:
+
       - name: order_total
+
         type: simple
+
         agg: sum
+
         description: "Total amount for each order including taxes."
 ```
 

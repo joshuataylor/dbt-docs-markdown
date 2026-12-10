@@ -40,21 +40,33 @@ Here's a complete example of the metrics spec configuration:
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: metric name                     ## Required
+
     description: description               ## Optional
+
     type: the type of the metric          ## Required
+
     type_params:                          ## Required
+
       - specific properties for the metric type
+
     config:                               ## Optional
+
       meta:
+
         my_meta_config:  'config'         ## Optional
+
     label: The display name for your metric. This value will be shown in downstream tools. ## Required
+
     filter: |                             ## Optional            
+
       {{  Dimension('entity__name') }} > 0 and {{ Dimension(' entity__another_name') }} is not
+
       null and {{ Metric('metric_name', group_by=['entity_name']) }} > 5
 ```
 
@@ -80,24 +92,43 @@ The granularity can be set using the `time_granularity` parameter on the metric,
 
 ```yaml
 semantic_models:
+
   ...
+
   dimensions:
+
     - name: order_time
+
       type: time
+
       type_params:
+
       time_granularity: hour
+
   measures:
+
     - name: orders
+
       expr: 1
+
       agg: sum
 
+
+
 metrics:
+
   - name: orders
+
     type: simple
+
     label: Count of Orders
+
     type_params:
+
       measure:
+
         name: orders
+
     time_granularity: month -- Optional, defaults to day
 ```
 
@@ -107,29 +138,49 @@ metrics:
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: The metric name 
+
     description: The metric description 
+
     type: conversion 
+
     label: YOUR_LABEL 
+
     type_params: #
+
       conversion_type_params: 
+
         entity: ENTITY
+
         calculation: CALCULATION_TYPE 
+
         base_measure: 
+
           name: The name of the measure 
+
           fill_nulls_with: Set the value in your metric definition instead of null (such as zero) 
+
           join_to_timespine: true/false
+
         conversion_measure:
+
           name: The name of the measure 
+
           fill_nulls_with: Set the value in your metric definition instead of null (such as zero) 
+
           join_to_timespine: true/false
+
         window: TIME_WINDOW
+
         constant_properties:
+
           - base_property: DIMENSION or ENTITY
+
             conversion_property: DIMENSION or ENTITY
 ```
 
@@ -139,20 +190,31 @@ metrics:
 
 [Cumulative metrics](./cumulative.md) aggregate a measure over a given window. If no window is specified, the window will accumulate the measure over all of the recorded time period. Note that you will need to create the [time spine model](./metricflow-time-spine.md) before you add cumulative metrics.
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 # Cumulative metrics aggregate a measure over a given window. The window is considered infinite if no window parameter is passed (accumulate the measure over all of time)
+
 metrics:
+
   - name: wau_rolling_7
+
     type: cumulative
+
     label: Weekly active users
+
     type_params:
+
       measure:
+
         name: active_users
+
         fill_nulls_with: 0
+
         join_to_timespine: true
+
       cumulative_type_params:
+
         window: 7 days
 ```
 
@@ -162,20 +224,31 @@ metrics:
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: order_gross_profit
+
     description: Gross profit from each order.
+
     type: derived
+
     label: Order gross profit
+
     type_params:
+
       expr: revenue - cost
+
       metrics:
+
         - name: order_total
+
           alias: revenue
+
         - name: order_cost
+
           alias: cost
 ```
 
@@ -185,26 +258,43 @@ metrics:
 
 (Applies to dbt v1.11 and earlier)
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: cancellation_rate
+
     type: ratio
+
     label: Cancellation rate
+
     type_params:
+
       numerator: cancellations
+
       denominator: transaction_amount
+
     filter: |   
+
       {{ Dimension('customer__country') }} = 'MX'
+
   - name: enterprise_cancellation_rate
+
     type: ratio
+
     type_params:
+
       numerator:
+
         name: cancellations
+
         filter: {{ Dimension('company__tier') }} = 'enterprise'  
+
       denominator: transaction_amount
+
     filter: | 
+
       {{ Dimension('customer__country') }} = 'MX' 
 ```
 
@@ -218,20 +308,31 @@ metrics:
 
 **Note:** If you've already defined the measure using the `create_metric: True` parameter, you don't need to create simple metrics. However, if you would like to include a constraint on top of the measure, you will need to create a simple type metric.
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 metrics:
+
   - name: cancellations
+
     description: The number of cancellations
+
     type: simple
+
     label: Cancellations
+
     type_params:
+
       measure:
+
         name: cancellations_usd  # Specify the measure you are creating a proxy for.
+
         fill_nulls_with: 0
+
         join_to_timespine: true
+
     filter: |
+
       {{ Dimension('order__value')}} > 100 and {{Dimension('user__acquisition')}} is not null
 ```
 
@@ -241,19 +342,29 @@ Configure a filter using Jinja templating and the following syntax to reference 
 
 Refer to [Metrics as dimensions](./ref-metrics-in-filters.md) for details on how to use metrics as dimensions with metric filters:
 
-models/metrics/file\_name.yml
+models/metrics/file_name.yml
 
 ```yaml
 filter: |
+
   {{ Entity('entity_name') }}
 
+
+
 filter: |
+
   {{ Dimension('primary_entity__dimension_name') }}
 
-filter: |
-  {{ TimeDimension('time_dimension', 'granularity') }}
+
 
 filter: |
+
+  {{ TimeDimension('time_dimension', 'granularity') }}
+
+
+
+filter: |
+
  {{ Metric('metric_name', group_by=['entity_name']) }}
 ```
 
@@ -261,6 +372,7 @@ For example, if you want to filter for the order date dimension grouped by month
 
 ```yaml
 filter: |
+
   {{ TimeDimension('order_date', 'month') }}
 ```
 

@@ -62,16 +62,27 @@ profiles.yml
 
 ```yaml
 <profile-name>:
+
   target: <target-name>
+
   outputs:
+
     <target-name>:
+
       type: teradata
+
       user: <username>
+
       password: <password>
+
       schema: <database-name>
+
       tmode: ANSI
+
       threads: [optional, 1 or more]
+
       #optional fields
+
       <field-name: <field-value>
 ```
 
@@ -113,11 +124,11 @@ The plugin also supports the following optional connection parameters:
 | `max_message_body`    | `"2097000"`                                  | quoted integer | Specifies the maximum Response Message size in bytes. Equivalent to the Teradata JDBC Driver `MAX_MESSAGE_BODY` connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `partition`           | `"DBC/SQL"`                                  | string         | Specifies the database partition. Equivalent to the Teradata JDBC Driver `PARTITION` connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `request_timeout`     | `"0"`                                        | quoted integer | Specifies the timeout for executing each SQL request. Zero means no timeout.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `retries`             | `0`                                          | integer        | Allows an adapter to automatically try again when the attempt to open a new connection on the database has a transient, infrequent error. This option can be set using the retries configuration. Default value is 0. The default wait period between connection attempts is one second. retry\_timeout (seconds) option allows us to adjust this waiting period.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `retries`             | `0`                                          | integer        | Allows an adapter to automatically try again when the attempt to open a new connection on the database has a transient, infrequent error. This option can be set using the retries configuration. Default value is 0. The default wait period between connection attempts is one second. retry_timeout (seconds) option allows us to adjust this waiting period.                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `runstartup`          | "false"                                      | quoted boolean | Controls whether the user's STARTUP SQL request is executed after logon. For more information, refer to User STARTUP SQL Request. Equivalent to the Teradata JDBC Driver RUNSTARTUP connection parameter. If retries is set to 3, the adapter will try to establish a new connection three times if an error occurs.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `sessions`            |                                              | quoted integer | Specifies the number of data transfer connections for FastLoad or FastExport. The default (recommended) lets the database choose the appropriate number of connections. Equivalent to the Teradata JDBC Driver SESSIONS connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `sip_support`         | `"true"`                                     | quoted boolean | Controls whether StatementInfo parcel is used. Equivalent to the Teradata JDBC Driver `SIP_SUPPORT` connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `sp_spl`              | `"true"`                                     | quoted boolean | Controls whether stored procedure source code is saved in the database when a SQL stored procedure is created. Equivalent to the Teradata JDBC Driver SP\_SPL connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `sp_spl`              | `"true"`                                     | quoted boolean | Controls whether stored procedure source code is saved in the database when a SQL stored procedure is created. Equivalent to the Teradata JDBC Driver SP_SPL connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `sslca`               |                                              | string         | Specifies the file name of a PEM file that contains Certificate Authority (CA) certificates for use with `sslmode` values `VERIFY-CA` or `VERIFY-FULL`. Equivalent to the Teradata JDBC Driver `SSLCA` connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `sslcrc`              | `"ALLOW"`                                    | string         | Equivalent to the Teradata JDBC Driver SSLCRC connection parameter. Values are case-insensitive.<br />• ALLOW provides "soft fail" behavior such that communication failures are ignored during certificate revocation checking.<br />• REQUIRE mandates that certificate revocation checking must succeed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `sslcapath`           |                                              | string         | Specifies a directory of PEM files that contain Certificate Authority (CA) certificates for use with `sslmode` values `VERIFY-CA` or `VERIFY-FULL`. Only files with an extension of `.pem` are used. Other files in the specified directory are not used. Equivalent to the Teradata JDBC Driver `SSLCAPATH` connection parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -163,9 +174,9 @@ Model contracts are supported with dbt-teradata v1.7.1 and onwards. Constraint s
 
 | Constraint type | Support Platform | enforcement |
 | --------------- | ---------------- | ----------- |
-| not\_null       | ✅ Supported     | ✅ Enforced |
-| primary\_key    | ✅ Supported     | ✅ Enforced |
-| foreign\_key    | ✅ Supported     | ✅ Enforced |
+| not_null        | ✅ Supported     | ✅ Enforced |
+| primary_key     | ✅ Supported     | ✅ Enforced |
+| foreign_key     | ✅ Supported     | ✅ Enforced |
 | unique          | ✅ Supported     | ✅ Enforced |
 | check           | ✅ Supported     | ✅ Enforced |
 
@@ -173,7 +184,7 @@ Refer to [Model contracts](../../mesh/govern/model-contracts.md) for more info.
 
 ## Support for `dbt-utils` package
 
-`dbt-utils` package is supported through `teradata/teradata_utils` dbt package. The package provides a compatibility layer between `dbt_utils` and `dbt-teradata`. See [teradata\_utils](https://hub.getdbt.com/teradata/teradata_utils/latest/) package for install instructions.
+`dbt-utils` package is supported through `teradata/teradata_utils` dbt package. The package provides a compatibility layer between `dbt_utils` and `dbt-teradata`. See [teradata_utils](https://hub.getdbt.com/teradata/teradata_utils/latest/) package for install instructions.
 
 ### Cross DB macros
 
@@ -183,30 +194,30 @@ For using cross-DB macros, teradata-utils as a macro namespace will not be used,
 
 #### Compatibility
 
-| Macro Group           | Macro Name         | Status | Comment                                                      |
-| --------------------- | ------------------ | ------ | ------------------------------------------------------------ |
-| Cross-database macros | current\_timestamp | ✅     | custom macro provided                                        |
-| Cross-database macros | dateadd            | ✅     | custom macro provided                                        |
-| Cross-database macros | datediff           | ✅     | custom macro provided, see [compatibility note](#datediff)   |
-| Cross-database macros | split\_part        | ✅     | custom macro provided                                        |
-| Cross-database macros | date\_trunc        | ✅     | custom macro provided                                        |
-| Cross-database macros | hash               | ✅     | custom macro provided, see [compatibility note](#hash)       |
-| Cross-database macros | replace            | ✅     | custom macro provided                                        |
-| Cross-database macros | type\_string       | ✅     | custom macro provided                                        |
-| Cross-database macros | last\_day          | ✅     | no customization needed, see [compatibility note](#last_day) |
-| Cross-database macros | width\_bucket      | ✅     | no customization                                             |
-| Cross-database macros | generate\_series   | ✅     | custom macro provided                                        |
-| Cross-database macros | date\_spine        | ✅     | no customization                                             |
+| Macro Group           | Macro Name        | Status | Comment                                                      |
+| --------------------- | ----------------- | ------ | ------------------------------------------------------------ |
+| Cross-database macros | current_timestamp | ✅     | custom macro provided                                        |
+| Cross-database macros | dateadd           | ✅     | custom macro provided                                        |
+| Cross-database macros | datediff          | ✅     | custom macro provided, see [compatibility note](#datediff)   |
+| Cross-database macros | split_part        | ✅     | custom macro provided                                        |
+| Cross-database macros | date_trunc        | ✅     | custom macro provided                                        |
+| Cross-database macros | hash              | ✅     | custom macro provided, see [compatibility note](#hash)       |
+| Cross-database macros | replace           | ✅     | custom macro provided                                        |
+| Cross-database macros | type_string       | ✅     | custom macro provided                                        |
+| Cross-database macros | last_day          | ✅     | no customization needed, see [compatibility note](#last_day) |
+| Cross-database macros | width_bucket      | ✅     | no customization                                             |
+| Cross-database macros | generate_series   | ✅     | custom macro provided                                        |
+| Cross-database macros | date_spine        | ✅     | no customization                                             |
 
 #### examples for cross DB macros
 
 ##### replace
 
-{{ dbt.replace("string\_text\_column", "old\_chars", "new\_chars") }} {{ replace('abcgef', 'g', 'd') }}
+{{ dbt.replace("string_text_column", "old_chars", "new_chars") }} {{ replace('abcgef', 'g', 'd') }}
 
-##### date\_trunc
+##### date_trunc
 
-{{ dbt.date\_trunc("date\_part", "date") }} {{ dbt.date\_trunc("DD", "'2018-01-05 12:00:00'") }}
+{{ dbt.date_trunc("date_part", "date") }} {{ dbt.date_trunc("DD", "'2018-01-05 12:00:00'") }}
 
 ##### datediff
 
@@ -219,39 +230,34 @@ For using cross-DB macros, teradata-utils as a macro namespace will not be used,
 If not specified the code defaults to using `GLOBAL_FUNCTIONS.hash_md5`. See the following instructions on how to install the custom UDF:
 
 1. Download the md5 UDF implementation from Teradata (registration required): <https://downloads.teradata.com/download/extensibility/md5-message-digest-udf>.
-
 2. Unzip the package and go to `src` directory.
-
 3. Start up `bteq` and connect to your database.
-
 4. Create database `GLOBAL_FUNCTIONS` that will host the UDF. You can't change the database name as it's hardcoded in the macro:
-
    ```sql
    CREATE DATABASE GLOBAL_FUNCTIONS AS PERMANENT = 60e6, SPOOL = 120e6;
    ```
-
 5. Create the UDF. Replace `<CURRENT_USER>` with your current database user:
-
    ```sql
    GRANT CREATE FUNCTION ON GLOBAL_FUNCTIONS TO <CURRENT_USER>;
+
    DATABASE GLOBAL_FUNCTIONS;
+
    .run file = hash_md5.btq
    ```
-
 6. Grant permissions to run the UDF with grant option.
-
    ```sql
    GRANT EXECUTE FUNCTION ON GLOBAL_FUNCTIONS TO PUBLIC WITH GRANT OPTION;
    ```
 
-Instruction on how to add md5\_udf variable in dbt\_project.yml for custom hash function:
+Instruction on how to add md5_udf variable in dbt_project.yml for custom hash function:
 
 ```yaml
 vars:
+
   md5_udf: Custom_database_name.hash_method_function
 ```
 
-##### last\_day
+##### last_day
 
 `last_day` in `teradata_utils`, unlike the corresponding macro in `dbt_utils`, doesn't support `quarter` datepart.
 

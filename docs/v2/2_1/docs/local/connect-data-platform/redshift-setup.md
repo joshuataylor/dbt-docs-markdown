@@ -97,18 +97,31 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       port: 5439
+
       database: JAFFLE_SHOP
+
       schema: JAFFLE_TEST
+
       ra3_node: true
+
       method: database
+
       host: ABC123.COM
+
       user: JANE.SMITH@YOURCOMPANY.COM
+
       password: ABC123
+
       threads: 16
 ```
 
@@ -127,20 +140,35 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       port: 5439
+
       database: JAFFLE_SHOP
+
       schema: JAFFLE_TEST
+
       ra3_node: false
+
       method: iam
+
       host: YOURHOSTNAME.COM
+
       user: JANE.SMITH@YOURCOMPANY.COM
+
       iam_profile: YOUR_PROFILE_NAME
+
       cluster_id: ABC123
+
       region: us-east-1
+
       threads: 16
 ```
 
@@ -171,22 +199,39 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       method: browser_identity_center
+
       host: hostname.region.redshift.amazonaws.com
+
       port: 5439
+
       dbname: analytics
+
       schema: analytics
+
       idc_region: us-east-1
+
       issuer_url: https://identitycenter.amazonaws.com/ssoins-1234567890abcdef
 
+
+
       # Optional
+
       idp_listen_port: 7890
+
       idc_client_display_name: Amazon Redshift driver
+
       idp_response_timeout: 60
+
       threads: 4
 ```
 

@@ -4,6 +4,7 @@ It happens to the best of data people: The `orders` table always needs to filter
 
 ```sql
 select * from {{ source('backend_db', 'orders') }}
+
 where status != 'employee_order'
 ```
 
@@ -17,6 +18,7 @@ In the scenario above if you now needed to filter on an additional new `status` 
 
 ```sql
 select * from {{ source('backend_db', 'orders') }}
+
 where status not in ('employee_order', 'influencer_order') --list of order statuses to filter out
 ```
 

@@ -71,9 +71,13 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
    ```sql
    create warehouse transforming;
+
    create database raw;
+
    create database analytics;
+
    create schema raw.jaffle_shop;
+
    create schema raw.stripe;
    ```
 
@@ -83,9 +87,13 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
      ```sql
      create table raw.jaffle_shop.customers 
+
      ( id integer,
+
        first_name varchar,
+
        last_name varchar
+
      );
      ```
 
@@ -93,11 +101,17 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
      ```sql
      copy into raw.jaffle_shop.customers (id, first_name, last_name)
+
      from 's3://dbt-tutorial-public/jaffle_shop_customers.csv'
+
      file_format = (
+
          type = 'CSV'
+
          field_delimiter = ','
+
          skip_header = 1
+
          ); 
      ```
 
@@ -105,11 +119,17 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
      ```sql
      create table raw.jaffle_shop.orders
+
      ( id integer,
+
        user_id integer,
+
        order_date date,
+
        status varchar,
+
        _etl_loaded_at timestamp default current_timestamp
+
      );
      ```
 
@@ -117,11 +137,17 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
      ```sql
      copy into raw.jaffle_shop.orders (id, user_id, order_date, status)
+
      from 's3://dbt-tutorial-public/jaffle_shop_orders.csv'
+
      file_format = (
+
          type = 'CSV'
+
          field_delimiter = ','
+
          skip_header = 1
+
          );
      ```
 
@@ -129,13 +155,21 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
      ```sql
      create table raw.stripe.payment 
+
      ( id integer,
+
        orderid integer,
+
        paymentmethod varchar,
+
        status varchar,
+
        amount integer,
+
        created date,
+
        _batched_at timestamp default current_timestamp
+
      );
      ```
 
@@ -143,11 +177,17 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
      ```sql
      copy into raw.stripe.payment (id, orderid, paymentmethod, status, amount, created)
+
      from 's3://dbt-tutorial-public/stripe_payments.csv'
+
      file_format = (
+
          type = 'CSV'
+
          field_delimiter = ','
+
          skip_header = 1
+
          );
      ```
 
@@ -155,7 +195,9 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
    ```sql
    select * from raw.jaffle_shop.customers;
+
    select * from raw.jaffle_shop.orders;
+
    select * from raw.stripe.payment;   
    ```
 
@@ -375,73 +417,105 @@ Name the new branch `build-project`.
 
 #### Snowflake
 
-models/staging/jaffle\_shop/src\_jaffle\_shop.yml
+models/staging/jaffle_shop/src_jaffle_shop.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     tables:
+
       - name: customers
+
       - name: orders
 ```
 
 #### BigQuery
 
-models/staging/jaffle\_shop/src\_jaffle\_shop.yml
+models/staging/jaffle_shop/src_jaffle_shop.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: dbt-tutorial
+
     schema: jaffle_shop
+
     tables:
+
       - name: customers
+
       - name: orders
 ```
 
 #### Redshift
 
-models/staging/jaffle\_shop/src\_jaffle\_shop.yml
+models/staging/jaffle_shop/src_jaffle_shop.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     schema: jaffle_shop
+
     tables:
+
       - name: customers
+
       - name: orders
 ```
 
 #### Databricks
 
-models/staging/jaffle\_shop/src\_jaffle\_shop.yml
+models/staging/jaffle_shop/src_jaffle_shop.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     schema: default
+
     tables:
+
       - name: customers
+
         identifier: jaffle_shop_customers
+
       - name: orders
+
         identifier: jaffle_shop_orders
 ```
 
 #### Starburst Galaxy
 
-models/staging/jaffle\_shop/src\_jaffle\_shop.yml
+models/staging/jaffle_shop/src_jaffle_shop.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: dbt_quickstart
+
     schema: jaffle_shop
+
     tables:
+
       - name: customers
+
         identifier: jaffle_shop_customers
+
       - name: orders
+
         identifier: jaffle_shop_orders
 ```
 
@@ -455,66 +529,91 @@ In your source file, you can also use the **Generate model** button to create a 
 
 ##### Snowflake
 
-models/staging/stripe/src\_stripe.yml
+models/staging/stripe/src_stripe.yml
 
 ```yaml
 sources:
+
   - name: stripe
+
     database: raw
+
     schema: stripe
+
     tables:
+
       - name: payment
 ```
 
 ##### BigQuery
 
-models/staging/stripe/src\_stripe.yml
+models/staging/stripe/src_stripe.yml
 
 ```yaml
 sources:
+
   - name: stripe
+
     database: dbt-tutorial
+
     schema: stripe
+
     tables:
+
       - name: payment
 ```
 
 ##### Redshift
 
-models/staging/stripe/src\_stripe.yml
+models/staging/stripe/src_stripe.yml
 
 ```yaml
 sources:
+
   - name: stripe
+
     schema: stripe
+
     tables:
+
       - name: payment
 ```
 
 ##### Databricks
 
-models/staging/stripe/src\_stripe.yml
+models/staging/stripe/src_stripe.yml
 
 ```yaml
 sources:
+
   - name: stripe
+
     schema: default
+
     tables:
+
       - name: payment
+
         identifier: stripe_payments
 ```
 
 ##### Starburst Galaxy
 
-models/staging/stripe/src\_stripe.yml
+models/staging/stripe/src_stripe.yml
 
 ```yaml
 sources:
+
   - name: stripe
+
     database: dbt_quickstart
+
     schema: jaffle_shop
+
     tables:
+
       - name: payment
+
         identifier: stripe_payments
 ```
 
@@ -529,27 +628,36 @@ Follow these steps to add your staging models to your project.
 1. In the `jaffle_shop` sub-directory, create the file `stg_customers.sql`. Or, you can use the **Generate model** button to create a new model file for each source.
 2. Copy the following query into the file and click **Save**.
 
-models/staging/jaffle\_shop/stg\_customers.sql
+models/staging/jaffle_shop/stg_customers.sql
 
 ```sql
   select
+
    id as customer_id,
+
    first_name,
+
    last_name
+
   from {{ source('jaffle_shop', 'customers') }}
 ```
 
 3. In the same `jaffle_shop` sub-directory, create the file `stg_orders.sql`
 4. Copy the following query into the file and click **Save**.
 
-models/staging/jaffle\_shop/stg\_orders.sql
+models/staging/jaffle_shop/stg_orders.sql
 
 ```sql
   select
+
     id as order_id,
+
     user_id as customer_id,
+
     order_date,
+
     status
+
   from {{ source('jaffle_shop', 'orders') }}
 ```
 
@@ -558,81 +666,121 @@ models/staging/jaffle\_shop/stg\_orders.sql
 
 #### Snowflake
 
-models/staging/stripe/stg\_payments.sql
+models/staging/stripe/stg_payments.sql
 
 ```sql
 select
+
    id as payment_id,
+
    orderid as order_id,
+
    paymentmethod as payment_method,
+
    status,
+
    -- amount is stored in cents, convert it to dollars
+
    amount / 100 as amount,
+
    created as created_at
+
 from {{ source('stripe', 'payment') }}
 ```
 
 #### BigQuery
 
-models/staging/stripe/stg\_payments.sql
+models/staging/stripe/stg_payments.sql
 
 ```sql
 select
+
    id as payment_id,
+
    orderid as order_id,
+
    paymentmethod as payment_method,
+
    status,
+
    -- amount is stored in cents, convert it to dollars
+
    amount / 100 as amount,
+
    created as created_at
+
 from {{ source('stripe', 'payment') }}
 ```
 
 #### Redshift
 
-models/staging/stripe/stg\_payments.sql
+models/staging/stripe/stg_payments.sql
 
 ```sql
 select
+
    id as payment_id,
+
    orderid as order_id,
+
    paymentmethod as payment_method,
+
    status,
+
    -- amount is stored in cents, convert it to dollars
+
    amount / 100 as amount,
+
    created as created_at
+
 from {{ source('stripe', 'payment') }}
 ```
 
 #### Databricks
 
-models/staging/stripe/stg\_payments.sql
+models/staging/stripe/stg_payments.sql
 
 ```sql
 select
+
    id as payment_id,
+
    orderid as order_id,
+
    paymentmethod as payment_method,
+
    status,
+
    -- amount is stored in cents, convert it to dollars
+
    amount / 100 as amount,
+
    created as created_at
+
 from {{ source('stripe', 'payment') }}
 ```
 
 #### Starburst Galaxy
 
-models/staging/stripe/stg\_payments.sql
+models/staging/stripe/stg_payments.sql
 
 ```sql
 select
+
    id as payment_id,
+
    order_id,
+
    paymentmethod as payment_method,
+
    status,
+
    -- amount is stored in cents, convert it to dollars
+
    amount / 100 as amount,
+
    created as created_at
+
 from {{ source('stripe', 'payment') }}
 ```
 
@@ -647,43 +795,79 @@ This phase is the [marts layer](../best-practices/how-we-structure/1-guide-overv
 1. Create the file `models/marts/fct_orders.sql`.
 2. Copy the following query into the file and click **Save**.
 
-models/marts/fct\_orders.sql
+models/marts/fct_orders.sql
 
 ```sql
 with orders as  (
+
    select * from {{ ref('stg_orders' )}}
+
 ),
+
+
+
 
 
 payments as (
+
    select * from {{ ref('stg_payments') }}
+
 ),
+
+
+
 
 
 order_payments as (
+
    select
+
        order_id,
+
        sum(case when status = 'success' then amount end) as amount
 
 
+
+
+
    from payments
+
    group by 1
+
 ),
+
+
+
 
 
 final as (
 
 
+
+
+
    select
+
        orders.order_id,
+
        orders.customer_id,
+
        orders.order_date,
+
        coalesce(order_payments.amount, 0) as amount
 
 
+
+
+
    from orders
+
    left join order_payments using (order_id)
+
 )
+
+
+
 
 
 select * from final
@@ -692,37 +876,65 @@ select * from final
 3. In the `models/marts` directory, create the file `dim_customers.sql`.
 4. Copy the following query into the file and click **Save**.
 
-models/marts/dim\_customers.sql
+models/marts/dim_customers.sql
 
 ```sql
 with customers as (
+
    select * from {{ ref('stg_customers')}}
+
 ),
+
 orders as (
+
    select * from {{ ref('fct_orders')}}
+
 ),
+
 customer_orders as (
+
    select
+
        customer_id,
+
        min(order_date) as first_order_date,
+
        max(order_date) as most_recent_order_date,
+
        count(order_id) as number_of_orders,
+
        sum(amount) as lifetime_value
+
    from orders
+
    group by 1
+
 ),
+
 final as (
+
    select
+
        customers.customer_id,
+
        customers.first_name,
+
        customers.last_name,
+
        customer_orders.first_order_date,
+
        customer_orders.most_recent_order_date,
+
        coalesce(customer_orders.number_of_orders, 0) as number_of_orders,
+
        customer_orders.lifetime_value
+
    from customers
+
    left join customer_orders using (customer_id)
+
 )
+
 select * from final
 ```
 
@@ -755,17 +967,25 @@ Make sure to save all semantic models and metrics under the directory defined in
 
 2. Add the following code to that newly created file:
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     description: |
+
       Order fact table. This table's grain is one row per order.
+
     semantic_model:
+
       enabled: true
+
       name: orders
+
       
+
     agg_time_dimension: order_date
 ```
 
@@ -787,26 +1007,43 @@ Add entities to your `fct_orders.yml` semantic model file:
 
 (Applies to dbt v1.12 and later)
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true
+
       name: orders
+
       
+
     agg_time_dimension: order_date
+
     
+
     columns:
+
       # Entities
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order_id
+
       - name: customer_id
+
         entity:
+
           name: customer
+
           type: foreign
 ```
 
@@ -818,31 +1055,53 @@ Add dimensions to your `fct_orders.yml` semantic model file:
 
 (Applies to dbt v1.12 and later)
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true
+
       name: orders
+
       
+
     agg_time_dimension: order_date
+
     
+
     columns:
+
       # Entities
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order_id
+
       - name: customer_id
+
         entity:
+
           name: customer
+
           type: foreign
+
       # Newly added - Dimensions      
+
       - name: order_date
+
         granularity: day
+
         dimension:
+
           type: time
 ```
 
@@ -854,61 +1113,113 @@ models:
 
 Add simple metrics to your `fct_orders.yml` model file:
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true
+
       name: orders
+
       
+
     agg_time_dimension: order_date
+
     
+
     columns:
+
       # Entities
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order_id
+
       - name: customer_id
+
         entity:
+
           name: customer
+
           type: foreign
+
       # Dimensions      
+
       - name: order_date
+
         granularity: day
+
         dimension:
+
           type: time
+
       - name: amount
+
         dimension:
+
           type: categorical
+
           
+
     # Newly added - Simple metrics
+
     metrics:
+
       - name: order_total
+
         description: The total amount for each order including taxes
+
         type: simple
+
         label: Order total
+
         agg: sum
+
         expr: amount
+
       - name: order_count
+
         type: simple
+
         label: Order count
+
         agg: sum
+
         expr: 1
+
       - name: customers_with_orders
+
         description: Distinct count of customers placing orders
+
         type: simple
+
         label: Customers with orders
+
         agg: count_distinct
+
         expr: customer_id
+
       - name: order_value_p99
+
         type: simple
+
         label: Order value P99
+
         agg: percentile
+
         expr: amount
+
         percentile: 99.0
+
         percentile_type: discrete
 ```
 
@@ -944,84 +1255,159 @@ Make sure to save all semantic models and metrics under the directory defined in
 
 (Applies to dbt v1.12 and later)
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     semantic_model:
+
       enabled: true
+
       name: orders
+
       
+
     agg_time_dimension: order_date
+
     
+
     columns:
+
       - name: order_id
+
         entity:
+
           type: primary
+
           name: order_id
+
       - name: customer_id
+
         entity:
+
           name: customer
+
           type: foreign
+
       - name: order_date
+
         granularity: day
+
         dimension:
+
           type: time
+
       - name: amount
+
         dimension:
+
           type: categorical
+
           
+
     metrics:
+
       # Simple type metrics
+
       - name: order_total
+
         description: Sum of orders value
+
         type: simple
+
         label: Order total
+
         agg: sum
+
         expr: amount
+
       - name: order_count
+
         description: Number of orders
+
         type: simple
+
         label: Order count
+
         agg: sum
+
         expr: 1
+
       - name: customers_with_orders
+
         description: Distinct count of customers placing orders
+
         type: simple
+
         label: Customers with orders
+
         agg: count_distinct
+
         expr: customer_id
+
       - name: large_orders
+
         description: Count of orders with order total over 20
+
         type: simple
+
         label: Large orders
+
         agg: sum
+
         expr: 1
+
         filter: |
+
           {{ Dimension('order_id__amount') }} >= 20
+
       # Ratio type metric
+
       - name: avg_order_value
+
         label: Average order value
+
         description: Average value of each order
+
         type: ratio
+
         numerator: order_total
+
         denominator: order_count
+
       # Cumulative type metrics
+
       - name: cumulative_order_amount_mtd
+
         label: Cumulative order amount MTD
+
         description: The month to date value of all orders
+
         type: cumulative
+
         grain_to_date: month
+
         input_metric: order_total
+
       # Derived metric
+
       - name: pct_of_orders_that_are_large
+
         label: Percent of orders that are large
+
         description: Percent of orders that are large
+
         type: derived
+
         expr: large_orders / order_count
+
         input_metrics:
+
           - name: large_orders
+
           - name: order_count
 ```
 
@@ -1040,62 +1426,115 @@ After setting up your orders model:
 
 (Applies to dbt v1.12 and later)
 
-models/dim\_customers.yml
+models/dim_customers.yml
 
 ```yaml
 models:
+
   - name: dim_customers
+
     semantic_model:
+
       enabled: true
+
       name: customers
+
       
+
     agg_time_dimension: most_recent_order_date
+
     
+
     columns:
+
       # Entities
+
       - name: customer_id
+
         entity:
+
           name: customer
+
           type: primary
+
       # Dimensions
+
       - name: first_name
+
         dimension:
+
           name: customer_name
+
           type: categorical
+
       - name: first_order_date
+
         granularity: day
+
         dimension:
+
           type: time
+
       - name: most_recent_order_date
+
         granularity: day
+
         dimension:
+
           type: time
+
       - name: number_of_orders
+
         dimension:
+
           type: categorical
+
       - name: lifetime_value
+
         dimension:
+
           type: categorical
+
           
+
     # Metrics
+
     metrics:
+
       - name: customers_with_orders
+
         label: Customers with orders
+
         description: Unique count of customers placing orders
+
         type: simple
+
         agg: count_distinct
+
         expr: customer_id
+
       - name: count_lifetime_orders
+
         description: Total count of orders per customer
+
         type: simple
+
         label: Lifetime orders
+
         agg: sum
+
         expr: number_of_orders
+
       - name: lifetime_spend
+
         description: Gross customer lifetime spend inclusive of taxes
+
         type: simple
+
         label: Lifetime spend
+
         agg: sum
+
         expr: lifetime_value
 ```
 
@@ -1482,7 +1921,7 @@ This section will guide you on how to use the Hex integration to query your metr
 
    * In the first cell, you can see a table of the `order_total` metric over time. Add the `order_count` metric to this table.
    * The second cell shows a line graph of the `order_total` metric over time. Play around with the graph! Try changing the time grain using the **Time unit** drop-down menu.
-   * The next table in the notebook, labeled “Example\_query\_2”, shows the number of customers who have made their first order on a given day. Create a new chart cell. Make a line graph of `first_ordered_at` vs `customers` to see how the number of new customers each day changes over time.
+   * The next table in the notebook, labeled “Example_query_2”, shows the number of customers who have made their first order on a given day. Create a new chart cell. Make a line graph of `first_ordered_at` vs `customers` to see how the number of new customers each day changes over time.
    * Create a new semantic layer cell and pick one or more metrics. Filter your metric(s) by one or more dimensions.
 
 ![Query metrics using Hex ](/img/docs/dbt-platform/semantic-layer/hex_make_sl_cell.png?v=2 "Query metrics using Hex ")Query metrics using Hex
@@ -1542,10 +1981,15 @@ Use steps 1 through 5 only if you are on Snowflake. Databricks has a separate [S
 
 ```sql
 select * from
+
   {{ semantic_layer.query (
+
     metrics = ['order_total', 'order_count', 'large_orders', 'customers_with_orders', 'avg_order_value', 'pct_of_orders_that_are_large'],
+
     group_by = 
+
     [Dimension('metric_time').grain('day') ]
+
 ) }}
 ```
 

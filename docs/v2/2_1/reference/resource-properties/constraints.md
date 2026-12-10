@@ -23,9 +23,9 @@ Select the adapter-specific tab for more information on [constraint](./constrain
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -33,9 +33,9 @@ Select the adapter-specific tab for more information on [constraint](./constrain
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -43,9 +43,9 @@ Select the adapter-specific tab for more information on [constraint](./constrain
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ❌        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -53,9 +53,9 @@ Select the adapter-specific tab for more information on [constraint](./constrain
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ✅       |
-| foreign\_key    | ✅        | ✅       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ✅       |
+| foreign_key     | ✅        | ✅       |
 | unique          | ✅        | ✅       |
 | check           | ✅        | ✅       |
 
@@ -65,9 +65,9 @@ Currently, `not_null` and `check` constraints are enforced only after a model is
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ❌       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ❌       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ✅        | ❌       |
 
@@ -77,9 +77,9 @@ Currently, `not_null` and `check` constraints are enforced only after a model is
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ❌        | ❌       |
 | check           | ✅        | ✅       |
 
@@ -89,9 +89,9 @@ Microsoft Fabric creates the table first, then adds some constraints in separate
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -99,9 +99,9 @@ Microsoft Fabric creates the table first, then adds some constraints in separate
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ❌        | ❌       |
-| primary\_key    | ❌        | ❌       |
-| foreign\_key    | ❌        | ❌       |
+| not_null        | ❌        | ❌       |
+| primary_key     | ❌        | ❌       |
+| foreign_key     | ❌        | ❌       |
 | unique          | ❌        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -136,40 +136,75 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: <model_name>
+
     
+
     # required
+
     config:
+
       materialized: table
+
       contract: {enforced: true}
+
     
+
     # model-level constraints
+
     constraints:
+
       - type: primary_key
+
         columns: [first_column, second_column, ...]
+
         warn_unsupported: True # show a warning if unsupported
+
       - type: foreign_key # multi_column
+
         columns: [first_column, second_column, ...]
+
         to: ref('my_model_to') | source('source', 'source_table')
+
         to_columns: [other_model_first_column, other_model_second_columns, ...]
+
       - type: check
+
         columns: [first_column, second_column, ...]
+
         expression: "first_column != second_column"
+
         name: human_friendly_name
+
       - type: ...
+
     
+
     columns:
+
       - name: first_column
+
         data_type: string
+
         
+
         # column-level constraints
+
         constraints:
+
           - type: not_null
+
           - type: unique
+
           - type: foreign_key
+
             to: ref('my_model_to') | source('source', 'source_table')
+
             to_columns: [other_model_column]
+
             warn_unenforced: False # skips warning if supported but not enforced
+
           - type: ...
 ```
 
@@ -192,18 +227,27 @@ To that end, there are two optional fields you can specify on any filter:
 
 * PostgreSQL constraints documentation: [here](https://www.postgresql.org/docs/current/ddl-constraints.html#id-1.5.4.6.6)
 
-models/constraints\_example.sql
+models/constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -211,47 +255,81 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
           - type: primary_key
+
           - type: check
+
             expression: "id > 0"
+
       - name: customer_name
+
         data_type: text
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
 Expected DDL to enforce constraints:
 
-target/run/.../constraints\_example.sql
+target/run/.../constraints_example.sql
 
 ```sql
 create table "database_name"."schema_name"."constraints_example__dbt_tmp"
+
 ( 
+
     id integer not null primary key check (id > 0),
+
     customer_name text,
+
     first_transaction_date date    
+
 )
+
 ;
+
 insert into "database_name"."schema_name"."constraints_example__dbt_tmp" 
+
 (   
+
     id,
+
     customer_name,  
+
     first_transaction_date
+
 ) 
+
 (
+
 select 
+
     1 as id, 
+
     'My Favorite Customer' as customer_name, 
+
     cast('2019-01-01' as date) as first_transaction_date
+
 );
 ```
 
@@ -259,18 +337,27 @@ select
 
 Redshift currently only enforces `not null` constraints; all other constraints are metadata only. Additionally, Redshift does not allow column checks at the time of table creation. See more in the Redshift documentation [here](https://docs.aws.amazon.com/redshift/latest/dg/t_Defining_constraints.html).
 
-models/constraints\_example.sql
+models/constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -278,23 +365,41 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: integer
+
         constraints:
+
           - type: not_null
+
           - type: primary_key # not enforced  -- will warn & include
+
           - type: check       # not supported -- will warn & skip
+
             expression: "id > 0"
+
         data_tests:
+
           - unique            # primary_key constraint is not enforced
+
       - name: customer_name
+
         data_type: varchar
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
@@ -302,26 +407,43 @@ Note that Redshift limits the maximum length of the `varchar` values to 256 char
 
 Expected DDL to enforce constraints:
 
-target/run/.../constraints\_example.sql
+target/run/.../constraints_example.sql
 
 ```sql
 
+
 create table "database_name"."schema_name"."constraints_example__dbt_tmp"
+
     
+
 (
+
     id integer not null,
+
     customer_name varchar,
+
     first_transaction_date date,
+
     primary key(id)
+
 )    
+
 ;
 
+
+
 insert into "database_name"."schema_name"."constraints_example__dbt_tmp"
+
 (   
+
 select
+
     1 as id,
+
     'My Favorite Customer' as customer_name,
+
     cast('2019-01-01' as date) as first_transaction_date
+
 ); 
 ```
 
@@ -336,18 +458,27 @@ It is important to note that only the `not null` (and the `not null` property of
 
 Currently, Snowflake doesn't support the `check` syntax and dbt will skip the `check` config and raise a warning message if it is set on some models in the dbt project.
 
-models/constraints\_example.sql
+models/constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -355,44 +486,75 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: integer
+
         description: hello
+
         constraints:
+
           - type: not_null
+
           - type: primary_key # not enforced  -- will warn & include
+
           - type: check       # not supported -- will warn & skip
+
             expression: "id > 0"
+
         data_tests:
+
           - unique            # need this test because primary_key constraint is not enforced
+
       - name: customer_name
+
         data_type: text
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
 Expected DDL to enforce constraints:
 
-target/run/.../constraints\_example.sql
+target/run/.../constraints_example.sql
 
 ```sql
 create or replace transient table <database>.<schema>.constraints_example        
+
 (
+
     id integer not null primary key,
+
     customer_name text,
+
     first_transaction_date date  
+
 )
+
 as
+
 (
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
+
 );
 ```
 
@@ -404,18 +566,27 @@ Documentation: <https://cloud.google.com/bigquery/docs/reference/standard-sql/da
 
 Data types: <https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types>
 
-models/constraints\_example.sql
+models/constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -423,92 +594,157 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
           - type: primary_key # not enforced  -- will warn & include
+
           - type: check       # not supported -- will warn & skip
+
             expression: "id > 0"
+
         data_tests:
+
           - unique            # primary_key constraint is not enforced
+
       - name: customer_name
+
         data_type: string
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
 ### Expected DDL to enforce constraints:
 
-target/run/.../constraints\_example.sql
+target/run/.../constraints_example.sql
 
 ```sql
 create or replace table `<project>`.`<dataset>`.`constraints_example`        
+
 (
+
     id integer not null,
+
     customer_name string,
+
     first_transaction_date date  
+
 )
+
 as
+
 (
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
+
 );
 ```
 
 ### Column-level constraint on nested column:
 
-models/nested\_column\_constraints\_example.sql
+models/nested_column_constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select
+
   'string' as a,
+
   struct(
+
     1 as id,
+
     'name' as name,
+
     struct(2 as id, struct('test' as again, 2 as even_more) as another) as double_nested
+
   ) as b
 ```
 
-models/nested\_fields.yml
+models/nested_fields.yml
 
 ```yml
 
+
 models:
+
   - name: nested_column_constraints_example
+
     config:
+
       contract: 
+
         enforced: true
+
     columns:
+
       - name: a
+
         data_type: string
+
       - name: b.id
+
         data_type: integer
+
         constraints:
+
           - type: not_null
+
       - name: b.name
+
         description: test description
+
         data_type: string
+
       - name: b.double_nested.id
+
         data_type: integer
+
       - name: b.double_nested.another.again
+
         data_type: string
+
       - name: b.double_nested.another.even_more
+
         data_type: integer
+
         constraints: 
+
           - type: not_null
 ```
 
@@ -528,18 +764,27 @@ This means that:
 
 See [this page](https://docs.databricks.com/tables/constraints.html) with more details about the support of constraints on Databricks.
 
-models/constraints\_example.sql
+models/constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -547,37 +792,61 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
           - type: primary_key # not enforced  -- will warn & include
+
           - type: check       # not supported -- will warn & skip
+
             expression: "id > 0"
+
         data_tests:
+
           - unique            # primary_key constraint is not enforced
+
       - name: customer_name
+
         data_type: text
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
 Expected DDL to enforce constraints:
 
-target/run/.../constraints\_example.sql
+target/run/.../constraints_example.sql
 
 ```sql
   create or replace table schema_name.constraints_example 
+
   using delta 
+
   as
+
     select
+
       1 as id,
+
       'My Favorite Customer' as customer_name,
+
       cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -585,6 +854,7 @@ Followed by the statements
 
 ```sql
 alter table schema_name.constraints_example change column id set not null;
+
 alter table schema_name.constraints_example add constraint 472394792387497234 check (id > 0);
 ```
 
@@ -604,18 +874,27 @@ Be aware of the following limitations and requirements:
 
 For more on Microsoft Fabric setup, refer to [Microsoft Fabric Data Warehouse configurations](../resource-configs/fabric-configs.md).
 
-models/constraints\_example.sql
+models/constraints_example.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table"
+
   )
+
 }}
 
+
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
 ```
 
@@ -623,40 +902,68 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
     constraints:
+
       - type: primary_key
+
         columns: [id]
+
         name: pk_constraints_example
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
           - type: check       # not supported -- will warn & skip
+
             expression: "id > 0"
+
         data_tests:
+
           - unique            # primary_key constraint is not enforced
+
       - name: customer_name
+
         data_type: varchar(100)
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
 Expected SQL to enforce constraints:
 
-target/run/.../constraints\_example.sql
+target/run/.../constraints_example.sql
 
 ```sql
 create table schema_name.constraints_example
+
 (
+
     id int not null,
+
     customer_name varchar(100),
+
     first_transaction_date date
+
 );
+
+
 
 alter table schema_name.constraints_example add constraint pk_constraints_example primary key nonclustered(id) not enforced;
 ```
@@ -677,21 +984,33 @@ You can implement constraints in a couple of different ways:
 
 Here's an example of how to implement tag-based masking policies with contracts and constraints using the following syntax:
 
-models/constraints\_example.yml
+models/constraints_example.yml
 
 ```yaml
 
+
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
       materialized: table
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: custom
+
             expression: "tag (my_tag = 'my_value')" #  A custom SQL expression used to enforce a specific constraint on a column.
 ```
 
@@ -703,20 +1022,32 @@ To generate a YAML with all the columns, you can use `generate_model_yaml` from 
 
 Alternatively, you can add a masking policy without tags:
 
-models/constraints\_example.yml
+models/constraints_example.yml
 
 ```yaml
 
+
 models:
+
   - name: constraints_example
+
     config:
+
       contract:
+
         enforced: true
+
       materialized: table
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: custom
+
             expression: "masking policy my_policy"
 ```

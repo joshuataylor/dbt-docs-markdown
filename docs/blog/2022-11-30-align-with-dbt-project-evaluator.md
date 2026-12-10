@@ -1,8 +1,8 @@
 On this page
 
-# Introducing the dbt\_project\_evaluator: Automatically evaluate your dbt project for alignment with best practices
+# Introducing the dbt_project_evaluator: Automatically evaluate your dbt project for alignment with best practices
 
-November 30, 2022 · 7 min read
+November 30, 2022 · 8 min read
 
 [![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](./authors/grace-goheen.md)
 
@@ -45,7 +45,7 @@ Even with all of these great resources, evaluating a dbt project still took cons
 
 Flash forward through a six month long development process…
 
-The [dbt\_project\_evaluator](https://github.com/dbt-labs/dbt-project-evaluator) was born: a dbt package that uses the shared language of SQL, models, and tests to identify and assert specific recommendations for a given dbt project.
+The [dbt_project_evaluator](https://github.com/dbt-labs/dbt-project-evaluator) was born: a dbt package that uses the shared language of SQL, models, and tests to identify and assert specific recommendations for a given dbt project.
 
 ## How the `dbt_project_evaluator` package works
 
@@ -55,7 +55,7 @@ When you install and run this package in your own dbt project, it will:
 2. Capture each misalignment of an established “best practice” in a dbt model.
 3. Test these new models to alert you to the presence of misalignments in your dbt project.
 
-Currently, the dbt\_project\_evaluator package covers five main categories:
+Currently, the dbt_project_evaluator package covers five main categories:
 
 | Category      | Example Best Practices                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

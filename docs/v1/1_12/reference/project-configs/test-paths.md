@@ -1,6 +1,6 @@
 # test-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 test-paths: [directorypath]
@@ -22,7 +22,6 @@ Paths specified in `test-paths` must be relative to the location of your `dbt_pr
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     test-paths: ["test"]
     ```
@@ -30,7 +29,6 @@ Paths specified in `test-paths` must be relative to the location of your `dbt_pr
 * ❌ **Don't:**
 
   * Avoid absolute paths:
-
     ```yml
     test-paths: ["/Users/username/project/test"]
     ```
@@ -39,7 +37,7 @@ Paths specified in `test-paths` must be relative to the location of your `dbt_pr
 
 ### Use a subdirectory named `custom_tests` instead of `tests` for data tests
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 test-paths: ["custom_tests"]

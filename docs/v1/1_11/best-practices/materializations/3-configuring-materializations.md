@@ -15,10 +15,16 @@ Let’s look at how we can use tables and views to get started with materializat
 
 ```sql
     {{
+
         config(
+
             materialized='view'
+
         )
+
     }}
+
+
 
     select ...
 ```
@@ -33,10 +39,16 @@ info
 
 ```sql
 {{
+
     config(
+
         materialized='table'
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -46,9 +58,15 @@ select ...
 ```python
 def model(dbt, session):
 
+
+
     dbt.config(materialized="table")
 
+
+
     # model logic
+
+
 
     return model_df
 ```

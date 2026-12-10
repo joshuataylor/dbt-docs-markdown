@@ -27,23 +27,41 @@ profiles.yml
 
 ```yaml
 <profile-name>:
+
   target: <target-name>
+
   outputs:
+
     <target-name>:
+
       type: deltastream
+
       
+
       # Required parameters
+
       token: [ your-api-token ] # Authentication token for DeltaStream API
+
       database: [ your-database ] # Target database name
+
       schema: [ your-schema ] # Target schema name
+
       organization_id: [ your-org-id ] # Organization identifier
+
       
+
       # Optional parameters
+
       url: [ https://api.deltastream.io/v2 ] # DeltaStream API URL, defaults to https://api.deltastream.io/v2
+
       timezone: [ UTC ] # Timezone for operations, defaults to UTC
+
       session_id: [ <empty string> ] # Custom session identifier for debugging purpose
+
       role: [ <empty string> ] # User role
+
       store: [ <empty string> ] # Target store name
+
       compute_pool: [ <empty string> ] # Compute pool name to be used if any else use the default compute pool
 ```
 
@@ -71,13 +89,21 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: prod
+
   outputs:
+
     prod:
+
       type: deltastream
+
       token: "{{ env_var('DELTASTREAM_API_TOKEN') }}"
+
       database: "{{ env_var('DELTASTREAM_DATABASE') }}"
+
       schema: "{{ env_var('DELTASTREAM_SCHEMA') }}"
+
       organization_id: "{{ env_var('DELTASTREAM_ORG_ID') }}"
 ```
 

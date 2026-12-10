@@ -1,4 +1,4 @@
-# About as\_native filter
+# About as_native filter
 
 The `as_native` Jinja filter will coerce Jinja-compiled output into its Python native representation according to [`ast.literal_eval`](https://docs.python.org/3/library/ast.html#ast.literal_eval). The result can be any Python native type (set, list, tuple, dict, etc).
 

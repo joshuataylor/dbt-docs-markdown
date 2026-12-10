@@ -34,7 +34,9 @@ Once you install the dbt platform CLI, you need to configure it to connect to a 
 
    ```yaml
    # dbt_project.yml
+
    dbt-cloud:
+
        project-id: PROJECT_ID
    ```
 
@@ -104,7 +106,10 @@ Here's an example of a [local package](../build/packages.md#local-packages) conf
 ```yaml
 # repository_root/my_dbt_project_in_a_subdirectory/packages.yml
 
+
+
 packages:
+
   - local: ../shared_macros
 ```
 
@@ -134,7 +139,7 @@ If you've never had a `.dbt` directory, you should perform the following recomme
   * macOS: `mkdir ~/.dbt`
   * Windows: `mkdir %USERPROFILE%\.dbt`
 
-### Move the dbt\_cloud.yml file
+### Move the dbt_cloud.yml file
 
 You can move the `dbt_cloud.yml` file into the `.dbt` directory using the `mv` command or by dragging and dropping the file into the `.dbt` directory by opening the Downloads folder using the "Go to Folder" dialog and then using drag-and-drop in the UI.
 

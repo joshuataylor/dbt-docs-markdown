@@ -11,19 +11,29 @@ When you execute a `dbt compile` or `dbt run` command, dbt:
 
 Any Jinja that relies on a result being returned from the database will error during the parse phase. For example, this SQL will return an error:
 
-models/order\_payment\_methods.sql
+models/order_payment_methods.sql
 
 ```sql
 1   {% set payment_method_query %}
+
 2   select distinct
+
 3   payment_method
+
 4   from {{ ref('raw_payments') }}
+
 5   order by 1
+
 6   {% endset %}
+
 7
+
 8   {% set results = run_query(payment_method_query) %}
+
 9
+
 10  {# Return the first column #}
+
 11  {% set payment_methods = results.columns[0].values() %}
 ```
 
@@ -31,7 +41,9 @@ The error returned by dbt will look as follows:
 
 ```text
 Encountered an error:
+
 Compilation Error in model order_payment_methods (models/order_payment_methods.sql)
+
   'None' has no attribute 'table'
 ```
 
@@ -39,22 +51,35 @@ This is because line #11 in the earlier code example (`{% set payment_methods = 
 
 To work around this, wrap any problematic Jinja in an `{% if execute %}` statement:
 
-models/order\_payment\_methods.sql
+models/order_payment_methods.sql
 
 ```sql
 {% set payment_method_query %}
+
 select distinct
+
 payment_method
+
 from {{ ref('raw_payments') }}
+
 order by 1
+
 {% endset %}
 
+
+
 {% set results = run_query(payment_method_query) %}
+
 {% if execute %}
+
 {# Return the first column #}
+
 {% set payment_methods = results.columns[0].values() %}
+
 {% else %}
+
 {% set payment_methods = [] %}
+
 {% endif %}
 ```
 
@@ -66,8 +91,11 @@ That's because `execute` is `True` any time dbt compiles your models' SQL, not j
 
 ```jinja
 {% set results = none %}
+
 {% if execute and flags.WHICH in ['run', 'build'] %}
+
   {% set results = run_query(my_query) %}
+
 {% endif %}
 ```
 
@@ -106,14 +134,23 @@ Even though nothing is being executed yet, dbt still runs those log lines while 
 
 ```text
 $ dbt run
+
 15:42:01  Running with dbt=1.10.2
+
 15:42:01  I'm running a query now.  <------ this one is misleading!!!! no query is actually being run
+
 15:42:01  Found 1 model, 0 tests, 0 snapshots, 0 macros, 0 operations, 0 seed files, 0 sources, 0 exposures, 0 metrics
+
 15:42:01
+
 15:42:01  Concurrency: 8 threads (target='dev')
+
 15:42:01
+
 15:42:01  1 of 1 START table model analytics.my_model .................................. [RUN]
+
 15:42:01  I'm running a query now
+
 15:42:02  1 of 1 OK created table model analytics.my_model ............................. [OK in 0.36s]
 ```
 
@@ -123,8 +160,11 @@ Let's assume you have a relation named `relation` obtained using something like 
 
 ```jinja
 
+
 {%- if load_relation(relation) is none -%}
+
     {{ log("Relation is missing: " ~ relation, True) }}
+
 {% endif %}
 ```
 
@@ -134,8 +174,12 @@ Use the command `do exceptions.warn` to emit a warning during model execution wi
 
 ```jinja
 
+
 {%- if execute and load_relation(relation) is none -%}
+
     {% do exceptions.warn("Relation is missing: " ~ relation) %}
+
     {{ log("Relation is missing: " ~ relation, info=True) }}
+
 {%- endif -%}
 ```

@@ -25,9 +25,13 @@ To temporarily adjust session properties for a specific dbt model or a group of 
 
 ```sql
 {{
+
   config(
+
     pre_hook="set session query_max_run_time='10m'"
+
   )
+
 }}
 ```
 
@@ -51,19 +55,33 @@ Example configuration:
 
 ```yaml
 project_name:
+
   target: "dev"
+
   outputs:
+
     dev:
+
       type: watsonx_spark
+
       method: http
+
       schema: [schema name]
+
       host: [hostname]
+
       uri: [uri]
+
       catalog: [catalog name]
+
       use_ssl: false
+
       auth:
+
         instance: [Watsonx.data Instance ID]
+
         user: [username]
+
         apikey: [apikey]
 ```
 
@@ -84,10 +102,15 @@ By specifying file format dbt models. For example:
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     file_format='iceberg' or 'hive' or 'delta' or 'hudi'
+
   )
+
 }}
 ```
 
@@ -95,7 +118,7 @@ By specifying file format dbt models. For example:
 
 ## Seeds and prepared statements
 
-You can configure column data types either in the dbt\_project.yml file or in property files, as supported by dbt. For more details on seed configuration and best practices, refer to the [dbt seed configuration documentation](../seed-configs.md).
+You can configure column data types either in the dbt_project.yml file or in property files, as supported by dbt. For more details on seed configuration and best practices, refer to the [dbt seed configuration documentation](../seed-configs.md).
 
 ## Materializations
 

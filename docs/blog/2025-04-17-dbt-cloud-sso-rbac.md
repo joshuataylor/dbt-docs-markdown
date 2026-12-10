@@ -2,7 +2,7 @@ On this page
 
 # Establishing dbt Cloud: Securing your account through SSO & RBAC
 
-April 17, 2025 · 9 min read
+April 17, 2025 · 10 min read
 
 [![Brian Jan](/img/blog/authors/brian-jan.jpeg)](./authors/brian-jan.md)
 

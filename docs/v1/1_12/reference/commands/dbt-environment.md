@@ -29,33 +29,61 @@ The command returns the following information:
 
 ```bash
 ❯ dbt env show
+
 Local Configuration:
+
   Active account ID              185854
+
   Active project ID              271692
+
   Active host name               cloud.getdbt.com
+
   dbt_cloud.yml file path        /Users/cesar/.dbt/dbt_cloud.yml
+
   dbt_project.yml file path      /Users/cesar/git/cloud-cli-test-project/dbt_project.yml
+
   dbt CLI version          0.35.7
+
   OS info                        darwin arm64
 
+
+
 Cloud Configuration:
+
   Account ID                     185854
+
   Project ID                     271692
+
   Project name                   Snowflake
+
   Environment ID                 243762
+
   Environment name               Development
+
   Defer environment ID           [N/A]
+
   dbt version                    1.6.0-latest
+
   Target name                    default
+
   Connection type                snowflake
 
+
+
 Snowflake Connection Details:
+
   Account                        ska67070
+
   Warehouse                      DBT_TESTING_ALT
+
   Database                       DBT_TEST
+
   Schema                         CLOUD_CLI_TESTING
+
   Role                           SYSADMIN
+
   User                           dbt_cloud_user
+
   Client session keep alive      false 
 ```
 
@@ -75,19 +103,34 @@ Use the following flags (or options) with the `dbt environment` command:
 
   ```bash
     ❯ dbt help environment
+
     Interact with dbt environments
 
+
+
   Usage:
+
     dbt environment [command]
 
+
+
   Aliases:
+
     environment, env
 
+
+
   Available Commands:
+
     show        Show the working environment
 
+
+
   Flags:
+
     -h, --help   help for environment
+
+
 
   Use "dbt environment [command] --help" for more information about a command.
   ```
@@ -96,5 +139,6 @@ Use the following flags (or options) with the `dbt environment` command:
 
   ```shell
   dbt environment show --help
+
   dbt env show -h
   ```

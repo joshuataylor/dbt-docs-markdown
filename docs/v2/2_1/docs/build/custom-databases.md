@@ -16,16 +16,23 @@ The `database` configuration can be supplied for groups of models in the `dbt_pr
 
 This config changes all models in the `jaffle_shop` project to be built into a database called `jaffle_shop`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     +database: jaffle_shop
 
+
+
     # For BigQuery users:
+
     # project: jaffle_shop
 ```
 
@@ -33,18 +40,21 @@ models:
 
 This config changes a specific model to be built into a database called `jaffle_shop`.
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 
+
 {{ config(database="jaffle_shop") }}
+
+
 
 select * from ...
 ```
 
-### generate\_database\_name
+### generate_database_name
 
-The database name generated for a model is controlled by a macro called `generate_database_name`. This macro can be overridden in a dbt project to change how dbt generates model database names. This macro works similarly to the [generate\_schema\_name](./custom-schemas.md#advanced-custom-schema-configuration) macro.
+The database name generated for a model is controlled by a macro called `generate_database_name`. This macro can be overridden in a dbt project to change how dbt generates model database names. This macro works similarly to the [generate_schema_name](./custom-schemas.md#advanced-custom-schema-configuration) macro.
 
 To override dbt's database name generation, create a macro named `generate_database_name` in your own dbt project. The `generate_database_name` macro accepts two arguments:
 
@@ -53,21 +63,34 @@ To override dbt's database name generation, create a macro named `generate_datab
 
 The default implementation of `generate_database_name` simply uses the supplied `database` config if one is present, otherwise the database configured in the active `target` is used. This implementation looks like this:
 
-get\_custom\_database.sql
+get_custom_database.sql
 
 ```jinja2
 {% macro generate_database_name(custom_database_name=none, node=none) -%}
 
+
+
     {%- set default_database = target.database -%}
+
     {%- if custom_database_name is none -%}
+
+
 
         {{ default_database }}
 
+
+
     {%- else -%}
+
+
 
         {{ custom_database_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```

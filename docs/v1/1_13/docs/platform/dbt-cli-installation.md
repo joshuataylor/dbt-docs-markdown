@@ -57,18 +57,15 @@ pip uninstall dbt
 2. Install the dbt platform CLI with Homebrew:
 
    * First, remove the `dbt-labs` tap, the separate repository for packages, from Homebrew. This prevents Homebrew from installing packages from that repository:
-
      ```bash
      brew untap dbt-labs/dbt
      ```
-
    * Then, add and install the dbt platform CLI as a package:
-
      ```bash
      brew tap dbt-labs/dbt-cli
+
      brew install dbt
      ```
-
      If you have multiple taps, use `brew install dbt-labs/dbt-cli/dbt`.
 
 3. Verify your installation by running `dbt --help` in the command line. If you see the following output, you installed it correctly:
@@ -127,6 +124,7 @@ Refer to the [FAQs](#faqs) if your operating system runs into path conflicts.
 
 ```bash
 tar -xf dbt_0.29.9_linux_amd64.tar.gz
+
 ./dbt --version
 ```
 
@@ -173,7 +171,10 @@ Here's an example of a [local package](../build/packages.md#local-packages) conf
 ```yaml
 # repository_root/my_dbt_project_in_a_subdirectory/packages.yml
 
+
+
 packages:
+
   - local: ../shared_macros
 ```
 
@@ -217,8 +218,8 @@ To create an alias for the dbt platform CLI:
 
 4. Test and use the alias to run commands:
 
-   * To run the dbt platform CLI, use the `dbt-cli` command: `dbt-cli command_name`. Replace 'command\_name' with the specific dbt command you want to execute.
-   * To run dbt, use the `dbt` command: `dbt command_name`. Replace 'command\_name' with the specific dbt command you want to execute.
+   * To run the dbt platform CLI, use the `dbt-cli` command: `dbt-cli command_name`. Replace 'command_name' with the specific dbt command you want to execute.
+   * To run dbt, use the `dbt` command: `dbt command_name`. Replace 'command_name' with the specific dbt command you want to execute.
 
 You can then use the `dbt-cli` command to invoke the dbt platform CLI while you keep dbt installed natively.
 

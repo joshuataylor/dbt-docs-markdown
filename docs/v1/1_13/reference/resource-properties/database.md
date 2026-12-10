@@ -4,11 +4,17 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: <source_name>
+
     database: <database_name>
+
     tables:
+
       - name: <table_name>
+
       - ...
 ```
 
@@ -34,10 +40,16 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     tables:
+
       - name: orders
+
       - name: customers
 ```

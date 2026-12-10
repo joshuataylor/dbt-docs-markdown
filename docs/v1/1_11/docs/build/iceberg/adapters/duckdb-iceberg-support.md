@@ -4,10 +4,11 @@ dbt v2 only
 
 DuckDB support for `catalogs.yml` requires [dbt v2](../../../introduction.md) with the `use_catalogs_v2` behavior flag enabled. It isn't available in the legacy Python `dbt-duckdb` adapter for dbt v1.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   use_catalogs_v2: true
 ```
 
@@ -30,24 +31,38 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: rest_catalog
+
     type: iceberg_rest
+
     table_format: iceberg
+
     config:
+
       duckdb:
+
         endpoint: "https://my-iceberg-rest.example.com"
+
         secret: my_iceberg_secret
 ```
 
-models/my\_iceberg\_model.sql
+models/my_iceberg_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
         catalog_name = 'rest_catalog'
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -58,12 +73,19 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: s3_tables_catalog
+
     type: iceberg_rest
+
     table_format: iceberg
+
     config:
+
       duckdb:
+
         endpoint_type: S3_TABLES
+
         warehouse: "arn:aws:s3tables:us-east-1:123456789012:bucket/example"
 ```
 
@@ -97,18 +119,31 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: s3_tables_catalog
+
     type: iceberg_rest
+
     table_format: iceberg
+
     config:
+
       duckdb:
+
         endpoint: "https://s3tables.<region>.amazonaws.com/iceberg"
+
         warehouse: "arn:aws:s3tables:<region>:<account-id>:bucket/<bucket-name>"
+
         authorization_type: SIGV4
+
         secret: s3_tables_secret
+
         default_schema: <namespace>
+
         stage_create_tables: false        # S3 Tables rejects staged CREATE TABLE AS SELECT
+
         disable_multi_table_commit: true  # S3 Tables has no multi-table transaction commit endpoint
+
         purge_requested: true             # S3 Tables only allows DROP TABLE with purge enabled
 ```
 
@@ -124,19 +159,33 @@ profiles.yml
 
 ```yaml
 my_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: ':memory:'
+
       extensions:
+
         - iceberg
+
         - aws
+
         - httpfs
+
       secrets:
+
         - type: s3
+
           name: s3_tables_secret
+
           provider: credential_chain
+
           region: <region>
 ```
 
@@ -144,16 +193,24 @@ my_profile:
 
 Set `catalog_name` to your catalog's name and `schema` to your S3 Tables namespace:
 
-models/my\_s3\_tables\_model.sql
+models/my_s3_tables_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
         catalog_name = 's3_tables_catalog',
+
         schema = '<namespace>'
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -164,15 +221,21 @@ Because DuckDB's default schema is `main`, dbt's default schema-naming logic con
 
 Add a project-level override so the schema resolves to your namespace exactly:
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
+
     {%- if custom_schema_name is none -%}
+
         {{ target.schema }}
+
     {%- else -%}
+
         {{ custom_schema_name | trim }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```
 
@@ -188,16 +251,27 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: horizon_catalog
+
     type: horizon
+
     table_format: iceberg
+
     config:
+
       snowflake:
+
         external_volume: my_external_volume
+
       duckdb:
+
         warehouse: horizon_wh
+
         endpoint: "https://horizon.example.com/catalog"
+
         secret: horizon_secret
+
         default_schema: demo
 ```
 
@@ -209,16 +283,27 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: unity_catalog
+
     type: unity
+
     table_format: iceberg
+
     config:
+
       databricks:
+
         file_format: delta
+
         use_uniform: true
+
       duckdb:
+
         warehouse: unity_wh
+
         endpoint: "https://dbc-example.cloud.databricks.com/api/2.1/unity-catalog/iceberg"
+
         default_schema: demo
 ```
 
@@ -228,8 +313,11 @@ By default, dbt attaches Horizon and Unity catalogs read-write (`read_only: fals
 
 ```yaml
       duckdb:
+
         warehouse: horizon_wh
+
         endpoint: "https://horizon.example.com/catalog"
+
         read_only: true
 ```
 
@@ -241,24 +329,38 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: local_lake
+
     type: ducklake
+
     table_format: default
+
     config:
+
       duckdb:
+
         metadata_path: "metadata.ducklake"
+
         data_path: "s3://my-bucket/lake" # optional
 ```
 
-models/my\_ducklake\_model.sql
+models/my_ducklake_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
         catalog_name = 'local_lake'
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -267,6 +369,7 @@ dbt installs the DuckLake extension and attaches the catalog before running your
 
 ```sql
 INSTALL ducklake
+
 ATTACH IF NOT EXISTS 'ducklake:metadata.ducklake' AS local_lake (DATA_PATH 's3://my-bucket/lake')
 ```
 
@@ -278,16 +381,27 @@ profiles.yml
 
 ```yaml
 my_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: ':memory:'
+
       secrets:
+
         - type: iceberg
+
           name: my_iceberg_secret
+
           # additional key-value pairs become CREATE SECRET parameters
+
           # (for example, token, client_id, client_secret) -- see DuckDB's
+
           # iceberg extension docs for the parameters your catalog needs.
 ```
 

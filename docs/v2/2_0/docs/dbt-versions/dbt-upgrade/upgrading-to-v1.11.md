@@ -62,17 +62,25 @@ You'll see the following deprecation warnings by default:
 
 Each deprecation type can be silenced using the [warn-error-options](../../../reference/global-configs/warnings.md#configuration) project configuration. For example, to silence all of the above deprecations within `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 flags:
+
   warn_error_options:
+
     silence:
+
       - CustomTopLevelKeyDeprecation
+
       - CustomKeyInConfigDeprecation
+
       - CustomKeyInObjectDeprecation
+
       - MissingPlusPrefixDeprecation
+
       - SourceOverrideDeprecation
 ```
 
@@ -84,13 +92,17 @@ dbt parse --warn-error-options '{"silence": ["CustomTopLevelKeyDeprecation", "Cu
 
 To silence *all* deprecation warnings within `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 flags:
+
   warn_error_options:
+
     silence:
+
       - Deprecations
 ```
 
@@ -112,7 +124,7 @@ dbt parse --warn-error-options '{"silence": ["Deprecations"]}'
 
 ### BigQuery
 
-* To improve performance, dbt can issue a single batch query when calculating source freshness through metadata, instead of executing one query per source. To enable this feature, set [bigquery\_use\_batch\_source\_freshness](../../../reference/global-configs/bigquery-changes.md#the-bigquery_use_batch_source_freshness-flag) to `true`.
+* To improve performance, dbt can issue a single batch query when calculating source freshness through metadata, instead of executing one query per source. To enable this feature, set [bigquery_use_batch_source_freshness](../../../reference/global-configs/bigquery-changes.md#the-bigquery_use_batch_source_freshness-flag) to `true`.
 
 ### Redshift
 

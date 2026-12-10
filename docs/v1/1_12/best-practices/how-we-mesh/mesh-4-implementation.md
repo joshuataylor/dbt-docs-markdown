@@ -39,10 +39,16 @@ Once you have a sense of some initial groupings, you can first implement **group
 ```yml
 # in models/__groups.yml
 
+
+
 groups: 
+
   - name: marketing
+
     owner:
+
         name: Ben Jaffleck 
+
         email: ben.jaffleck@jaffleshop.com
 ```
 
@@ -51,12 +57,20 @@ groups:
 ```yml
 # in models/marketing/__models.yml
 
+
+
 models: 
+
   - name: fct_marketing_model
+
     config:
+
       group: marketing # changed to config in v1.10
+
   - name: stg_marketing_model
+
     config:
+
       group: marketing # changed to config in v1.10
 ```
 
@@ -65,14 +79,24 @@ models:
 ```yml
 # in models/marketing/__models.yml
 
+
+
 models: 
+
   - name: fct_marketing_model
+
     config: 
+
       group: marketing # changed to config in v1.10
+
       access: protected # changed to config in v1.10
+
   - name: stg_marketing_model
+
     config: 
+
       group: marketing # changed to config in v1.10
+
       access: private # changed to config in v1.10
 ```
 
@@ -100,8 +124,11 @@ models:
 
 ```yml
 
+
 # in dependencies.yml
+
 projects:
+
   - name: jaffle_shop
 ```
 

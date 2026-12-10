@@ -4,13 +4,17 @@
 
 You can configure `docs` behavior for many resources at once by setting in `dbt_project.yml`. You can also use the `docs` config in `properties.yaml` files, to set or override documentation behaviors for specific resources:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +docs:
+
       show: true | false
+
       node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -18,11 +22,17 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
 - name: model_name
+
   config:
+
     docs: # changed to config in v1.10
+
       show: true | false
+
       node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -34,13 +44,17 @@ The `docs` config isn’t supported for sources.
 
 You can use the `docs` config in YAML files, including the `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   <resource-path>:
+
     +docs:
+
       show: true | false
+
       node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -48,11 +62,17 @@ seeds/schema.yml
 
 ```yml
 
+
 seeds:
+
   - name: seed_name
+
     config:
+
       docs: # changed to config in v1.10
+
         show: true | false
+
         node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -60,13 +80,17 @@ seeds:
 
 You can use the `docs` config in YAML files, including the `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +docs:
+
       show: true | false
+
       node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -74,11 +98,17 @@ snapshots/schema.yml
 
 ```yml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       docs: # changed to config in v1.10
+
         show: true | false
+
         node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -90,11 +120,17 @@ analysis/schema.yml
 
 ```yml
 
+
 analyses:
+
   - name: analysis_name
+
     config:
+
       docs: # changed to config in v1.10
+
         show: true | false
+
         node_color: color_id # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
 ```
 
@@ -106,9 +142,13 @@ macros/schema.yml
 
 ```yml
 macros:
+
   - name: macro_name
+
     config: 
+
       docs: # changed to config in v1.11
+
         show: true | false
 ```
 
@@ -133,8 +173,11 @@ The default value for `show` is `true`.
 
 ```yml
 models:
+
   - name: sessions__tmp
+
     docs:
+
       show: false
 ```
 
@@ -142,20 +185,31 @@ models:
 
 **Note:** This can also hide dbt packages.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   # hiding models within the staging subfolder
+
   tpch:
+
     staging:
+
       +materialized: view
+
       +docs:
+
         show: false
+
   
+
   # hiding a dbt package
+
   dbt_artifacts:
+
     +docs:
+
       show: false
 ```
 
@@ -182,20 +236,31 @@ Add custom `node_colors` to models that support it within subdirectories based o
 
 `marts/core/schema.yml` with `node_color: #000000` overrides `dbt_project.yml` with `node_color: gold`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   tpch:
+
     staging:
+
       +materialized: view
+
       +docs:
+
         node_color: "#cd7f32"
 
+
+
     marts:
+
       core:
+
         materialized: table
+
         +docs:
+
           node_color: "gold"
 ```
 
@@ -203,73 +268,135 @@ marts/core/schema.yml
 
 ```yml
 models:
+
   - name: dim_customers
+
     description: Customer dimensions table
+
     docs:
+
       node_color: '#000000'
 ```
 
-marts/core/fct\_orders.sql
+marts/core/fct_orders.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'view',
+
         tags=['finance'],
+
         docs={'node_color': 'red'}
+
     )
+
 }}
 
+
+
 with orders as (
+
     
+
     select * from {{ ref('stg_tpch_orders') }} 
 
+
+
 ),
+
 order_item as (
+
     
+
     select * from {{ ref('order_items') }}
 
+
+
 ),
+
 order_item_summary as (
 
+
+
     select 
+
         order_key,
+
         sum(gross_item_sales_amount) as gross_item_sales_amount,
+
         sum(item_discount_amount) as item_discount_amount,
+
         sum(item_tax_amount) as item_tax_amount,
+
         sum(net_item_sales_amount) as net_item_sales_amount
+
     from order_item
+
     group by
+
         1
+
 ),
+
 final as (
 
+
+
     select 
 
+
+
         orders.order_key, 
+
         orders.order_date,
+
         orders.customer_key,
+
         orders.status_code,
+
         orders.priority_code,
+
         orders.clerk_name,
+
         orders.ship_priority,
+
                 
+
         1 as order_count,                
+
         order_item_summary.gross_item_sales_amount,
+
         order_item_summary.item_discount_amount,
+
         order_item_summary.item_tax_amount,
+
         order_item_summary.net_item_sales_amount
+
     from
+
         orders
+
         inner join order_item_summary
+
             on orders.order_key = order_item_summary.order_key
+
 )
+
 select 
+
     *
+
 from
+
     final
 
+
+
 order by
+
     order_date
 ```
 
@@ -279,14 +406,20 @@ If a `node_color` is incompatible with dbt docs, you will see a compile error, a
 Invalid color name for docs.node_color: aweioohafio23f. It is neither a valid HTML color name nor a valid HEX code.
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   tpch:
+
     marts:
+
       core:
+
         materialized: table
+
         +docs:
+
           node_color: "aweioohafio23f"
 ```

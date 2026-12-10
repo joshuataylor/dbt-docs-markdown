@@ -180,12 +180,19 @@ The MCP protocol is programming language and framework agnostic, so use whatever
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "type": "http",
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
     }
+
   }
+
 }
 ```
 
@@ -193,11 +200,17 @@ The MCP protocol is programming language and framework agnostic, so use whatever
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
     }
+
   }
+
 }
 ```
 
@@ -207,18 +220,31 @@ The MCP protocol is programming language and framework agnostic, so use whatever
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "type": "http",
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -226,17 +252,29 @@ The MCP protocol is programming language and framework agnostic, so use whatever
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -244,17 +282,29 @@ The MCP protocol is programming language and framework agnostic, so use whatever
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "httpUrl": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
       "headers": {
+
         "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
         "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
         "x-dbt-user-id": "DBT_USER_ID",
+
         "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -264,12 +314,19 @@ Header values like `x-dbt-prod-environment-id` and `x-dbt-user-id` expect numeri
 
 ```bash
 # ✅ Correct
+
 "url": "https://cloud.getdbt.com/api/ai/v1/mcp"
+
 "x-dbt-prod-environment-id": "54321"
+
 "x-dbt-user-id": "123"
 
+
+
 # ❌ Wrong — don't paste full URLs into ID headers
+
 "x-dbt-prod-environment-id": "https://cloud.getdbt.com/deploy/12345/projects/67890/environments/54321"
+
 "x-dbt-user-id": "https://cloud.getdbt.com/settings/profile"
 ```
 

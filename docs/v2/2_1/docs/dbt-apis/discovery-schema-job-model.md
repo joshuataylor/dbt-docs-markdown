@@ -18,20 +18,35 @@ The example query below uses the `parentsModels` and `parentsSources` fields to 
 
 ```graphql
 {
+
   job(id: 123) {
+
     model(uniqueId: "model.jaffle_shop.dim_user") {
+
       parentsModels {
+
         runId
+
         uniqueId
+
         executionTime
+
       }
+
       parentsSources {
+
         runId
+
         uniqueId
+
         state
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -41,18 +56,31 @@ The example query below could be useful if you want to understand information ar
 
 ```graphql
 {
+
   job(id: 123) {
+
     model(uniqueId: "model.jaffle_shop.dim_user") {
+
       runId
+
       projectId
+
       name
+
       uniqueId
+
       resourceType
+
       executeStartedAt
+
       executeCompletedAt
+
       executionTime
+
     }
+
   }
+
 }
 ```
 
@@ -62,19 +90,33 @@ You can use the following example query to understand more about the columns of 
 
 ```graphql
 {
+
   job(id: 123) {
+
     model(uniqueId: "model.jaffle_shop.dim_user") {
+
       columns {
+
         name
+
         index
+
         type
+
         comment
+
         description
+
         tags
+
         meta
+
       }
+
     }
+
   }
+
 }
 ```
 

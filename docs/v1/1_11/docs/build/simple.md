@@ -30,16 +30,27 @@ The following displays the complete specification for simple metrics, along with
 
 ```yaml
 metrics:
+
   - name: The metric name # Required
+
     description: the metric description # Optional
+
     type: simple # Required
+
     label: The value that will be displayed in downstream tools # Required
+
     type_params: # Required
+
       measure: 
+
         name: The name of your measure # Required
+
         alias: The alias applied to the measure. # Optional
+
         filter: The filter applied to the measure. # Optional
+
         fill_nulls_with: Set value instead of null  (such as zero) # Optional
+
         join_to_timespine: true/false # Boolean that indicates if the aggregated measure should be joined to the time spine table to fill in missing dates. # Optional
 ```
 
@@ -51,25 +62,45 @@ For advanced data modeling, you can use `fill_nulls_with` and `join_to_timespine
 
 ```yaml
   metrics: 
+
     - name: customers
+
       description: Count of customers
+
       type: simple # Pointers to a measure you created in a semantic model
+
       label: Count of customers
+
       type_params:
+
         measure: 
+
           name: customers # The measure you are creating a proxy of.
+
           fill_nulls_with: 0 
+
           join_to_timespine: true
+
           alias: customer_count
+
           filter: {{ Dimension('customer__customer_total') }} >= 20
+
     - name: large_orders
+
       description: "Order with order values over 20."
+
       type: simple
+
       label: Large orders
+
       type_params:
+
         measure: 
+
           name: orders
+
       filter: | # For any metric you can optionally include a filter on dimension values
+
         {{Dimension('customer__order_total_dim')}} >= 20
 ```
 

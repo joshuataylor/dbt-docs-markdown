@@ -60,23 +60,41 @@ Configuring automatic downstream exposures with Tableau have the following consi
 
      ```jsx
          query {
+
            workbooks {
+
              name
+
              uri
+
              id
+
              luid
+
              projectLuid
+
              projectName
+
              upstreamTables {
+
                id
+
                name
+
                schema
+
                database {
+
                  name
+
                  connectionType
+
              }
+
            }
+
          }
+
        }
      ```
 

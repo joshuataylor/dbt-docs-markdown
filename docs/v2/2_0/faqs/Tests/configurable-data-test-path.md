@@ -4,7 +4,7 @@ By default, dbt expects your singular data test files to be located in the `test
 
 To change this, update the [test-paths](../../reference/project-configs/test-paths.md) configuration in your `dbt_project.yml` file, like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 test-paths: ["my_cool_tests"]

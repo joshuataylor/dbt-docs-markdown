@@ -128,29 +128,53 @@ A simplified view of the project looks like this:
 
 ```text
 jaffle-shop/
+
 ├── dbt_project.yml
+
 ├── packages.yml
+
 ├── models/
+
 │   ├── staging/          # Clean and rename raw tables
+
 │   │   ├── stg_customers.sql
+
 │   │   ├── stg_orders.sql
+
 │   │   ├── stg_order_items.sql
+
 │   │   ├── stg_products.sql
+
 │   │   ├── stg_locations.sql
+
 │   │   ├── stg_supplies.sql
+
 │   │   └── __sources.yml
+
 │   └── marts/            # Business-ready tables for the cafe
+
 │       ├── customers.sql
+
 │       ├── orders.sql
+
 │       ├── order_items.sql
+
 │       ├── products.sql
+
 │       ├── locations.sql
+
 │       ├── supplies.sql
+
 │       └── metricflow_time_spine.sql
+
 ├── seeds/
+
 │   └── jaffle-data/      # Sample CSV data (customers, orders, and more)
+
 ├── macros/
+
 ├── analyses/
+
 └── data-tests/
 ```
 

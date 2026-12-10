@@ -8,9 +8,13 @@ Like all joins, you need some database objects (ie tables/views), keys to join o
 
 ```text
 select
+
     <fields>
+
 from <table_1> as t1
+
 inner join <table_2> as t2
+
 on t1.id = t2.id 
 ```
 
@@ -22,36 +26,42 @@ As with any query, you can perform as many joins as you want in a singular query
 
 Table A `car_type`
 
-| user\_id | car\_type |
-| -------- | --------- |
-| 1        | van       |
-| 2        | sedan     |
-| 3        | truck     |
+| user_id | car_type |
+| ------- | -------- |
+| 1       | van      |
+| 2       | sedan    |
+| 3       | truck    |
 
 Table B `car_color`
 
-| user\_id | car\_color |
-| -------- | ---------- |
-| 1        | red        |
-| 3        | green      |
-| 4        | yellow     |
+| user_id | car_color |
+| ------- | --------- |
+| 1       | red       |
+| 3       | green     |
+| 4       | yellow    |
 
 ```sql
 select
+
    car_type.user_id as user_id,
+
    car_type.car_type as type,
+
    car_color.car_color as color
+
 from {{ ref('car_type') }} as car_type
+
 inner join {{ ref('car_color') }} as car_color
+
 on car_type.user_id = car_color.user_id
 ```
 
 This simple query will return all rows that have the same `user_id` in both Table A and Table B:
 
-| user\_id | type  | color |
-| -------- | ----- | ----- |
-| 1        | van   | red   |
-| 3        | truck | green |
+| user_id | type  | color |
+| ------- | ----- | ----- |
+| 1       | van   | red   |
+| 3       | truck | green |
 
 Because there’s no `user_id` = 4 in Table A and no `user_id` = 2 in Table B, rows with ids 2 and 4 (from either table) are omitted from the inner join query results.
 

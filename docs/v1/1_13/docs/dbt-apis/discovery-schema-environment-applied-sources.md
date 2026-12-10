@@ -18,39 +18,73 @@ You can specify the `environmentId` and filter on the database name, to return t
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       sources(
+
         filter: {
+
           database: "analytics"
+
         }, 
+
         first: 100
+
       ) {
+
         edges {
+
           node {
+
             name
+
             fqn
+
             description
+
             filePath
+
             freshness {
+
               freshnessChecked
+
               freshnessStatus
+
             }
+
             sourceName
+
             sourceDescription
+
             tests {
+
               name
+
               description
+
               testType
+
               executionInfo {
+
                 lastRunStatus
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

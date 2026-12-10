@@ -16,12 +16,15 @@ The following examples set `2` as the `lookback` config for the `user_sessions` 
 
 Example in the `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_project:
+
     user_sessions:
+
       +lookback: 2
 ```
 
@@ -31,17 +34,22 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: user_sessions
+
     config:
+
       lookback: 2
 ```
 
 Example in SQL config block:
 
-models/user\_sessions.sql
+models/user_sessions.sql
 
 ```sql
 {{ config(
+
     lookback=2
+
 ) }}
 ```

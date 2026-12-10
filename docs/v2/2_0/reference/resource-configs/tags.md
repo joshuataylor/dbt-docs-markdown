@@ -2,13 +2,15 @@
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 models:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -16,16 +18,27 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: model_name
+
     config:
+
       tags: <string> | [<string>]
+
     columns:
+
       - name: column_name
+
         config:
+
           tags: <string> | [<string>] # changed to config in v1.10 and backported to 1.9
+
         data_tests:
+
           - test_name:
+
               config:
+
                 tags: <string> | [<string>]
 ```
 
@@ -33,21 +46,27 @@ models/\<modelname>.sql
 
 ```sql
 {{ config(
+
     tags="<string>" | ["<string>"]
+
 ) }}
+
+
 
 select ...
 ```
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 seeds:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -55,28 +74,41 @@ seeds/properties.yml
 
 ```yaml
 seeds:
+
   - name: seed_name
+
     config:
+
       tags: <string> | [<string>]
+
     columns:
+
       - name: column_name
+
         config:
+
           tags: <string> | [<string>] # changed to config in v1.10 and backported to 1.9
+
         data_tests:
+
           - test_name:
+
               config:
+
                 tags: <string> | [<string>]
 ```
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -86,8 +118,11 @@ snapshots/properties.yml
 
 ```yaml
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       tags: <string> | [<string>]
 ```
 
@@ -96,45 +131,60 @@ snapshots/\<filename>.sql
 ```sql
 {% snapshot snapshot_name %}
 
+
+
 {{ config(
+
     tags="<string>" | ["<string>"]
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endsnapshot %}
 ```
 
 ## Saved queries
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 saved-queries:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
-models/semantic\_models.yml
+models/semantic_models.yml
 
 ```yaml
 saved_queries:
+
   - name: saved_query_name
+
     config:
+
       tags: <string> | [<string>]
 ```
 
 ## Sources
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 sources:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -142,20 +192,35 @@ models/properties.yml
 
 ```yaml
 sources:
+
   - name: source_name
+
     config:
+
       tags: <string> | [<string>] # changed to config in v1.10
+
     tables:
+
       - name: table_name
+
         config:
+
           tags: <string> | [<string>] # changed to config in v1.10
+
         columns:
+
           - name: column_name
+
             config:
+
               tags: <string> | [<string>] # changed to config in v1.10 and backported to 1.9
+
             data_tests:
+
               - test_name:
+
                   config:
+
                     tags: <string> | [<string>]
 ```
 
@@ -163,13 +228,15 @@ Note that for backwards compatibility, `tags` is supported as a top-level key fo
 
 ## Exposures
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 exposures:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -177,8 +244,11 @@ models/exposures.yml
 
 ```yaml
 exposures:
+
   - name: exposure_name
+
     config:
+
       tags: <string> | [<string>] # changed to config in v1.10
 ```
 
@@ -186,13 +256,15 @@ Note that for backwards compatibility, `tags` is supported as a top-level key fo
 
 ## Tests
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yml
 data_tests:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -200,12 +272,19 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: model_name
+
     columns:
+
       - name: column_name
+
         data_tests:
+
           - test_name:
+
               config:
+
                 tags: <string> | [<string>]
 ```
 
@@ -214,22 +293,32 @@ tests/\<filename>.sql
 ```sql
 {% test test_name() %}
 
+
+
 {{ config(
+
     tags="<string>" | ["<string>"]
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
 
 ## Functions
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 functions:
+
   <resource-path>:
+
     +tags: <string> | [<string>]
 ```
 
@@ -237,8 +326,11 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: function_name
+
     config:
+
       tags: <string> | [<string>]
 ```
 
@@ -246,7 +338,9 @@ functions/\<filename>.sql
 
 ```sql
 {{ config(
+
     tags="<string>" | ["<string>"]
+
 ) }}
 ```
 
@@ -293,25 +387,41 @@ The following examples show how to apply tags to resources in your project. You 
 
 Apply tags in your `dbt_project.yml` as a single value or a string. In the following example, one of the models, the `jaffle_shop` model, is tagged with `contains_pii`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   jaffle_shop:
+
     +tags: "contains_pii"
 
+
+
     staging:
+
       +tags:
+
         - "hourly"
+
+
 
     marts:
+
       +tags:
+
         - "hourly"
+
         - "published"
 
+
+
     metrics:
+
       +tags:
+
         - "daily"
+
         - "published"
 ```
 
@@ -321,40 +431,56 @@ This section demonstrates applying tags to models in the `dbt_project.yml`, `sch
 
 To apply tags to a model in your `dbt_project.yml` file, you would add the following:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   jaffle_shop:
+
     +tags: finance # jaffle_shop model is tagged with 'finance'.
 ```
 
 To apply tags to a model in your `models/` directory YAML property file, you would add the following using the `config` property:
 
-models/stg\_customers.yml
+models/stg_customers.yml
 
 ```yaml
 models:
+
   - name: stg_customers
+
     description: Customer data with basic cleaning and transformation applied, one row per customer.
+
     config:
+
       tags: ['santi'] # stg_customers.yml model is tagged with 'santi'.
+
     columns:
+
       - name: customer_id
+
         description: The unique key for each customer.
+
         data_tests:
+
           - not_null
+
           - unique
 ```
 
 To apply tags to a model in your SQL file, you would add the following:
 
-models/staging/stg\_payments.sql
+models/staging/stg_payments.sql
 
 ```sql
 {{ config(
+
     tags=["finance"] # stg_payments.sql model is tagged with 'finance'.
+
 ) }}
+
+
 
 select ...
 ```
@@ -363,31 +489,43 @@ Run resources with specific tags (or exclude resources with specific tags) using
 
 ```shell
 # Run all models tagged "daily"
+
   dbt run --select tag:daily
 
+
+
 # Run all models tagged "daily", except those that are tagged hourly
+
   dbt run --select tag:daily --exclude tag:hourly
 ```
 
 ### Apply tags to seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     utm_mappings:
+
       +tags: marketing
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     utm_mappings:
+
       +tags:
+
         - marketing
+
         - hourly
 ```
 
@@ -395,12 +533,15 @@ seeds:
 
 This following example shows how to apply a tag to a saved query in the `dbt_project.yml` file. The saved query is then tagged with `order_metrics`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 saved-queries:
+
   jaffle_shop:
+
     customer_order_metrics:
+
       +tags: order_metrics
 ```
 
@@ -408,21 +549,29 @@ Then run resources with a specific tag using the following commands:
 
 ```shell
 # Run all resources tagged "order_metrics"
+
   dbt run --select tag:order_metrics
 ```
 
 The second example shows how to apply multiple tags to a saved query in the `semantic_model.yml` file. The saved query is then tagged with `order_metrics` and `hourly`.
 
-semantic\_model.yml
+semantic_model.yml
 
 ```yaml
 saved_queries:
+
   - name: test_saved_query
+
     description: "{{ doc('saved_query_description') }}"
+
     label: Test saved query
+
     config:
+
       tags: 
+
         - order_metrics
+
         - hourly
 ```
 
@@ -430,6 +579,7 @@ Run resources with multiple tags using the following commands:
 
 ```shell
 # Run all resources tagged "order_metrics" and "hourly"
+
   dbt build --select tag:order_metrics tag:hourly
 ```
 
@@ -443,16 +593,27 @@ In the following example, `my_tag: "my_value"` is invalid because it is a key-va
 
 ```yml
 sources:
+
   - name: ecom
+
     schema: raw
+
     description: E-commerce data for the Jaffle Shop
+
     config:
+
       tags:
+
         my_tag: "my_value". # invalid
+
     tables:
+
       - name: raw_customers
+
         config:
+
           tags:
+
             my_tag: "my_value". # invalid
 ```
 
@@ -466,12 +627,12 @@ Field config.tags: {'my_tag': 'my_value'} is not valid for source (ecom)
 
 Tags accumulate hierarchically. The [earlier example](./tags.md#use-tags-to-run-parts-of-your-project) would result in:
 
-| Model                             | Tags                                  |
-| --------------------------------- | ------------------------------------- |
-| models/staging/stg\_customers.sql | `contains_pii`, `hourly`              |
-| models/staging/stg\_payments.sql  | `contains_pii`, `hourly`, `finance`   |
-| models/marts/dim\_customers.sql   | `contains_pii`, `hourly`, `published` |
-| models/metrics/daily\_metrics.sql | `contains_pii`, `daily`, `published`  |
+| Model                            | Tags                                  |
+| -------------------------------- | ------------------------------------- |
+| models/staging/stg_customers.sql | `contains_pii`, `hourly`              |
+| models/staging/stg_payments.sql  | `contains_pii`, `hourly`, `finance`   |
+| models/marts/dim_customers.sql   | `contains_pii`, `hourly`, `published` |
+| models/metrics/daily_metrics.sql | `contains_pii`, `daily`, `published`  |
 
 ### Applying tags to specific columns and tests
 
@@ -481,14 +642,23 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: my_model
+
     columns:
+
       - name: column_name
+
         config:
+
           tags: ['column_level'] # changed to config in v1.10 and backported to 1.9
+
         data_tests:
+
           - unique:
+
               config:
+
                 tags: ['test_level'] # changed to config in v1.10
 ```
 
@@ -496,6 +666,7 @@ In the example above, the `unique` test would be selected by either of these tag
 
 ```bash
 dbt test --select tag:column_level
+
 dbt test --select tag:test_level
 ```
 
@@ -507,26 +678,48 @@ models/properties.yml
 
 ```yml
 exposures:
+
   - name: my_exposure
+
     tags: ['exposure_tag'] # top-level key (legacy)
+
     # OR use config (v1.10+)
+
     config:
+
       tags: ['exposure_tag']
 
+
+
 sources:
+
   - name: source_name
+
     tags: ['top_level'] # top-level key (legacy)
+
     # OR use config (v1.10+)
+
     config:
+
       tags: ['top_level']
+
     tables:
+
       - name: table_name
+
         tags: ['table_level'] # top-level key (legacy)
+
         # OR use config (v1.10+)
+
         config:
+
           tags: ['table_level']
+
         columns:
+
           - name: column_name
+
             config:
+
               tags: ['column_level'] # changed to config in v1.10 and backported to 1.9
 ```

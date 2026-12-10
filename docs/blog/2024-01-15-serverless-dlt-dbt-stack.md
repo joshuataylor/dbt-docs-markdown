@@ -71,19 +71,34 @@ To make the pipeline more “production ready”, I made some improvements:
 ```python
 from dlt.common.runtime.slack import send_slack_message
 
+
+
 def notify_on_completion(hook):
+
     def decorator(func):
+
         def wrapper(*args, **kwargs):
+
             try:
+
                 load_info = func(*args, **kwargs)
+
                 message = f"Function {func.__name__} completed successfully. Load info: {load_info}"
+
                 send_slack_message(hook, message)
+
                 return load_info
+
             except Exception as e:
+
                 message = f"Function {func.__name__} failed. Error: {str(e)}"
+
                 send_slack_message(hook, message)
+
                 raise
+
         return wrapper
+
     return decorator
 ```
 
@@ -129,20 +144,35 @@ No surprises there. I developed the project locally, and to deploy to cloud func
 
 ```python
 def dbt_run():
+
   # make an authenticated connection with dlt to the dwh
+
     pipeline = dlt.pipeline(
+
         pipeline_name='dbt_pipeline',
+
         destination='bigquery', # credentials read from env
+
         dataset_name='dbt'
+
     )
+
   # make a venv in case we have lib conflicts between dlt and current env
+
     venv = dlt.dbt.get_venv(pipeline)
+
   # package the pipeline, dbt package and env
+
     dbt = dlt.dbt.package(pipeline, "dbt/property_analytics", venv=venv)
+
   # and run it
+
     models = dbt.run_all()
+
     # show outcome
+
     for m in models:
+
         print(f"Model {m.model_name} materialized in {m.time} with status {m.status} and message {m.message}"
 ```
 

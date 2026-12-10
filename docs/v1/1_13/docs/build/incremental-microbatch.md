@@ -71,12 +71,15 @@ tip
 
 In addition to configuring `event_time` for the target table, you should also specify it for any upstream models that you want to filter, even if they have different time columns.
 
-models/staging/page\_views.yml
+models/staging/page_views.yml
 
 ```yaml
 models:
+
   - name: page_views
+
     config:
+
       event_time: page_view_start
 ```
 
@@ -90,33 +93,61 @@ models/sessions.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='microbatch',
+
     event_time='session_start',
+
     begin='2020-01-01',
+
     batch_size='day'
+
 ) }}
+
+
 
 with page_views as (
 
+
+
     -- this ref will be auto-filtered
+
     select * from {{ ref('page_views') }}
+
+
 
 ),
 
+
+
 customers as (
 
+
+
     -- this ref won't
+
     select * from {{ ref('customers') }}
+
+
 
 )
 
+
+
 select
+
   page_views.id as session_id,
+
   page_views.page_view_start as session_start,
+
   customers.*
+
   from page_views
+
   left join customers
+
     on page_views.customer_id = customers.id
 ```
 
@@ -126,22 +157,40 @@ target/compiled/sessions.sql
 
 ```sql
 
+
 with page_views as (
 
+
+
     select * from (
+
         -- filtered on configured event_time
+
         select * from "analytics"."page_views"
+
         where page_view_start >= '2024-10-01 00:00:00'  -- Oct 1
+
         and page_view_start < '2024-10-02 00:00:00'
+
     )
 
+
+
 ),
+
+
 
 customers as (
 
+
+
     select * from "analytics"."customers"
 
+
+
 ),
+
+
 
 ...
 ```
@@ -152,22 +201,40 @@ target/compiled/sessions.sql
 
 ```sql
 
+
 with page_views as (
 
+
+
     select * from (
+
         -- filtered on configured event_time
+
         select * from "analytics"."page_views"
+
         where page_view_start >= '2024-10-02 00:00:00'  -- Oct 2
+
         and page_view_start < '2024-10-03 00:00:00'
+
     )
 
+
+
 ),
+
+
 
 customers as (
 
+
+
     select * from "analytics"."customers"
 
+
+
 ),
+
+
 
 ...
 ```
@@ -176,7 +243,7 @@ dbt will instruct the data platform to take the result of each batch query and [
 
 It does not matter whether the table already contains data for that day. Given the same input data, the resulting table is the same no matter how many times a batch is reprocessed.
 
-![Each batch of sessions filters page\_views to the matching time-bound batch, but doesn't filter customers, performing a full scan for each batch.](/img/docs/building-a-dbt-project/microbatch/microbatch_filters.png?v=2 "Each batch of sessions filters page_views to the matching time-bound batch, but doesn't filter customers, performing a full scan for each batch.")Each batch of sessions filters page\_views to the matching time-bound batch, but doesn't filter customers, performing a full scan for each batch.
+![Each batch of sessions filters page_views to the matching time-bound batch, but doesn't filter customers, performing a full scan for each batch.](/img/docs/building-a-dbt-project/microbatch/microbatch_filters.png?v=2 "Each batch of sessions filters page_views to the matching time-bound batch, but doesn't filter customers, performing a full scan for each batch.")Each batch of sessions filters page_views to the matching time-bound batch, but doesn't filter customers, performing a full scan for each batch.
 
 ## Relevant configs
 
@@ -190,7 +257,7 @@ Several configurations are relevant to microbatch models, and some are required:
 | [`lookback`](../../reference/resource-configs/lookback.md)                        | Process X batches prior to the latest bookmark to capture late-arriving records.                                                                                                                                                                                                                                                                                    | `1`     | Integer | Optional |
 | [`concurrent_batches`](../../reference/resource-properties/concurrent_batches.md) | Overrides dbt's auto detect for running batches concurrently (at the same time). Read more about [configuring concurrent batches](./parallel-batch-execution.md#configure-concurrent_batches). Setting to<br />\* `true` runs batches concurrently (in parallel).<br />\* `false` runs batches sequentially (one after the other). | `None`  | Boolean | Optional |
 
-![The event\_time column configures the real-world time of this record](/img/docs/building-a-dbt-project/microbatch/event_time.png?v=2 "The event_time column configures the real-world time of this record")The event\_time column configures the real-world time of this record
+![The event_time column configures the real-world time of this record](/img/docs/building-a-dbt-project/microbatch/event_time.png?v=2 "The event_time column configures the real-world time of this record")The event_time column configures the real-world time of this record
 
 ### Required configs for specific adapters
 
@@ -210,20 +277,35 @@ models/sessions.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='microbatch',
+
     unique_key='sales_id', ## required for dbt-postgres
+
     event_time='transaction_date',
+
     begin='2023-01-01',
+
     batch_size='day'
+
 ) }}
 
+
+
 select
+
     sales_id,
+
     transaction_date,
+
     customer_id,
+
     product_id,
+
     total_amount
+
 from {{ source('sales', 'transactions') }}
 ```
 
@@ -306,19 +388,33 @@ As an example:
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         incremental_strategy='delete+insert',
+
         unique_key='date_day'
+
     )
+
 }}
+
+
 
 select * from {{ ref('stg_events') }}
 
+
+
     {% if is_incremental() %}
+
         -- this filter will only be applied on an incremental run
+
         -- add a lookback window of 3 days to account for late-arriving records
+
         where date_day >= (select {{ dbt.dateadd("day", -3, "max(date_day)") }} from {{ this }})  
+
     {% endif %}
 ```
 
@@ -330,32 +426,47 @@ For this incremental model:
 
 Let’s take our same example from before, and instead use the new `microbatch` incremental strategy:
 
-models/staging/stg\_events.sql
+models/staging/stg_events.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         incremental_strategy='microbatch',
+
         event_time='event_occurred_at',
+
         batch_size='day',
+
         lookback=3,
+
         begin='2020-01-01',
+
         full_refresh=false
+
     )
+
 }}
+
+
 
 select * from {{ ref('stg_events') }} -- this ref will be auto-filtered
 ```
 
 Where you’ve also set an `event_time` for the model’s direct parents - in this case, `stg_events`:
 
-models/staging/stg\_events.yml
+models/staging/stg_events.yml
 
 ```yaml
 models:
+
   - name: stg_events
+
     config:
+
       event_time: my_time_field
 ```
 
@@ -365,13 +476,17 @@ When you run the model, each batch templates a separate query. For example, if y
 
 The query for `2024-10-01` would look like:
 
-target/compiled/staging/stg\_events.sql
+target/compiled/staging/stg_events.sql
 
 ```sql
 select * from (
+
     select * from "analytics"."stg_events"
+
     where my_time_field >= '2024-10-01 00:00:00'
+
       and my_time_field < '2024-10-02 00:00:00'
+
 )
 ```
 

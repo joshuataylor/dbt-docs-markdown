@@ -44,32 +44,53 @@ In your saved query config, you can also leverage [caching](../use-dbt-semantic-
 
 In the following example, you can set the saved query in the `semantic_model.yml` file:
 
-semantic\_model.yml
+semantic_model.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yaml
 saved_queries:
+
   - name: test_saved_query
+
     description: "{{ doc('saved_query_description') }}"
+
     label: Test saved query
+
     config:
+
       cache:
+
         enabled: true | false
+
         tags: 'my_tag'
+
     query_params:
+
       metrics:
+
         - simple_metric
+
       group_by:
+
         - "Dimension('user__ds')"
+
       where:
+
         - "{{ Dimension('user__ds', 'DAY') }} <= now()"
+
         - "{{ Dimension('user__ds', 'DAY') }} >= '2023-01-01'"
+
     exports:
+
       - name: my_export
+
         config:
+
           export_as: table 
+
           alias: my_export_alias
+
           schema: my_export_schema_name
 ```
 
@@ -81,15 +102,25 @@ Use the following syntax to reference entities, dimensions, time dimensions, or 
 
 ```yaml
 filter: | 
+
   {{ Entity('entity_name') }}
 
+
+
 filter: |  
+
   {{ Dimension('primary_entity__dimension_name') }}
 
-filter: |  
-  {{ TimeDimension('time_dimension', 'granularity') }}
+
 
 filter: |  
+
+  {{ TimeDimension('time_dimension', 'granularity') }}
+
+
+
+filter: |  
+
   {{ Metric('metric_name', group_by=['entity_name']) }}
 ```
 
@@ -97,16 +128,19 @@ filter: |
 
 To enable saved queries at the project level, you can set the `saved-queries` configuration in the [`dbt_project.yml` file](../../reference/dbt_project.yml.md). This saves you time in configuring saved queries in each file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 saved-queries:
+
   my_saved_query:
+
     +cache:
+
       enabled: true
 ```
 
-For more information on `dbt_project.yml` and config naming conventions, see the [dbt\_project.yml reference page](../../reference/dbt_project.yml.md#naming-convention).
+For more information on `dbt_project.yml` and config naming conventions, see the [dbt_project.yml reference page](../../reference/dbt_project.yml.md#naming-convention).
 
 To build `saved_queries`:
 
@@ -121,36 +155,61 @@ Once you've configured your saved query and set the foundation block, you can no
 
 The following is an example of a saved query with an export:
 
-semantic\_model.yml
+semantic_model.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yaml
 saved_queries:
+
   - name: order_metrics
+
     description: Relevant order metrics
+
     config:
+
       tags:
+
         - order_metrics
+
     query_params:
+
       metrics:
+
         - orders
+
         - large_order
+
         - food_orders
+
         - order_total
+
       group_by:
+
         - Entity('order_id')
+
         - TimeDimension('metric_time', 'day')
+
         - Dimension('customer__customer_name')
+
         - ... # Additional group_by
+
       where:
+
         - "{{TimeDimension('metric_time')}} > current_timestamp - interval '1 week'"
+
          - ... # Additional where clauses
+
     exports:
+
       - name: order_metrics
+
         config:
+
           export_as: table # Options available: table, view
+
           alias: my_export_alias # Optional - defaults to Export name
+
           schema: my_export_schema_name # Optional - defaults to deployment schema           
 ```
 
@@ -166,7 +225,7 @@ For more information on how to run exports, refer to the [Exports](../use-dbt-se
 
 Yes, this is possible. However, the difference would be the name, schema, and materialization strategy of the export.
 
- How can I select saved\_queries by their resource type?
+ How can I select saved_queries by their resource type?
 
 To include all saved queries in the dbt build run, use the [`--resource-type` flag](../../reference/global-configs/resource-type.md) and run the command `dbt build --resource-type saved_query`.
 

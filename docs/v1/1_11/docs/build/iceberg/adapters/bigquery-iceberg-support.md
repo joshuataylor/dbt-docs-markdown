@@ -34,7 +34,7 @@ Supply and nest these additional configurations, unique to BigQuery, under `conf
 * `lakehouse_catalog`: Tells dbt that this catalog's tables live in a [Lakehouse Runtime Catalog](#lakehouse-runtime-catalog-lrc), so dbt addresses them with BigQuery's four-part name. LRC catalogs don't need `external_volume` or `file_format` because the LRC derives the storage location from the namespace.
 * `base_location_root`: Specifies the prefix of the base location path within the storage bucket where Iceberg table data is written.
 * `base_location_subpath`: Specifies the suffix of the base location path within the storage bucket where Iceberg table data is written. This property can only be set in model configurations, not in `catalogs.yml`.
-* `storage_uri`: Completely overrides the storage\_uri, allowing you to specify the full path directly instead of using the catalog integration's external volume and base\_location components.
+* `storage_uri`: Completely overrides the storage_uri, allowing you to specify the full path directly instead of using the catalog integration's external volume and base_location components.
 
 ### Example
 
@@ -46,12 +46,19 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: my_biglake_catalog
+
     type: biglake_metastore
+
     table_format: iceberg
+
     config:
+
       bigquery:
+
         external_volume: 'gs://mydbtbucket'
+
         file_format: parquet
 ```
 
@@ -61,29 +68,46 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: my_biglake_catalog
+
     active_write_integration: biglake_metastore
+
     write_integrations:
+
       - name: biglake_metastore
+
         external_volume: 'gs://mydbtbucket'
+
         table_format: iceberg
+
         file_format: parquet
+
         catalog_type: biglake_metastore
 ```
 
 2. Apply the catalog configuration at either the model, folder, or project level:
 
-iceberg\_model.sql
+iceberg_model.sql
 
 ```sql
 
+
 {{
+
     config(
+
         materialized='table',
+
         catalog_name='my_biglake_catalog'
 
+
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -98,10 +122,10 @@ BigQuery today doesn't support connecting to external Iceberg catalogs. In terms
 
 BigQuery's DDL for creating Iceberg tables requires that a fully qualified `storage_uri` be provided, including the object path. Once the user has provided the bucket name as the `external_volume` in the catalog integration, dbt manages the `storage_uri` input. The default behavior in dbt is to provide an object path, referred to in dbt as the `base_location`, in the form: `_dbt/{SCHEMA_NAME}/{MODEL_NAME}`. We recommend using the default behavior, but if you need to customize the resulting `base_location`, you can configure `base_location` with the model configuration fields `base_location_root` and `base_location_subpath`.
 
-* If no inputs are provided, dbt outputs for base\_location `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}`
-* If base\_location\_root = `foo`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}`
-* If base\_location\_subpath = `bar`, dbt outputs `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}/bar`
-* If base\_location\_root = `foo` and base\_location\_subpath = `bar`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}/bar`
+* If no inputs are provided, dbt outputs for base_location `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}`
+* If base_location_root = `foo`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}`
+* If base_location_subpath = `bar`, dbt outputs `{{ external_volume }}/_dbt/{{ schema }}/{{ model_name }}/bar`
+* If base_location_root = `foo` and base_location_subpath = `bar`, dbt outputs `{{ external_volume }}/foo/{{ schema }}/{{ model_name }}/bar`
 
 note
 
@@ -111,19 +135,30 @@ You can also completely override the `storage_uri` with the model configuration 
 
 An example model with a customized `base_location`:
 
-iceberg\_model.sql
+iceberg_model.sql
 
 ```sql
 
+
 {{
+
     config(
+
         materialized='table',
+
         catalog_name='my_bigquery_iceberg_catalog',
+
         base_location_root='foo',
+
         base_location_subpath='bar',
 
+
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -134,13 +169,21 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: my_bigquery_iceberg_catalog
+
     type: biglake_metastore
+
     table_format: iceberg
+
     config:
+
       bigquery:
+
         external_volume: 'gs://mydbtbucket'
+
         file_format: parquet
+
         base_location_root: foo
 ```
 
@@ -150,15 +193,25 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: my_bigquery_iceberg_catalog
+
     active_write_integration: biglake_metastore
+
     write_integrations:
+
       - name: biglake_metastore
+
         external_volume: 'gs://mydbtbucket'
+
         table_format: iceberg
+
         file_format: parquet
+
         catalog_type: biglake_metastore
+
         adapter_properties:
+
           base_location_root: foo
 ```
 

@@ -1,11 +1,11 @@
 # version
 
-Model versions, dbt\_project.yml versions, and .yml versions
+Model versions, dbt_project.yml versions, and .yml versions
 
 The word "version" appears in multiple places in docs site and with different meanings:
 
 * [Model versions](../../docs/mesh/govern/model-versions.md) — A dbt Mesh feature that enables better governance and data model management by allowing you to track changes and updates to models over time.
-* [dbt\_project.yml version](./version.md#dbt_projectyml-versions)(optional) — `dbt_project.yml` version is unrelated to Mesh and refers to the compatibility of the dbt project with a specific version of dbt.
+* [dbt_project.yml version](./version.md#dbt_projectyml-versions)(optional) — `dbt_project.yml` version is unrelated to Mesh and refers to the compatibility of the dbt project with a specific version of dbt.
 * [.yml property file version](./version.md#yml-property-file-versions)(optional) — Version numbers within .yml property files inform how dbt parses those YAML files. Unrelated to Mesh.
 
 dbt projects have two distinct types of `version` tags. This field has a different meaning depending on its location.
@@ -18,7 +18,7 @@ Starting in dbt version 1.5, `version` in the `dbt_project.yml` is an *optional 
 
 For more on dbt v1 versions, see [About dbt versions](../../docs/dbt-versions.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 version: version
@@ -39,7 +39,10 @@ For more on property files, see their general [documentation](../define-properti
 ```yml
 version: 2  # Only 2 is accepted by dbt versions up to 1.4.latest.
 
+
+
 models: 
+
     ...
 ```
 
@@ -49,7 +52,9 @@ models:
 
 ```yml
 
+
 models: 
+
     ...
 ```
 

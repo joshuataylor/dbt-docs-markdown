@@ -8,7 +8,7 @@ This file is the skeleton of the [auto-generated dbt documentation website](../.
 
 Note: the source code for `index.json` comes from the [dbt-docs repo](https://github.com/dbt-labs/dbt-docs). Head over there if you want to make a bug report, suggestion, or contribution relating to the documentation site.
 
-### partial\_parse.msgpack
+### partial_parse.msgpack
 
 **Produced by:** [manifest commands](./manifest-json.md) + [`parse`](../commands/parse.md)
 
@@ -20,7 +20,7 @@ This file is used to store a compressed representation of files dbt has parsed. 
 
 Stores the network representation of the dbt resource DAG.
 
-### graph\_summary.json
+### graph_summary.json
 
 **Produced by:** [manifest commands](./manifest-json.md)
 

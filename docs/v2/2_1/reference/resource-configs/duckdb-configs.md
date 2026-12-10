@@ -10,18 +10,31 @@ Use the [DuckDB Secrets Manager](https://duckdb.org/docs/configuration/secrets_m
 
 ```yml
 default:
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: /tmp/dbt.duckdb
+
       extensions:
+
         - httpfs
+
         - parquet
+
       secrets:
+
         - type: s3
+
           region: my-aws-region
+
           key_id: "{{ env_var('S3_ACCESS_KEY_ID') }}"
+
           secret: "{{ env_var('S3_SECRET_ACCESS_KEY') }}"
+
   target: dev
 ```
 
@@ -31,7 +44,9 @@ Instead of specifying credentials directly, you can use the `credential_chain` s
 
 ```yml
 secrets:
+
   - type: s3
+
     provider: credential_chain
 ```
 
@@ -41,12 +56,19 @@ Secrets can be scoped so that different storage paths use different credentials:
 
 ```yml
 secrets:
+
   - type: s3
+
     provider: credential_chain
+
     scope: [ "s3://bucket-in-eu-region", "s3://bucket-2-in-eu-region" ]
+
     region: "eu-central-1"
+
   - type: s3
+
     region: us-west-2
+
     scope: "s3://bucket-in-us-region"
 ```
 
@@ -60,17 +82,29 @@ To use an `fsspec` implementation, install the relevant Python modules and confi
 
 ```yml
 default:
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: /tmp/dbt.duckdb
+
       filesystems:
+
         - fs: s3
+
           anon: false
+
           key: "{{ env_var('S3_ACCESS_KEY_ID') }}"
+
           secret: "{{ env_var('S3_SECRET_ACCESS_KEY') }}"
+
           client_kwargs:
+
             endpoint_url: "http://localhost:4566"
+
   target: dev
 ```
 
@@ -82,13 +116,21 @@ For the basic `attach` profile syntax, refer to [Connecting to DuckDB](../../doc
 
 ```yml
 attach:
+
   - path: /tmp/db1.sqlite
+
     type: sqlite
+
     read_only: true
+
   - path: /tmp/special.duckdb
+
     options:
+
       cache_size: 1GB
+
       threads: 4
+
       enable_fsst: true
 ```
 
@@ -108,6 +150,7 @@ To set up DuckLake on MotherDuck:
 
 ```sql
 CREATE DATABASE my_ducklake
+
   (TYPE ducklake, DATA_PATH 's3://...')
 ```
 
@@ -115,13 +158,21 @@ CREATE DATABASE my_ducklake
 
 ```yml
 default:
+
   outputs:
+
     dev:
+
       type: duckdb
+
       path: "md:my_db?motherduck_token={{ env_var('MOTHERDUCK_TOKEN') }}"
+
       attach:
+
         - path: "md:my_ducklake"
+
           is_ducklake: true
+
   target: dev
 ```
 
@@ -131,6 +182,7 @@ For local DuckLake, use `ducklake:` in the path:
 
 ```yml
 attach:
+
   - path: "ducklake:my_ducklake.ddb"
 ```
 
@@ -141,10 +193,16 @@ For DuckLake-backed tables (including MotherDuck-managed DuckLake), you can conf
 ```sql
 {{ config(materialized='table', partitioned_by=['year', 'month']) }}
 
+
+
 select
+
   *,
+
   year(event_time) as year,
+
   month(event_time) as month
+
 from {{ ref('upstream_model') }}
 ```
 
@@ -184,10 +242,15 @@ When you specify only `unique_key`, `dbt-duckdb` uses DuckDB's `UPDATE BY NAME` 
 
 ```yml
 models:
+
   - name: my_incremental_model
+
     config:
+
       materialized: incremental
+
       incremental_strategy: merge
+
       unique_key: id
 ```
 

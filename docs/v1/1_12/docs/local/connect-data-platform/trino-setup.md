@@ -105,17 +105,29 @@ For more information, refer to [LDAP authentication](https://trino.io/docs/curre
 
 ```yaml
 trino:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       method: ldap 
+
       user: [user]
+
       password: [password]
+
       host: [hostname]
+
       database: [database name]
+
       schema: [your dbt schema]
+
       port: [port number]
+
       threads: [1 or more]
 ```
 
@@ -145,18 +157,31 @@ For more information, refer to [Kerberos authentication](https://trino.io/docs/c
 
 ```yaml
 trino:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       method: kerberos
+
       user: commander
+
       keytab: /tmp/trino.keytab
+
       krb5_config: /tmp/krb5.conf
+
       principal: trino@EXAMPLE.COM
+
       host: trino.example.com
+
       port: 443
+
       database: analytics
+
       schema: public
 ```
 
@@ -177,16 +202,27 @@ For more information, refer to [JWT authentication](https://trino.io/docs/curren
 
 ```yaml
 trino:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       method: jwt 
+
       jwt_token: [my_long_jwt_token_string]
+
       host: [hostname]
+
       database: [database name]
+
       schema: [your dbt schema]
+
       port: [port number]
+
       threads: [1 or more]
 ```
 
@@ -209,17 +245,29 @@ For more information, refer to [Certificate authentication](https://trino.io/doc
 
 ```yaml
 trino:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       method: certificate 
+
       cert: [path/to/cert_file]
+
       client_certificate: [path/to/client/cert]
+
       client_private_key: [path to client key]
+
       database: [database name]
+
       schema: [your dbt schema]
+
       port: [port number]
+
       threads: [1 or more]
 ```
 
@@ -235,14 +283,23 @@ It's recommended that you install `keyring` to cache the OAuth 2.0 token over mu
 
 ```yaml
 sandbox-galaxy:
+
   target: oauth
+
   outputs:
+
     oauth:
+
       type: trino
+
       method: oauth
+
       host: bunbundersders.trino.galaxy-dev.io
+
       catalog: dbt_target
+
       schema: dataders
+
       port: 443
 ```
 
@@ -263,14 +320,23 @@ It's recommended that you install `keyring` to cache the OAuth 2.0 token over mu
 
 ```yaml
 sandbox-galaxy:
+
   target: oauth_console
+
   outputs:
+
     oauth:
+
       type: trino
+
       method: oauth_console
+
       host: bunbundersders.trino.galaxy-dev.io
+
       catalog: dbt_target
+
       schema: dataders
+
       port: 443
 ```
 
@@ -284,14 +350,24 @@ You don't need to set up authentication (`method: none`), however, dbt Labs stro
 
 ```yaml
 trino:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       method: none
+
       user: commander
+
       host: trino.example.com
+
       port: 443
+
       database: analytics
+
       schema: public
 ```

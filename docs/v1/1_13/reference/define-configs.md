@@ -72,65 +72,121 @@ For more information, refer to [Using the `+` prefix](./resource-configs/plus-pr
 
 Here's an example that defines both `sources` and `models` for a project:
 
-models/jaffle\_shop.yml
+models/jaffle_shop.yml
 
 ```yml
 version: 2
 
+
+
 sources:
+
   - name: raw_jaffle_shop
+
     description: A replica of the postgres database used to power the jaffle_shop app.
+
     tables:
+
       - name: customers
+
         columns:
+
           - name: id
+
             description: Primary key of the table
+
             data_tests:
+
               - unique
+
               - not_null
+
+
 
       - name: orders
+
         columns:
+
           - name: id
+
             description: Primary key of the table
+
             data_tests:
+
               - unique
+
               - not_null
 
+
+
           - name: user_id
+
             description: Foreign key to customers
 
+
+
           - name: status
+
             data_tests:
+
               - accepted_values:
+
                   arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                     values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
 
 
+
+
+
 models:
+
   - name: stg_jaffle_shop__customers #  Must match the filename of a model -- including case sensitivity.
+
     config:
+
       tags: ['pii']
+
     columns:
+
       - name: customer_id
+
         data_tests:
+
           - unique
+
           - not_null
 
+
+
   - name: stg_jaffle_shop__orders
+
     config:
+
       materialized: view
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique
+
           - not_null
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
               config:
+
                 severity: warn
 ```
 
@@ -222,6 +278,7 @@ This error occurs when your `.yml` file does not conform to the structure expect
 
 ```text
 * Invalid test config given in models/schema.yml near {'namee': 'event', ...}
+
   Invalid arguments passed to "UnparsedNodeUpdate" instance: 'name' is a required property, Additional properties are not allowed ('namee' was unexpected)
 ```
 
@@ -233,17 +290,29 @@ If your `.yml` file is not valid yaml, then dbt will show you an error like this
 
 ```text
 Runtime Error
+
   Syntax error near line 6
+
   ------------------------------
+
   5  |   - name: events
+
   6  |     description; "A table containing clickstream events from the marketing website"
+
   7  |
 
+
+
   Raw Error:
+
   ------------------------------
+
   while scanning a simple key
+
     in "<unicode string>", line 6, column 5:
+
           description; "A table containing clickstream events from the marketing website"
+
           ^
 ```
 

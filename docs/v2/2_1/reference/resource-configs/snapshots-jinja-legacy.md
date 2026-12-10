@@ -39,23 +39,38 @@ One of the most important configs you can decide is [strategies](#snapshot-strat
 
 Snapshot-specific configurations are applicable to only one dbt resource type rather than multiple resource types. You can define these settings within the resource’s file using the `{{ config() }}` macro (as well as in the project file (`dbt_project.yml`) or a property file (`models/properties.yml` for models, similarly for other resources)).
 
-snapshots/orders\_snapshot.sql
+snapshots/orders_snapshot.sql
 
 ```sql
 { % snapshot orders_snapshot %}
 
+
+
 {{ config(
+
     target_schema="<string>",
+
     target_database="<string>",
+
     unique_key="<column_name_or_expression>",
+
     strategy="timestamp" | "check",
+
     updated_at="<column_name>",
+
     check_cols=["<column_name>"] | "all"
+
     invalidate_hard_deletes=true | false
+
 ) 
+
 }}
 
+
+
 select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -68,13 +83,21 @@ snapshots/snapshot.sql
 
 ```sql
 {{ config(
+
     enabled=true | false,
+
     tags="<string>" | ["<string>"],
+
     alias="<string>", 
+
     pre_hook="<sql-statement>" | ["<sql-statement>"],
+
     post_hook="<sql-statement>" | ["<sql-statement>"]
+
     persist_docs={<dict>}
+
     grants={<dict>}
+
 ) }}
 ```
 
@@ -91,21 +114,34 @@ The timestamp strategy uses an `updated_at` field to determine if a row has chan
 
 #### Example
 
-snapshots/timestamp\_example.sql
+snapshots/timestamp_example.sql
 
 ```sql
 {% snapshot orders_snapshot_timestamp %}
 
+
+
     {{
+
         config(
+
           target_schema='snapshots',
+
           strategy='timestamp',
+
           unique_key='id',
+
           updated_at='updated_at',
+
         )
+
     }}
 
+
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -116,20 +152,32 @@ The check strategy is useful for tables which do not have a reliable `updated_at
 
 #### Example
 
-snapshots/check\_example.sql
+snapshots/check_example.sql
 
 ```sql
 {% snapshot orders_snapshot_check %}
 
+
+
     {{
+
         config(
+
           strategy='check',
+
           unique_key='id',
+
           check_cols=['status', 'is_cancelled'],
+
         )
+
     }}
 
+
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -138,40 +186,64 @@ snapshots/check\_example.sql
 
  Check a list of columns for changes
 
-snapshots/check\_example.sql
+snapshots/check_example.sql
 
 ```sql
 {% snapshot orders_snapshot_check %}
 
+
+
     {{
+
         config(
+
           strategy='check',
+
           unique_key='id',
+
           check_cols=['status', 'is_cancelled'],
+
         )
+
     }}
 
+
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
 
  Check all columns for changes
 
-snapshots/check\_example.sql
+snapshots/check_example.sql
 
 ```sql
 {% snapshot orders_snapshot_check %}
 
+
+
     {{
+
         config(
+
           strategy='check',
+
           unique_key='id',
+
           check_cols='all',
+
         )
+
     }}
 
+
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -184,15 +256,15 @@ The following table outlines the configurations available for snapshots:
 
 (Applies to dbt v1.9 and later)
 
-| Config                                                                                                     | Description                                                                                  | Required?                              | Example     |
-| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- |
-| [database](./database.md)                                 | Specify a custom database for the snapshot                                                   | No                                     | analytics   |
-| [schema](./schema.md)                                     | Specify a custom schema for the snapshot                                                     | No                                     | snapshots   |
-| [strategy](./strategy.md)                                 | The snapshot strategy to use. One of `timestamp` or `check`                                  | Yes                                    | timestamp   |
-| [unique\_key](./unique_key.md)                            | A primary key column or expression for the record                                            | Yes                                    | id          |
-| [check\_cols](./check_cols.md)                            | If using the `check` strategy, then the columns to check                                     | Only if using the `check` strategy     | \["status"] |
-| [updated\_at](./updated_at.md)                            | If using the `timestamp` strategy, the timestamp column to compare                           | Only if using the `timestamp` strategy | updated\_at |
-| [invalidate\_hard\_deletes](./invalidate_hard_deletes.md) | Find hard deleted records in source, and set `dbt_valid_to` current time if no longer exists | No                                     | True        |
+| Config                                                                                                   | Description                                                                                  | Required?                              | Example     |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- |
+| [database](./database.md)                               | Specify a custom database for the snapshot                                                   | No                                     | analytics   |
+| [schema](./schema.md)                                   | Specify a custom schema for the snapshot                                                     | No                                     | snapshots   |
+| [strategy](./strategy.md)                               | The snapshot strategy to use. One of `timestamp` or `check`                                  | Yes                                    | timestamp   |
+| [unique_key](./unique_key.md)                           | A primary key column or expression for the record                                            | Yes                                    | id          |
+| [check_cols](./check_cols.md)                           | If using the `check` strategy, then the columns to check                                     | Only if using the `check` strategy     | \["status"] |
+| [updated_at](./updated_at.md)                           | If using the `timestamp` strategy, the timestamp column to compare                           | Only if using the `timestamp` strategy | updated_at  |
+| [invalidate_hard_deletes](./invalidate_hard_deletes.md) | Find hard deleted records in source, and set `dbt_valid_to` current time if no longer exists | No                                     | True        |
 
 * A number of other configurations are also supported (like, `tags` and `post-hook`), check out the full list [here](../snapshot-configs.md).
 * Snapshots can be configured from both your `dbt_project.yml` file and a `config` block, check out the [configuration docs](../snapshot-configs.md) for more information.
@@ -206,22 +278,28 @@ To add a snapshot to your project:
 1. Create a file in your `snapshots` directory with a `.sql` file extension. For example,`snapshots/orders.sql`
 2. Use a `snapshot` block to define the start and end of a snapshot:
 
-snapshots/orders\_snapshot.sql
+snapshots/orders_snapshot.sql
 
 ```sql
 {% snapshot orders_snapshot %}
+
+
 
 {% endsnapshot %}
 ```
 
 3. Write a `select` statement within the snapshot block (tips for writing a good snapshot query are below). This select statement defines the results that you want to snapshot over time. You can use `sources` or `refs` here.
 
-snapshots/orders\_snapshot.sql
+snapshots/orders_snapshot.sql
 
 ```sql
 {% snapshot orders_snapshot %}
 
+
+
 select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -232,23 +310,38 @@ select * from {{ source('jaffle_shop', 'orders') }}
 
 (Applies to dbt v1.9 and later)
 
-snapshots/orders\_snapshot.sql
+snapshots/orders_snapshot.sql
 
 ```sql
 {% snapshot orders_snapshot %}
 
+
+
 {{
+
     config(
+
       database='analytics',
+
       schema='snapshots',
+
       unique_key='id',
 
+
+
       strategy='timestamp',
+
       updated_at='updated_at',
+
     )
+
 The following table outlines the configurations available for snapshots:
 
+
+
 select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -258,14 +351,25 @@ select * from {{ source('jaffle_shop', 'orders') }}
 ```dbt
 Running with dbt=1.8.0
 
+
+
 15:07:36 | Concurrency: 8 threads (target='dev')
+
 15:07:36 |
+
 15:07:36 | 1 of 1 START snapshot snapshots.orders_snapshot...... [RUN]
+
 15:07:36 | 1 of 1 OK snapshot snapshots.orders_snapshot..........[SELECT 3 in 1.82s]
+
 15:07:36 |
+
 15:07:36 | Finished running 1 snapshots in 0.68s.
 
+
+
 Completed successfully
+
+
 
 Done. PASS=2 ERROR=0 SKIP=0 TOTAL=1
 ```
@@ -276,7 +380,7 @@ Done. PASS=2 ERROR=0 SKIP=0 TOTAL=1
 
 3. Select from the `snapshot` in downstream models using the `ref` function.
 
-models/changed\_orders.sql
+models/changed_orders.sql
 
 ```sql
 select * from {{ ref('orders_snapshot') }}
@@ -292,23 +396,33 @@ This section outlines some examples of how to apply configurations to snapshots 
 
 Use config blocks if you need to apply a configuration to one snapshot only.
 
-snapshots/postgres\_app/orders\_snapshot.sql
+snapshots/postgres_app/orders_snapshot.sql
 
 ```sql
 {% snapshot orders_snapshot %}
+
     {{
+
         config(
+
           unique_key='id',
+
           strategy='timestamp',
+
           updated_at='updated_at'
+
         )
+
     }}
+
     -- Pro-Tip: Use sources in snapshots!
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
 {% endsnapshot %}
 ```
 
- Using the updated\_at parameter
+ Using the updated_at parameter
 
 The `updated_at` parameter is required if using the timestamp strategy. The `updated_at` parameter is a column within the results of your snapshot query that represents when the record row was last updated.
 
@@ -316,8 +430,11 @@ snapshots/orders.sql
 
 ```sql
 {{ config(
+
   strategy="timestamp",
+
   updated_at="column_name"
+
 ) }}
 ```
 
@@ -332,17 +449,31 @@ snapshots/orders.sql
   ```sql
   {% snapshot orders_snapshot %}
 
+
+
   {{
+
       config(
+
         schema='snapshots',
+
         unique_key='id',
 
+
+
         strategy='timestamp',
+
         updated_at='updated_at'
+
       )
+
   }}
 
+
+
   select * from {{ source('jaffle_shop', 'orders') }}
+
+
 
   {% endsnapshot %}
   ```
@@ -360,26 +491,44 @@ snapshots/orders.sql
   ```sql
   {% snapshot orders_snapshot %}
 
+
+
   {{
+
       config(
+
         schema='snapshots',
+
         unique_key='id',
 
+
+
         strategy='timestamp',
+
         updated_at='updated_at_for_snapshot'
+
       )
+
   }}
 
+
+
   select
+
       *,
+
       coalesce(updated_at, created_at) as updated_at_for_snapshot
 
+
+
   from {{ source('jaffle_shop', 'orders') }}
+
+
 
   {% endsnapshot %}
   ```
 
- Using the unique\_key parameter
+ Using the unique_key parameter
 
 The `unique_key` is a column name or expression that is unique for the inputs of a snapshot. dbt uses [`unique_key`](./unique_key.md) to match records between a result set and an existing snapshot, so that changes can be captured correctly.
 
@@ -387,7 +536,9 @@ snapshots/orders.sql
 
 ```sql
 {{ config(
+
   unique_key="column_name"
+
 ) }}
 ```
 
@@ -399,9 +550,13 @@ snapshots/orders.sql
 
   ```sql
   {{
+
       config(
+
         unique_key="id"
+
       )
+
   }}
   ```
 
@@ -411,44 +566,72 @@ snapshots/orders.sql
 
   This configuration accepts a valid column expression. As such, you can concatenate two columns together as a unique key if required. It's a good idea to use a separator (like, '-') to ensure uniqueness.
 
-  snapshots/transaction\_items\_snapshot.sql
+  snapshots/transaction_items_snapshot.sql
 
   ```sql
   {% snapshot transaction_items_snapshot %}
 
+
+
       {{
+
           config(
+
             unique_key="transaction_id||'-'||line_item_id",
+
             ...
+
           )
+
       }}
 
+
+
   select
+
       transaction_id||'-'||line_item_id as id,
+
       *
+
   from {{ source('erp', 'transactions') }}
+
+
 
   {% endsnapshot %}
   ```
 
   Though, it's probably a better idea to construct this column in your query and use that as the `unique_key`:
 
-  snapshots/transaction\_items\_snapshot.sql
+  snapshots/transaction_items_snapshot.sql
 
   ```sql
   {% snapshot transaction_items_snapshot %}
 
+
+
       {{
+
           config(
+
             unique_key="id",
+
             ...
+
           )
+
       }}
 
+
+
   select
+
       transaction_id || '-' || line_item_id as id,
+
       *
+
   from {{ source('erp', 'transactions') }}
+
+
 
   {% endsnapshot %}
   ```

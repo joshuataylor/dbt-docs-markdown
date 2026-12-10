@@ -1,4 +1,4 @@
-# check\_cols
+# check_cols
 
 (Applies to dbt v1.9 and later)
 
@@ -6,22 +6,33 @@ snapshots/\<filename>.yml
 
 ```yml
 snapshots:
+
 - name: snapshot_name
+
   relation: source('my_source', 'my_table')
+
   config:
+
     schema: string
+
     unique_key: column_name_or_expression
+
     strategy: check
+
     check_cols:
+
       - column_name
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +strategy: check
+
     +check_cols: [column_name] | all
 ```
 
@@ -43,18 +54,27 @@ No default is provided.
 
 (Applies to dbt v1.9 and later)
 
-snapshots/orders\_snapshot\_check.yml
+snapshots/orders_snapshot_check.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot_check
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       unique_key: id
+
       strategy: check
+
       check_cols:
+
         - status
+
         - is_cancelled
 ```
 
@@ -64,16 +84,23 @@ To select from this snapshot in a downstream model: `select * from {{ ref('order
 
 (Applies to dbt v1.9 and later)
 
-orders\_snapshot\_check.yml
+orders_snapshot_check.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot_check
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       unique_key: id
+
       strategy: check
+
       check_cols: all
 ```
 

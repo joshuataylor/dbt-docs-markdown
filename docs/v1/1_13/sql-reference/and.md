@@ -10,14 +10,23 @@ It’s straightforward to use the AND operator, and you’ll typically see it ap
 
 ```sql
 -- and in a where clause
+
 where <condition_1> and <condition_2> and… 
 
+
+
 -- and in a case statement
+
 case when <condition_1> and <condition_2> then <result_1> … 
 
+
+
 -- and in a join
+
 from <table_a>
+
 join <table_b> on
+
 <a_id_1> = <b_id_1> and <a_id_2> = <b_id_2>
 ```
 
@@ -29,21 +38,27 @@ Using surrogate keys, hashed values of multiple columns, is a great way to avoid
 
 ```sql
 select
+
 	order_id,
+
 	status,
+
 	round(amount) as amount
+
 from {{ ref('orders') }}
+
 where status = 'shipped' and amount > 20
+
 limit 3
 ```
 
 This query using the sample dataset Jaffle Shop’s `orders` table will return results where the order status is shipped and the order amount is greater than $20:
 
-| **order\_id** | **status** | **amount** |
-| ------------- | ---------- | ---------- |
-| 74            | shipped    | 30         |
-| 88            | shipped    | 29         |
-| 78            | shipped    | 26         |
+| **order_id** | **status** | **amount** |
+| ------------ | ---------- | ---------- |
+| 74           | shipped    | 30         |
+| 88           | shipped    | 29         |
+| 78           | shipped    | 26         |
 
 ## AND operator syntax in Snowflake, Databricks, BigQuery, and Redshift
 

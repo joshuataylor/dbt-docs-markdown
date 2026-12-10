@@ -76,7 +76,7 @@ We need to obtain our data source by copying our Formula 1 data into Snowflake t
    create or replace warehouse COMPUTE_WH with warehouse_size=XSMALL
    ```
 
-3. Rename the worksheet to `data setup script` since we will be placing code in this worksheet to ingest the Formula 1 data. Make sure you are still logged in as the **ACCOUNTADMIN** and select the **COMPUTE\_WH** warehouse.
+3. Rename the worksheet to `data setup script` since we will be placing code in this worksheet to ingest the Formula 1 data. Make sure you are still logged in as the **ACCOUNTADMIN** and select the **COMPUTE_WH** warehouse.
 
    ![Rename worksheet and select warehouse](/img/guides/dbt-ecosystem/dbt-python-snowpark/3-connect-to-data-source/1-rename-worksheet-and-select-warehouse.png?v=2 "Rename worksheet and select warehouse")Rename worksheet and select warehouse
 
@@ -84,151 +84,293 @@ We need to obtain our data source by copying our Formula 1 data into Snowflake t
 
    ```sql
    -- create and define our formula1 database
+
    create or replace database formula1;
+
    use database formula1; 
+
    create or replace schema raw; 
+
    use schema raw; 
 
+
+
    -- define our file format for reading in the CSVs 
+
    create or replace file format CSVformat
+
    type = CSV
+
    field_delimiter =','
+
    field_optionally_enclosed_by = '"', 
+
    skip_header=1; 
 
+
+
    --
+
    create or replace stage formula1_stage
+
    file_format = CSVformat 
+
    url = 's3://formula1-dbt-cloud-python-demo/formula1-kaggle-data/';
 
+
+
    -- load in the 8 tables we need for our demo 
+
    -- we are first creating the table then copying our data in from s3
+
    -- think of this as an empty container or shell that we are then filling
+
    create or replace table formula1.raw.circuits (
+
        CIRCUITID NUMBER(38,0),
+
        CIRCUITREF VARCHAR(16777216),
+
        NAME VARCHAR(16777216),
+
        LOCATION VARCHAR(16777216),
+
        COUNTRY VARCHAR(16777216),
+
        LAT FLOAT,
+
        LNG FLOAT,
+
        ALT NUMBER(38,0),
+
        URL VARCHAR(16777216)
+
    );
+
    -- copy our data from public s3 bucket into our tables 
+
    copy into circuits 
+
    from @formula1_stage/circuits.csv
+
    on_error='continue';
+
+
 
    create or replace table formula1.raw.constructors (
+
        CONSTRUCTORID NUMBER(38,0),
+
        CONSTRUCTORREF VARCHAR(16777216),
+
        NAME VARCHAR(16777216),
+
        NATIONALITY VARCHAR(16777216),
+
        URL VARCHAR(16777216)
+
    );
+
    copy into constructors 
+
    from @formula1_stage/constructors.csv
+
    on_error='continue';
+
+
 
    create or replace table formula1.raw.drivers (
+
        DRIVERID NUMBER(38,0),
+
        DRIVERREF VARCHAR(16777216),
+
        NUMBER VARCHAR(16777216),
+
        CODE VARCHAR(16777216),
+
        FORENAME VARCHAR(16777216),
+
        SURNAME VARCHAR(16777216),
+
        DOB DATE,
+
        NATIONALITY VARCHAR(16777216),
+
        URL VARCHAR(16777216)
+
    );
+
    copy into drivers 
+
    from @formula1_stage/drivers.csv
+
    on_error='continue';
+
+
 
    create or replace table formula1.raw.lap_times (
+
        RACEID NUMBER(38,0),
+
        DRIVERID NUMBER(38,0),
+
        LAP NUMBER(38,0),
+
        POSITION FLOAT,
+
        TIME VARCHAR(16777216),
+
        MILLISECONDS NUMBER(38,0)
+
    );
+
    copy into lap_times 
+
    from @formula1_stage/lap_times.csv
+
    on_error='continue';
+
+
 
    create or replace table formula1.raw.pit_stops (
+
        RACEID NUMBER(38,0),
+
        DRIVERID NUMBER(38,0),
+
        STOP NUMBER(38,0),
+
        LAP NUMBER(38,0),
+
        TIME VARCHAR(16777216),
+
        DURATION VARCHAR(16777216),
+
        MILLISECONDS NUMBER(38,0)
+
    );
+
    copy into pit_stops 
+
    from @formula1_stage/pit_stops.csv
+
    on_error='continue';
+
+
 
    create or replace table formula1.raw.races (
+
        RACEID NUMBER(38,0),
+
        YEAR NUMBER(38,0),
+
        ROUND NUMBER(38,0),
+
        CIRCUITID NUMBER(38,0),
+
        NAME VARCHAR(16777216),
+
        DATE DATE,
+
        TIME VARCHAR(16777216),
+
        URL VARCHAR(16777216),
+
        FP1_DATE VARCHAR(16777216),
+
        FP1_TIME VARCHAR(16777216),
+
        FP2_DATE VARCHAR(16777216),
+
        FP2_TIME VARCHAR(16777216),
+
        FP3_DATE VARCHAR(16777216),
+
        FP3_TIME VARCHAR(16777216),
+
        QUALI_DATE VARCHAR(16777216),
+
        QUALI_TIME VARCHAR(16777216),
+
        SPRINT_DATE VARCHAR(16777216),
+
        SPRINT_TIME VARCHAR(16777216)
+
    );
+
    copy into races 
+
    from @formula1_stage/races.csv
+
    on_error='continue';
+
+
 
    create or replace table formula1.raw.results (
+
        RESULTID NUMBER(38,0),
+
        RACEID NUMBER(38,0),
+
        DRIVERID NUMBER(38,0),
+
        CONSTRUCTORID NUMBER(38,0),
+
        NUMBER NUMBER(38,0),
+
        GRID NUMBER(38,0),
+
        POSITION FLOAT,
+
        POSITIONTEXT VARCHAR(16777216),
+
        POSITIONORDER NUMBER(38,0),
+
        POINTS NUMBER(38,0),
+
        LAPS NUMBER(38,0),
+
        TIME VARCHAR(16777216),
+
        MILLISECONDS NUMBER(38,0),
+
        FASTESTLAP NUMBER(38,0),
+
        RANK NUMBER(38,0),
+
        FASTESTLAPTIME VARCHAR(16777216),
+
        FASTESTLAPSPEED FLOAT,
+
        STATUSID NUMBER(38,0)
+
    );
+
    copy into results 
+
    from @formula1_stage/results.csv
+
    on_error='continue';
 
+
+
    create or replace table formula1.raw.status (
+
        STATUSID NUMBER(38,0),
+
        STATUS VARCHAR(16777216)
+
    );
+
    copy into status 
+
    from @formula1_stage/status.csv
+
    on_error='continue';
    ```
 
-5. Ensure all the commands are selected before running the query — an easy way to do this is to use Ctrl-a to highlight all of the code in the worksheet. Select **run** (blue triangle icon). Notice how the dot next to your **COMPUTE\_WH** turns from gray to green as you run the query. The **status** table is the final table of all 8 tables loaded in.
+5. Ensure all the commands are selected before running the query — an easy way to do this is to use Ctrl-a to highlight all of the code in the worksheet. Select **run** (blue triangle icon). Notice how the dot next to your **COMPUTE_WH** turns from gray to green as you run the query. The **status** table is the final table of all 8 tables loaded in.
 
    ![Load data from S3 bucket](/img/guides/dbt-ecosystem/dbt-python-snowpark/3-connect-to-data-source/2-load-data-from-s3.png?v=2 "Load data from S3 bucket")Load data from S3 bucket
 
@@ -336,7 +478,7 @@ We need to obtain our data source by copying our Formula 1 data into Snowflake t
 
     ![Details about the second model](/img/guides/dbt-ecosystem/dbt-python-snowpark/5-development-schema-name/9-second-model-details.png?v=2 "Details about the second model")Details about the second model
 
-13. Now let's switch over to Snowflake to confirm that the objects were actually created. Click on the three dots **…** above your database objects and then **Refresh**. Expand the **PC\_DBT\_DB** database and you should see your development schema. Select the schema, then **Tables**  and **Views**. Now you should be able to see `MY_FIRST_DBT_MODEL` as a table and `MY_SECOND_DBT_MODEL` as a view.
+13. Now let's switch over to Snowflake to confirm that the objects were actually created. Click on the three dots **…** above your database objects and then **Refresh**. Expand the **PC_DBT_DB** database and you should see your development schema. Select the schema, then **Tables**  and **Views**. Now you should be able to see `MY_FIRST_DBT_MODEL` as a table and `MY_SECOND_DBT_MODEL` as a view.
 
     ![Confirm example models are built in Snowflake](/img/guides/dbt-ecosystem/dbt-python-snowpark/5-development-schema-name/10-confirm-example-models-built-in-snowflake.png?v=2 "Confirm example models are built in Snowflake")Confirm example models are built in Snowflake
 
@@ -346,62 +488,113 @@ In this step, we’ll need to create a development branch and set up project lev
 
 1. To get started with development for our project, we'll need to create a new Git branch for our work. Select **create branch** and name your development branch. We'll call our branch `snowpark_python_workshop` then click **Submit**.
 
-2. The first piece of development we'll do on the project is to update the `dbt_project.yml` file. Every dbt project requires a `dbt_project.yml` file — this is how dbt knows a directory is a dbt project. The [dbt\_project.yml](../reference/dbt_project.yml.md) file also contains important information that tells dbt how to operate on your project.
+2. The first piece of development we'll do on the project is to update the `dbt_project.yml` file. Every dbt project requires a `dbt_project.yml` file — this is how dbt knows a directory is a dbt project. The [dbt_project.yml](../reference/dbt_project.yml.md) file also contains important information that tells dbt how to operate on your project.
 
 3. Select the `dbt_project.yml` file from the file tree to open it and replace all of the existing contents with the following code below. When you're done, save the file by clicking **save**. You can also use the Command-S or Control-S shortcut from here on out.
 
    ```yaml
    # Name your project! Project names should contain only lowercase characters
+
    # and underscores. A good package name should reflect your organization's
+
    # name or the intended use of these models
+
    name: 'snowflake_dbt_python_formula1'
+
    version: '1.3.0'
+
    require-dbt-version: '>=1.3.0'
+
    config-version: 2
 
+
+
    # This setting configures which "profile" dbt uses for this project.
+
    profile: 'default'
 
+
+
    # These configurations specify where dbt should look for different types of files.
+
    # The `model-paths` config, for example, states that models in this project can be
+
    # found in the "models/" directory. You probably won't need to change these!
+
    model-paths: ["models"]
+
    analysis-paths: ["analyses"]
+
    test-paths: ["tests"]
+
    seed-paths: ["seeds"]
+
    macro-paths: ["macros"]
+
    snapshot-paths: ["snapshots"]
 
+
+
    target-path: "target"  # directory which will store compiled SQL files
+
    clean-targets:         # directories to be removed by `dbt clean`
+
     - "target"
+
     - "dbt_packages"
 
+
+
    models:
+
     snowflake_dbt_python_formula1:
+
       staging:
 
+
+
     +docs:
+
       node_color: "CadetBlue"
+
     marts:
+
      +materialized: table
+
      aggregates:
+
       +docs:
+
         node_color: "Maroon"
+
       +tags: "bi"
 
+
+
     core:
+
       +docs:
+
         node_color: "#800080"
+
     intermediate:
+
       +docs:
+
         node_color: "MediumSlateBlue"
+
     ml:
+
       prep:
+
         +docs:
+
           node_color: "Indigo"
+
       train_predict:
+
         +docs:
+
           node_color: "#36454f"
    ```
 
@@ -416,6 +609,7 @@ In this step, we’ll need to create a development branch and set up project lev
 
    ```yaml
    marts:     
+
      +materialized: table
    ```
 
@@ -471,64 +665,124 @@ We're going to be using each of our 8 Formula 1 tables from our `formula1` datab
 ```yaml
 version: 2
 
+
+
 sources:
+
   - name: formula1
+
     description: formula 1 datasets with normalized tables 
+
     database: formula1 
+
     schema: raw
+
     tables:
+
       - name: circuits
+
         description: One record per circuit, which is the specific race course. 
+
         columns:
+
           - name: circuitid
+
             data_tests:
+
             - unique
+
             - not_null
+
       - name: constructors 
+
         description: One record per constructor. Constructors are the teams that build their formula 1 cars. 
+
         columns:
+
           - name: constructorid
+
             data_tests:
+
             - unique
+
             - not_null
+
       - name: drivers
+
         description: One record per driver. This table gives details about the driver. 
+
         columns:
+
           - name: driverid
+
             data_tests:
+
             - unique
+
             - not_null
+
       - name: lap_times
+
         description: One row per lap in each race. Lap times started being recorded in this dataset in 1984 and joined through driver_id.
+
       - name: pit_stops 
+
         description: One row per pit stop. Pit stops do not have their own id column, the combination of the race_id and driver_id identify the pit stop.
+
         columns:
+
           - name: stop
+
             data_tests:
+
               - accepted_values:
+
                     arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                         values: [1,2,3,4,5,6,7,8]
+
                         quote: false            
+
       - name: races 
+
         description: One race per row. Importantly this table contains the race year to understand trends. 
+
         columns:
+
           - name: raceid
+
             data_tests:
+
             - unique
+
             - not_null        
+
       - name: results
+
         columns:
+
           - name: resultid
+
             data_tests:
+
             - unique
+
             - not_null   
+
         description: One row per result. The main table that we join out for grid and position variables.
+
       - name: status
+
         description: One status per row. The status contextualizes whether the race was finished or what issues arose e.g. collisions, engine, etc. 
+
         columns:
+
           - name: statusid
+
             data_tests:
+
             - unique
+
             - not_null
 ```
 
@@ -541,25 +795,46 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','circuits') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            circuitid as circuit_id,
+
            circuitref as circuit_ref,
+
            name as circuit_name,
+
            location,
+
            country,
+
            lat as latitude,
+
            lng as longitude,
+
            alt as altitude
+
            -- omit the url
+
        from source
+
    )
+
    select * from renamed
    ```
 
@@ -570,21 +845,39 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','constructors') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            constructorid as constructor_id,
+
            constructorref as constructor_ref,
+
            name as constructor_name,
+
            nationality as constructor_nationality
+
            -- omit the url
+
        from source
+
    )
+
+
 
    select * from renamed
    ```
@@ -596,25 +889,47 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','drivers') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            driverid as driver_id,
+
            driverref as driver_ref,
+
            number as driver_number,
+
            code as driver_code,
+
            forename,
+
            surname,
+
            dob as date_of_birth,
+
            nationality as driver_nationality
+
            -- omit the url
+
        from source
+
    )
+
+
 
    select * from renamed
    ```
@@ -624,22 +939,41 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','lap_times') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            raceid as race_id,
+
            driverid as driver_id,
+
            lap,
+
            position,
+
            time as lap_time_formatted,
+
            milliseconds as lap_time_milliseconds
+
        from source
+
    )
+
+
 
    select * from renamed
    ```
@@ -649,25 +983,46 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','pit_stops') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            raceid as race_id,
+
            driverid as driver_id,
+
            stop as stop_number,
+
            lap,
+
            time as lap_time_formatted,
+
            duration as pit_stop_duration_seconds,
+
            milliseconds as pit_stop_milliseconds
+
        from source
+
    )
 
+
+
    select * from renamed
+
    order by pit_stop_duration_seconds desc
    ```
 
@@ -676,34 +1031,65 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','races') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            raceid as race_id,
+
            year as race_year,
+
            round as race_round,
+
            circuitid as circuit_id,
+
            name as circuit_name,
+
            date as race_date,
+
            to_time(time) as race_time,
+
            -- omit the url
+
            fp1_date as free_practice_1_date,
+
            fp1_time as free_practice_1_time,
+
            fp2_date as free_practice_2_date,
+
            fp2_time as free_practice_2_time,
+
            fp3_date as free_practice_3_date,
+
            fp3_time as free_practice_3_time,
+
            quali_date as qualifying_date,
+
            quali_time as qualifying_time,
+
            sprint_date,
+
            sprint_time
+
        from source
+
    )
+
+
 
    select * from renamed
    ```
@@ -713,34 +1099,65 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','results') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            resultid as result_id,
+
            raceid as race_id,
+
            driverid as driver_id,
+
            constructorid as constructor_id,
+
            number as driver_number,
+
            grid,
+
            position::int as position,
+
            positiontext as position_text,
+
            positionorder as position_order,
+
            points,
+
            laps,
+
            time as results_time_formatted,
+
            milliseconds as results_milliseconds,
+
            fastestlap as fastest_lap,
+
            rank as results_rank,
+
            fastestlaptime as fastest_lap_time_formatted,
+
            fastestlapspeed::decimal(6,3) as fastest_lap_speed,
+
            statusid as status_id
+
        from source
+
    )
+
+
 
    select * from renamed
    ```
@@ -750,18 +1167,33 @@ The next step is to set up the staging models for each of the 8 source tables. G
    ```sql
    with
 
+
+
    source  as (
+
+
 
        select * from {{ source('formula1','status') }}
 
+
+
    ),
 
+
+
    renamed as (
+
        select
+
            statusid as status_id,
+
            status
+
        from source
+
    )
+
+
 
    select * from renamed
    ```
@@ -812,28 +1244,53 @@ By now, we are pretty good at creating new files in the correct directories so w
    ```sql
    with lap_times as (
 
+
+
        select * from {{ ref('stg_f1_lap_times') }}
 
+
+
    ),
+
+
 
    races as (
 
+
+
        select * from {{ ref('stg_f1_races') }}
+
+
 
    ),
 
+
+
    expanded_lap_times_by_year as (
+
        select
+
            lap_times.race_id,
+
            driver_id,
+
            race_year,
+
            lap,
+
            lap_time_milliseconds
+
        from lap_times
+
        left join races
+
            on lap_times.race_id = races.race_id
+
        where lap_time_milliseconds is not null
+
    )
+
+
 
    select * from expanded_lap_times_by_year
    ```
@@ -842,22 +1299,40 @@ By now, we are pretty good at creating new files in the correct directories so w
 
    ```sql
    with stg_f1__pit_stops as
+
    (
+
        select * from {{ ref('stg_f1_pit_stops') }}
+
    ),
 
+
+
    pit_stops_per_race as (
+
        select
+
            race_id,
+
            driver_id,
+
            stop_number,
+
            lap,
+
            lap_time_formatted,
+
            pit_stop_duration_seconds,
+
            pit_stop_milliseconds,
+
            max(stop_number) over (partition by race_id,driver_id) as total_pit_stops_per_race
+
        from stg_f1__pit_stops
+
    )
+
+
 
    select * from pit_stops_per_race
    ```
@@ -867,75 +1342,147 @@ By now, we are pretty good at creating new files in the correct directories so w
    ```sql
    with results as (
 
+
+
        select * from {{ ref('stg_f1_results') }}
 
+
+
    ),
+
+
 
    races as (
 
+
+
        select * from {{ ref('stg_f1_races') }}
 
+
+
    ),
+
+
 
    drivers as (
 
+
+
        select * from {{ ref('stg_f1_drivers') }}
 
+
+
    ),
+
+
 
    constructors as (
 
+
+
        select * from {{ ref('stg_f1_constructors') }}
+
    ),
+
+
 
    status as (
 
+
+
        select * from {{ ref('stg_f1_status') }}
+
    ),
 
+
+
    int_results as (
+
        select
+
            result_id,
+
            results.race_id,
+
            race_year,
+
            race_round,
+
            circuit_id,
+
            circuit_name,
+
            race_date,
+
            race_time,
+
            results.driver_id,
+
            results.driver_number,
+
            forename ||' '|| surname as driver,
+
            cast(datediff('year', date_of_birth, race_date) as int) as drivers_age_years,
+
            driver_nationality,
+
            results.constructor_id,
+
            constructor_name,
+
            constructor_nationality,
+
            grid,
+
            position,
+
            position_text,
+
            position_order,
+
            points,
+
            laps,
+
            results_time_formatted,
+
            results_milliseconds,
+
            fastest_lap,
+
            results_rank,
+
            fastest_lap_time_formatted,
+
            fastest_lap_speed,
+
            results.status_id,
+
            status,
+
            case when position is null then 1 else 0 end as dnf_flag
+
        from results
+
        left join races
+
            on results.race_id=races.race_id
+
        left join drivers
+
            on results.driver_id = drivers.driver_id
+
        left join constructors
+
            on results.constructor_id = constructors.constructor_id
+
        left join status
+
            on results.status_id = status.status_id
+
    )
+
+
 
    select * from int_results
    ```
@@ -945,12 +1492,21 @@ By now, we are pretty good at creating new files in the correct directories so w
    ```markdown
    # the intent of this .md is to allow for multi-line long form explanations for our intermediate transformations
 
+
+
    # below are descriptions 
+
    {% docs int_results %} In this query we want to join out other important information about the race results to have a human readable table about results, races, drivers, constructors, and status. 
+
    We will have 4 left joins onto our results table. {% enddocs %}
 
+
+
    {% docs int_pit_stops %} There are many pit stops within one race, aka a M:1 relationship. 
+
    We want to aggregate this so we can properly join pit stop information without creating a fanout.  {% enddocs %}
+
+
 
    {% docs int_lap_times_years %} Lap times are done per lap. We need to join them out to the race year to understand yearly lap time trends. {% enddocs %}
    ```
@@ -960,12 +1516,20 @@ By now, we are pretty good at creating new files in the correct directories so w
    ```yaml
    version: 2
 
+
+
    models:
+
     - name: int_results
+
       description: '{{ doc("int_results") }}'
+
     - name: int_pit_stops
+
       description: '{{ doc("int_pit_stops") }}'
+
     - name: int_lap_times_years
+
       description: '{{ doc("int_lap_times_years") }}'
    ```
 
@@ -978,69 +1542,135 @@ By now, we are pretty good at creating new files in the correct directories so w
    ```sql
    with int_results as (
 
+
+
        select * from {{ ref('int_results') }}
 
+
+
    ),
 
+
+
    int_pit_stops as (
+
        select
+
            race_id,
+
            driver_id,
+
            max(total_pit_stops_per_race) as total_pit_stops_per_race
+
        from {{ ref('int_pit_stops') }}
+
        group by 1,2
+
    ),
+
+
 
    circuits as (
 
+
+
        select * from {{ ref('stg_f1_circuits') }}
+
    ),
+
    base_results as (
+
        select
+
            result_id,
+
            int_results.race_id,
+
            race_year,
+
            race_round,
+
            int_results.circuit_id,
+
            int_results.circuit_name,
+
            circuit_ref,
+
            location,
+
            country,
+
            latitude,
+
            longitude,
+
            altitude,
+
            total_pit_stops_per_race,
+
            race_date,
+
            race_time,
+
            int_results.driver_id,
+
            driver,
+
            driver_number,
+
            drivers_age_years,
+
            driver_nationality,
+
            constructor_id,
+
            constructor_name,
+
            constructor_nationality,
+
            grid,
+
            position,
+
            position_text,
+
            position_order,
+
            points,
+
            laps,
+
            results_time_formatted,
+
            results_milliseconds,
+
            fastest_lap,
+
            results_rank,
+
            fastest_lap_time_formatted,
+
            fastest_lap_speed,
+
            status_id,
+
            status,
+
            dnf_flag
+
        from int_results
+
        left join circuits
+
            on int_results.circuit_id=circuits.circuit_id
+
        left join int_pit_stops
+
            on int_results.driver_id=int_pit_stops.driver_id and int_results.race_id=int_pit_stops.race_id
+
    )
+
+
 
    select * from base_results
    ```
@@ -1050,33 +1680,62 @@ By now, we are pretty good at creating new files in the correct directories so w
    ```sql
    with base_results as (
 
+
+
        select * from {{ ref('fct_results') }}
+
+
 
    ), 
 
+
+
    pit_stops as (
+
+
 
        select * from {{ ref('int_pit_stops') }}
 
+
+
    ),
+
+
 
    pit_stops_joined as (
 
+
+
        select 
+
            base_results.race_id,
+
            race_year,
+
            base_results.driver_id,
+
            constructor_id,
+
            constructor_name,
+
            stop_number,
+
            lap, 
+
            lap_time_formatted,
+
            pit_stop_duration_seconds, 
+
            pit_stop_milliseconds
+
        from base_results
+
        left join pit_stops
+
            on base_results.race_id=pit_stops.race_id and base_results.driver_id=pit_stops.driver_id
+
    )
+
    select * from pit_stops_joined
    ```
 
@@ -1104,24 +1763,43 @@ First, we want to find out: which constructor had the fastest pit stops in 2021?
 
    ```python
    import numpy as np
+
    import pandas as pd
 
+
+
    def model(dbt, session):
+
        # dbt configuration
+
        dbt.config(packages=["pandas","numpy"])
 
+
+
        # get upstream data
+
        pit_stops_joined = dbt.ref("pit_stops_joined").to_pandas()
 
+
+
        # provide year so we do not hardcode dates 
+
        year=2021
 
+
+
        # describe the data
+
        pit_stops_joined["PIT_STOP_SECONDS"] = pit_stops_joined["PIT_STOP_MILLISECONDS"]/1000
+
        fastest_pit_stops = pit_stops_joined[(pit_stops_joined["RACE_YEAR"]==year)].groupby(by="CONSTRUCTOR_NAME")["PIT_STOP_SECONDS"].describe().sort_values(by='mean')
+
        fastest_pit_stops.reset_index(inplace=True)
+
        fastest_pit_stops.columns = fastest_pit_stops.columns.str.upper()
+
        
+
        return fastest_pit_stops.round(2)
    ```
 
@@ -1191,20 +1869,36 @@ First, we want to find out: which constructor had the fastest pit stops in 2021?
    ```python
    import pandas as pd
 
+
+
    def model(dbt, session):
+
        # dbt configuration
+
        dbt.config(packages=["pandas"])
 
+
+
        # get upstream data
+
        lap_times = dbt.ref("int_lap_times_years").to_pandas()
 
+
+
        # describe the data
+
        lap_times["LAP_TIME_SECONDS"] = lap_times["LAP_TIME_MILLISECONDS"]/1000
+
        lap_time_trends = lap_times.groupby(by="RACE_YEAR")["LAP_TIME_SECONDS"].mean().to_frame()
+
        lap_time_trends.reset_index(inplace=True)
+
        lap_time_trends["LAP_MOVING_AVG_5_YEARS"] = lap_time_trends["LAP_TIME_SECONDS"].rolling(5).mean()
+
        lap_time_trends.columns = lap_time_trends.columns.str.upper()
+
        
+
        return lap_time_trends.round(1)
    ```
 
@@ -1257,7 +1951,10 @@ Let’s take a step back before starting machine learning to both review and go 
     ```python
         def model(dbt, session):
 
+
+
             # setting configuration
+
             dbt.config(materialized="table")
     ```
 
@@ -1284,62 +1981,120 @@ At a high level we’ll be:
    ```python
    import pandas as pd
 
+
+
    def model(dbt, session):
+
        # dbt configuration
+
        dbt.config(packages=["pandas"])
 
+
+
        # get upstream data
+
        fct_results = dbt.ref("fct_results").to_pandas()
 
+
+
        # provide years so we do not hardcode dates in filter command
+
        start_year=2010
+
        end_year=2020
 
+
+
        # describe the data for a full decade
+
        data =  fct_results.loc[fct_results['RACE_YEAR'].between(start_year, end_year)]
 
+
+
        # convert string to an integer
+
        data['POSITION'] = data['POSITION'].astype(float)
 
+
+
        # we cannot have nulls if we want to use total pit stops 
+
        data['TOTAL_PIT_STOPS_PER_RACE'] = data['TOTAL_PIT_STOPS_PER_RACE'].fillna(0)
 
+
+
        # some of the constructors changed their name over the year so replacing old names with current name
+
        mapping = {'Force India': 'Racing Point', 'Sauber': 'Alfa Romeo', 'Lotus F1': 'Renault', 'Toro Rosso': 'AlphaTauri'}
+
        data['CONSTRUCTOR_NAME'].replace(mapping, inplace=True)
 
+
+
        # create confidence metrics for drivers and constructors
+
        dnf_by_driver = data.groupby('DRIVER').sum(numeric_only=True)['DNF_FLAG']
+
        driver_race_entered = data.groupby('DRIVER').count()['DNF_FLAG']
+
        driver_dnf_ratio = (dnf_by_driver/driver_race_entered)
+
        driver_confidence = 1-driver_dnf_ratio
+
        driver_confidence_dict = dict(zip(driver_confidence.index,driver_confidence))
 
+
+
        dnf_by_constructor = data.groupby('CONSTRUCTOR_NAME').sum(numeric_only=True)['DNF_FLAG']
+
        constructor_race_entered = data.groupby('CONSTRUCTOR_NAME').count()['DNF_FLAG']
+
        constructor_dnf_ratio = (dnf_by_constructor/constructor_race_entered)
+
        constructor_relaiblity = 1-constructor_dnf_ratio
+
        constructor_relaiblity_dict = dict(zip(constructor_relaiblity.index,constructor_relaiblity))
 
+
+
        data['DRIVER_CONFIDENCE'] = data['DRIVER'].apply(lambda x:driver_confidence_dict[x])
+
        data['CONSTRUCTOR_RELAIBLITY'] = data['CONSTRUCTOR_NAME'].apply(lambda x:constructor_relaiblity_dict[x])
 
+
+
        #removing retired drivers and constructors
+
        active_constructors = ['Renault', 'Williams', 'McLaren', 'Ferrari', 'Mercedes',
+
                            'AlphaTauri', 'Racing Point', 'Alfa Romeo', 'Red Bull',
+
                            'Haas F1 Team']
+
        active_drivers = ['Daniel Ricciardo', 'Kevin Magnussen', 'Carlos Sainz',
+
                        'Valtteri Bottas', 'Lance Stroll', 'George Russell',
+
                        'Lando Norris', 'Sebastian Vettel', 'Kimi Räikkönen',
+
                        'Charles Leclerc', 'Lewis Hamilton', 'Daniil Kvyat',
+
                        'Max Verstappen', 'Pierre Gasly', 'Alexander Albon',
+
                        'Sergio Pérez', 'Esteban Ocon', 'Antonio Giovinazzi',
+
                        'Romain Grosjean','Nicholas Latifi']
 
+
+
        # create flags for active drivers and constructors so we can filter downstream              
+
        data['ACTIVE_DRIVER'] = data['DRIVER'].apply(lambda x: int(x in active_drivers))
+
        data['ACTIVE_CONSTRUCTOR'] = data['CONSTRUCTOR_NAME'].apply(lambda x: int(x in active_constructors))
+
        
+
        return data
    ```
 
@@ -1382,46 +2137,88 @@ In this next part, we’ll be performing covariate encoding. Breaking down this 
 
    ```python
    import pandas as pd
+
    import numpy as np
+
    from sklearn.preprocessing import StandardScaler,LabelEncoder,OneHotEncoder
+
    from sklearn.linear_model import LogisticRegression
 
+
+
    def model(dbt, session):
+
        # dbt configuration
+
        dbt.config(packages=["pandas","numpy","scikit-learn"])
 
+
+
        # get upstream data
+
        data = dbt.ref("ml_data_prep").to_pandas()
 
+
+
        # list out covariates we want to use in addition to outcome variable we are modeling - position
+
        covariates = data[['RACE_YEAR','CIRCUIT_NAME','GRID','CONSTRUCTOR_NAME','DRIVER','DRIVERS_AGE_YEARS','DRIVER_CONFIDENCE','CONSTRUCTOR_RELAIBLITY','TOTAL_PIT_STOPS_PER_RACE','ACTIVE_DRIVER','ACTIVE_CONSTRUCTOR', 'POSITION']]
 
+
+
        # filter covariates on active drivers and constructors
+
        # use fil_cov as short for "filtered_covariates"
+
        fil_cov = covariates[(covariates['ACTIVE_DRIVER']==1)&(covariates['ACTIVE_CONSTRUCTOR']==1)]
 
+
+
        # Encode categorical variables using LabelEncoder
+
        # TODO: we'll update this to both ohe in the future for non-ordinal variables! 
+
        le = LabelEncoder()
+
        fil_cov['CIRCUIT_NAME'] = le.fit_transform(fil_cov['CIRCUIT_NAME'])
+
        fil_cov['CONSTRUCTOR_NAME'] = le.fit_transform(fil_cov['CONSTRUCTOR_NAME'])
+
        fil_cov['DRIVER'] = le.fit_transform(fil_cov['DRIVER'])
+
        fil_cov['TOTAL_PIT_STOPS_PER_RACE'] = le.fit_transform(fil_cov['TOTAL_PIT_STOPS_PER_RACE'])
 
+
+
        # Simply target variable "position" to represent 3 meaningful categories in Formula1
+
        # 1. Podium position 2. Points for team 3. Nothing - no podium or points!
+
        def position_index(x):
+
            if x<4:
+
                return 1
+
            if x>10:
+
                return 3
+
            else :
+
                return 2
 
+
+
        # we are dropping the columns that we filtered on in addition to our training variable
+
        encoded_data = fil_cov.drop(['ACTIVE_DRIVER','ACTIVE_CONSTRUCTOR'],axis=1))
+
        encoded_data['POSITION_LABEL']= encoded_data['POSITION'].apply(lambda x: position_index(x))
+
        encoded_data_grouped_target = encoded_data.drop(['POSITION'],axis=1))
+
+
 
        return encoded_data_grouped_target
    ```
@@ -1469,20 +2266,37 @@ Now that we’ve cleaned and encoded our data, we are going to further split in 
    ```python
    import pandas as pd
 
+
+
    def model(dbt, session):
 
+
+
        # dbt configuration
+
        dbt.config(packages=["pandas"], tags="train")
 
+
+
        # get upstream data
+
        encoding = dbt.ref("covariate_encoding").to_pandas()
 
+
+
        # provide years so we do not hardcode dates in filter command
+
        start_year=2010
+
        end_year=2019
 
+
+
        # describe the data for a full decade
+
        train_test_dataset =  encoding.loc[encoding['RACE_YEAR'].between(start_year, end_year)]
+
+
 
        return train_test_dataset
    ```
@@ -1492,19 +2306,34 @@ Now that we’ve cleaned and encoded our data, we are going to further split in 
    ```python
    import pandas as pd
 
+
+
    def model(dbt, session):
+
        # dbt configuration
+
        dbt.config(packages=["pandas"], tags="predict")
 
+
+
        # get upstream data
+
        encoding = dbt.ref("covariate_encoding").to_pandas()
+
        
+
        # variable for year instead of hardcoding it 
+
        year=2020
 
+
+
        # filter the data based on the specified year
+
        hold_out_dataset =  encoding.loc[encoding['RACE_YEAR'] == year]
+
        
+
        return hold_out_dataset
    ```
 
@@ -1540,72 +2369,139 @@ If you haven’t seen code like this before or use joblib files to save machine 
 
    ```python
    import snowflake.snowpark.functions as F
+
    from sklearn.model_selection import train_test_split
+
    import pandas as pd
+
    from sklearn.metrics import confusion_matrix, balanced_accuracy_score
+
    import io
+
    from sklearn.linear_model import LogisticRegression
+
    from joblib import dump, load
+
    import joblib
+
    import logging
+
    import sys
+
    from joblib import dump, load
+
+
 
    logger = logging.getLogger("mylog")
 
+
+
    def save_file(session, model, path, dest_filename):
+
        input_stream = io.BytesIO()
+
        joblib.dump(model, input_stream)
+
        session._conn.upload_stream(input_stream, path, dest_filename)
+
        return "successfully created file: " + path
 
+
+
    def model(dbt, session):
+
        dbt.config(
+
            packages = ['numpy','scikit-learn','pandas','numpy','joblib','cachetools'],
+
            materialized = "table",
+
            tags = "train"
+
        )
+
        # Create a stage in Snowflake to save our model file
+
        session.sql('create or replace stage MODELSTAGE').collect()
 
+
+
        #session._use_scoped_temp_objects = False
+
        version = "1.0"
+
        logger.info('Model training version: ' + version)
 
+
+
        # read in our training and testing upstream dataset
+
        test_train_df = dbt.ref("train_test_dataset")
 
+
+
        #  cast snowpark df to pandas df
+
        test_train_pd_df = test_train_df.to_pandas()
+
        target_col = "POSITION_LABEL"
 
+
+
        # split out covariate predictors, x, from our target column position_label, y.
+
        split_X = test_train_pd_df.drop([target_col], axis=1)
+
        split_y = test_train_pd_df[target_col]
 
+
+
        # Split out our training and test data into proportions
+
        X_train, X_test, y_train, y_test  = train_test_split(split_X, split_y, train_size=0.7, random_state=42)
+
        train = [X_train, y_train]
+
        test = [X_test, y_test]
+
        # now we are only training our one model to deploy
+
        # we are keeping the focus on the workflows and not algorithms for this lab!
+
        model = LogisticRegression()
 
+
+
        # fit the preprocessing pipeline and the model together 
+
        model.fit(X_train, y_train)   
+
        y_pred = model.predict_proba(X_test)[:,1]
+
        predictions = [round(value) for value in y_pred]
+
        balanced_accuracy =  balanced_accuracy_score(y_test, predictions)
 
+
+
        # Save the model to a stage
+
        save_file(session, model, "@MODELSTAGE/driver_position_"+version, "driver_position_"+version+".joblib" )
+
        logger.info('Model artifact:' + "@MODELSTAGE/driver_position_"+version+".joblib")
 
+
+
        # Take our pandas training and testing dataframes and put them back into snowpark dataframes
+
        snowpark_train_df = session.write_pandas(pd.concat(train, axis=1, join='inner'), "train_table", auto_create_table=True, create_temp_table=True)
+
        snowpark_test_df = session.write_pandas(pd.concat(test, axis=1, join='inner'), "test_table", auto_create_table=True, create_temp_table=True)
 
+
+
        # Union our training and testing data together and add a column indicating train vs test rows
+
        return  snowpark_train_df.with_column("DATASET_TYPE", F.lit("train")).union(snowpark_test_df.with_column("DATASET_TYPE", F.lit("test")))
    ```
 
@@ -1635,7 +2531,7 @@ If you haven’t seen code like this before or use joblib files to save machine 
        * Now we see the machine learning part of our analysis:
 
          * Create new dataframes for our prediction features from our target variable `position_label`.
-         * Split our dataset into 70% training (and 30% testing), train\_size=0.7 with a `random_state` specified to have repeatable results.
+         * Split our dataset into 70% training (and 30% testing), train_size=0.7 with a `random_state` specified to have repeatable results.
          * Specify our model is a logistic regression.
          * Fit our model. In a logistic regression this means finding the coefficients that will give the least classification error.
          * Round our predictions to the nearest integer since logistic regression creates a probability between for each class and calculate a balanced accuracy to account for imbalances in the target variable.
@@ -1666,93 +2562,182 @@ If you haven’t seen code like this before or use joblib files to save machine 
 
    ```python
    import logging
+
    import joblib
+
    import pandas as pd
+
    import os
+
    from snowflake.snowpark import types as T
 
+
+
    DB_STAGE = 'MODELSTAGE'
+
    version = '1.0'
+
    # The name of the model file
+
    model_file_path = 'driver_position_'+version
+
    model_file_packaged = 'driver_position_'+version+'.joblib'
 
+
+
    # This is a local directory, used for storing the various artifacts locally
+
    LOCAL_TEMP_DIR = f'/tmp/driver_position'
+
    DOWNLOAD_DIR = os.path.join(LOCAL_TEMP_DIR, 'download')
+
    TARGET_MODEL_DIR_PATH = os.path.join(LOCAL_TEMP_DIR, 'ml_model')
+
    TARGET_LIB_PATH = os.path.join(LOCAL_TEMP_DIR, 'lib')
 
+
+
    # The feature columns that were used during model training
+
    # and that will be used during prediction
+
    FEATURE_COLS = [
+
            "RACE_YEAR"
+
            ,"CIRCUIT_NAME"
+
            ,"GRID"
+
            ,"CONSTRUCTOR_NAME"
+
            ,"DRIVER"
+
            ,"DRIVERS_AGE_YEARS"
+
            ,"DRIVER_CONFIDENCE"
+
            ,"CONSTRUCTOR_RELAIBLITY"
+
            ,"TOTAL_PIT_STOPS_PER_RACE"]
+
+
 
    def register_udf_for_prediction(p_predictor ,p_session ,p_dbt):
 
+
+
        # The prediction udf
 
+
+
        def predict_position(p_df: T.PandasDataFrame[int, int, int, int,
+
                                            int, int, int, int, int]) -> T.PandasSeries[int]:
+
            # Snowpark currently does not set the column name in the input dataframe
+
            # The default col names are like 0,1,2,... Hence we need to reset the column
+
            # names to the features that we initially used for training.
+
            p_df.columns = [*FEATURE_COLS]
+
        
+
            # Perform prediction. this returns an array object
+
            pred_array = p_predictor.predict(p_df)
+
            # Convert to series
+
            df_predicted = pd.Series(pred_array)
+
            return df_predicted
 
+
+
        # The list of packages that will be used by UDF
+
        udf_packages = p_dbt.config.get('packages')
 
+
+
        predict_position_udf = p_session.udf.register(
+
            predict_position
+
            ,name=f'predict_position'
+
            ,packages = udf_packages
+
        )
+
        return predict_position_udf
 
+
+
    def download_models_and_libs_from_stage(p_session):
+
        p_session.file.get(f'@{DB_STAGE}/{model_file_path}/{model_file_packaged}', DOWNLOAD_DIR)
 
+
+
    def load_model(p_session):
+
        # Load the model and initialize the predictor
+
        model_fl_path = os.path.join(DOWNLOAD_DIR, model_file_packaged)
+
        predictor = joblib.load(model_fl_path)
+
        return predictor
 
+
+
    # -------------------------------
+
    def model(dbt, session):
+
        dbt.config(
+
            packages = ['snowflake-snowpark-python' ,'scipy','scikit-learn' ,'pandas' ,'numpy'],
+
            materialized = "table",
+
            tags = "predict"
+
        )
+
        session._use_scoped_temp_objects = False
+
        download_models_and_libs_from_stage(session)
+
        predictor = load_model(session)
+
        predict_position_udf = register_udf_for_prediction(predictor, session ,dbt)
 
+
+
        # Retrieve the data, and perform the prediction
+
        hold_out_df = (dbt.ref("hold_out_dataset_for_prediction")
+
            .select(*FEATURE_COLS)
+
        )
 
+
+
        # Perform prediction.
+
        new_predictions_df = hold_out_df.withColumn("position_predicted"
+
            ,predict_position_udf(*FEATURE_COLS)
+
        )
+
+
 
        return new_predictions_df
    ```
@@ -1779,10 +2764,10 @@ If you haven’t seen code like this before or use joblib files to save machine 
 
    * The temporary file paths we created might look intimidating, but all we’re doing here is programmatically using an initial file path and adding to it to create the following directories:
 
-     * LOCAL\_TEMP\_DIR ➡️ /tmp/driver\_position
-     * DOWNLOAD\_DIR ➡️ /tmp/driver\_position/download
-     * TARGET\_MODEL\_DIR\_PATH ➡️ /tmp/driver\_position/ml\_model
-     * TARGET\_LIB\_PATH ➡️ /tmp/driver\_position/lib
+     * LOCAL_TEMP_DIR ➡️ /tmp/driver_position
+     * DOWNLOAD_DIR ➡️ /tmp/driver_position/download
+     * TARGET_MODEL_DIR_PATH ➡️ /tmp/driver_position/ml_model
+     * TARGET_LIB_PATH ➡️ /tmp/driver_position/lib
 
    * Provide a list of our feature columns that we used for model training and will now be used on new data for prediction.
 
@@ -1831,24 +2816,43 @@ Since the output of our Python models are tables, we can test SQL and Python mod
 
 ```yaml
 
+
 models:
+
     - name: fastest_pit_stops_by_constructor
+
       description: Use the python .describe() method to retrieve summary statistics table about pit stops by constructor. Sort by average stop time ascending so the first row returns the fastest constructor.
+
       columns:
+
         - name: constructor_name
+
           description: team that makes the car
+
           data_tests:
+
             - unique
 
+
+
     - name: lap_times_moving_avg
+
       description: Use the python .rolling() method to calculate the 5 year rolling average of pit stop times alongside the average for each year. 
+
       columns:
+
         - name: race_year
+
           description: year of the race
+
           data_tests:
+
             - relationships:
+
                 arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                     to: ref('int_lap_times_years')
+
                     field: race_year
 ```
 
@@ -1864,7 +2868,11 @@ models:
 ```sql
 {% macro test_all_values_gte_zero(table, column) %}
 
+
+
 select * from {{ ref(table) }} where {{ column }} < 0
+
+
 
 {% endmacro %}
 ```
@@ -1879,12 +2887,20 @@ select * from {{ ref(table) }} where {{ column }} < 0
 
    ```sql
    {{
+
        config(
+
            enabled=true,
+
            severity='warn',
+
            tags = ['bi']
+
        )
+
    }}
+
+
 
    {{ test_all_values_gte_zero('fastest_pit_stops_by_constructor', 'mean') }}
    ```
@@ -1909,17 +2925,29 @@ Let’s add a custom test that asserts that the moving average of the lap time o
 
    ```sql
    {{
+
        config(
+
            enabled=true,
+
            severity='error',
+
            tags = ['bi']
+
        )
+
    }}
+
+
 
    with lap_times_moving_avg as ( select * from {{ ref('lap_times_moving_avg') }} )
 
+
+
    select *
+
    from lap_times_moving_avg 
+
    where lap_moving_avg_5_years < 0 and lap_moving_avg_5_years is not null
    ```
 

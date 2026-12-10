@@ -40,7 +40,9 @@ dbt v1 now supports [native private packages](../../build/packages.md#native-pri
 
 ```yaml
 packages:
+
   - private: your-org/your-internal-repo
+
     provider: "github"  # Supported values: "github", "gitlab", "ado"
 ```
 
@@ -189,5 +191,5 @@ You can read more about each of these behavior changes in the following links:
 * dbt v1.12 now tolerates dbt v2-specific names in [`warn_error_options`](../../../reference/global-configs/warnings.md) instead of raising an error. If your config includes a v2-specific name (for example, `StaticAnalysis`, `PackageParsingCompatibility`), dbt v1 ignores it and emits a note: `<name> is not being used because it's specific to the dbt Fusion engine.` This lets you share `warn_error_options` configs across dbt v1 and dbt v2.
 * Macros invoked with the [`dbt run-operation`](../../../reference/commands/run-operation.md) command can now `ref()` models with `private` or `protected` [access](../../../reference/resource-configs/access.md) without raising a `DbtReferenceError`. Because macros are not part of the group and access control system, dbt doesn't enforce group membership when a macro called by `run-operation` references a model.
 * `dbt seed` now supports the [`--empty`](../../../reference/commands/seed.md#the---empty-flag) flag. Use it to create seed tables with the correct schema but without loading any data.
-* dbt v1 now automatically loads environment variables from a `.env` file in your current working directory. Shell environment variables take precedence over `.env` values. New projects created with `dbt init` include `.env` in the default `.gitignore`. For more information, refer to [About env\_var function](../../../reference/dbt-jinja-functions/env_var.md#using-the-env-file).
+* dbt v1 now automatically loads environment variables from a `.env` file in your current working directory. Shell environment variables take precedence over `.env` values. New projects created with `dbt init` include `.env` in the default `.gitignore`. For more information, refer to [About env_var function](../../../reference/dbt-jinja-functions/env_var.md#using-the-env-file).
 * `dbt compile` writes compiled SQL for [snapshots](../../build/snapshots.md) to `target/compiled/`, consistent with models, tests, analyses, and functions. Each snapshot gets its own output file, named from the snapshot identifier, so multiple snapshot blocks in the same source file do not share one compiled path. For more information, refer to [About dbt compile](../../../reference/commands/compile.md).

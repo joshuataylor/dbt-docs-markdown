@@ -8,8 +8,11 @@ functions/\<filename>.yml
 
 ```yml
 functions:
+
   - name: <function name>
+
     config:
+
       packages: [<string>] # optional, Python UDFs only
 ```
 
@@ -27,18 +30,31 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: is_positive_int
+
     description: Returns 1 if a_string matches ^[0-9]+$, else 0
+
     config:
+
       runtime_version: "3.11"
+
       entry_point: main
+
       packages:
+
         - numpy
+
         - pandas==1.5.0
+
     arguments:
+
       - name: a_string
+
         data_type: string
+
     returns:
+
       data_type: integer
 ```
 
@@ -46,14 +62,23 @@ Compiled SQL:
 
 ```sql
 CREATE OR REPLACE FUNCTION my_schema.is_positive_int(a_string STRING)
+
   RETURNS INTEGER
+
   LANGUAGE PYTHON
+
   RUNTIME_VERSION = '3.11'
+
   HANDLER = 'main'
+
   PACKAGES = ('numpy','pandas==1.5.0')
+
 AS $$
+
 def main(a_string):
+
     ...
+
 $$
 ```
 
@@ -63,18 +88,31 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: is_positive_int
+
     description: Returns 1 if a_string matches ^[0-9]+$, else 0
+
     config:
+
       runtime_version: "3.11"
+
       entry_point: main
+
       packages:
+
         - numpy
+
         - pandas==1.5.0
+
     arguments:
+
       - name: a_string
+
         data_type: string
+
     returns:
+
       data_type: integer
 ```
 
@@ -82,16 +120,27 @@ Compiled SQL:
 
 ```sql
 CREATE OR REPLACE FUNCTION my_dataset.is_positive_int(a_string STRING)
+
   RETURNS INT64
+
   LANGUAGE python
+
   OPTIONS(
+
     runtime_version = "python-3.11",
+
     entry_point = "main",
+
     packages = ['numpy', 'pandas==1.5.0']
+
   )
+
 AS r'''
+
 def main(a_string):
+
     ...
+
 '''
 ```
 
@@ -100,8 +149,8 @@ def main(a_string):
 * [User-defined functions](../../docs/build/udfs.md)
 * [Function properties](../function-properties.md)
 * [Function configurations](../function-configs.md)
-* [runtime\_version](./runtime-version.md)
-* [entry\_point](./entry-point.md)
+* [runtime_version](./runtime-version.md)
+* [entry_point](./entry-point.md)
 * [type](./type.md)
 * [volatility](./volatility.md)
 * [arguments](../resource-properties/function-arguments.md)

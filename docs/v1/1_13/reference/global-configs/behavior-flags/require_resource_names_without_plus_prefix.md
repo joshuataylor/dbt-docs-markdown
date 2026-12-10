@@ -4,11 +4,11 @@ dbt v2-only flag
 
 This behavior change flag is specific to dbt v2 and has no equivalent in dbt v1.
 
-| require\_resource\_names\_without\_plus\_prefix | dbt v2             |
-| ----------------------------------------------- | ------------------ |
-| Introduced                                      | 2.0.0-preview\.208 |
-| Matured (default → `true`)                      | —                  |
-| Removed                                         | —                  |
+| require_resource_names_without_plus_prefix | dbt v2             |
+| ------------------------------------------ | ------------------ |
+| Introduced                                 | 2.0.0-preview\.208 |
+| Matured (default → `true`)                 | —                  |
+| Removed                                    | —                  |
 
 The `require_resource_names_without_plus_prefix` flag is set to `false` by default.
 
@@ -18,6 +18,7 @@ When the `require_resource_names_without_plus_prefix` flag is set to `false`, db
 
 ```shell
 
+
 [warning] [InvalidConfig (dbt1005)]: Resource path `snapshot_contract.+path_1` in dbt_project.yml starts with `+`. This will be deprecated in future versions of dbt.
 ```
 
@@ -25,19 +26,24 @@ When the flag is set to `true`, dbt treats a `+`-prefixed key as an unrecognized
 
 ```shell
 
+
 [error] [SerializationError (dbt1013)]: Invalid model definition `snapshot_contract.+path_1`: Unrecognized key `snapshot_contract.+path_1`. Custom keys must go under `+meta`.
 ```
 
-To resolve the warning or error, remove the + prefix from any folder or file name in dbt\_project.yml. For custom keys, nest them under [`+meta`](../../resource-configs/meta.md).
+To resolve the warning or error, remove the + prefix from any folder or file name in dbt_project.yml. For custom keys, nest them under [`+meta`](../../resource-configs/meta.md).
 
 For example, name the resource path so it doesn't start with `+`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 models:
+
   my_project:
+
     my_folder:        # resource path — no + prefix
+
       +enabled: true  # config — keep the + prefix
 ```

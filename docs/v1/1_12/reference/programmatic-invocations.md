@@ -15,17 +15,30 @@ Refer to the [dbt v1 package on PyPI](https://pypi.org/project/dbt-core/) to ins
 ```python
 from dbt.cli.main import dbtRunner, dbtRunnerResult
 
+
+
 # initialize
+
 dbt = dbtRunner()
 
+
+
 # create CLI args as a list of strings
+
 cli_args = ["run", "--select", "tag:my_tag"]
 
+
+
 # run the command
+
 res: dbtRunnerResult = dbt.invoke(cli_args)
 
+
+
 # inspect the results
+
 for r in res.result:
+
     print(f"{r.node.name}: {r.status}")
 ```
 
@@ -39,9 +52,13 @@ For example, `dbt.invoke(["run", "--select", "tag:my_tag"])` is equivalent to ru
 
 ```python
 from dbt.cli.main import dbtRunner
+
 dbt = dbtRunner()
+
 # equivalent ways to pass arguments
+
 dbt.invoke(["run", "--select", "tag:my_tag"])
+
 dbt.invoke(["run"], select="tag:my_tag")
 ```
 
@@ -93,21 +110,37 @@ Pass pre-constructed objects into `dbtRunner`, to avoid recreating those objects
 
 ```python
 from dbt.cli.main import dbtRunner, dbtRunnerResult
+
 from dbt.contracts.graph.manifest import Manifest
 
+
+
 # use 'parse' command to load a Manifest
+
 res: dbtRunnerResult = dbtRunner().invoke(["parse"])
+
 manifest: Manifest = res.result
 
+
+
 # introspect manifest
+
 # for example, assert every public model has a description
+
 for node in manifest.nodes.values():
+
     if node.resource_type == "model" and node.access == "public":
+
         assert node.description != "", f"{node.name} is missing a description"
 
+
+
 # reuse this manifest in subsequent commands to skip parsing
+
 dbt = dbtRunner(manifest=manifest)
+
 cli_args = ["run", "--select", "tag:my_tag"]
+
 res = dbt.invoke(cli_args)
 ```
 
@@ -117,13 +150,21 @@ Register `callbacks` on dbt's `EventManager`, to access structured events and en
 
 ```python
 from dbt.cli.main import dbtRunner
+
 from dbt_common.events.base_types import EventMsg
 
+
+
 def print_version_callback(event: EventMsg):
+
     if event.info.name == "MainReportVersion":
+
         print(f"We are thrilled to be running dbt{event.data.version}")
 
+
+
 dbt = dbtRunner(callbacks=[print_version_callback])
+
 dbt.invoke(["list"])
 ```
 
@@ -133,9 +174,14 @@ Pass in parameters as keyword arguments, instead of a list of CLI-style strings.
 
 ```python
 from dbt.cli.main import dbtRunner
+
 dbt = dbtRunner()
 
+
+
 # these are equivalent
+
 dbt.invoke(["--fail-fast", "run", "--select", "tag:my_tag"])
+
 dbt.invoke(["run"], select=["tag:my_tag"], fail_fast=True)
 ```

@@ -33,6 +33,7 @@ As long as you're adding or changing tests at the same time that you're adding o
 
 ```shell
 dbt run -s "state:modified"
+
 dbt test -s "state:modified"
 ```
 
@@ -44,6 +45,7 @@ If you're a frequent user of `relationships` tests or data tests, or frequently 
 
 ```shell
 dbt run -s "state:modified"
+
 dbt test -s "state:modified" --exclude "test_name:relationships"
 ```
 
@@ -73,7 +75,7 @@ To prevent the `manifest.json` from being overwritten before dbt reads it for ch
 
 To reduce false positives during `state:modified` selection due to env-aware logic, you can set the `state_modified_compare_more_unrendered_values` [behavior flag](../global-configs/behavior-flags/state_modified_compare_more_unrendered_values.md) to `true`.
 
-You need to build the state directory using dbt v1.9 or higher, or [the dbt **v1 Latest** release track](../../docs/dbt-versions/dbt-release-tracks.md), and you need to set `state_modified_compare_more_unrendered_values` to `true` within your dbt\_project.yml.
+You need to build the state directory using dbt v1.9 or higher, or [the dbt **v1 Latest** release track](../../docs/dbt-versions/dbt-release-tracks.md), and you need to set `state_modified_compare_more_unrendered_values` to `true` within your dbt_project.yml.
 
 If the state directory was built with an older dbt version or if the `state_modified_compare_more_unrendered_values` behavior change flag was either not set or set to `false`, you need to rebuild the state directory to avoid false positives during state comparison with `state:modified`.
 

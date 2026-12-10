@@ -51,6 +51,7 @@ If you set the [`ai_provider`](../../docs/dbt-ai/package-skills.md#set-the-ai_pr
 
 ```text
   Removing add-a-data-test -> .claude/skills
+
   Removing naming-conventions -> .claude/skills
 ```
 

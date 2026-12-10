@@ -25,18 +25,31 @@ The example query below finds a source by its unique database, schema, and ident
 
 ```graphql
 {
+
   job(id: 123) {
+
     sources(
+
       database: "analytics"
+
       schema: "analytics"
+
       identifier: "dim_customers"
+
       first: 10
+
       after: "{somePaginationCursorValue}"
+
     ) {
+
       uniqueId
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 
@@ -46,13 +59,21 @@ The example query below finds all sources in this schema and their respective st
 
 ```graphql
 {
+
   job(id: 123) {
+
     sources(schema: "analytics", first: 10, after: "{somePaginationCursorValue}") {
+
       uniqueId
+
       state
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 

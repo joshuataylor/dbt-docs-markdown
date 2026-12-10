@@ -31,7 +31,7 @@ Action required if your project defines `metrics`
 
 The [spec for metrics](https://github.com/dbt-labs/dbt/discussions/7456) has changed and now uses [MetricFlow](../../../build/about-metricflow.md).
 
-If your dbt project defines metrics, you must migrate to dbt v1.6 because the YAML spec has moved from dbt\_metrics to MetricFlow. Any tests you have won't compile on v1.5 or older.
+If your dbt project defines metrics, you must migrate to dbt v1.6 because the YAML spec has moved from dbt_metrics to MetricFlow. Any tests you have won't compile on v1.5 or older.
 
 * dbt v1.6 does not support Python 3.7, which reached End Of Life on June 23. Support Python versions are 3.8, 3.9, 3.10, and 3.11.
 * As part of the [dbt Semantic layer](../../../use-dbt-semantic-layer/dbt-sl.md) re-launch, the spec for `metrics` has changed significantly.
@@ -100,7 +100,9 @@ The ability for installed packages to override built-in materializations without
 
   ```text
   {% materialization view, default %}
+
   {{ return(my_cool_package.materialization_view_default()) }}
+
   {% endmaterialization %}
   ```
 

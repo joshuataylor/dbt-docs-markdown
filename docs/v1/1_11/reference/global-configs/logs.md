@@ -22,6 +22,7 @@ The `text` format is the default for console logs and has plain text messages pr
 
 ```text
 23:30:16  Running with dbt=1.8.0
+
 23:30:17  Registered adapter: postgres=1.8.0
 ```
 
@@ -31,7 +32,9 @@ The `debug` format is the default for the log file and is the same as the `text`
 
 ```text
 ============================== 16:12:08.555032 | 9089bafa-4010-4f38-9b42-564ec9106e07 ==============================
+
 16:12:08.555032 [info ] [MainThread]: Running with dbt=1.8.0
+
 16:12:08.751069 [info ] [MainThread]: Registered adapter: postgres=1.8.0
 ```
 
@@ -41,6 +44,7 @@ The `json` format outputs fully structured logs in the JSON format:
 
 ```json
 {"data": {"log_version": 3, "version": "=1.8.0"}, "info": {"category": "", "code": "A001", "extra": {}, "invocation_id": "82131fa0-d2b4-4a77-9436-019834e22746", "level": "info", "msg": "Running with dbt=1.8.0", "name": "MainReportVersion", "pid": 7875, "thread": "MainThread", "ts": "2024-05-29T23:32:54.993336Z"}}
+
 {"data": {"adapter_name": "postgres", "adapter_version": "=1.8.0"}, "info": {"category": "", "code": "E034", "extra": {}, "invocation_id": "82131fa0-d2b4-4a77-9436-019834e22746", "level": "info", "msg": "Registered adapter: postgres=1.8.0", "name": "AdapterRegistered", "pid": 7875, "thread": "MainThread", "ts": "2024-05-29T23:32:56.437986Z"}}
 ```
 
@@ -134,6 +138,7 @@ profiles.yml
 
 ```yaml
 config:
+
   quiet: true
 ```
 
@@ -168,10 +173,12 @@ profiles.yml
 
 ```yaml
 config:
+
   use_colors_file: False
 ```
 
 ```text
 dbt run --use-colors-file
+
 dbt run --no-use-colors-file
 ```

@@ -31,14 +31,23 @@ profiles.yml
 
 ```yaml
 dbt-doris:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: doris
+
       host: 127.0.0.1
+
       port: 9030
+
       schema: database_name
+
       username: username
+
       password: password
 ```
 
@@ -59,8 +68,8 @@ Your Doris/SelectDB database user would be able to have some abilities to read o
 
 | Required Privilege |
 | ------------------ |
-| Select\_priv       |
-| Load\_priv         |
-| Alter\_priv        |
-| Create\_priv       |
-| Drop\_priv         |
+| Select_priv        |
+| Load_priv          |
+| Alter_priv         |
+| Create_priv        |
+| Drop_priv          |

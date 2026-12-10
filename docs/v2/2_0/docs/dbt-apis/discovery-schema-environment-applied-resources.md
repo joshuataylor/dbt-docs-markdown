@@ -18,33 +18,61 @@ You can specify the `environmentId`, filter by "Model" as the type, and limit to
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       resources(
+
         filter: {
+
           types: [
+
             Model
+
           ]
+
         }, 
+
         first: 100
+
       ) {
+
         edges {
+
           node {
+
             accountId
+
             description
+
             environmentId
+
             filePath
+
             meta
+
             name
+
             projectId
+
             resourceType
+
             uniqueId
+
             tags
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

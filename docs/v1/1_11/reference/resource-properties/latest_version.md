@@ -1,13 +1,18 @@
-# latest\_version
+# latest_version
 
 models/\<schema>.yml
 
 ```yml
 models:
+
   - name: model_name
+
     latest_version: 2
+
     versions:
+
       - v: 2
+
       - v: 1
 ```
 
@@ -36,10 +41,15 @@ models/\<schema>.yml
 
 ```yml
 models:
+
   - name: model_name
+
     versions:
+
       - v: 3
+
       - v: 2
+
       - v: 1
 ```
 
@@ -49,11 +59,17 @@ models/\<schema>.yml
 
 ```yml
 models:
+
   - name: model_name
+
     latest_version: 2
+
     versions:
+
       - v: 3
+
       - v: 2
+
       - v: 1
 ```
 

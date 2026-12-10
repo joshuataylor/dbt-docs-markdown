@@ -29,15 +29,25 @@ Basic `profiles.yml` for connecting to MindsDB:
 
 ```yml
 mindsdb:
+
   outputs:
+
     dev:
+
       database: 'mindsdb'
+
       host: '127.0.0.1'
+
       password: ''
+
       port: 47335
+
       schema: 'mindsdb'
+
       type: mindsdb
+
       username: 'mindsdb'
+
   target: dev
 ```
 

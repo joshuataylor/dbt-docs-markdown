@@ -24,7 +24,7 @@ Bring your own API key to use dbt Wizard CLI. Supports OpenAI, Anthropic, AWS Be
 
 ## [Configure dbt evals](../docs/dbt-ai/dbt-evals/config.md)
 
-Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt\_rt.eval\_trials results table.
+Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt_rt.eval_trials results table.
 
 ## [dbt Wizard billing and AI access FAQs](../docs/dbt-ai/wizard-billing-faqs.md)
 

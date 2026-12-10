@@ -30,19 +30,23 @@ You can lower the first name and last name of the [Jaffle Shop’s](https://gith
 
 ```sql
 select 
+
 	customer_id,
+
 	lower(first_name) as first_name,
+
 	lower(last_name) as last_name
+
 from {{ ref('customers') }}
 ```
 
 After running this query, the `customers` table will look a little something like this:
 
-| customer\_id | first\_name | last\_name |
-| ------------ | ----------- | ---------- |
-| 1            | michael     | p.         |
-| 2            | shawn       | m.         |
-| 3            | kathleen    | p.         |
+| customer_id | first_name | last_name |
+| ----------- | ---------- | --------- |
+| 1           | michael    | p.        |
+| 2           | shawn      | m.        |
+| 3           | kathleen   | p.        |
 
 Now, all characters in the `first_name` and `last_name` columns are lowercase.
 

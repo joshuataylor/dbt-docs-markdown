@@ -1,4 +1,4 @@
-# hard\_deletes
+# hard_deletes
 
 Did you know\...
 
@@ -8,16 +8,21 @@ snapshots/schema.yml
 
 ```yaml
 snapshots:
+
   - name: <snapshot_name>
+
     config:
+
       hard_deletes: 'ignore' | 'invalidate' | 'new_record'
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +hard_deletes: "ignore" | "invalidate" | "new_record"
 ```
 
@@ -25,12 +30,19 @@ snapshots/\<filename>.sql
 
 ```sql
 {{
+
     config(
+
         unique_key='id',
+
         strategy='timestamp',
+
         updated_at='updated_at',
+
         hard_deletes='ignore' | 'invalidate' | 'new_record'
+
     )
+
 }}
 ```
 
@@ -40,7 +52,7 @@ The `hard_deletes` config gives you more control on how to handle deleted rows f
 
 You can use `hard_deletes` with dbt-postgres, dbt-bigquery, dbt-snowflake, and dbt-redshift adapters.
 
- When to use the hard\_deletes and invalidate\_hard\_deletes config?
+ When to use the hard_deletes and invalidate_hard_deletes config?
 
 **Use `invalidate_hard_deletes` (v1.8 and earlier) if:**
 
@@ -82,27 +94,39 @@ snapshots/schema.yml
 
 ```yaml
 snapshots:
+
   - name: my_snapshot
+
     config:
+
       hard_deletes: new_record  # options are: 'ignore', 'invalidate', or 'new_record'
+
       strategy: timestamp
+
       updated_at: updated_at
+
     columns:
+
       - name: dbt_valid_from
+
         description: Timestamp when the record became valid.
+
       - name: dbt_valid_to
+
         description: Timestamp when the record stopped being valid.
+
       - name: dbt_is_deleted
+
         description: Indicates whether the record was deleted.
 ```
 
 The resulting snapshot table contains the `hard_deletes: new_record` configuration. If a record is deleted and later restored, the resulting snapshot table might look like this:
 
-| id | dbt\_scd\_id         | Status  | dbt\_updated\_at | dbt\_valid\_from | dbt\_valid\_to | dbt\_is\_deleted |
-| -- | -------------------- | ------- | ---------------- | ---------------- | -------------- | ---------------- |
-| 1  | 60a1f1dbdf899a4dd... | pending | 2024-10-02 ...   | 2024-05-19...    | 2024-05-20 ... | False            |
-| 1  | b1885d098f8bcff51... | pending | 2024-10-02 ...   | 2024-05-20 ...   | 2024-06-03 ... | True             |
-| 1  | b1885d098f8bcff53... | shipped | 2024-10-02 ...   | 2024-06-03 ...   |                | False            |
-| 2  | b1885d098f8bcff55... | active  | 2024-10-02 ...   | 2024-05-19 ...   |                | False            |
+| id | dbt_scd_id           | Status  | dbt_updated_at | dbt_valid_from | dbt_valid_to   | dbt_is_deleted |
+| -- | -------------------- | ------- | -------------- | -------------- | -------------- | -------------- |
+| 1  | 60a1f1dbdf899a4dd... | pending | 2024-10-02 ... | 2024-05-19...  | 2024-05-20 ... | False          |
+| 1  | b1885d098f8bcff51... | pending | 2024-10-02 ... | 2024-05-20 ... | 2024-06-03 ... | True           |
+| 1  | b1885d098f8bcff53... | shipped | 2024-10-02 ... | 2024-06-03 ... |                | False          |
+| 2  | b1885d098f8bcff55... | active  | 2024-10-02 ... | 2024-05-19 ... |                | False          |
 
 In this example, the `dbt_is_deleted` column is set to `True` when the record is deleted. When the record is restored, the `dbt_is_deleted` column is set to `False`.

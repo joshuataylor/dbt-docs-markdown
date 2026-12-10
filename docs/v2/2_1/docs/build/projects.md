@@ -48,7 +48,7 @@ Edit `dbt_project.yml` to set up common project configurations such as:
 | [docs-paths](../../reference/project-configs/docs-paths.md)                   | Directories to where your docs blocks live                                                                         |
 | [vars](./project-variables.md)                                 | Project variables you want to use for data compilation                                                             |
 
-For complete details on project configurations, see [dbt\_project.yml](../../reference/dbt_project.yml.md).
+For complete details on project configurations, see [dbt_project.yml](../../reference/dbt_project.yml.md).
 
 ## Project subdirectories
 

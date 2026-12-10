@@ -26,7 +26,9 @@ Start with a model or a small project area. This keeps the proposed tests review
 
 ```text
 Use test_writer to improve test coverage for stg_customers. Inspect its existing
+
 tests and downstream importance, validate candidate assumptions against current
+
 data, and propose only high-signal tests. Do not change model SQL.
 ```
 
@@ -34,7 +36,9 @@ You can also ask dbt Wizard to find a starting point:
 
 ```text
 Use test_writer to find three important models with weak test coverage. Prioritize
+
 high fan-out models and models that define a business grain. Explain the ranking
+
 before writing tests.
 ```
 
@@ -74,6 +78,7 @@ You can ask for a smaller or more targeted query before approving it:
 
 ```text
 Validate the proposed grain without selecting customer attributes. Query only
+
 customer_id and aggregate counts, and explain any sampling or date filter.
 ```
 
@@ -96,8 +101,11 @@ When a new test fails, keep the original assumption visible while you determine 
 
 ```text
 The proposed unique test on customer_id fails. Show the duplicate pattern,
+
 check whether the intended grain uses another column, and tell me whether this
+
 is a model defect, a source-data issue, or a bad test assumption. Do not modify
+
 the test until you explain the evidence.
 ```
 

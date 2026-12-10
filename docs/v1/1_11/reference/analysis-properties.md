@@ -10,19 +10,34 @@ analyses/\<filename>.yml
 
 ```yml
 
+
 analyses:
+
   - name: <analysis_name> # required
+
     description: <markdown_string>
+
     config:
+
       enabled: true | false
+
       docs: # changed to config in v1.10
+
         show: true | false
+
         node_color: <color_id> # Use name (such as node_color: purple) or hex code with quotes (such as node_color: "#cd7f32")
+
       tags: <string> | [<string>]
+
     columns:
+
       - name: <column_name>
+
         description: <markdown_string>
+
       - name: ... # declare properties of additional columns
+
+
 
   - name: ... # declare properties of additional analyses
 ```

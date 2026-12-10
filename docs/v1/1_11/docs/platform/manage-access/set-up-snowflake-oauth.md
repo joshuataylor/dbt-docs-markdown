@@ -53,14 +53,23 @@ Snowflake uses a refresh token to keep users signed in. With this setting on, ea
 
 ```sql
 CREATE OR REPLACE SECURITY INTEGRATION DBT_CLOUD
+
   TYPE = OAUTH
+
   ENABLED = TRUE
+
   OAUTH_CLIENT = CUSTOM
+
   OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
+
   OAUTH_REDIRECT_URI = '<REDIRECT_URI>'
+
   OAUTH_ISSUE_REFRESH_TOKENS = TRUE
+
   OAUTH_REFRESH_TOKEN_VALIDITY = 7776000
+
   OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED = FALSE
+
   OAUTH_USE_SECONDARY_ROLES = 'IMPLICIT';  -- Required for secondary roles
 ```
 
@@ -68,16 +77,16 @@ Permissions
 
 Note: Only Snowflake account administrators (users with the `ACCOUNTADMIN` role) or a role with the global `CREATE INTEGRATION` privilege can execute this SQL command.
 
-| Field                                         | Description                                                                                                                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| TYPE                                          | Required                                                                                                                                                                             |
-| ENABLED                                       | Required                                                                                                                                                                             |
-| OAUTH\_CLIENT                                 | Required                                                                                                                                                                             |
-| OAUTH\_CLIENT\_TYPE                           | Required                                                                                                                                                                             |
-| OAUTH\_REDIRECT\_URI                          | Required. Use the value in the [dbt account settings](#locate-the-redirect-uri-value).                                                                                               |
-| OAUTH\_ISSUE\_REFRESH\_TOKENS                 | Required                                                                                                                                                                             |
-| OAUTH\_REFRESH\_TOKEN\_VALIDITY               | Required. This configuration dictates the number of seconds that a refresh token is valid for. Use a smaller value to force users to re-authenticate with Snowflake more frequently. |
-| OAUTH\_SINGLE\_USE\_REFRESH\_TOKENS\_REQUIRED | Leave at `FALSE` (the Snowflake default). dbt doesn't currently store the replacement token Snowflake issues when this is `TRUE`.                                                    |
+| Field                                    | Description                                                                                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TYPE                                     | Required                                                                                                                                                                             |
+| ENABLED                                  | Required                                                                                                                                                                             |
+| OAUTH_CLIENT                             | Required                                                                                                                                                                             |
+| OAUTH_CLIENT_TYPE                        | Required                                                                                                                                                                             |
+| OAUTH_REDIRECT_URI                       | Required. Use the value in the [dbt account settings](#locate-the-redirect-uri-value).                                                                                               |
+| OAUTH_ISSUE_REFRESH_TOKENS               | Required                                                                                                                                                                             |
+| OAUTH_REFRESH_TOKEN_VALIDITY             | Required. This configuration dictates the number of seconds that a refresh token is valid for. Use a smaller value to force users to re-authenticate with Snowflake more frequently. |
+| OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED | Leave at `FALSE` (the Snowflake default). dbt doesn't currently store the replacement token Snowflake issues when this is `TRUE`.                                                    |
 
 Additional configuration options may be specified for the security integration as needed.
 
@@ -88,14 +97,24 @@ The Database Admin is responsible for creating a Snowflake connection in dbt. Th
 ```sql
 with
 
+
+
 integration_secrets as (
+
   select parse_json(system$show_oauth_client_secrets('DBT_CLOUD')) as secrets
+
 )
 
+
+
 select
+
   secrets:"OAUTH_CLIENT_ID"::string     as client_id,
+
   secrets:"OAUTH_CLIENT_SECRET"::string as client_secret
+
 from
+
   integration_secrets;
 ```
 
@@ -117,7 +136,7 @@ Once Snowflake SSO is enabled, users on the project will be able to configure th
 
 Once a user has authorized dbt with Snowflake via their identity provider, Snowflake will return a Refresh Token to the dbt application. dbt is then able to exchange this refresh token for an Access Token which can then be used to open a Snowflake connection and execute queries in the Studio IDE on behalf of users.
 
-**NOTE**: The lifetime of the refresh token is dictated by the OAUTH\_REFRESH\_TOKEN\_VALIDITY parameter supplied in the “create security integration” statement. When a user’s refresh token expires, the user will need to re-authorize with Snowflake to continue development in dbt.
+**NOTE**: The lifetime of the refresh token is dictated by the OAUTH_REFRESH_TOKEN_VALIDITY parameter supplied in the “create security integration” statement. When a user’s refresh token expires, the user will need to re-authorize with Snowflake to continue development in dbt.
 
 ### Setting up multiple dbt projects with Snowflake 0Auth
 
@@ -131,6 +150,7 @@ Connections created after migration require an additional OAuth redirect URI. Fi
 
 ```sql
 ALTER SECURITY INTEGRATION IF EXISTS <INTEGRATION_NAME>
+
 SET OAUTH_ALTERNATE_REDIRECT_URIS = ('<ACCESS_URL>/complete/snowflake')
 ```
 
@@ -145,7 +165,7 @@ After you add the new redirect URI, make sure to update the existing connection 
 When clicking on the `Connect Snowflake Account` successfully redirects you to the Snowflake login page, but you receive an `Invalid consent request` error. This could mean:
 
 * Your user might not have access to the Snowflake role defined on the user credentials in the dbt **Account settings**. Double-check that you have access to that role and if the role name has been correctly entered in as Snowflake is case sensitive.
-* You're trying to use a role that is in the [BLOCKED\_ROLES\_LIST](https://docs.snowflake.com/en/user-guide/oauth-partner.html#blocking-specific-roles-from-using-the-integration), such as `ACCOUNTADMIN`.
+* You're trying to use a role that is in the [BLOCKED_ROLES_LIST](https://docs.snowflake.com/en/user-guide/oauth-partner.html#blocking-specific-roles-from-using-the-integration), such as `ACCOUNTADMIN`.
 
  The requested scope is invalid
 
@@ -165,6 +185,7 @@ Depending on how you've configured your Snowflake network policies or IP allow l
 
 ```sql
 ALTER SECURITY INTEGRATION <security_integration_name>
+
 SET NETWORK_POLICY = <network_policy_name> ;
 ```
 
@@ -190,6 +211,7 @@ If `OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED` is `true`, set it to `FALSE` (the 
 
 ```sql
 ALTER SECURITY INTEGRATION <INTEGRATION_NAME>
+
   SET OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED = FALSE;
 ```
 

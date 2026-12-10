@@ -8,8 +8,11 @@ Double check that you haven't inadvertently caused your snapshot to behave like 
 
 ```sql
 {% snapshot snappy %}
+
   {{ config(materialized = 'table', ...) }}
+
   ...
+
 {% endsnapshot %}
 ```
 

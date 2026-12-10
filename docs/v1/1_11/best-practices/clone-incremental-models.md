@@ -24,12 +24,12 @@ This build mimics the behavior of what will happen once the PR is merged into th
 
 ## What happens when one of the modified models (or one of their downstream dependencies) is an incremental model?
 
-Because your CI job is building modified models into a PR-specific schema, on the first execution of `dbt build --select state:modified+`, the modified incremental model will be built in its entirety *because it does not yet exist in the PR-specific schema* and [is\_incremental will be false](../docs/build/incremental-models.md#understand-the-is_incremental-macro). You're running in `full-refresh` mode.
+Because your CI job is building modified models into a PR-specific schema, on the first execution of `dbt build --select state:modified+`, the modified incremental model will be built in its entirety *because it does not yet exist in the PR-specific schema* and [is_incremental will be false](../docs/build/incremental-models.md#understand-the-is_incremental-macro). You're running in `full-refresh` mode.
 
 This can be suboptimal because:
 
 * Typically incremental models are your largest datasets, so they take a long time to build in their entirety which can slow down development time and incur high warehouse costs.
-* There are situations where a `full-refresh` of the incremental model passes successfully in your CI job but an *incremental* build of that same table in prod would fail when the PR is merged into main (think schema drift where [on\_schema\_change](../docs/build/incremental-models.md#what-if-the-columns-of-my-incremental-model-change) config is set to `fail`)
+* There are situations where a `full-refresh` of the incremental model passes successfully in your CI job but an *incremental* build of that same table in prod would fail when the PR is merged into main (think schema drift where [on_schema_change](../docs/build/incremental-models.md#what-if-the-columns-of-my-incremental-model-change) config is set to `fail`)
 
 You can alleviate these problems by zero copy cloning the relevant, pre-existing incremental models into your PR-specific schema as the first step of the CI job using the `dbt clone` command. This way, the incremental models already exist in the PR-specific schema when you first execute the command `dbt build --select state:modified+` so the `is_incremental` flag will be `true`.
 
@@ -53,18 +53,25 @@ Because of your first clone step, the incremental models selected in your `dbt b
 
 Your CI jobs will run faster, and you're more accurately mimicking the behavior of what will happen once the PR has been merged into main.
 
-### Expansion on "think schema drift" where [on\_schema\_change](../docs/build/incremental-models.md#what-if-the-columns-of-my-incremental-model-change) config is set to `fail`" from above
+### Expansion on "think schema drift" where [on_schema_change](../docs/build/incremental-models.md#what-if-the-columns-of-my-incremental-model-change) config is set to `fail`" from above
 
 Imagine you have an incremental model `my_incremental_model` with the following config:
 
 ```sql
 
+
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='unique_id',
+
         on_schema_change='fail'
+
     )
+
 }}
 ```
 

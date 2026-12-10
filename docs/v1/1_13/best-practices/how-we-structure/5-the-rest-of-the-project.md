@@ -6,20 +6,35 @@ So far we’ve focused on the `models` folder, the primary directory of our dbt 
 
 ```shell
 models
+
 ├── marts
+
 │   ├── customers.sql
+
 │   ├── customers.yml
+
 │   ├── order_items.sql
+
 │   ├── order_items.yml
+
 │   ├── orders.sql
+
 │   ├── orders.yml
+
 │   └── ...
+
 └── staging
+
     ├── __sources.yml
+
     ├── stg_customers.sql
+
     ├── stg_customers.yml
+
     ├── stg_orders.sql
+
     ├── stg_orders.yml
+
     └── ...
 ```
 
@@ -43,16 +58,28 @@ When structuring your YAML configuration files in a dbt project, you want to bal
 ```yaml
 # dbt_project.yml
 
+
+
 models:
+
   jaffle_shop:
+
     staging:
+
       +materialized: view
+
       +schema: staging
+
     intermediate:
+
       +materialized: view
+
       +schema: intermediate
+
     marts:
+
       +materialized: table
+
       +schema: marts
 ```
 
@@ -74,15 +101,25 @@ models/marts/finance/finance.yml
 
 ```yaml
 groups:
+
   - name: finance
+
     description: "All finance-related models owned by the Finance team." # optional
+
     owner:
+
       # 'name' or 'email' is required; additional properties will no longer be allowed in a future release
+
       email: finance@jaffleshop.com
+
     config:
+
       meta: # optional
+
         data_owner: Finance team
+
         cost_center: finance
+
         data_classification: sensitive
 ```
 
@@ -92,15 +129,25 @@ For more information about using groups, see [Add groups to your DAG](../../docs
 
 ```shell
 jaffle_shop
+
 ├── analyses
+
 ├── data-tests
+
 ├── macros
+
 │   └── cents_to_dollars.sql
+
 ├── seeds
+
 │   └── jaffle-data
+
 │       ├── raw_customers.csv
+
 │       ├── raw_orders.csv
+
 │       └── ...
+
 └── snapshots
 ```
 

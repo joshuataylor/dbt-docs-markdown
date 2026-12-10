@@ -36,7 +36,9 @@ packages.yml
 
 ```yaml
 
+
 packages:
+
 - git: "https://{{env_var('DBT_ENV_SECRET_GIT_CREDENTIAL')}}@github.com/dbt-labs/awesome_repo.git"
 ```
 

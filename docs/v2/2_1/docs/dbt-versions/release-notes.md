@@ -25,9 +25,17 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ##### Wizard
 
+* **New:** GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5 are now available in the dbt Wizard model picker. When you choose **Auto**, dbt Wizard now uses GPT-6.2 Sol if it's available to your account. The models you see depend on your account's AI providers and the model families your admin turned on. Learn more about [choosing a model](../dbt-ai/pricing-billing/overview.md#choose-a-model).
 * **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the dbt Wizard home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](../platform/wizard-home.md#debug-job-failures).
 * **New:** Admins can now choose which models users see in dbt Wizard. In **Account settings** → **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in dbt Wizard Desktop when users sign in with their dbt platform account. For setup steps, refer to [Manage AI providers and access](../platform/manage-dbt-ai.md#configure-ai-provider).
+* **Enhancement:** Lineage that dbt Wizard looks up now shows up as a lineage graph in the chat. In the Studio IDE, dbt Wizard reads lineage from your development session, so it includes models you just created or changed, even before you commit them. Refer to [dbt Wizard in Studio IDE](../dbt-ai/wizard-ide.md#lineage-in-chat).
+* **Enhancement:** In the [home tab](../platform/wizard-home.md), dbt Wizard no longer commits directly to your environment's [custom primary branch](../../faqs/Environments/custom-branch-settings.md), or pushes `main` or `master` when another branch is your primary branch. It creates a new branch and pushes that instead.
 * **Enhancement:** Files you @-mention in the dbt Wizard message box in dbt platform now show as chips with a file icon, both while you type and in sent messages. Press `Tab` or `Enter` to pick a suggestion, and backspace into a chip to edit it as text. In the Studio IDE, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](../dbt-ai/wizard-ide.md).
+* **Fix:** When you stop a [background chat](../platform/wizard-home.md#background-chats), dbt Wizard now stops after the step that's already running, instead of first running every tool call it had queued.
+* **Fix:** Reopening a [background chat](../platform/wizard-home.md#background-chats) just as it finishes no longer shows duplicate completion footers for the same turn.
+* **Fix:** When a job run artifact is too large to download, `get_job_run_artifacts` now tells dbt Wizard that changing the filter won't help and points it to the model metadata and lineage tools, instead of retrying the same download. This also applies to the remote dbt MCP server. Refer to [Available tools](../dbt-ai/mcp-available-tools.md).
+* **Fix:** If you're an admin, the button in the dbt Wizard panel now takes you to the dbt Wizard usage page in **Account settings** when your trial hasn't started, your trial has expired, or you've reached your spend limit.
+* **Behavior change:** The dbt Wizard [home tab](../platform/wizard-home.md) no longer starts a Studio IDE development session for developers. Instead, each chat gets its own copy of your project, and dbt Wizard edits files, runs dbt commands, and uses git there.
 
 #### dbt State
 
@@ -310,7 +318,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **New:** Admins can now set the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 * **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
-* **New:** You can now specify `clickhouse_v0` as the adapter\_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
+* **New:** You can now specify `clickhouse_v0` as the adapter_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
 * **Enhancement:** **Longer email verification window**: Email verification short codes now expire after 10 minutes instead of 5, giving you more time to complete account verification.
 * **Enhancement:** You can now sort columns, search by connection name, and filter by connection type, credentials, and connection method (private link or OAuth).
 * **Enhancement:** The GET, POST, and PATCH endpoints for Microsoft Entra applications now return `client_id` and `tenant_id` in their responses, giving you visibility into your Azure DevOps (ADO) integration configuration.
@@ -898,8 +906,8 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 
 * **Fix**: The user invite details now show more information in invite status, giving admins visibility into users who accepted an invite to an SSO-protected account but haven't yet logged in using SSO. Previously, these invites were hidden, making it appear as if the user hadn't been invited. The Invites endpoints of the dbt platform Admin v2 API now include these additional statuses:
 
-  * `4` (PENDINGEMAIL\_VERIFICATION)
-  * `5` (EMAIL\_VERIFIED\_SSO).
+  * `4` (PENDINGEMAIL_VERIFICATION)
+  * `5` (EMAIL_VERIFIED_SSO).
 
 #### Cost Insights
 

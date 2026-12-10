@@ -37,16 +37,27 @@ Starrocks can be configured using basic user/password authentication as shown be
 
 ```yaml
 my-starrocks-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: starrocks
+
       host: localhost
+
       port: 9030
+
       schema: analytics
+
       
+
       # User/password auth
+
       username: your_starrocks_username
+
       password: your_starrocks_password
 ```
 
@@ -78,8 +89,8 @@ my-starrocks-db:
 
 ### Notice
 
-1. When StarRocks Version < 2.5, `Create table as` can only set engine='OLAP' and table\_type='DUPLICATE'
-2. When StarRocks Version >= 2.5, `Create table as` supports table\_type='PRIMARY'
-3. When StarRocks Version < 3.1 distributed\_by is required
+1. When StarRocks Version < 2.5, `Create table as` can only set engine='OLAP' and table_type='DUPLICATE'
+2. When StarRocks Version >= 2.5, `Create table as` supports table_type='PRIMARY'
+3. When StarRocks Version < 3.1 distributed_by is required
 
 It is recommended to use the latest starrocks version and dbt-starrocks version for the best experience.

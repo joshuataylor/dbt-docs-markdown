@@ -2,7 +2,7 @@ On this page
 
 # The JaffleGaggle Story: Data Modeling for a Customer 360 View
 
-February 8, 2022 · 16 min read
+February 8, 2022 · 17 min read
 
 [![Donny Flynn](/img/blog/authors/dflynn.jpeg)](./authors/donny-flynn.md)
 
@@ -82,7 +82,7 @@ The data structure breaks down as follows:
 
 * 823 gaggles
 * 5,781 users (unique by email, can only be associated with one gaggle)
-* 120,307 events (‘recipe\_viewed’, ‘recipe\_favorited’, or ‘order\_placed’)
+* 120,307 events (‘recipe_viewed’, ‘recipe_favorited’, or ‘order_placed’)
 
 Let’s get rolling.
 
@@ -126,14 +126,24 @@ For this step, take a look at a snippet from [`models/staging/stg_users.sql`](ht
 
 ```text
     select
+
         id as user_id,
+
         name as user_name,
+
         email,
+
+
 
         {{ extract_email_domain('email') }} AS email_domain,
 
+
+
         gaggle_id,
+
         created_at
+
+
 
     from source
 ```
@@ -145,9 +155,15 @@ This uses a regex to capture the text to the right of the ‘@’ character and 
 ```text
 {% macro extract_email_domain(email) %}
 
+
+
 {# This is the SQL to extract the email domain in the Snowflake Flavor of SQL #}
 
+
+
 	regexp_substr(lower({{ email }}), '@(.*)', 1, 1, 'e',1)
+
+
 
 {% endmacro %}
 ```
@@ -165,7 +181,11 @@ Next, we can **flag personal emails** with [`models/jafflegaggle_contacts.sql`](
 ```text
 {% macro get_personal_emails() %}
 
+
+
 	{{ return(('gmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'hotmail.com')) }}
+
+
 
 {% endmacro %}
 ```
@@ -181,6 +201,8 @@ Next, we’ll **create a column for corporate email** that will be null if an em
 ```text
 iff(users.email_domain in {{ personal_emails }}, null, users.email_domain)
 
+
+
            as corporate_email
 ```
 
@@ -191,16 +213,29 @@ The other aspects to this users model are related to the event data we reference
 ```text
 order_events as (
 
+
+
     select
+
         user_id,
 
+
+
         min(timestamp) as first_order,
+
         max(timestamp) as most_recent_order,
+
         count(event_id) as number_of_orders
 
+
+
     from events
+
     where event_name = 'order_placed'
+
     group by 1
+
+
 
 ),
 ```
@@ -219,6 +254,8 @@ However, since JaffleGaggle just started building out their infrastructure for a
 
 ```text
 old_email, new_email
+
+
 
 constancerohr@icloud.com,constancerohr@outlaws.com
 ```
@@ -243,10 +280,12 @@ Working our way up to accounts, we arrive at the Gaggle, which is the traditiona
 
 For example, the NFL Rams (who *love* jaffles) moved from St. Louis to Los Angeles, changing their company email domain in the process. For the JaffleGaggle sales team, it’s important that the changed email domain does not change the identity resolution for gaggles and Accounts in the process.
 
-If we don’t successfully do this merge when a corporate domain changes (e.g. `rams.sl` and `rams.la`), we’ll end up with two rows for the same gaggle\_id (i.e. 1187), when we really just want one. The [`merged_company_domain` seed file](https://github.com/dflynn20/jaffle_gaggle/blob/main/data/merged_company_domain.csv) + a left join in the `final_merged` CTE of the [`jafflegaggle_facts`](https://github.com/dflynn20/jaffle_gaggle/blob/main/models/jafflegaggle_facts.sql) model solves this problem for us.
+If we don’t successfully do this merge when a corporate domain changes (e.g. `rams.sl` and `rams.la`), we’ll end up with two rows for the same gaggle_id (i.e. 1187), when we really just want one. The [`merged_company_domain` seed file](https://github.com/dflynn20/jaffle_gaggle/blob/main/data/merged_company_domain.csv) + a left join in the `final_merged` CTE of the [`jafflegaggle_facts`](https://github.com/dflynn20/jaffle_gaggle/blob/main/models/jafflegaggle_facts.sql) model solves this problem for us.
 
 ```text
 old_email, new_email
+
+
 
 rams.sl,rams.la
 ```
@@ -258,24 +297,45 @@ We also **aggregate information on the entire Gaggle**, including users who don�
 ```text
 gaggle_total_facts as (
 
+
+
     select
+
         gaggles.gaggle_id,
+
         gaggles.gaggle_name,
+
         gaggles.created_at,
 
+
+
         min(users.first_event) as first_event,
+
         max(users.most_recent_event) as most_recent_event,
+
         sum(number_of_events) as number_of_events,
+
         count(users.user_id) as number_of_users,
 
+
+
         min(users.first_order) as first_order,
+
         max(users.most_recent_order) as most_recent_order,
+
         sum(users.number_of_orders) as number_of_orders
 
+
+
     from users
+
     left join gaggles on users.gaggle_id = gaggles.gaggle_id
 
+
+
     group by 1,2,3
+
+
 
 ),
 ```
@@ -305,13 +365,23 @@ At this level we **coalesce the company for the merged domain** as we did with t
 ```text
 select
 
+
+
        coalesce(mcd.new_domain, corporate_gaggles.corporate_email) as corporate_email,
+
+
 
        ....
 
+
+
    from corporate_gaggles
 
+
+
    left join {{ ref('merged_company_domain') }} mcd on corporate_gaggles.corporate_email = mcd.old_domain
+
+
 
    group by 1
 ```
@@ -333,21 +403,39 @@ Great news for the sales team! We can identify those folks using the following C
 ```text
 corporate_power_users as (
 
+
+
    select
+
+
 
        corporate_email,
 
+
+
        get(array_agg(user_id) within group (order by created_at asc), 0)::int as first_user_id,
+
+
 
        get(array_agg(user_id) within group (order by number_of_events desc), 0)::int as most_active_user_id,
 
+
+
        get(array_agg(user_id) within group (order by number_of_orders desc), 0)::int as most_orders_user_id
+
+
 
    from {{ ref('jafflegaggle_contacts') }}
 
+
+
    where corporate_email is not null
 
+
+
    group by 1
+
+
 
 ),
 ```

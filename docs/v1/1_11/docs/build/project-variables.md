@@ -25,27 +25,45 @@ Jinja is not supported within the `vars` config, and all values will be interpre
 
 To define variables in a dbt project, add a `vars` config to your `dbt_project.yml` file. These `vars` can be scoped globally, or to a specific package imported in your project.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_dbt_project
+
 version: 1.0.0
+
+
 
 config-version: 2
 
+
+
 vars:
+
   # The `start_date` variable will be accessible in all resources
+
   start_date: '2016-06-01'
 
+
+
   # The `platforms` variable is only accessible to resources in the my_dbt_project project
+
   my_dbt_project:
+
     platforms: ['web', 'mobile']
 
+
+
   # The `app_ids` variable is only accessible to resources in the snowplow package
+
   snowplow:
+
     app_ids: ['marketing', 'app', 'landing-page']
 
+
+
 models:
+
     ...
 ```
 
@@ -95,6 +113,7 @@ Both of the following are valid and equivalent:
 
 ```shell
 $ dbt run --vars '{"key": "value", "date": 20180101}'
+
 $ dbt run --vars '{key: value, date: 20180101}'
 ```
 

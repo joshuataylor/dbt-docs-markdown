@@ -30,7 +30,7 @@ Why changes to previous behavior?
 
 This release includes significant new features, and rework to `dbt-core`'s CLI and initialization flow. As part of refactoring its internals from [`argparse`](https://docs.python.org/3/library/argparse.html) to [`click`](https://click.palletsprojects.com), we made a handful of changes to runtime configuration. The net result of these changes is more consistent and practical configuration options, and a more legible codebase.
 
-***Wherever possible, we will provide backward compatibility and deprecation warnings for at least one minor version before actually removing the old functionality.*** In those cases, we still reserve the right to fully remove backwards compatibility for deprecated functionality in a future v1.x minor version of `dbt-core`.
+**_Wherever possible, we will provide backward compatibility and deprecation warnings for at least one minor version before actually removing the old functionality._** In those cases, we still reserve the right to fully remove backwards compatibility for deprecated functionality in a future v1.x minor version of `dbt-core`.
 
 Setting `log-path` and `target-path` in `dbt_project.yml` has been deprecated for consistency with other invocation-specific runtime configs ([dbt-labs/dbt#6882](https://github.com/dbt-labs/dbt/issues/6882)). We recommend setting via env var or CLI flag instead.
 
@@ -52,15 +52,25 @@ An empty `tests:` key in a yaml file will now raise a validation error, instead 
 
 ```yml
 #  ❌ this will raise an error
+
 models:
+
   - name: my_model
+
     tests:
+
     config: ...
 
+
+
 # ✅ this is fine
+
 models:
+
   - name: my_model
+
     tests: [] # todo! add tests later
+
     config: ...
 ```
 
@@ -70,40 +80,69 @@ List of affected options
 
 ```bash
 --cache-selected-only | --no-cache-selected-only
+
 --debug, -d | --no-debug
+
 --deprecated-print | --deprecated-no-print
+
 --enable-legacy-logger | --no-enable-legacy-logger
+
 --fail-fast, -x | --no-fail-fast
+
 --log-cache-events | --no-log-cache-events
+
 --log-format
+
 --log-format-file
+
 --log-level
+
 --log-level-file
+
 --log-path
+
 --macro-debugging | --no-macro-debugging
+
 --partial-parse | --no-partial-parse
+
 --partial-parse-file-path
+
 --populate-cache | --no-populate-cache
+
 --print | --no-print
+
 --printer-width
+
 --quiet, -q | --no-quiet
+
 --record-timing-info, -r
+
 --send-anonymous-usage-stats | --no-send-anonymous-usage-stats
+
 --single-threaded | --no-single-threaded
+
 --static-parser | --no-static-parser
+
 --use-colors | --no-use-colors
+
 --use-colors-file | --no-use-colors-file
+
 --use-experimental-parser | --no-use-experimental-parser
+
 --version, -V, -v
+
 --version-check | --no-version-check
+
 --warn-error
+
 --warn-error-options
+
 --write-json | --no-write-json
 ```
 
 Additionally, some options that could be previously specified *before* a subcommand can now only be specified *after*. Any option *not* in the above list must appear *after* the subcommand from v1.5 and later. For example, `--profiles-dir`.
 
-The built-in [collect\_freshness](https://github.com/dbt-labs/dbt/blob/1.5.latest/core/dbt/include/global_project/macros/adapters/freshness.sql) macro now returns the entire `response` object, instead of just the `table` result. If you're using a custom override for `collect_freshness`, make sure you're also returning the `response` object; otherwise, some of your dbt commands will never finish. For example:
+The built-in [collect_freshness](https://github.com/dbt-labs/dbt/blob/1.5.latest/core/dbt/include/global_project/macros/adapters/freshness.sql) macro now returns the entire `response` object, instead of just the `table` result. If you're using a custom override for `collect_freshness`, make sure you're also returning the `response` object; otherwise, some of your dbt commands will never finish. For example:
 
 ```sql
 {{ return(load_result('collect_freshness')) }}

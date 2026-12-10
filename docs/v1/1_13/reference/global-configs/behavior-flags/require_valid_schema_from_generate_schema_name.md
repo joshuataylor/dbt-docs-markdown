@@ -1,10 +1,10 @@
-# Valid schema from generate\_schema\_name
+# Valid schema from generate_schema_name
 
-| require\_valid\_schema\_from\_generate\_schema\_name | dbt **v1 Latest** | dbt v1   |
-| ---------------------------------------------------- | ----------------- | -------- |
-| Introduced                                           | 2026.1            | 1.12.0a1 |
-| Matured (default → `true`)                           | —                 | —        |
-| Removed                                              | —                 | —        |
+| require_valid_schema_from_generate_schema_name | dbt **v1 Latest** | dbt v1   |
+| ---------------------------------------------- | ----------------- | -------- |
+| Introduced                                     | 2026.1            | 1.12.0a1 |
+| Matured (default → `true`)                     | —                 | —        |
+| Removed                                        | —                 | —        |
 
 The `generate_schema_name` macro determines the schema where dbt creates models and other resources. Returning a `null` value from this macro can result in invalid schema names and lead to unpredictable behavior during dbt runs.
 
@@ -14,15 +14,21 @@ When `require_valid_schema_from_generate_schema_name` is set to `true`, dbt enfo
 
 For example, if your project has a custom `generate_schema_name` macro that returns `null`:
 
-macros/get\_custom\_schema.sql
+macros/get_custom_schema.sql
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
+
     {%- if custom_schema_name is none -%}
+
         {{ return(none) }}
+
     {%- else -%}
+
         {{ custom_schema_name | trim }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```
 
@@ -30,14 +36,20 @@ With the default behavior, dbt raises a deprecation warning. When `require_valid
 
 To resolve this, update your macro to return a valid schema name (`target.schema` in this example):
 
-macros/get\_custom\_schema.sql
+macros/get_custom_schema.sql
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
+
     {%- if custom_schema_name is none -%}
+
         {{ return(target.schema) }}
+
     {%- else -%}
+
         {{ custom_schema_name | trim }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```

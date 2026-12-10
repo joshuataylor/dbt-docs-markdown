@@ -70,14 +70,23 @@ The dbt BigFrames submission method supports both service account and OAuth cred
 
    ```python
    #Create Service Account
+
    gcloud iam service-accounts create dbt-bigframes-sa
+
    #Grant BigQuery User Role
+
    gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/bigquery.user
+
    #Grant BigQuery Data Editor role. This can be restricted at dataset level
+
    gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/bigquery.dataEditor
+
    #Grant Service Account user 
+
    gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/iam.serviceAccountUser
+
    #Grant Colab Entperprise User
+
    gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/aiplatform.colabEnterpriseUser
    ```
 
@@ -94,6 +103,7 @@ The dbt BigFrames submission method supports both service account and OAuth cred
 
    ```python
    #Create BQ dataset 
+
    bq mk --location=${REGION} echo "${GOOGLE_CLOUD_PROJECT}" | tr '-' '_'_dataset
    ```
 
@@ -103,8 +113,12 @@ The dbt BigFrames submission method supports both service account and OAuth cred
 
    ```python
    #Create GCS bucket
+
    gcloud storage buckets create gs://${GOOGLE_CLOUD_PROJECT}-bucket --location=${REGION}
+
    #Grant Storage Admin over the bucket to your SA 
+
+
 
    gcloud storage buckets add-iam-policy-binding gs://${GOOGLE_CLOUD_PROJECT}-bucket --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/storage.admin
    ```
@@ -138,7 +152,9 @@ Refer to [Connect to BigQuery](../docs/platform/connect-data-platform/connect-bi
 
    ```sql
       select 
+
       1 as foo,
+
       2 as bar
    ```
 
@@ -148,30 +164,39 @@ Refer to [Connect to BigQuery](../docs/platform/connect-data-platform/connect-bi
 
    ```python
    def model(dbt, session):
+
       dbt.config(submission_method="bigframes")
+
       bdf = dbt.ref("my_sql_model") #loading from prev step
+
       return bdf
    ```
 
 5. Configure the BigFrames submission method by using either:
 
-   a. Project level configuration via dbt\_project.yml
+   a. Project level configuration via dbt_project.yml
 
    ```python
    models:
+
    my_dbt_project:
+
       submission_method: bigframes
+
       python_models:
+
          +materialized: view
    ```
 
    or
 
-   b. The Python code via dbt.config in the my\_first\_python\_model.py file
+   b. The Python code via dbt.config in the my_first_python_model.py file
 
    ```python
    def model(dbt, session):
+
       dbt.config(submission_method="bigframes")
+
       # rest of the python code...
    ```
 

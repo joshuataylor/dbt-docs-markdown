@@ -21,6 +21,7 @@ How relative paths passed to `--state` and `--defer-state` resolve depends on yo
 
 ```shell
 dbt run --select [...] --defer --state path/to/artifacts
+
 dbt test --select [...] --defer --state path/to/artifacts
 ```
 
@@ -62,15 +63,21 @@ I access the dbt-generated [artifacts](../../docs/deploy/artifacts.md) (namely `
 
 I've been working on `model_b`:
 
-models/model\_b.sql
+models/model_b.sql
 
 ```sql
 select
 
+
+
     id,
+
     count(*)
 
+
+
 from {{ ref('model_a') }}
+
 group by 1
 ```
 
@@ -82,18 +89,28 @@ I want to test my changes. Nothing exists in my development schema, `dev_alice`.
 dbt run --select "model_b"
 ```
 
-target/run/my\_project/model\_b.sql
+target/run/my_project/model_b.sql
 
 ```sql
 create or replace view dev_me.model_b as (
 
+
+
     select
 
+
+
         id,
+
         count(*)
 
+
+
     from dev_alice.model_a
+
     group by 1
+
+
 
 )
 ```
@@ -106,18 +123,28 @@ Unless I had previously run `model_a` into this development environment, `dev_al
 dbt run --select "model_b" --defer --state prod-run-artifacts
 ```
 
-target/run/my\_project/model\_b.sql
+target/run/my_project/model_b.sql
 
 ```sql
 create or replace view dev_me.model_b as (
 
+
+
     select
 
+
+
         id,
+
         count(*)
 
+
+
     from prod.model_a
+
     group by 1
+
+
 
 )
 ```
@@ -132,14 +159,23 @@ models/resources.yml
 
 ```yml
 
+
 models:
+
   - name: model_b
+
     columns:
+
       - name: id
+
         data_tests:
+
           - relationships:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 to: ref('model_a')
+
                 field: id
 ```
 
@@ -151,17 +187,25 @@ models:
 dbt test --select "model_b"
 ```
 
-target/compiled/.../relationships\_model\_b\_id\_\_id\_\_ref\_model\_a\_.sql
+target/compiled/.../relationships_model_b_id__id__ref_model_a\_.sql
 
 ```sql
 select count(*) as validation_errors
+
 from (
+
     select id as id from dev_alice.model_b
+
 ) as child
+
 left join (
+
     select id as id from dev_alice.model_a
+
 ) as parent on parent.id = child.id
+
 where child.id is not null
+
   and parent.id is null
 ```
 
@@ -173,17 +217,25 @@ The `relationships` test requires both `model_a` and `model_b`. Because I did no
 dbt test --select "model_b" --defer --state prod-run-artifacts
 ```
 
-target/compiled/.../relationships\_model\_b\_id\_\_id\_\_ref\_model\_a\_.sql
+target/compiled/.../relationships_model_b_id__id__ref_model_a\_.sql
 
 ```sql
 select count(*) as validation_errors
+
 from (
+
     select id as id from dev_alice.model_b
+
 ) as child
+
 left join (
+
     select id as id from prod.model_a
+
 ) as parent on parent.id = child.id
+
 where child.id is not null
+
   and parent.id is null
 ```
 
@@ -192,4 +244,4 @@ dbt will check to see if `dev_alice.model_a` exists. If it doesn't exist, dbt wi
 ## Related docs
 
 * [Using defer in dbt](../../docs/platform/about-defer.md)
-* [on\_configuration\_change](../resource-configs/on_configuration_change.md)
+* [on_configuration_change](../resource-configs/on_configuration_change.md)

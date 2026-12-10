@@ -1,4 +1,4 @@
-# updated\_at
+# updated_at
 
 (Applies to dbt v1.9 and later)
 
@@ -6,19 +6,27 @@ snapshots/snapshots.yml
 
 ```yaml
 snapshots:
+
   - name: snapshot
+
     relation: source('my_source', 'my_table')
+
     config:
+
       strategy: timestamp
+
       updated_at: column_name
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +strategy: timestamp
+
     +updated_at: column_name
 ```
 
@@ -44,16 +52,23 @@ No default is provided.
 
 (Applies to dbt v1.9 and later)
 
-snapshots/orders\_snapshot.yml
+snapshots/orders_snapshot.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       unique_key: id
+
       strategy: timestamp
+
       updated_at: updated_at
 ```
 
@@ -67,25 +82,33 @@ Since the `updated_at` configuration only takes a column name, rather than an ex
 
 1. Create an staging model to perform the transformation. In your `models/` directory, create a SQL file that configures an staging model to coalesce the `updated_at` and `created_at` columns into a new column `updated_at_for_snapshot`.
 
-   models/staging\_orders.sql
+   models/staging_orders.sql
 
    ```sql
    select  * coalesce (updated_at, created_at) as updated_at_for_snapshot
+
    from {{ source('jaffle_shop', 'orders') }}
    ```
 
 2. Define the snapshot configuration in a YAML file. In your `snapshots/` directory, create a YAML file that defines your snapshot and references the `updated_at_for_snapshot` staging model you just created.
 
-   snapshots/orders\_snapshot.yml
+   snapshots/orders_snapshot.yml
 
    ```yaml
    snapshots:
+
      - name: orders_snapshot
+
        relation: ref('staging_orders')
+
        config:
+
          schema: snapshots
+
          unique_key: id
+
          strategy: timestamp
+
          updated_at: updated_at_for_snapshot
    ```
 

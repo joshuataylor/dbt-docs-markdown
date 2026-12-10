@@ -2,7 +2,7 @@ On this page
 
 # How dbt State actually works to save your compute costs
 
-June 25, 2026 · 8 min read
+June 25, 2026 · 9 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 
@@ -32,7 +32,7 @@ When dbt runs, it will check with the dbt State server whether a model:
 
 ### Reuse equivalent objects
 
-In this example, a `dbt build` in the empty dev\_joel environment will **clone all provably unchanged objects** from another environment that contains equivalent data, and will also reuse the test results for those nodes.
+In this example, a `dbt build` in the empty dev_joel environment will **clone all provably unchanged objects** from another environment that contains equivalent data, and will also reuse the test results for those nodes.
 
 [](/img/blog/2026-06-17-how-dbt-state-works/reuse-clone-unchanged-objects.mp4)
 
@@ -95,7 +95,7 @@ If any of the input Relations are views without a `loaded_at_field`/`loaded_at_q
 
 It sends the freshness information and the query text to the dbt State server to decide whether and how it can be reused (the query text is discarded after the server finishes its work).
 
-#### lag\_tolerance
+#### lag_tolerance
 
 In a development environment, you probably don't need to re-clone from elsewhere every time fresh data lands. As fast and cheap as it is to clone a model compared to building it from scratch, it's faster and cheaper to do nothing at all.
 
@@ -104,8 +104,12 @@ Put another way, there's a certain amount of *lag* you're willing to *tolerate*,
 ```yaml
 # dbt_project.yml
 
+
+
 models: 
+
   +state:
+
     lag_tolerance: "{{ '4h' if target.name == 'prod' else '7d' }}"
 ```
 
@@ -127,7 +131,9 @@ When you're ready to deploy it more broadly, update your `dbt_project.yml` file 
 
 ```yaml
 # dbt_project.yml
+
 flags:
+
   manage_state: true
 ```
 

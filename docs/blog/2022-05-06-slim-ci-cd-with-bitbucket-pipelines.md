@@ -48,27 +48,51 @@ In my case, I created:
 ```sql
 create role role_dev;
 
+
+
 grant create on database [dbname] to role_dev;
+
+
 
 -- Grant all permissions required for the development role
 
+
+
 create role role_prod;
+
+
 
 grant create on database [dbname] to role_prod;
 
+
+
 -- Grant all permissions required for the production role
+
+
 
 create role dev_ci with login password [password];
 
+
+
 grant role_dev to dev_ci;
+
+
 
 create schema dbt_ci;
 
+
+
 grant all on schema dbt_ci to role_dev;
+
+
 
 alter schema dbt_ci owner to role_dev;
 
+
+
 create role dbt_bitbucket with login password [password];
+
+
 
 grant role_prod to dbt_bitbucket;
 ```
@@ -80,10 +104,12 @@ Finally - and this might be a Postgres-only step - I had to make sure that the r
 ```sql
 alter role dbt_bitbucket set role role_prod;
 
+
+
 alter role dbt_cloud set role role_prod;
 ```
 
-That way, any tables and views created by either user would be owned by “user” role\_prod.
+That way, any tables and views created by either user would be owned by “user” role_prod.
 
 ## Step 2: Repository preparation
 
@@ -107,27 +133,49 @@ You shouldn’t ever commit secrets in a plain-text file, but you can reference 
 
 ```yaml
 your_project:
+
   target: ci
+
   outputs:
+
     ci:
+
       type: postgres
+
       host: "{{ env_var('DB_CI_HOST') }}"
+
       port: "{{ env_var('DB_CI_PORT') | int }}"
+
       user: "{{ env_var('DB_CI_USER') }}"
+
       password: "{{ env_var('DB_CI_PWD') }}"
+
       dbname: "{{ env_var('DB_CI_DBNAME') }}"
+
       schema: "{{ env_var('DB_CI_SCHEMA') }}"
+
       threads: 16
+
       keepalives_idle: 0
+
     prod:
+
       type: postgres
+
       host: "{{ env_var('DB_PROD_HOST') }}"
+
       port: "{{ env_var('DB_PROD_PORT') | int }}"
+
       user: "{{ env_var('DB_PROD_USER') }}"
+
       password: "{{ env_var('DB_PROD_PWD') }}"
+
       dbname: "{{ env_var('DB_PROD_DBNAME') }}"
+
       schema: "{{ env_var('DB_PROD_SCHEMA') }}"
+
       threads: 16
+
       keepalives_idle: 0
 ```
 
@@ -148,31 +196,57 @@ Each pipeline is a speedrun of setting up the environment and the database conne
 
 ```yaml
 image: python:3.8
+
  
+
 pipelines:
+
   branches:
+
     main:
+
       - step:
+
           name: Deploy to production
+
           caches:
+
             - pip
+
           artifacts:  # Save the dbt run artifacts for the next step (upload)
+
             - target/*.json
+
           script:
+
             - python -m pip install -r requirements.txt
+
             - mkdir ~/.dbt
+
             - cp .ci/profiles.yml ~/.dbt/profiles.yml
+
             - dbt deps
+
             - dbt seed --target prod
+
             - dbt run --target prod
+
             - dbt snapshot --target prod
+
       - step:
+
           name: Upload artifacts for slim CI runs
+
           script:
+
             - pipe: atlassian/bitbucket-upload-file:0.3.2
+
               variables:
+
                 BITBUCKET_USERNAME: $BITBUCKET_USERNAME
+
                 BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+
                 FILENAME: 'target/*.json'
 ```
 
@@ -203,57 +277,109 @@ The Slim CI pipeline looks similar to the CD pipeline, with a couple of differen
 
 ```yaml
 pipelines:
+
   pull-requests:
+
     '**':  # run on any branch that’s referenced by a pull request
+
       - step:
+
           name: Set up and build
+
           caches:
+
             - pip
+
           script:
+
             # Set up dbt environment + dbt packages. Rather than passing
+
             # profiles.yml to dbt commands explicitly, we'll store it where dbt
+
             # expects it:
+
             - python -m pip install -r requirements.txt
+
             - mkdir ~/.dbt
+
             - cp .ci/profiles.yml ~/.dbt/profiles.yml
+
             - dbt deps
+
  
+
             # The following step downloads dbt artifacts from the Bitbucket
+
             # Downloads, if available. (They are uploaded there by the CD
+
             # process -- see "Upload artifacts for slim CI runs" step above.)
+
             #
+
             # curl loop ends with "|| true" because we want downstream steps to
+
             # always run, even if the download fails. Running with "-L" to
+
             # follow the redirect to S3, -s to suppress output, --fail to avoid
+
             # outputting files if curl for whatever reason fails and confusing
+
             # the downstream conditions.
+
             #
+
             # ">-" converts newlines into spaces in a multiline YAML entry. This
+
             # does mean that individual bash commands have to be terminated with
+
             # a semicolon in order not to conflict with flow keywords (like
+
             # for-do-done or if-else-fi).
+
             - >-
+
               export API_ROOT="https://api.bitbucket.org/2.0/repositories/$BITBUCKET_REPO_FULL_NAME/downloads";
+
               mkdir target-deferred/;
+
               for file in manifest.json run_results.json; do
+
                 curl -s -L --request GET \
+
                   -u "$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD" \
+
                   --url "$API_ROOT/$file" \
+
                   --fail --output target-deferred/$file;
+
               done || true
+
             - >-
+
               if [ -f target-deferred/manifest.json ]; then
+
                 export DBT_FLAGS="--defer --state target-deferred/ --select +state:modified";
+
               else
+
                 export DBT_FLAGS="";
+
               fi
+
  
+
             # Finally, run dbt commands with the appropriate flag that depends
+
             # on whether state deferral is available. (We're skipping `dbt
+
             # snapshot` because only production role can write to it and it's
+
             # not set up otherwise.)
+
             - dbt seed
+
             - dbt run $DBT_FLAGS
+
             - dbt test $DBT_FLAGS
 ```
 

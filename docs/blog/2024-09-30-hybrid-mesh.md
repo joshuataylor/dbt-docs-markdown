@@ -22,15 +22,15 @@ The flexibility of dbt Mesh means that it can support [a wide variety of pattern
 
 ## How Hybrid Mesh enables collaboration between dbt Core and dbt Cloud teams
 
-***Scenario*** — A company with a central data team uses dbt Core. The setup is working well for that team. They want to scale their impact to enable faster decision-making, organization-wide. The current dbt Core setup isn't well suited for onboarding a larger number of less-technical, nontechnical, or less-frequent contributors.
+**_Scenario_** — A company with a central data team uses dbt Core. The setup is working well for that team. They want to scale their impact to enable faster decision-making, organization-wide. The current dbt Core setup isn't well suited for onboarding a larger number of less-technical, nontechnical, or less-frequent contributors.
 
-***The goal*** — Enable three domain teams of less-technical users to leverage and extend the central data models, with full ownership over their domain-specific dbt models.
+**_The goal_** — Enable three domain teams of less-technical users to leverage and extend the central data models, with full ownership over their domain-specific dbt models.
 
 * **Central data team:** Data engineers comfortable using dbt Core and the command line interface (CLI), building and maintaining foundational data models for the entire organization.
 
 * **Domain teams:** Data analysts comfortable working in SQL but not using the CLI and prefer to start working right away without managing local dbt Core installations or updates. The team needs to build transformations specific to their business context. Some of these users may have tried dbt in the past, but they were not able to successfully onboard to the central team's setup.
 
-***Solution: Hybrid Mesh*** — Data teams can use dbt Mesh to connect projects *across* dbt Core and dbt Cloud, creating a workflow where everyone gets to work in their preferred environment while creating a shared lineage that allows for visibility, validation, and ownership across the data pipeline.
+**_Solution: Hybrid Mesh_** — Data teams can use dbt Mesh to connect projects *across* dbt Core and dbt Cloud, creating a workflow where everyone gets to work in their preferred environment while creating a shared lineage that allows for visibility, validation, and ownership across the data pipeline.
 
 Each team will fully own its dbt code, from development through deployment, using the product that is appropriate to their needs and capabilities *while sharing data products across teams using both dbt Core and dbt Cloud.*
 
@@ -73,7 +73,9 @@ Now that dbt Cloud has the necessary information about your Core project, you ca
 
   ```yaml
   # dependencies.yml file in dbt Cloud downstream project
+
   projects:
+
   - name: upstream_project_name
   ```
 

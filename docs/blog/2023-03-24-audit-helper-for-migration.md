@@ -1,6 +1,6 @@
 On this page
 
-# Audit\_helper in dbt: Bringing data auditing to a higher level
+# Audit_helper in dbt: Bringing data auditing to a higher level
 
 March 24, 2023 · 15 min read
 
@@ -30,27 +30,29 @@ It is common for analytics engineers (AE) and data analysts to have to refactor 
 
 Not only is that approach time-consuming, but it is also prone to naive assumptions that values match based on aggregate measures (such as counts or sums). To provide a better, more accurate approach to auditing, dbt Labs has created the `audit_helper` package. `audit_helper` is a package for dbt whose main purpose is to audit data by comparing two tables (the original one versus a refactored model). It uses a simple and intuitive query structure that enables quickly comparing tables based on the column values, row amount, and even column types (for example, to make sure that a given column is numeric in both your table and the original one). Figure 1 graphically displays the workflow and where `audit_helper` is positioned in the refactoring process.
 
-![Figure 1 — Workflow of auditing process using audit\_helper](/img/blog/2023-03-23-audit-helper/image1.png?v=2 "Figure 1 — Workflow of auditing process using audit_helper")Figure 1 — Workflow of auditing process using audit\_helper
+![Figure 1 — Workflow of auditing process using audit_helper](/img/blog/2023-03-23-audit-helper/image1.png?v=2 "Figure 1 — Workflow of auditing process using audit_helper")Figure 1 — Workflow of auditing process using audit_helper
 
-Now that it is clear where the `audit_helper` package is positioned in the refactoring process, it is important to highlight the benefits of using audit\_helper (and ultimately, of auditing refactored models). Among the benefits, we can mention:
+Now that it is clear where the `audit_helper` package is positioned in the refactoring process, it is important to highlight the benefits of using audit_helper (and ultimately, of auditing refactored models). Among the benefits, we can mention:
 
 * **Quality assurance**: Assert that a refactored model is reaching the same output as the original model that is being refactored.
-* **Easy and intuitive code**: Because audit\_helper relies on dbt macros, it was designed to be an intuitive tool that runs on simple SQL queries.
-* **Clear output**: Audit\_helper provides clear output showing how much of your refactored table matches the original one.
-* **Visibility to a project**: Audit\_helper gives visibility to a refactoring process by showing how your code is delivering the same results in both row-wise and column-wise comparisons.
+* **Easy and intuitive code**: Because audit_helper relies on dbt macros, it was designed to be an intuitive tool that runs on simple SQL queries.
+* **Clear output**: Audit_helper provides clear output showing how much of your refactored table matches the original one.
+* **Visibility to a project**: Audit_helper gives visibility to a refactoring process by showing how your code is delivering the same results in both row-wise and column-wise comparisons.
 * **Flexibility to compare rows and columns**: It is simple to quickly compare the results in rows or columns through pre-made templates that just require you to place your columns’ names and the original model’s ones.
 
-Next, we provide instructions on how to install audit\_helper in your dbt project, how to run row comparison (with the `compare_queries` macro), column comparison (with the `compare_column_values`) and provide some tips for `audit_helper` usage.
+Next, we provide instructions on how to install audit_helper in your dbt project, how to run row comparison (with the `compare_queries` macro), column comparison (with the `compare_column_values`) and provide some tips for `audit_helper` usage.
 
 ## Installation instructions
 
-Let’s start by setting the stage for the audit\_helper package to work in our project. It's important to note that the `audit_helper` package must run on dbt versions above or equal to 1.2.0 and below 2.0.0. Next, the two steps below will guide you on how to install and get `audit_helper` up and running.
+Let’s start by setting the stage for the audit_helper package to work in our project. It's important to note that the `audit_helper` package must run on dbt versions above or equal to 1.2.0 and below 2.0.0. Next, the two steps below will guide you on how to install and get `audit_helper` up and running.
 
 1. First, add a `packages.yml` file to your dbt project, if you don't have one already. Inside the `packages.yml` file, add the `audit_helper` package by copying and pasting the code below. Note that this file should be at the same level as your `dbt_project.yml` file.
 
    ```yaml
    packages:
+
    - package: dbt-labs/audit_helper
+
      version: 0.7.0
    ```
 
@@ -73,7 +75,7 @@ According to the `audit_helper` package documentation, this macro comes in handy
 
 When you run the dbt audit model, it will compare all columns, row by row. To count for the match, every column in a row from one source must exactly match a row from another source, as illustrated in the example in Figure 2 below:
 
-![Figure 2 — Workflow of auditing rows (compare\_queries) using audit\_helper](/img/blog/2023-03-23-audit-helper/image5.png?v=2 "Figure 2 — Workflow of auditing rows (compare_queries) using audit_helper")Figure 2 — Workflow of auditing rows (compare\_queries) using audit\_helper
+![Figure 2 — Workflow of auditing rows (compare_queries) using audit_helper](/img/blog/2023-03-23-audit-helper/image5.png?v=2 "Figure 2 — Workflow of auditing rows (compare_queries) using audit_helper")Figure 2 — Workflow of auditing rows (compare_queries) using audit_helper
 
 As shown in the example, the model is compared line by line, and in this case, all lines in both models are equivalent and the result should be 100%. Figure 3 below depicts a row in which two of the three columns are equal and only the last column of row 1 has divergent values. In this case, despite the fact that most of row 1 is identical, that row will not be counted towards the final result. In this example, only row 2 and row 3 are valid, yielding a 66.6% match in the total of analyzed rows.
 
@@ -90,28 +92,53 @@ As previously stated, for the match to be valid, all column values of a model’
 {# in dbt Develop #}
 
 
+
+
+
 {% set old_fct_orders_query %}
+
 select
+
     id as order_id,
+
     amount,
+
     customer_id
+
 from old_etl_schema.fct_orders
+
 {% endset %}
+
+
+
 
 
 {% set new_fct_orders_query %}
+
 select
+
     order_id,
+
     amount,
+
     customer_id
+
 from {{ ref('fct_orders') }}
+
 {% endset %}
 
 
+
+
+
 {{ audit_helper.compare_queries(
+
     a_query=old_fct_orders_query,
+
     b_query=new_fct_orders_query,
+
     primary_key="order_id"
+
 ) }}
 ```
 
@@ -145,6 +172,8 @@ Let’s understand the arguments used in the `compare_queries` macro:
    ```sql
    select * from <name of your audit model>
 
+
+
    -- or select * from {{ ref('your_audit_model') }} if you're in the dbt Cloud IDE
    ```
 
@@ -160,7 +189,7 @@ Let’s understand the arguments used in the `compare_queries` macro:
 
 * **COUNT**: Count of number of rows
 
-* **PERCENT\_OF\_TOTAL**: Percentage of total for all rows
+* **PERCENT_OF_TOTAL**: Percentage of total for all rows
 
   In the first row we can see `TRUE` in the column `IN_A` and `TRUE` in the column `IN_B`, which means that in both models, there are 1,966,215 rows with all columns matching values, accounting for 97.65% of the total. The second row shows 20,543 lines from model A that do not directly match with any row in model B, and the third row states conclusively that there are 26,720 lines from model B that do not directly match with any row in model A.
 
@@ -178,7 +207,7 @@ While we can surely rely on that overview to validate the final refactored model
 
 A really useful way to check out which specific columns are driving down the match percentage between tables is the `compare_column_values` macro that allows us to audit column values. This macro requires a primary key column to be set, so it can be used as an anchor to compare entries between the refactored dbt model column and the legacy table column. Figure 7 illustrates how the `compare_column_value`s macro works.
 
-![Figure 7 — Workflow of auditing rows (compare\_column\_values) using audit\_helper](/img/blog/2023-03-23-audit-helper/image7.png?v=2 "Figure 7 — Workflow of auditing rows (compare_column_values) using audit_helper")Figure 7 — Workflow of auditing rows (compare\_column\_values) using audit\_helper
+![Figure 7 — Workflow of auditing rows (compare_column_values) using audit_helper](/img/blog/2023-03-23-audit-helper/image7.png?v=2 "Figure 7 — Workflow of auditing rows (compare_column_values) using audit_helper")Figure 7 — Workflow of auditing rows (compare_column_values) using audit_helper
 
 The macro’s output summarizes the status of column compatibility, breaking it down into different categories: perfect match, both are null, values do not match, value is null in A only, value is null in B only, missing from A and missing from B. This level of detailing makes it simpler for the AE or data analyst to figure out what can be causing incompatibility issues between the models. While refactoring a model, it is common that some keys used to join models are inconsistent, bringing up unwanted null values on the final model as a result, and that would cause the audit row query to fail, without giving much more detail.
 
@@ -192,30 +221,56 @@ With the `compare_column_values` macro, the report output addresses specifically
 ```sql
 {# in dbt Develop #}
 
+
+
 {% set old_etl_relation_query %}
+
 select * from public.dim_product
+
 where is_latest
+
 {% endset %}
+
+
+
 
 
 {% set new_etl_relation_query %}
+
 select * from {{ ref('dim_product') }}
+
 {% endset %}
 
 
+
+
+
 {% set audit_query = audit_helper.compare_column_values(
+
     a_query=old_etl_relation_query,
+
     b_query=new_etl_relation_query,
+
     primary_key="product_id",
+
     column_to_compare="status"
+
 ) %}
+
+
+
 
 
 {% set audit_results = run_query(audit_query) %}
 
 
+
+
+
 {% if execute %}
+
     {% do audit_results.print_table() %}
+
 {% endif %}
 ```
 
@@ -231,13 +286,21 @@ Also, we can see that the example code includes a table printing option enabled 
 
    ```sql
    - Replace the commented code below:
+
    - {% set audit_results = run_query(audit_query) %}
 
+
+
    - {% if execute %}
+
    - {% do audit_results.print_table() %}
+
    - {% endif %}
 
+
+
    - With the following piece of code:
+
    {{ audit_query }}
    ```
 

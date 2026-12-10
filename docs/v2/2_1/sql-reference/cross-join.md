@@ -10,8 +10,11 @@ Unlike regular joins, cross joins don’t use keys to join database objects toge
 
 ```text
 select
+
     <fields>
+
 from <table_1> as t1
+
 cross join <table_2> as t2
 ```
 
@@ -29,34 +32,39 @@ Table A `date_spine`
 
 Table B `users`
 
-| user\_id |
-| -------- |
-| 1        |
-| 3        |
-| 4        |
+| user_id |
+| ------- |
+| 1       |
+| 3       |
+| 4       |
 
 ```sql
 select
+
    users.user_id as user_id,
+
    date.date as date
+
 from {{ ref('users') }} as users
+
 cross join {{ ref('date_spine') }} as date
+
 order by 1
 ```
 
 This simple query will return a cartesian cross of all users and dates, essentially creating a unique combination of user per date per row:
 
-| user\_id | type       |
-| -------- | ---------- |
-| 1        | 2022-01-01 |
-| 1        | 2022-01-02 |
-| 1        | 2022-01-03 |
-| 2        | 2022-01-01 |
-| 2        | 2022-01-02 |
-| 2        | 2022-01-03 |
-| 3        | 2022-01-01 |
-| 3        | 2022-01-02 |
-| 3        | 2022-01-03 |
+| user_id | type       |
+| ------- | ---------- |
+| 1       | 2022-01-01 |
+| 1       | 2022-01-02 |
+| 1       | 2022-01-03 |
+| 2       | 2022-01-01 |
+| 2       | 2022-01-02 |
+| 2       | 2022-01-03 |
+| 3       | 2022-01-01 |
+| 3       | 2022-01-02 |
+| 3       | 2022-01-03 |
 
 Generate surrogate keys from cross joins
 

@@ -50,20 +50,32 @@ There are some considerations to keep in mind when using model governance featur
 
 Let's say you have a model with a query like:
 
-models/marts/dim\_customers.sql
+models/marts/dim_customers.sql
 
 ```sql
 -- lots of SQL
 
+
+
 final as (
 
+
+
     select
+
         customer_id,
+
         customer_name,
+
         -- ... many more ...
+
     from ...
 
+
+
 )
+
+
 
 select * from final
 ```
@@ -78,17 +90,29 @@ models/marts/customers.yml
 
 ```yaml
 models:
+
   - name: dim_customers
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: customer_id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
       - name: customer_name
+
         data_type: string
+
       ...
 ```
 
@@ -109,9 +133,9 @@ Select the adapter-specific tab for more information on [constraint](../../../re
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -119,9 +143,9 @@ Select the adapter-specific tab for more information on [constraint](../../../re
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -129,9 +153,9 @@ Select the adapter-specific tab for more information on [constraint](../../../re
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ❌        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -139,9 +163,9 @@ Select the adapter-specific tab for more information on [constraint](../../../re
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ✅       |
-| foreign\_key    | ✅        | ✅       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ✅       |
+| foreign_key     | ✅        | ✅       |
 | unique          | ✅        | ✅       |
 | check           | ✅        | ✅       |
 
@@ -151,9 +175,9 @@ Currently, `not_null` and `check` constraints are enforced only after a model is
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ❌       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ❌       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ✅        | ❌       |
 
@@ -163,9 +187,9 @@ Currently, `not_null` and `check` constraints are enforced only after a model is
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ❌        | ❌       |
 | check           | ✅        | ✅       |
 
@@ -175,9 +199,9 @@ Microsoft Fabric creates the table first, then adds some constraints in separate
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ✅        | ✅       |
-| primary\_key    | ✅        | ❌       |
-| foreign\_key    | ✅        | ❌       |
+| not_null        | ✅        | ✅       |
+| primary_key     | ✅        | ❌       |
+| foreign_key     | ✅        | ❌       |
 | unique          | ✅        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -185,9 +209,9 @@ Microsoft Fabric creates the table first, then adds some constraints in separate
 
 | Constraint type | Definable | Enforced |
 | --------------- | --------- | -------- |
-| not\_null       | ❌        | ❌       |
-| primary\_key    | ❌        | ❌       |
-| foreign\_key    | ❌        | ❌       |
+| not_null        | ❌        | ❌       |
+| primary_key     | ❌        | ❌       |
+| foreign_key     | ❌        | ❌       |
 | unique          | ❌        | ❌       |
 | check           | ❌        | ❌       |
 
@@ -227,7 +251,7 @@ When comparing to a previous project state, dbt will look for breaking changes t
 Breaking changes include:
 
 * Removing an existing column
-* Changing the data\_type of an existing column
+* Changing the data_type of an existing column
 * Removing or modifying one of the `constraints` on an existing column (dbt v1.6 or higher)
 * Removing a contracted model by deleting, renaming, or disabling it (dbt v1.9 or higher).
   * versioned models will raise an error. unversioned models will raise a warning.
@@ -240,39 +264,63 @@ Yes, but only on BigQuery, because nested fields inside [struct columns](https:/
 
 Nested fields (structs) are columns inside other columns. List each inner field in YAML with a dotted name, such as `b.id` or `b.double_nested.another.even_more`. You must declare a `name` and `data_type` for every inner field. You may optionally declare the struct column (in this example, `b` or `b.double_nested`) in order to add a description or a constraint on the struct.
 
-models/nested\_fields.yml
+models/nested_fields.yml
 
 ```yaml
 models:
+
   - name: double_nested_fields
+
     config:
+
       contract:
+
         enforced: true
+
       materialized: table
+
     columns:
+
       - name: a
+
         data_type: string
+
       - name: b.id
+
         data_type: integer
+
       - name: b.name
+
         data_type: string
+
       - name: b.double_nested.id
+
         data_type: integer
+
       - name: b.double_nested.another.again
+
         data_type: string
+
       - name: b.double_nested.another.even_more
+
         data_type: integer
 ```
 
-models/double\_nested\_fields.sql
+models/double_nested_fields.sql
 
 ```sql
 select
+
   'string' as a,
+
   struct(
+
     1 as id,
+
     'name' as name,
+
     struct(2 as id, struct('test' as again, 2 as even_more) as another) as double_nested
+
   ) as b
 ```
 
@@ -280,10 +328,15 @@ When every nested field's `name` and `data_type` match the SQL, the model builds
 
 ```text
 This model has an enforced contract that failed.
+
 Please ensure the name, data_type, and number of columns in your contract match the columns in your model's definition.
 
+
+
 | column_name                       | definition_type | contract_type | mismatch_reason    |
+
 | --------------------------------- | --------------- | ------------- | ------------------ |
+
 | b.double_nested.another.even_more | STRING          | INT64         | data type mismatch |
 ```
 
@@ -291,10 +344,15 @@ Arrays of structs are supported too. Declare the parent with `data_type: array`,
 
 ```yaml
 - name: my_array
+
   data_type: array
+
 - name: my_array.id
+
   data_type: integer
+
 - name: my_array.name
+
   data_type: string
 ```
 

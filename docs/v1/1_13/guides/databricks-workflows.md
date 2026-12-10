@@ -31,7 +31,9 @@ Using Databricks workflows to call the dbt job API can be useful for several rea
 
 ```bash
 # In this example we set up a secret scope and key called "dbt-cloud" and "api-key" respectively.
+
 databricks secrets create-scope --scope <YOUR_SECRET_SCOPE>
+
 databricks secrets put --scope  <YOUR_SECRET_SCOPE> --key  <YOUR_SECRET_KEY> --string-value "<YOUR_DBT_CLOUD_API_KEY>"
 ```
 
@@ -47,72 +49,139 @@ databricks secrets put --scope  <YOUR_SECRET_SCOPE> --key  <YOUR_SECRET_KEY> --s
 
 ```python
 import enum
+
 import os
+
 import time
+
 import json
+
 import requests
+
 from getpass import getpass
+
      
+
 dbutils.widgets.text("job_id", "Enter the Job ID")
+
 job_id = dbutils.widgets.get("job_id")
 
+
+
 account_id = <YOUR_ACCOUNT_ID>
+
 base_url =  "<YOUR_BASE_URL>"
+
 api_key =  dbutils.secrets.get(scope = "<YOUR_SECRET_SCOPE>", key = "<YOUR_SECRET_KEY>")
 
+
+
 # These are documented on the dbt API docs
+
 class DbtJobRunStatus(enum.IntEnum):
+
     QUEUED = 1
+
     STARTING = 2
+
     RUNNING = 3
+
     SUCCESS = 10
+
     ERROR = 20
+
     CANCELLED = 30
 
+
+
 def _trigger_job() -> int:
+
     res = requests.post(
+
         url=f"https://{base_url}/api/v2/accounts/{account_id}/jobs/{job_id}/run/",
+
         headers={'Authorization': f"Token {api_key}"},
+
         json={
+
             # Optionally pass a description that can be viewed within the dbt API.
+
             # See the API docs for additional parameters that can be passed in,
+
             # including `schema_override` 
+
             'cause': f"Triggered by Databricks Workflows.",
+
         }
+
     )
+
+
 
     try:
+
         res.raise_for_status()
+
     except:
+
         print(f"API token (last four): ...{api_key[-4:]}")
+
         raise
 
+
+
     response_payload = res.json()
+
     return response_payload['data']['id']
 
+
+
 def _get_job_run_status(job_run_id):
+
     res = requests.get(
+
         url=f"https://{base_url}/api/v2/accounts/{account_id}/runs/{job_run_id}/",
+
         headers={'Authorization': f"Token {api_key}"},
+
     )
 
+
+
     res.raise_for_status()
+
     response_payload = res.json()
+
     return response_payload['data']['status']
 
+
+
 def run():
+
     job_run_id = _trigger_job()
+
     print(f"job_run_id = {job_run_id}")   
+
     while True:
+
         time.sleep(5)
+
         status = _get_job_run_status(job_run_id)
+
         print(DbtJobRunStatus(status))
+
         if status == DbtJobRunStatus.SUCCESS:
+
             break
+
         elif status == DbtJobRunStatus.ERROR or status == DbtJobRunStatus.CANCELLED:
+
             raise Exception("Failure!")
 
+
+
 if __name__ == '__main__':
+
     run()
 ```
 
@@ -122,7 +191,7 @@ if __name__ == '__main__':
 
    * To find these values, navigate to dbt, select **Deploy -> Jobs**. Select the Job you want to run and copy the URL. For example: `https://YOUR_ACCESS_URL/deploy/000000/projects/111111/jobs/222222` and therefore valid code would be:
 
-Your URL is structured `https://<YOUR_BASE_URL>/deploy/<YOUR_ACCOUNT_ID>/projects/<YOUR_PROJECT_ID>/jobs/<YOUR_JOB_ID>` account\_id = 000000 job\_id = 222222 base\_url = "cloud.getdbt.com"
+Your URL is structured `https://<YOUR_BASE_URL>/deploy/<YOUR_ACCOUNT_ID>/projects/<YOUR_PROJECT_ID>/jobs/<YOUR_JOB_ID>` account_id = 000000 job_id = 222222 base_url = "cloud.getdbt.com"
 
 5. Run the Notebook. It will fail, but you should see **a `job_id` widget** at the top of your notebook.
 
@@ -132,18 +201,31 @@ Your URL is structured `https://<YOUR_BASE_URL>/deploy/<YOUR_ACCOUNT_ID>/project
 
 ```bash
 job_run_id = 123456
+
 DbtJobRunStatus.QUEUED
+
 DbtJobRunStatus.QUEUED
+
 DbtJobRunStatus.QUEUED
+
 DbtJobRunStatus.STARTING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.RUNNING
+
 DbtJobRunStatus.SUCCESS
 ```
 

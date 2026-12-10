@@ -22,24 +22,35 @@ models/example.sql
 
 ```sql
 {{
+
     config(
+
         materialized='table'
+
         )
+
 }}
 
+
+
 select *
+
 from ...
 ```
 
 #### Project config
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   your_project_name:
+
     materialized: view
+
     staging:
+
       materialized: table
 ```
 
@@ -51,6 +62,7 @@ The `table_clone` materialization creates a physical copy of an existing table u
 
 ```sql
 {{ config(materialized='table_clone', clone_from='staging_table') }}
+
 select * from staging_table
 ```
 
@@ -66,10 +78,11 @@ By default, `dbt-fabric` will attempt to insert seed files in batches of 400 row
 
 To set a different default seed value, you can set the variable `max_batch_size` in your project configuration.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 vars:
+
   max_batch_size: 200 # Any integer less than or equal to 2100 will do.
 ```
 
@@ -79,6 +92,7 @@ You can create views using the `view` materialization:
 
 ```sql
 {{ config(materialized='view') }}
+
 select * from source_data
 ```
 
@@ -86,7 +100,9 @@ You can set this globally as well:
 
 ```yaml
 models:
+
   my_project:
+
     +materialized: view
 ```
 
@@ -108,26 +124,43 @@ Only `not_null` is checked when the model builds. Other supported constraint typ
 
 Microsoft Fabric does not include all constraints in the initial `create table` statement. dbt creates the table first, then runs separate statements to add model-level constraints. You must provide a `name` for each model-level constraint.
 
-models/dim\_customers.yml
+models/dim_customers.yml
 
 ```yaml
 models:
+
   - name: dim_customers
+
     config:
+
       contract:
+
         enforced: true
+
     constraints:
+
       - type: primary_key
+
         columns: [id]
+
         name: pk_dim_customers
+
     columns:
+
       - name: id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
       - name: customer_name
+
         data_type: varchar(100)
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
@@ -155,14 +188,23 @@ The `merge` strategy automatically updates existing records and inserts new ones
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='id'
+
   )
+
 }}
+
 select * from source_table
+
 {% if is_incremental() %}
+
   where updated_at > (select max(updated_at) from {{ this }})
+
 {% endif %}
 ```
 
@@ -172,11 +214,17 @@ Appends new records to the existing dataset.
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     incremental_strategy='append'
+
   )
+
 }}
+
 select * from new_data
 ```
 
@@ -186,12 +234,19 @@ Deletes and re-inserts based on `unique_key`.
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     incremental_strategy='delete+insert',
+
     unique_key='id'
+
   )
+
 }}
+
 select * from updated_data
 ```
 
@@ -201,13 +256,22 @@ The `microbatch` strategy processes data in bounded time intervals using an even
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     incremental_strategy='microbatch',
+
     event_time='event_timestamp',
+
     batch_size='1 day'
+
   )
+
 }}
+
+
 
 select * from raw_events
 ```
@@ -230,7 +294,9 @@ The dbt-fabric adapter supports cross-warehouse queries using `source()` or `ref
 
 ```sql
 select * from {{ source('sales_dw', 'transactions') }}
+
 union all
+
 select * from {{ ref('customer_dim') }}
 ```
 
@@ -240,10 +306,15 @@ Example `sources.yml`:
 
 ```yaml
 sources:
+
   - name: sales_dw
+
     database: saleswarehouse
+
     schema: sales
+
     tables:
+
       - name: transactions
 ```
 
@@ -261,15 +332,25 @@ Learn more [here](https://learn.microsoft.com/en-us/fabric/data-warehouse/wareho
 
 ```yaml
 fabric_dw:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       server: "<your-fabric-server-name>"
+
       database: "<your-warehouse-name>"
+
       schema: "<default-schema>"
+
       authentication: CLI
+
       workspace_id: e4487eff-d67d-4b58-917c-ffbb61a5c05f
+
       warehouse_snapshot_name: dbt-dwtests-snpshot
 ```
 

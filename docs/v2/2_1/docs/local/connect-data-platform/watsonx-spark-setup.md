@@ -52,19 +52,33 @@ To connect dbt with watsonx.data Spark, configure a profile in your `profiles.ym
 
 ```yaml
 project_name:
+
   target: "dev"
+
   outputs:
+
     dev:
+
       type: watsonx_spark
+
       method: http
+
       schema: [schema name]
+
       host: [hostname]
+
       uri: [uri]
+
       catalog: [catalog name]
+
       use_ssl: false
+
       auth:
+
         instance: [Watsonx.data Instance ID]
+
         user: [username]
+
         apikey: [apikey]
 ```
 

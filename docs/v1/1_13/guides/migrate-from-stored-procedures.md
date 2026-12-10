@@ -38,18 +38,27 @@ To really break it down, let’s consider a simple example:
 ```sql
 INSERT INTO returned_orders (order_id, order_date, total_return)
 
+
+
 SELECT order_id, order_date, total FROM orders WHERE type = 'return'
 ```
 
-Converting this with a first pass to a [dbt model](./bigquery.md?step=8) (in a file called returned\_orders.sql) might look something like:
+Converting this with a first pass to a [dbt model](./bigquery.md?step=8) (in a file called returned_orders.sql) might look something like:
 
 ```sql
 SELECT
+
     order_id as order_id,
+
     order_date as order_date,
+
     total as total_return
 
+
+
 FROM {{ ref('orders') }}
+
+
 
 WHERE type = 'return'
 ```
@@ -67,7 +76,11 @@ Since dbt models effectively perform a single `CREATE TABLE AS SELECT` (or if yo
 ```sql
 CREATE TABLE all_customers
 
+
+
 INSERT INTO all_customers SELECT * FROM us_customers
+
+
 
 INSERT INTO all_customers SELECT * FROM eu_customers
 ```
@@ -77,7 +90,11 @@ The dbt-ified version of this would end up looking something like:
 ```sql
 SELECT * FROM {{ ref('us_customers') }}
 
+
+
 UNION ALL
+
+
 
 SELECT * FROM {{ ref('eu_customers') }}
 ```
@@ -91,7 +108,11 @@ The logic is functionally equivalent. So if there’s another statement that `IN
 ```sql
 UPDATE orders
 
+
+
 SET type = 'return'
+
+
 
 WHERE total < 0
 ```
@@ -107,13 +128,22 @@ If I were building an intermediate transformation from the above query would tra
 
 ```sql
 SELECT
+
     CASE
+
         WHEN total < 0 THEN 'return'
+
         ELSE type
+
     END AS type,
 
+
+
     order_id,
+
     order_date
+
+
 
 FROM {{ ref('stg_orders') }}
 ```
@@ -126,16 +156,23 @@ Another way I could have written the model a bit more dynamically might be:
 
 ```sql
 SELECT
+
     {{ dbt_utils.star(from=ref('stg_orders'), except=['type']) }},
+
     CASE
+
         WHEN total < 0 THEN 'return'
+
         ELSE type
+
     END AS type,
+
+
 
 FROM {{ ref('stg_orders') }}
 ```
 
-The `dbt_utils.star()` macro will print out the full list of columns in the table, but skip the ones I’ve listed in the except list, which allows me to perform the same logic while writing fewer lines of code. This is a simple example of using dbt macros to simplify and shorten your code, and dbt can get a lot more sophisticated as you learn more techniques. Read more about the [dbt\_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and the [star macro](https://github.com/dbt-labs/dbt-utils/tree/0.8.6/#star-source).
+The `dbt_utils.star()` macro will print out the full list of columns in the table, but skip the ones I’ve listed in the except list, which allows me to perform the same logic while writing fewer lines of code. This is a simple example of using dbt macros to simplify and shorten your code, and dbt can get a lot more sophisticated as you learn more techniques. Read more about the [dbt_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and the [star macro](https://github.com/dbt-labs/dbt-utils/tree/0.8.6/#star-source).
 
 ## Map DELETEs
 
@@ -160,18 +197,33 @@ Another way you could achieve this is by marking the deleted records, and then f
 ```sql
 WITH
 
+
+
 soft_deletes AS (
 
+
+
     SELECT
+
         *,
+
         CASE
+
             WHEN order_status IS NULL THEN true
+
             ELSE false
+
         END AS to_delete
+
+
 
     FROM {{ ref('stg_orders') }}
 
+
+
 )
+
+
 
 SELECT * FROM soft_deletes WHERE to_delete = false
 ```
@@ -192,21 +244,37 @@ To see how the logic conversion works, we’ll start with an example `MERGE`. In
 
 ```sql
 MERGE INTO ride_details USING (
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         tip
+
+
 
     FROM rides_to_load AS rtl
 
+
+
     ON ride_details.ride_id = rtl.ride_id
+
+
 
     WHEN MATCHED THEN UPDATE
 
+
+
     SET ride_details.tip = rtl.tip
 
+
+
     WHEN NOT MATCHED THEN INSERT (ride_id, subtotal, tip)
+
     VALUES (rtl.ride_id, rtl.subtotal, NVL(rtl.tip, 0, rtl.tip)
+
 );
 ```
 
@@ -221,42 +289,81 @@ The `MERGE` would end up translating to something like this:
 ```sql
 WITH
 
+
+
 using_clause AS (
 
+
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         tip
+
+
 
     FROM {{ ref('rides_to_load') }}
 
+
+
 ),
+
+
 
 updates AS (
 
+
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         tip
 
+
+
     FROM using_clause
+
+
 
 ),
 
+
+
 inserts AS (
 
+
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         NVL(tip, 0, tip)
+
+
 
     FROM using_clause
 
+
+
 )
+
+
 
 SELECT *
 
+
+
 FROM updates
+
+
 
 UNION inserts
 ```
@@ -275,11 +382,17 @@ We can add the following `config()` block to the top of our model to specify how
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='ride_id',
+
         incremental_strategy='merge'
+
     )
+
 }}
 ```
 
@@ -303,56 +416,109 @@ Taking the converted `MERGE` statement that we’d put together previously, we�
 ```sql
 WITH
 
+
+
 using_clause AS (
 
+
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         tip,
+
         max(load_timestamp) as load_timestamp
+
+
 
     FROM {{ ref('rides_to_load') }}
 
 
+
+
+
     {% if is_incremental() %}
+
+
 
         WHERE load_timestamp > (SELECT max(load_timestamp) FROM {{ this }})
 
+
+
     {% endif %}
 
+
+
 ),
+
+
 
 updates AS (
 
+
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         tip,
+
         load_timestamp
 
+
+
     FROM using_clause
+
+
 
     {% if is_incremental() %}
 
+
+
         WHERE ride_id IN (SELECT ride_id FROM {{ this }})
+
+
 
     {% endif %}
 
+
+
 ),
+
+
 
 inserts AS (
 
+
+
     SELECT
+
         ride_id,
+
         subtotal,
+
         NVL(tip, 0, tip),
+
         load_timestamp
+
+
 
     FROM using_clause
 
+
+
     WHERE ride_id NOT IN (SELECT ride_id FROM updates)
 
+
+
 )
+
+
 
 SELECT * FROM updates UNION inserts
 ```

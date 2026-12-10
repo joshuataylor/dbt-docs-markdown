@@ -39,33 +39,45 @@ To connect to Decodable with dbt, you'll need to add a Decodable profile to your
 
 ```yaml
 dbt-decodable:       
+
   target: dev         
+
   outputs:           
+
     dev:              
+
       type: decodable
+
       database: None  
+
       schema: None    
+
       account_name: [your account]          
+
       profile_name: [name of the profile]   
+
       materialize_tests: [true | false]     
+
       timeout: [ms]                         
+
       preview_start: [earliest | latest]    
+
       local_namespace: [namespace prefix]   
 ```
 
 #### Description of Profile Fields
 
-| Option             | Description                                                                                                                                                                                                                                   | Required? | Example                        |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------ |
-| type               | The specific adapter to use                                                                                                                                                                                                                   | Required  | `decodable`                    |
-| database           | Required but unused by this adapter.                                                                                                                                                                                                          | Required  |                                |
-| schema             | Required but unused by this adapter.                                                                                                                                                                                                          | Required  |                                |
-| account\_name      | The name of your Decodable account.                                                                                                                                                                                                           | Required  | `my_awesome_decodable_account` |
-| profile\_name      | The name of your Decodable profile.                                                                                                                                                                                                           | Required  | `my_awesome_decodable_profile` |
-| materialize\_tests | Specify whether to materialize tests as a pipeline/stream pair. Defaults to false.                                                                                                                                                            | Optional  | `false`                        |
-| timeout            | The amount of time, in milliseconds, that a preview request runs. Defaults to 60000.                                                                                                                                                          | Optional  | `60000`                        |
-| preview\_start     | Specify where preview should start reading data from. If set to `earliest`, then preview will start reading from the earliest record possible. If set to `latest`, preview will start reading from the latest record. Defaults to `earliest`. | Optional  | `latest`                       |
-| local\_namespace   | Specify a prefix to add to all entities created on Decodable. Defaults to `none`, meaning that no prefix is added.                                                                                                                            | Optional  | `none`                         |
+| Option            | Description                                                                                                                                                                                                                                   | Required? | Example                        |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------ |
+| type              | The specific adapter to use                                                                                                                                                                                                                   | Required  | `decodable`                    |
+| database          | Required but unused by this adapter.                                                                                                                                                                                                          | Required  |                                |
+| schema            | Required but unused by this adapter.                                                                                                                                                                                                          | Required  |                                |
+| account_name      | The name of your Decodable account.                                                                                                                                                                                                           | Required  | `my_awesome_decodable_account` |
+| profile_name      | The name of your Decodable profile.                                                                                                                                                                                                           | Required  | `my_awesome_decodable_profile` |
+| materialize_tests | Specify whether to materialize tests as a pipeline/stream pair. Defaults to false.                                                                                                                                                            | Optional  | `false`                        |
+| timeout           | The amount of time, in milliseconds, that a preview request runs. Defaults to 60000.                                                                                                                                                          | Optional  | `60000`                        |
+| preview_start     | Specify where preview should start reading data from. If set to `earliest`, then preview will start reading from the earliest record possible. If set to `latest`, preview will start reading from the latest record. Defaults to `earliest`. | Optional  | `latest`                       |
+| local_namespace   | Specify a prefix to add to all entities created on Decodable. Defaults to `none`, meaning that no prefix is added.                                                                                                                            | Optional  | `none`                         |
 
 ## Supported features
 
@@ -91,22 +103,22 @@ For example, the following command runs the `delete_streams` operation
 dbt run-operation delete_streams --args '{streams: [stream1, stream2], skip_errors: True}'
 ```
 
-**stop\_pipelines(pipelines)**
+**stop_pipelines(pipelines)**
 
 * pipelines: An optional list of pipeline names to deactivate. Defaults to none.
 
 Deactivate all pipelines for resources defined within the project. If the pipelines argument is provided, then only the specified pipelines are deactivated.
 
-**delete\_pipelines(pipelines)**
+**delete_pipelines(pipelines)**
 
 * pipelines: An optional list of pipeline names to delete. Defaults to none.
 
 Delete all pipelines for resources defined within the project. If the pipelines argument is provided, then only the specified pipelines are deleted.
 
-**delete\_streams(streams, skip\_errors)**
+**delete_streams(streams, skip_errors)**
 
 * streams: An optional list of stream names to delete. Defaults to none.
-* skip\_errors: Specify whether to treat errors as warnings. When set to true, any stream deletion failures are reported as warnings. When set to false, the operation stops when a stream cannot be deleted. Defaults to true.
+* skip_errors: Specify whether to treat errors as warnings. When set to true, any stream deletion failures are reported as warnings. When set to false, the operation stops when a stream cannot be deleted. Defaults to true.
 
 Delete all streams for resources defined within the project. If a pipeline is associated with a stream, then neither the pipeline nor stream are deleted. See the cleanup operation for a complete removal of stream/pipeline pairs.
 

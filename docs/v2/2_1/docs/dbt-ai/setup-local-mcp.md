@@ -70,15 +70,25 @@ When you use only the dbt platform, the CLI tools are automatically disabled. Yo
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "YOUR-ACCESS-URL"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -92,17 +102,29 @@ The `DBT_PROJECT_DIR` and `DBT_PATH` fields are required for CLI access. You can
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "YOUR-ACCESS-URL",
+
         "DBT_PROJECT_DIR": "/path/to/project",
+
         "DBT_PATH": "/path/to/dbt/executable"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -124,16 +146,27 @@ Add this configuration to your MCP client (refer to the specific [integration gu
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
         "DBT_PATH": "/path/to/your/dbt/executable"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -143,12 +176,12 @@ Follow the appropriate instructions for your OS to locate your path:
 
  macOS/Linux
 
-* **DBT\_PROJECT\_DIR**: The full path to your dbt project folder
+* **DBT_PROJECT_DIR**: The full path to your dbt project folder
 
   * Example: `/Users/yourname/dbt-projects/my_project`
   * This is the folder containing your `dbt_project.yml` file.
 
-* **DBT\_PATH**: Find your dbt executable path by running in terminal:
+* **DBT_PATH**: Find your dbt executable path by running in terminal:
 
   ```bash
   which dbt
@@ -159,13 +192,13 @@ Follow the appropriate instructions for your OS to locate your path:
 
  Windows
 
-* **DBT\_PROJECT\_DIR**: The full path to your dbt project folder
+* **DBT_PROJECT_DIR**: The full path to your dbt project folder
 
   * Example: `C:\Users\yourname\dbt-projects\my_project`
   * This is the folder containing your `dbt_project.yml` file.
   * Use forward slashes or escaped backslashes: `C:/Users/yourname/dbt-projects/my_project`
 
-* **DBT\_PATH**: Find your dbt executable path by running in Command Prompt or PowerShell:
+* **DBT_PATH**: Find your dbt executable path by running in Command Prompt or PowerShell:
 
   ```bash
   where dbt
@@ -192,6 +225,7 @@ Use this if you're running dbt commands locally and don't need dbt platform feat
 
 ```code
 DBT_PROJECT_DIR=/path/to/your/dbt/project
+
 DBT_PATH=/path/to/your/dbt/executable
 ```
 
@@ -201,7 +235,9 @@ Use this if you only need dbt platform features and won't run dbt commands:
 
 ```code
 DBT_HOST=cloud.getdbt.com
+
 DBT_TOKEN=dbtc_your_token
+
 DBT_PROD_ENV_ID=12345
 ```
 
@@ -211,9 +247,13 @@ Use this if you want both dbt CLI commands and dbt platform features:
 
 ```code
 DBT_PROJECT_DIR=/path/to/your/dbt/project
+
 DBT_PATH=/path/to/your/dbt/executable
+
 DBT_HOST=cloud.getdbt.com
+
 DBT_TOKEN=dbtc_your_token
+
 DBT_PROD_ENV_ID=12345
 ```
 
@@ -223,12 +263,19 @@ A complete reference of all available variables. Most setups only need a subset 
 
 ```code
 DBT_HOST=cloud.getdbt.com
+
 DBT_PROD_ENV_ID=your-production-environment-id
+
 DBT_DEV_ENV_ID=your-development-environment-id
+
 DBT_USER_ID=your-user-id
+
 DBT_ACCOUNT_ID=your-account-id
+
 DBT_TOKEN=your-service-token
+
 DBT_PROJECT_DIR=/path/to/your/dbt/project
+
 DBT_PATH=/path/to/your/dbt/executable
 ```
 
@@ -244,16 +291,27 @@ Reference the file using an absolute path in your MCP client config:
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": [
+
         "--env-file",
+
         "/absolute/path/to/your-dbt-project/.env",
+
         "dbt-mcp"
+
       ]
+
     }
+
   }
+
 }
 ```
 
@@ -267,19 +325,33 @@ Pass variables directly in the `env` field, replacing the values with your actua
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "cloud.getdbt.com",
+
         "DBT_TOKEN": "your-token-here",
+
         "DBT_PROD_ENV_ID": "12345",
+
         "DBT_PROJECT_DIR": "/path/to/project",
+
         "DBT_PATH": "/path/to/dbt"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -291,8 +363,11 @@ Export variables in your terminal before starting the MCP client, replacing the 
 
 ```bash
 export DBT_HOST=cloud.getdbt.com
+
 export DBT_TOKEN=your-token-here
+
 export DBT_PROJECT_DIR=/path/to/project
+
 uvx dbt-mcp
 ```
 
@@ -313,12 +388,19 @@ A common mistake is pasting a full URL instead of the value. These variables exp
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=cloud.getdbt.com            # https://cloud.getdbt.com also works
+
 DBT_PROD_ENV_ID=54321
+
 DBT_USER_ID=123
 
+
+
 # ❌ Wrong — IDs must be numeric, not full URLs
+
 DBT_PROD_ENV_ID=https://cloud.getdbt.com/deploy/12345/projects/67890/environments/54321
+
 DBT_USER_ID=https://cloud.getdbt.com/settings/profile
 ```
 
@@ -328,6 +410,7 @@ DBT_USER_ID=https://cloud.getdbt.com/settings/profile
 
 ```bash
 DBT_HOST=abc123.us1.dbt.com  # Use the full hostname including the prefix
+
 DBT_ACCOUNT_ID=12345          # Required when using PAT-based auth
 ```
 
@@ -438,7 +521,9 @@ In your command line tool, run the following to test your setup:
 
 ```bash
 export DBT_PROJECT_DIR=/path/to/project
+
 export DBT_PATH=/path/to/dbt
+
 uvx dbt-mcp
 ```
 
@@ -487,13 +572,21 @@ Can't find the uvx executable
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "/full/path/to/uvx",
+
       "args": ["dbt-mcp"],
+
       "env": { }
+
     }
+
   }
+
 }
 ```
 

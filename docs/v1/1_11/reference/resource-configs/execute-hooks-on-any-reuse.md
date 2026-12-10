@@ -1,13 +1,16 @@
-# execute\_hooks\_on\_any\_reuse
+# execute_hooks_on_any_reuse
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       execute_hooks_on_any_reuse: true | false
 ```
 
@@ -17,9 +20,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         execute_hooks_on_any_reuse: true | false
 ```
 
@@ -29,9 +36,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "execute_hooks_on_any_reuse": true | false
+
     }
+
 ) }}
 ```
 
@@ -54,15 +65,21 @@ Hooks always execute when dbt State *clones* a node from another environment, be
 
 Use `execute_hooks_on_any_reuse: true` for nodes with audit or lineage hooks that must run on every job invocation:
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     config:
+
       state:
+
         execute_hooks_on_any_reuse: true
+
       post-hook:
+
         - "INSERT INTO audit_log VALUES ('{{ model.name }}', CURRENT_TIMESTAMP())"
 ```
 

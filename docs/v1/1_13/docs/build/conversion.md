@@ -43,26 +43,43 @@ The following code example displays the complete specification for conversion me
 
 (Applies to dbt v1.12 and later)
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yaml
 models:
+
   - name: your_model_name
+
     semantic_model:
+
       enabled: true
+
 .... rest of configs....
+
     metrics:
+
       - name: my_conversion_metric
+
         description: "Tracks how often a base event leads to a conversion event for an entity"
+
         label: "My conversion metric"
+
         type: conversion
+
         entity: my_primary_entity   # Required; the entity the conversion is tracked for
+
         calculation: conversion_rate       # Optional; conversion_rate | conversions
+
         base_metric: my_base_event_metric  # Required; metrics defined in another semantic model
+
         conversion_metric: my_conversion_event_metric  # Required; metrics defined in another semantic model
+
         window: 7 days   # Optional; defines the time window for conversion
+
         constant_properties:  # Optional; list of constant properties
+
           - base_property: my_dimension_or_entity
+
             conversion_property: my_dimension_or_entity
 ```
 
@@ -79,18 +96,18 @@ The underlying tables look like the following:
 
 `VISITS` Contains user visits with `USER_ID` and `REFERRER_ID`.
 
-| DS         | USER\_ID | REFERRER\_ID |
-| ---------- | -------- | ------------ |
-| 2020-01-01 | bob      | facebook     |
-| 2020-01-04 | bob      | google       |
-| 2020-01-07 | bob      | amazon       |
+| DS         | USER_ID | REFERRER_ID |
+| ---------- | ------- | ----------- |
+| 2020-01-01 | bob     | facebook    |
+| 2020-01-04 | bob     | google      |
+| 2020-01-07 | bob     | amazon      |
 
 `BUYS` Records completed orders with `USER_ID` and `REFERRER_ID`.
 
-| DS         | USER\_ID | REFERRER\_ID |
-| ---------- | -------- | ------------ |
-| 2020-01-02 | bob      | facebook     |
-| 2020-01-07 | bob      | amazon       |
+| DS         | USER_ID | REFERRER_ID |
+| ---------- | ------- | ----------- |
+| 2020-01-02 | bob     | facebook    |
+| 2020-01-07 | bob     | amazon      |
 
 Next, define a conversion metric as follows:
 
@@ -98,21 +115,37 @@ Next, define a conversion metric as follows:
 
 ```yaml
 models:
+
   - name: your_model_name
+
     semantic_model:
+
       enabled: true
+
 .... rest of configs....
+
     metrics:
+
       - name: visit_to_buy_conversion_rate_7d
+
         description: "Conversion rate from visiting to transaction in 7 days"
+
         type: conversion
+
         label: Visit to buy conversion rate (7-day window)
+
         entity: user
+
         calculation: conversion_rate
+
         base_metric:
+
           name: visits
+
           filter: {{ Dimension('visits__referrer_id') }} = 'facebook'
+
         conversion_metric: buys
+
         window: 7 days
 ```
 
@@ -126,28 +159,40 @@ The SQL generated in these steps looks like the following:
 
 ```sql
 select
+
   v.ds,
+
   v.user_id,
+
   v.referrer_id,
+
   b.ds,
+
   b.uuid,
+
   1 as buys
+
 from visits v
+
 inner join (
+
     select *, uuid_string() as uuid from buys -- Adds a uuid column to uniquely identify the different rows
+
 ) b
+
 on
+
 v.user_id = b.user_id and v.ds <= b.ds and v.ds > b.ds - interval '7 days'
 ```
 
 The dataset returns the following (note that there are two potential conversion events for the first visit):
 
-| V.DS       | V.USER\_ID | V.REFERRER\_ID | B.DS       | UUID  | BUYS |
-| ---------- | ---------- | -------------- | ---------- | ----- | ---- |
-| 2020-01-01 | bob        | facebook       | 2020-01-02 | uuid1 | 1    |
-| 2020-01-01 | bob        | facebook       | 2020-01-07 | uuid2 | 1    |
-| 2020-01-04 | bob        | google         | 2020-01-07 | uuid2 | 1    |
-| 2020-01-07 | bob        | amazon         | 2020-01-07 | uuid2 | 1    |
+| V.DS       | V.USER_ID | V.REFERRER_ID | B.DS       | UUID  | BUYS |
+| ---------- | --------- | ------------- | ---------- | ----- | ---- |
+| 2020-01-01 | bob       | facebook      | 2020-01-02 | uuid1 | 1    |
+| 2020-01-01 | bob       | facebook      | 2020-01-07 | uuid2 | 1    |
+| 2020-01-04 | bob       | google        | 2020-01-07 | uuid2 | 1    |
+| 2020-01-07 | bob       | amazon        | 2020-01-07 | uuid2 | 1    |
 
 ### Step 2: Refine with window function
 
@@ -155,28 +200,40 @@ Instead of returning the raw visit values, use window functions to link conversi
 
 ```sql
 select
+
   first_value(v.ds) over (partition by b.ds, b.user_id, b.uuid order by v.ds desc) as v_ds,
+
   first_value(v.user_id) over (partition by b.ds, b.user_id, b.uuid order by v.ds desc) as user_id,
+
   first_value(v.referrer_id) over (partition by b.ds, b.user_id, b.uuid order by v.ds desc) as referrer_id,
+
   b.ds,
+
   b.uuid,
+
   1 as buys
+
 from visits v
+
 inner join (
+
     select *, uuid_string() as uuid from buys
+
 ) b
+
 on
+
 v.user_id = b.user_id and v.ds <= b.ds and v.ds > b.ds - interval '7 day'
 ```
 
 The dataset returns the following:
 
-| V.DS       | V.USER\_ID | V.REFERRER\_ID | B.DS       | UUID  | BUYS |
-| ---------- | ---------- | -------------- | ---------- | ----- | ---- |
-| 2020-01-01 | bob        | facebook       | 2020-01-02 | uuid1 | 1    |
-| 2020-01-07 | bob        | amazon         | 2020-01-07 | uuid2 | 1    |
-| 2020-01-07 | bob        | amazon         | 2020-01-07 | uuid2 | 1    |
-| 2020-01-07 | bob        | amazon         | 2020-01-07 | uuid2 | 1    |
+| V.DS       | V.USER_ID | V.REFERRER_ID | B.DS       | UUID  | BUYS |
+| ---------- | --------- | ------------- | ---------- | ----- | ---- |
+| 2020-01-01 | bob       | facebook      | 2020-01-02 | uuid1 | 1    |
+| 2020-01-07 | bob       | amazon        | 2020-01-07 | uuid2 | 1    |
+| 2020-01-07 | bob       | amazon        | 2020-01-07 | uuid2 | 1    |
+| 2020-01-07 | bob       | amazon        | 2020-01-07 | uuid2 | 1    |
 
 This workflow links the two conversions to the correct visit events. Due to the join, you end up with multiple combinations, leading to fanout results. After applying the window function, duplicates appear.
 
@@ -188,26 +245,38 @@ Instead of regular select used in the [Step 2](#step-2-refine-with-window-functi
 
 ```sql
 select distinct
+
   first_value(v.ds) over (partition by b.ds, b.user_id, b.uuid order by v.ds desc) as v_ds,
+
   first_value(v.user_id) over (partition by b.ds, b.user_id, b.uuid order by v.ds desc) as user_id,
+
   first_value(v.referrer_id) over (partition by b.ds, b.user_id, b.uuid order by v.ds desc) as referrer_id,
+
   b.ds,
+
   b.uuid,
+
   1 as buys
+
 from visits v
+
 inner join (
+
     select *, uuid_string() as uuid from buys
+
 ) b
+
 on
+
 v.user_id = b.user_id and v.ds <= b.ds and v.ds > b.ds - interval '7 day';
 ```
 
 The dataset returns the following:
 
-| V.DS       | V.USER\_ID | V.REFERRER\_ID | B.DS       | UUID  | BUYS |
-| ---------- | ---------- | -------------- | ---------- | ----- | ---- |
-| 2020-01-01 | bob        | facebook       | 2020-01-02 | uuid1 | 1    |
-| 2020-01-07 | bob        | amazon         | 2020-01-07 | uuid2 | 1    |
+| V.DS       | V.USER_ID | V.REFERRER_ID | B.DS       | UUID  | BUYS |
+| ---------- | --------- | ------------- | ---------- | ----- | ---- |
+| 2020-01-01 | bob       | facebook      | 2020-01-02 | uuid1 | 1    |
+| 2020-01-07 | bob       | amazon        | 2020-01-07 | uuid2 | 1    |
 
 You now have a dataset where every conversion is connected to a visit event. To proceed:
 
@@ -221,36 +290,67 @@ Now that you’ve tied each conversion event to a visit, you can calculate the a
 
 ```sql
 select
+
   coalesce(subq_3.metric_time__day, subq_13.metric_time__day) as metric_time__day,
+
   cast(max(subq_13.buys) as double) / cast(nullif(max(subq_3.visits), 0) as double) as visit_to_buy_conversion_rate_7d
+
 from ( -- base
+
   select
+
     metric_time__day,
+
     sum(visits) as visits
+
   from (
+
     select
+
       date_trunc('day', first_contact_date) as metric_time__day,
+
       1 as visits
+
     from visits
+
   ) subq_2
+
   group by
+
     metric_time__day
+
 ) subq_3
+
 full outer join ( -- conversion
+
   select
+
     metric_time__day,
+
     sum(buys) as buys
+
   from (
+
     -- ...
+
     -- The output of this subquery is the table produced in Step 3. The SQL is hidden for legibility.
+
     -- To see the full SQL output, add --explain to your conversion metric query. 
+
   ) subq_10
+
   group by
+
     metric_time__day
+
 ) subq_13
+
 on
+
   subq_3.metric_time__day = subq_13.metric_time__day
+
 group by
+
   metric_time__day
 ```
 
@@ -270,26 +370,47 @@ To return zero in the final data set, you can set the value of a null conversion
 
 ```yaml
 metrics:
+
   - name: visits
+
     type: simple
+
     agg: count
+
     expr: visit_id
+
     fill_nulls_with: 0 # set null conversion values to zero in a simple metric
+
       
+
   - name: buys
+
     type: simple
+
     agg: count
+
     expr: purchase_id
+
     fill_nulls_with: 0
+
       
+
   - name: visit_to_buy_conversion_rate_7_day_window
+
     description: "Conversion rate from viewing a page to making a purchase"
+
     type: conversion
+
     label: Visit to buy conversion rate (7 day window)
+
     entity: user
+
     calculation: conversions
+
     base_metric: visits
+
     conversion_metric: buys
+
     window: 7 days
 ```
 
@@ -309,15 +430,25 @@ You can change the default to display the number of conversions by setting the `
 
 ```yaml
 metrics:
+
   - name: visit_to_buy_conversions_1_week_window
+
     description: "Visit to buy conversions"
+
     type: conversion
+
     label: Visit to buy conversions (1 week window)
+
     entity: user
+
     calculation: conversions
+
     base_metric: visits
+
     conversion_metric: buys
+
     window: 1 week
+
     fill_nulls_with: 0
 ```
 
@@ -340,17 +471,29 @@ In this case, you want to set `product_id` as the constant property. You can spe
 
 ```yaml
 metrics:
+
   - name: view_item_detail_to_purchase_with_same_item
+
     description: "Conversion rate for users who viewed the item detail page and purchased the item"
+
     type: conversion
+
     label: View item detail > Purchase
+
     entity: user
+
     calculation: conversions
+
     base_metric: view_item_detail
+
     conversion_metric: purchase
+
     window: 1 week
+
     constant_properties:
+
       - base_property: product
+
         conversion_property: product
 ```
 
@@ -358,20 +501,35 @@ You will add an additional condition to the join to make sure the constant prope
 
 ```sql
 select distinct
+
   first_value(v.ds) over (partition by buy_source.ds, buy_source.user_id, buy_source.session_id order by v.ds desc rows between unbounded preceding and unbounded following) as ds,
+
   first_value(v.user_id) over (partition by buy_source.ds, buy_source.user_id, buy_source.session_id order by v.ds desc rows between unbounded preceding and unbounded following) as user_id,
+
   first_value(v.referrer_id) over (partition by buy_source.ds, buy_source.user_id, buy_source.session_id order by v.ds desc rows between unbounded preceding and unbounded following) as referrer_id,
+
   buy_source.uuid,
+
   1 as buys
+
 from {{ source_schema }}.fct_view_item_details v
+
 inner join
+
   (
+
     select *, {{ generate_random_uuid() }} as uuid from {{ source_schema }}.fct_purchases
+
   ) buy_source
+
 on
+
   v.user_id = buy_source.user_id
+
   and v.ds <= buy_source.ds
+
   and v.ds > buy_source.ds - interval '7 day'
+
   and buy_source.product_id = v.product_id --Joining on the constant property product_id
 ```
 

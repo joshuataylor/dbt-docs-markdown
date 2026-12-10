@@ -23,9 +23,13 @@ To temporarily adjust session properties for a specific dbt model or a group of 
 
 ```sql
 {{
+
   config(
+
     pre_hook="set session query_max_run_time='10m'"
+
   )
+
 }}
 ```
 
@@ -48,13 +52,21 @@ Hive supports specifying file formats and partitioning strategies using the prop
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     properties={
+
       "format": "'PARQUET'", -- Specifies the file format
+
       "partitioned_by": "ARRAY['id']", -- Defines the partitioning column(s)
+
     }
+
   )
+
 }}
 ```
 
@@ -66,13 +78,21 @@ Iceberg supports defining file formats and advanced partitioning strategies to o
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     properties={
+
       "format": "'ORC'", -- Specifies the file format
+
       "partitioning": "ARRAY['bucket(id, 2)']", -- Defines the partitioning strategy
+
     }
+
   )
+
 }}
 ```
 
@@ -82,7 +102,7 @@ For more information about Iceberg table creation and supported configurations, 
 
 The `dbt-watsonx-presto` adapter offers comprehensive support for all [watsonx.data Presto datatypes](https://www.ibm.com/support/pages/node/7157339) in seed files. To leverage this functionality, you must explicitly define the data types for each column.
 
-You can configure column data types either in the dbt\_project.yml file or in property files, as supported by dbt. For more details on seed configuration and best practices, refer to the [dbt seed configuration documentation](../seed-configs.md).
+You can configure column data types either in the dbt_project.yml file or in property files, as supported by dbt. For more details on seed configuration and best practices, refer to the [dbt seed configuration documentation](../seed-configs.md).
 
 ## Materializations
 

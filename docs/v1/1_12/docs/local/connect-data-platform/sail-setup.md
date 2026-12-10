@@ -32,14 +32,23 @@ For Sail-specific configuration, please refer to [Sail configs.](../../../refere
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: sail
+
       mode: embedded   # or 'remote'
+
       host: 127.0.0.1  # required for 'remote'; defaults to 127.0.0.1 for 'embedded'
+
       port: 50051      # used by 'remote'; ignored by 'embedded'
+
       schema: SCHEMA_NAME
+
       threads: 1
 ```
 
@@ -61,12 +70,19 @@ Because `dbt-sail` extends `dbt-spark`, additional `dbt-spark` profile fields ar
 
 ```yaml
 my_sail_project:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: sail
+
       mode: embedded
+
       schema: analytics
+
       threads: 4
 ```
 
@@ -76,14 +92,23 @@ my_sail_project:
 
 ```yaml
 my_sail_project:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: sail
+
       mode: remote
+
       host: sail.internal
+
       port: 50051
+
       schema: analytics
+
       threads: 4
 ```
 

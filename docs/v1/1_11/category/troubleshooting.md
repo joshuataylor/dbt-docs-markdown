@@ -2,7 +2,7 @@
 * [Frequently asked questions](../docs/faqs.md)
 * Troubleshooting
 
-# dbt MCP troubleshooting FAQs
+# Troubleshooting FAQs
 
 ## [Generate HAR files](../faqs/Troubleshooting/generate-har-file.md)
 
@@ -12,9 +12,9 @@
 
 [Grant BigQuery service account access](../faqs/Troubleshooting/access-gdrive-credential.md)
 
-## [Could not parse dbt\_project.yml error in dbt](../faqs/Troubleshooting/could-not-parse-project.md)
+## [Could not parse dbt_project.yml error in dbt](../faqs/Troubleshooting/could-not-parse-project.md)
 
-[Receiving a 'Could not parse dbt\_project.yml' error in dbt? This error is typically caused by a tab indentation in your dbt\_project.yml file.](../faqs/Troubleshooting/could-not-parse-project.md)
+[Receiving a 'Could not parse dbt_project.yml' error in dbt? This error is typically caused by a tab indentation in your dbt_project.yml file.](../faqs/Troubleshooting/could-not-parse-project.md)
 
 ## [Could not find package error](../faqs/Troubleshooting/dispatch-could-not-find-package.md)
 
@@ -68,9 +68,9 @@
 
 [Copy SSH key to your warehouse](../faqs/Troubleshooting/nonetype-ide-error.md)
 
-## [Partial\_parse error in the IDE](../faqs/Troubleshooting/partial-parsing-error.md)
+## [Partial_parse error in the IDE](../faqs/Troubleshooting/partial-parsing-error.md)
 
-[Delete partial\_parse file](../faqs/Troubleshooting/partial-parsing-error.md)
+[Delete partial_parse file](../faqs/Troubleshooting/partial-parsing-error.md)
 
 ## [Reconnecting to Snowflake OAuth after authentication expires](../faqs/Troubleshooting/refresh-snowflake-oauth-credentials.md)
 
@@ -82,7 +82,7 @@
 
 ## [Runtime error in packages.yml file](../faqs/Troubleshooting/runtime-packages.yml.md)
 
-[Update dbt\_utils package in packages.yml file](../faqs/Troubleshooting/runtime-packages.yml.md)
+[Update dbt_utils package in packages.yml file](../faqs/Troubleshooting/runtime-packages.yml.md)
 
 ## [Use SSL exception to resolve \`Failed ALPN\` error](../faqs/Troubleshooting/sl-alpn-error.md)
 

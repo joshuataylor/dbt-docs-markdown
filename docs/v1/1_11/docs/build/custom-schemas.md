@@ -9,14 +9,14 @@ For projects with many models, it's common to organize them across multiple sche
 
 To do this, specify a custom schema. dbt generates the schema name for a model by appending the custom schema to the target schema. For example, `<target_schema>_<custom_schema>`.
 
-| Target schema            | Custom schema | Resulting schema                    |
-| ------------------------ | ------------- | ----------------------------------- |
-| analytics\_prod          | None          | analytics\_prod                     |
-| alice\_dev               | None          | alice\_dev                          |
-| dbt\_cloud\_pr\_123\_456 | None          | dbt\_cloud\_pr\_123\_456            |
-| analytics\_prod          | marketing     | analytics\_prod\_marketing          |
-| alice\_dev               | marketing     | alice\_dev\_marketing               |
-| dbt\_cloud\_pr\_123\_456 | marketing     | dbt\_cloud\_pr\_123\_456\_marketing |
+| Target schema        | Custom schema | Resulting schema               |
+| -------------------- | ------------- | ------------------------------ |
+| analytics_prod       | None          | analytics_prod                 |
+| alice_dev            | None          | alice_dev                      |
+| dbt_cloud_pr_123_456 | None          | dbt_cloud_pr_123_456           |
+| analytics_prod       | marketing     | analytics_prod_marketing       |
+| alice_dev            | marketing     | alice_dev_marketing            |
+| dbt_cloud_pr_123_456 | marketing     | dbt_cloud_pr_123_456_marketing |
 
 ## How do I use custom schemas?
 
@@ -30,16 +30,22 @@ orders.sql
 ```sql
 {{ config(schema='marketing') }}
 
+
+
 select ...
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 # models in `models/marketing/ will be built in the "*_marketing" schema
+
 models:
+
   my_project:
+
     marketing:
+
       +schema: marketing
 ```
 
@@ -62,16 +68,29 @@ The following code represents the default macro's logic:
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- else -%}
+
+
 
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
@@ -90,7 +109,7 @@ To customize this macro, copy the example code in the section [How does dbt gene
 
 Be careful. dbt will ignore any custom `generate_schema_name` macros included in installed packages.
 
- Warning: Don't replace \`default\_schema\` in the macro
+ Warning: Don't replace \`default_schema\` in the macro
 
 If you're modifying how dbt generates schema names, don't just replace `{{ default_schema }}_{{ custom_schema_name | trim }}` with `{{ custom_schema_name | trim }}` in the `generate_schema_name` macro.
 
@@ -101,28 +120,41 @@ If you remove `{{ default_schema }}`, it causes developers to override each othe
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- else -%}
+
     # The following is incorrect as it omits {{ default_schema }} before {{ custom_schema_name | trim }}. 
+
         {{ custom_schema_name | trim }} 
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
 
-### generate\_schema\_name arguments
+### generate_schema_name arguments
 
-| Argument             | Description                                                                                  | Example                                              |
-| -------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| custom\_schema\_name | The configured value of `schema` in the specified node, or `none` if a value is not supplied | `marketing`                                          |
-| node                 | The `node` that is currently being processed by dbt                                          | `{"name": "my_model", "resource_type": "model",...}` |
+| Argument           | Description                                                                                  | Example                                              |
+| ------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| custom_schema_name | The configured value of `schema` in the specified node, or `none` if a value is not supplied | `marketing`                                          |
+| node               | The `node` that is currently being processed by dbt                                          | `{"name": "my_model", "resource_type": "model",...}` |
 
-### Jinja context available in generate\_schema\_name
+### Jinja context available in generate_schema_name
 
 If you choose to write custom logic to generate a schema name, it's worth noting that not all variables and methods are available to you when defining this logic. In other words: the `generate_schema_name` macro is compiled with a limited Jinja context.
 
@@ -131,14 +163,14 @@ The following context methods *are* available in the `generate_schema_name` macr
 | Jinja context                                                                     | Type     | Available          |
 | --------------------------------------------------------------------------------- | -------- | ------------------ |
 | [target](../../reference/dbt-jinja-functions/target.md)         | Variable | ✅                 |
-| [env\_var](../../reference/dbt-jinja-functions/env_var.md)      | Variable | ✅                 |
+| [env_var](../../reference/dbt-jinja-functions/env_var.md)       | Variable | ✅                 |
 | [var](../../reference/dbt-jinja-functions/var.md)               | Variable | Limited, see below |
 | [exceptions](../../reference/dbt-jinja-functions/exceptions.md) | Macro    | ✅                 |
 | [log](../../reference/dbt-jinja-functions/log.md)               | Macro    | ✅                 |
 | Other macros in your project                                                      | Macro    | ✅                 |
 | Other macros in your packages                                                     | Macro    | ✅                 |
 
-### Which vars are available in generate\_schema\_name?
+### Which vars are available in generate_schema_name?
 
 Globally-scoped variables and variables defined on the command line with [--vars](./project-variables.md) are accessible in the `generate_schema_name` context.
 
@@ -152,19 +184,19 @@ A common customization is to use the custom schema in production when provided, 
 
 Production Environment (`target.name == 'prod'`)
 
-| Target schema   | Custom schema | Resulting schema |
-| --------------- | ------------- | ---------------- |
-| analytics\_prod | None          | analytics\_prod  |
-| analytics\_prod | marketing     | marketing        |
+| Target schema  | Custom schema | Resulting schema |
+| -------------- | ------------- | ---------------- |
+| analytics_prod | None          | analytics_prod   |
+| analytics_prod | marketing     | marketing        |
 
 Development/CI Environment (`target.name != 'prod'`)
 
-| Target schema            | Custom schema | Resulting schema         |
-| ------------------------ | ------------- | ------------------------ |
-| alice\_dev               | None          | alice\_dev               |
-| alice\_dev               | marketing     | alice\_dev               |
-| dbt\_cloud\_pr\_123\_456 | None          | dbt\_cloud\_pr\_123\_456 |
-| dbt\_cloud\_pr\_123\_456 | marketing     | dbt\_cloud\_pr\_123\_456 |
+| Target schema        | Custom schema | Resulting schema     |
+| -------------------- | ------------- | -------------------- |
+| alice_dev            | None          | alice_dev            |
+| alice_dev            | marketing     | alice_dev            |
+| dbt_cloud_pr_123_456 | None          | dbt_cloud_pr_123_456 |
+| dbt_cloud_pr_123_456 | marketing     | dbt_cloud_pr_123_456 |
 
 Similar to the regular macro, this approach guarantees that schemas from different environments will not collide.
 
@@ -172,13 +204,17 @@ Similar to the regular macro, this approach guarantees that schemas from differe
 
 dbt ships with a macro for this use case — called `generate_schema_name_for_env` — which is disabled by default. To enable it, add a custom `generate_schema_name` macro to your project that contains the following code:
 
-macros/generate\_schema\_name.sql
+macros/generate_schema_name.sql
 
 ```sql
 -- put this in macros/generate_schema_name.sql
 
+
+
 {% macro generate_schema_name(custom_schema_name, node) -%}
+
     {{ generate_schema_name_for_env(custom_schema_name, node) }}
+
 {%- endmacro %}
 ```
 

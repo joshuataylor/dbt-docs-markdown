@@ -35,14 +35,19 @@ Exasol supports the following performance optimization configurations:
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: table
+
     +partition_by_config: <column-name>
+
     +distribute_by_config: <column-name>
+
     +primary_key_config: [<column-name>]
 ```
 
@@ -52,24 +57,35 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: table
+
       partition_by_config: <column-name>
+
       distribute_by_config: <column-name>
+
       primary_key_config: [<column-name>]
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized="table",
+
     partition_by_config="<column-name>",
+
     distribute_by_config="<column-name>",
+
     primary_key_config=["<column-name>"]
+
 ) }}
 ```
 
@@ -81,19 +97,33 @@ models/orders.sql
 
 ```sql
 {{
+
     config(
+
         materialized='table',
+
         primary_key_config=['customer_id'],
+
         partition_by_config='order_date',
+
         distribute_by_config='customer_id'
+
     )
+
 }}
 
+
+
 select
+
     customer_id,
+
     order_date,
+
     order_total,
+
     order_status
+
 from {{ source('sales', 'orders') }}
 ```
 
@@ -101,25 +131,41 @@ from {{ source('sales', 'orders') }}
 
 When configuring multiple columns for `primary_key_config`, provide them as a list:
 
-models/order\_items.sql
+models/order_items.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         primary_key_config=['order_id', 'item_id'],
+
         partition_by_config='order_date',
+
         distribute_by_config='order_id',
+
         unique_key=['order_id', 'item_id']
+
     )
+
 }}
 
+
+
 select
+
     order_id,
+
     item_id,
+
     order_date,
+
     quantity,
+
     price
+
 from {{ source('sales', 'order_items') }}
 ```
 
@@ -147,24 +193,43 @@ models/customers.yml
 
 ```yaml
 models:
+
   - name: customers
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: customer_id
+
         data_type: integer
+
         constraints:
+
           - type: not_null
+
           - type: primary_key
+
       - name: email
+
         data_type: varchar(255)
+
         constraints:
+
           - type: not_null
+
       - name: country_id
+
         data_type: integer
+
         constraints:
+
           - type: foreign_key
+
             expression: countries (country_id)
 ```
 
@@ -180,9 +245,13 @@ profiles.yml
 
 ```yaml
 outputs:
+
   dev:
+
     type: exasol
+
     timestamp_format: 'YYYY-MM-DD HH24:MI:SS.FF3'
+
     # ... other settings
 ```
 
@@ -192,9 +261,13 @@ When using the [`microbatch`](../../docs/build/incremental-microbatch.md) increm
 
 ```sql
 -- ✅ Correct (Exasol compatible)
+
 TIMESTAMP '2024-01-01 10:00:00'
 
+
+
 -- ❌ Incorrect (will cause parse errors)
+
 TIMESTAMP '2024-01-01 10:00:00-0'
 ```
 
@@ -225,11 +298,17 @@ In Exasol, empty strings are treated as `NULL`. This affects test fixtures that 
 
 ```yaml
 # This seed data
+
 id,name,value
+
 1,test,""  # Empty string
 
+
+
 # Will be interpreted as
+
 id,name,value
+
 1,test,NULL  # NULL value in Exasol
 ```
 

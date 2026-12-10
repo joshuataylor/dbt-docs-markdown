@@ -30,7 +30,9 @@ For a repository that contains a marketplace in a subdirectory, use a sparse che
 
 ```bash
 wizard plugin marketplace add \
+
   https://github.com/OWNER/REPOSITORY \
+
   --sparse path/to/plugins
 ```
 

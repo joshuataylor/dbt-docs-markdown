@@ -1,6 +1,6 @@
 # SQL RANK
 
-There are many different ranking window functions…[ROW\_NUMBER](./row-number.md), DENSE\_RANK, RANK. Let’s start off with the most basic (RANK) and talk about what it is, how to use it, and why it’s important in analytics engineering work.
+There are many different ranking window functions…[ROW_NUMBER](./row-number.md), DENSE_RANK, RANK. Let’s start off with the most basic (RANK) and talk about what it is, how to use it, and why it’s important in analytics engineering work.
 
 The RANK function is an effective way to create a ranked column or filter a query based on rankings. More specifically, the RANK function returns the rank of a value (starting at 1) in an ordered group or dataset. It's important to note that if multiple values executed by the rank function are the same, they’ll have the same rank.
 
@@ -21,31 +21,35 @@ Let’s take a look at a practical example using the RANK function below.
 
 ```sql
 select
+
 	order_id,
+
 	order_date,
+
 	rank() over (order by order_date) as order_rank
+
 from {{ ref('orders') }}
 ```
 
 This simple query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return the rank of orders by their `order_date`:
 
-| order\_id | order\_date | order\_rank |
-| --------- | ----------- | ----------- |
-| 1         | 2018-01-01  | 1           |
-| 2         | 2018-01-02  | 2           |
-| 3         | 2018-01-04  | 3           |
-| 4         | 2018-01-05  | 4           |
-| 5         | 2018-01-05  | 4           |
-| 6         | 2018-01-07  | 6           |
+| order_id | order_date | order_rank |
+| -------- | ---------- | ---------- |
+| 1        | 2018-01-01 | 1          |
+| 2        | 2018-01-02 | 2          |
+| 3        | 2018-01-04 | 3          |
+| 4        | 2018-01-05 | 4          |
+| 5        | 2018-01-05 | 4          |
+| 6        | 2018-01-07 | 6          |
 
 Some notes on these results:
 
 * Orders that have the same `order_date`(ex. Orders 4 and 5) have the same `order_rank` (4).
-* Order 6’s `order_rank` is 6 (if you wanted the rank to execute to 5, you would use the DENSE\_RANK function).
+* Order 6’s `order_rank` is 6 (if you wanted the rank to execute to 5, you would use the DENSE_RANK function).
 
 Ranking functions to know
 
-RANK is just one of the ranking functions that analytics engineering practitioners will use throughout their data models. There’s also DENSE\_RANK and [ROW\_NUMBER](./row-number.md) which rank rows differently than RANK.
+RANK is just one of the ranking functions that analytics engineering practitioners will use throughout their data models. There’s also DENSE_RANK and [ROW_NUMBER](./row-number.md) which rank rows differently than RANK.
 
 ## RANK syntax in Snowflake, Databricks, BigQuery, and Redshift
 

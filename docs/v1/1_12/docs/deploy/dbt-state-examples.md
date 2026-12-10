@@ -31,39 +31,74 @@ With no prior state to compare against, dbt builds every model from scratch. dbt
 
 ```shell
 Running with dbt=1.12.0-b2
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 644 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='prod')
 
+
+
 1 of 12 START sql view model jaffle_analytics.stg_customers .................... [RUN]
+
 1 of 12 OK created sql view model jaffle_analytics.stg_customers ............... [SUCCESS 1 in 0.54s]
+
 2 of 12 START sql view model jaffle_analytics.stg_locations .................... [RUN]
+
 2 of 12 OK created sql view model jaffle_analytics.stg_locations ............... [SUCCESS 1 in 0.48s]
+
 3 of 12 START sql view model jaffle_analytics.stg_order_items .................. [RUN]
+
 3 of 12 OK created sql view model jaffle_analytics.stg_order_items ............. [SUCCESS 1 in 0.51s]
+
 4 of 12 START sql view model jaffle_analytics.stg_orders ....................... [RUN]
+
 4 of 12 OK created sql view model jaffle_analytics.stg_orders .................. [SUCCESS 1 in 0.77s]
+
 5 of 12 START sql view model jaffle_analytics.stg_products ..................... [RUN]
+
 5 of 12 OK created sql view model jaffle_analytics.stg_products ................ [SUCCESS 1 in 0.58s]
+
 6 of 12 START sql view model jaffle_analytics.stg_supplies ..................... [RUN]
+
 6 of 12 OK created sql view model jaffle_analytics.stg_supplies ................ [SUCCESS 1 in 0.63s]
+
 7 of 12 START sql table model jaffle_analytics.locations ....................... [RUN]
+
 7 of 12 OK created sql table model jaffle_analytics.locations .................. [SUCCESS 1 in 1.81s]
+
 8 of 12 START sql table model jaffle_analytics.products ........................ [RUN]
+
 8 of 12 OK created sql table model jaffle_analytics.products ................... [SUCCESS 1 in 1.33s]
+
 9 of 12 START sql table model jaffle_analytics.order_items ..................... [RUN]
+
 9 of 12 OK created sql table model jaffle_analytics.order_items ................ [SUCCESS 1 in 2.09s]
+
 10 of 12 START sql table model jaffle_analytics.supplies ....................... [RUN]
+
 10 of 12 OK created sql table model jaffle_analytics.supplies .................. [SUCCESS 1 in 1.26s]
+
 11 of 12 START sql table model jaffle_analytics.orders ......................... [RUN]
+
 11 of 12 OK created sql table model jaffle_analytics.orders .................... [SUCCESS 1 in 1.70s]
+
 12 of 12 START sql table model jaffle_analytics.customers ...................... [RUN]
+
 12 of 12 OK created sql table model jaffle_analytics.customers ................. [SUCCESS 1 in 1.77s]
+
+
 
 Finished running 6 table models, 6 view models in 0 hours 0 minutes and 17.77 seconds (17.77s).
 
+
+
 Completed successfully
+
+
 
 Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
 ```
@@ -72,41 +107,78 @@ Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
 
 ```shell
 Running with dbt=1.12.0-b2
+
 State adapter: dbt-state v2.43.1 is enabled
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 644 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='prod')
 
+
+
 1 of 12 START sql view model jaffle_analytics.stg_customers .................... [RUN]
+
 State adapter: Fetching freshness metadata
+
 1 of 12 OK created sql view model jaffle_analytics.stg_customers ............... [SUCCESS 1 in 0.54s]
+
 2 of 12 START sql view model jaffle_analytics.stg_locations .................... [RUN]
+
 2 of 12 OK created sql view model jaffle_analytics.stg_locations ............... [SUCCESS 1 in 0.48s]
+
 3 of 12 START sql view model jaffle_analytics.stg_order_items .................. [RUN]
+
 3 of 12 OK created sql view model jaffle_analytics.stg_order_items ............. [SUCCESS 1 in 0.51s]
+
 4 of 12 START sql view model jaffle_analytics.stg_orders ....................... [RUN]
+
 4 of 12 OK created sql view model jaffle_analytics.stg_orders .................. [SUCCESS 1 in 0.77s]
+
 5 of 12 START sql view model jaffle_analytics.stg_products ..................... [RUN]
+
 5 of 12 OK created sql view model jaffle_analytics.stg_products ................ [SUCCESS 1 in 0.58s]
+
 6 of 12 START sql view model jaffle_analytics.stg_supplies ..................... [RUN]
+
 6 of 12 OK created sql view model jaffle_analytics.stg_supplies ................ [SUCCESS 1 in 0.63s]
+
 7 of 12 START sql table model jaffle_analytics.locations ....................... [RUN]
+
 7 of 12 OK created sql table model jaffle_analytics.locations .................. [SUCCESS 1 in 1.81s]
+
 8 of 12 START sql table model jaffle_analytics.products ........................ [RUN]
+
 8 of 12 OK created sql table model jaffle_analytics.products ................... [SUCCESS 1 in 1.33s]
+
 9 of 12 START sql table model jaffle_analytics.order_items ..................... [RUN]
+
 9 of 12 OK created sql table model jaffle_analytics.order_items ................ [SUCCESS 1 in 2.09s]
+
 10 of 12 START sql table model jaffle_analytics.supplies ....................... [RUN]
+
 10 of 12 OK created sql table model jaffle_analytics.supplies .................. [SUCCESS 1 in 1.26s]
+
 11 of 12 START sql table model jaffle_analytics.orders ......................... [RUN]
+
 11 of 12 OK created sql table model jaffle_analytics.orders .................... [SUCCESS 1 in 1.70s]
+
 12 of 12 START sql table model jaffle_analytics.customers ...................... [RUN]
+
 12 of 12 OK created sql table model jaffle_analytics.customers ................. [SUCCESS 1 in 1.77s]
+
+
 
 Finished running 6 table models, 6 view models in 0 hours 0 minutes and 17.77 seconds (17.77s).
 
+
+
 Completed successfully. Total cache hits: 0. Estimated time saved: 0.00s. Freshness tolerance: 45m.
+
+
 
 Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=12
 ```
@@ -127,39 +199,74 @@ dbt State reuses views when their SQL logic is unchanged, even if new data has a
 
 ```shell
 Running with dbt=1.12.0-b2
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 644 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='prod')
 
+
+
 1 of 12 START sql view model jaffle_analytics.stg_customers .................... [RUN]
+
 1 of 12 OK created sql view model jaffle_analytics.stg_customers ............... [SUCCESS 1 in 0.54s]
+
 2 of 12 START sql view model jaffle_analytics.stg_locations .................... [RUN]
+
 2 of 12 OK created sql view model jaffle_analytics.stg_locations ............... [SUCCESS 1 in 0.48s]
+
 3 of 12 START sql view model jaffle_analytics.stg_order_items .................. [RUN]
+
 3 of 12 OK created sql view model jaffle_analytics.stg_order_items ............. [SUCCESS 1 in 0.51s]
+
 4 of 12 START sql view model jaffle_analytics.stg_orders ....................... [RUN]
+
 4 of 12 OK created sql view model jaffle_analytics.stg_orders .................. [SUCCESS 1 in 0.77s]
+
 5 of 12 START sql view model jaffle_analytics.stg_products ..................... [RUN]
+
 5 of 12 OK created sql view model jaffle_analytics.stg_products ................ [SUCCESS 1 in 0.58s]
+
 6 of 12 START sql view model jaffle_analytics.stg_supplies ..................... [RUN]
+
 6 of 12 OK created sql view model jaffle_analytics.stg_supplies ................ [SUCCESS 1 in 0.63s]
+
 7 of 12 START sql table model jaffle_analytics.locations ....................... [RUN]
+
 7 of 12 OK created sql table model jaffle_analytics.locations .................. [SUCCESS 1 in 1.81s]
+
 8 of 12 START sql table model jaffle_analytics.products ........................ [RUN]
+
 8 of 12 OK created sql table model jaffle_analytics.products ................... [SUCCESS 1 in 1.33s]
+
 9 of 12 START sql table model jaffle_analytics.order_items ..................... [RUN]
+
 9 of 12 OK created sql table model jaffle_analytics.order_items ................ [SUCCESS 1 in 2.09s]
+
 10 of 12 START sql table model jaffle_analytics.supplies ....................... [RUN]
+
 10 of 12 OK created sql table model jaffle_analytics.supplies .................. [SUCCESS 1 in 1.26s]
+
 11 of 12 START sql table model jaffle_analytics.orders ......................... [RUN]
+
 11 of 12 OK created sql table model jaffle_analytics.orders .................... [SUCCESS 1 in 1.70s]
+
 12 of 12 START sql table model jaffle_analytics.customers ...................... [RUN]
+
 12 of 12 OK created sql table model jaffle_analytics.customers ................. [SUCCESS 1 in 1.77s]
+
+
 
 Finished running 6 table models, 6 view models in 0 hours 0 minutes and 17.77 seconds (17.77s).
 
+
+
 Completed successfully
+
+
 
 Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
 ```
@@ -168,42 +275,80 @@ Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
 
 ```shell
 Running with dbt=1.12.0-b2
+
 State adapter: dbt-state v2.43.1 is enabled
+
 Registered adapter: snowflake=1.11.5
+
 Unable to do partial parsing because of a version mismatch
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 658 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='prod')
 
+
+
 1 of 12 START sql view model jaffle_analytics.stg_customers .................... [RUN]
+
 State adapter: Fetching freshness metadata
+
 1 of 12 OK created sql view model jaffle_analytics.stg_customers ............... [No new changes in 2.73s]
+
 2 of 12 START sql view model jaffle_analytics.stg_locations .................... [RUN]
+
 2 of 12 OK created sql view model jaffle_analytics.stg_locations ............... [No new changes in 0.87s]
+
 3 of 12 START sql view model jaffle_analytics.stg_order_items .................. [RUN]
+
 3 of 12 OK created sql view model jaffle_analytics.stg_order_items ............. [No new changes in 1.04s]
+
 4 of 12 START sql view model jaffle_analytics.stg_orders ....................... [RUN]
+
 4 of 12 OK created sql view model jaffle_analytics.stg_orders .................. [No new changes in 0.74s]
+
 5 of 12 START sql view model jaffle_analytics.stg_products ..................... [RUN]
+
 5 of 12 OK created sql view model jaffle_analytics.stg_products ................ [No new changes in 1.47s]
+
 6 of 12 START sql view model jaffle_analytics.stg_supplies ..................... [RUN]
+
 6 of 12 OK created sql view model jaffle_analytics.stg_supplies ................ [No new changes in 0.92s]
+
 7 of 12 START sql table model jaffle_analytics.locations ....................... [RUN]
+
 7 of 12 OK created sql table model jaffle_analytics.locations .................. [No new changes in 1.84s]
+
 8 of 12 START sql table model jaffle_analytics.products ........................ [RUN]
+
 8 of 12 OK created sql table model jaffle_analytics.products ................... [No new changes in 1.99s]
+
 9 of 12 START sql table model jaffle_analytics.order_items ..................... [RUN]
+
 9 of 12 OK created sql table model jaffle_analytics.order_items ................ [No new changes in 2.35s]
+
 10 of 12 START sql table model jaffle_analytics.supplies ....................... [RUN]
+
 10 of 12 OK created sql table model jaffle_analytics.supplies .................. [No new changes in 0.24s]
+
 11 of 12 START sql table model jaffle_analytics.orders ......................... [RUN]
+
 11 of 12 OK created sql table model jaffle_analytics.orders .................... [No new changes in 1.07s]
+
 12 of 12 START sql table model jaffle_analytics.customers ...................... [RUN]
+
 12 of 12 OK created sql table model jaffle_analytics.customers ................. [No new changes in 2.19s]
+
+
 
 Finished running 6 table models, 6 view models in 0 hours 0 minutes and 19.79 seconds (19.79s).
 
+
+
 Completed successfully. Total cache hits: 12. Estimated time saved: 17.77s. Freshness tolerance: 45m.
+
+
 
 Done. PASS=0 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=12 TOTAL=12
 ```
@@ -220,25 +365,46 @@ Imagine you've made a small change to the `customers` model and run it in a fres
 
 ```shell
 Running with dbt=1.12.0-b2
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 658 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='dev')
 
+
+
 1 of 1 START sql table model dbt_schema.customers .............................. [RUN]
+
 1 of 1 ERROR creating sql table model dbt_schema.customers ..................... [ERROR in 0.36s]
+
+
 
 Finished running 1 table model in 0 hours 0 minutes and 5.11 seconds (5.11s).
 
+
+
 Completed with 1 error, 0 partial successes, and 0 warnings:
 
+
+
 [ERROR]: in model customers (models/marts/customers.sql)
+
   Database Error in model customers (models/marts/customers.sql)
+
   002003 (42S02): SQL compilation error:
+
   Object 'ANALYTICS.DBT_SCHEMA.STG_CUSTOMERS' does not exist or not authorized.
+
   compiled code at target/run/jaffle_shop/models/marts/customers.sql
 
+
+
   compiled code at target/compiled/jaffle_shop/models/marts/customers.sql
+
+
 
 Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
 ```
@@ -247,19 +413,34 @@ Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
 
 ```shell
 Running with dbt=1.12.0-b2
+
 State adapter: dbt-state v2.43.1 is enabled
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 658 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='dev')
 
+
+
 1 of 1 START sql table model dbt_schema.customers .............................. [RUN]
+
 State adapter: Fetching freshness metadata
+
 1 of 1 OK created sql table model dbt_schema.customers ......................... [SUCCESS 128 in 52.46s]
+
+
 
 Finished running 1 table model in 0 hours 0 minutes and 58.06 seconds (58.06s).
 
+
+
 Completed successfully
+
+
 
 Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
 ```
@@ -276,25 +457,46 @@ Suppose you create a fresh dev schema and run only the `customers` model. Withou
 
 ```shell
 Running with dbt=1.12.0-b2
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 658 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='dev')
 
+
+
 1 of 1 START sql table model dbt_schema.customers .............................. [RUN]
+
 1 of 1 ERROR creating sql table model dbt_schema.customers ..................... [ERROR in 0.36s]
+
+
 
 Finished running 1 table model in 0 hours 0 minutes and 5.11 seconds (5.11s).
 
+
+
 Completed with 1 error, 0 partial successes, and 0 warnings:
 
+
+
 [ERROR]: in model customers (models/marts/customers.sql)
+
   Database Error in model customers (models/marts/customers.sql)
+
   002003 (42S02): SQL compilation error:
+
   Object 'ANALYTICS.DBT_SCHEMA.STG_CUSTOMERS' does not exist or not authorized.
+
   compiled code at target/run/jaffle_shop/models/marts/customers.sql
 
+
+
   compiled code at target/compiled/jaffle_shop/models/marts/customers.sql
+
+
 
 Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
 ```
@@ -303,19 +505,34 @@ Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
 
 ```shell
 Running with dbt=1.12.0-b2
+
 State adapter: dbt-state v2.43.1 is enabled
+
 Registered adapter: snowflake=1.11.5
+
 Found 12 models, 6 seeds, 27 data tests, 6 sources, 658 macros, 3 unit tests
+
+
 
 Concurrency: 1 threads (target='dev')
 
+
+
 1 of 1 START sql table model dbt_schema.customers .............................. [RUN]
+
 State adapter: Fetching freshness metadata
+
 1 of 1 OK created sql table model dbt_schema.customers ......................... [Cloned from other environment in 57.19s]
+
+
 
 Finished running 1 table model in 0 hours 1 minutes and 3.50 seconds (63.50s).
 
+
+
 Completed successfully. Total cache hits: 1. Estimated time saved: 2.20s. Freshness tolerance: 45m.
+
+
 
 Done. PASS=0 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=1 TOTAL=1
 ```

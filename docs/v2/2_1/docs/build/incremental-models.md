@@ -41,10 +41,16 @@ Like the other materializations built into dbt, incremental models are defined w
 
 ```sql
 {{
+
     config(
+
         materialized='incremental'
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -54,7 +60,7 @@ To use incremental models, you also need to tell dbt:
 * How to filter the rows on an incremental run
 * The unique key of the model (if any)
 
-### Understand the is\_incremental() macro
+### Understand the is_incremental() macro
 
 The `is_incremental()` macro powers incremental materializations. It will return `True` if *all* of the following conditions are met:
 
@@ -74,27 +80,46 @@ Also common is wanting to capture both new and updated records. For updated reco
 
 For example, a model that includes a computationally slow transformation on a column can be built incrementally, as follows:
 
-models/stg\_events.sql
+models/stg_events.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental'
+
     )
+
 }}
 
+
+
 select
+
     *,
+
     my_slow_function(my_column)
+
+
 
 from {{ ref('app_data_events') }}
 
+
+
 {% if is_incremental() %}
 
+
+
   -- this filter will only be applied on an incremental run
+
   -- (uses >= to include records whose timestamp occurred since the last run of this model)
+
   -- (If event_time is NULL or the table is truncated, the condition will always be true and load all records)
+
 where event_time >= (select coalesce(max(event_time),'1900-01-01') from {{ this }} )
+
+
 
 {% endif %}
 ```
@@ -103,7 +128,7 @@ Optimizing your incremental model
 
 For more complex incremental models that make use of Common Table Expressions (CTEs), you should consider the impact of the position of the `is_incremental()` macro on query performance. In some warehouses, filtering your records early can vastly improve the run time of your query!
 
-### About incremental\_predicates
+### About incremental_predicates
 
 `incremental_predicates` is an advanced use of incremental models, where data volume is large enough to justify additional investments in performance. This config accepts a list of any valid SQL expression(s). dbt does not check the syntax of the SQL statements.
 
@@ -111,17 +136,29 @@ This an example of a model configuration in a `yml` file you might expect to see
 
 ```yml
 
+
 models:
+
   - name: my_incremental_model
+
     config:
+
       materialized: incremental
+
       unique_key: id
+
       # this will affect how the data is stored on disk, and indexed to limit scans
+
       cluster_by: ['session_start']  
+
       incremental_strategy: merge
+
       # this limits the scan of the existing table to the last 7 days of data
+
       incremental_predicates: ["DBT_INTERNAL_DEST.session_start > dateadd(day, -7, current_date)"]
+
       # `incremental_predicates` accepts a list of SQL statements. 
+
       # `DBT_INTERNAL_DEST` and `DBT_INTERNAL_SOURCE` are the standard aliases for the target table and temporary table, respectively, during an incremental run using the merge strategy. 
 ```
 
@@ -130,17 +167,31 @@ Alternatively, here are the same configurations configured within a model file:
 ```sql
 -- in models/my_incremental_model.sql
 
+
+
 {{
+
   config(
+
     materialized = 'incremental',
+
     unique_key = 'id',
+
     cluster_by = ['session_start'],  
+
     incremental_strategy = 'merge',
+
     incremental_predicates = [
+
       "DBT_INTERNAL_DEST.session_start > dateadd(day, -7, current_date)"
+
     ]
+
   )
+
 }}
+
+
 
 ...
 ```
@@ -149,14 +200,23 @@ This will template (in the `dbt.log` file) a `merge` statement like:
 
 ```sql
 merge into <existing_table> DBT_INTERNAL_DEST
+
     from <temp_table_with_new_records> DBT_INTERNAL_SOURCE
+
     on
+
         -- unique key
+
         DBT_INTERNAL_DEST.id = DBT_INTERNAL_SOURCE.id
+
         and
+
         -- custom predicate: limits data scan in the "old" data / existing table
+
         DBT_INTERNAL_DEST.session_start > dateadd(day, -7, current_date)
+
     when matched then update ...
+
     when not matched then insert ...
 ```
 
@@ -165,12 +225,21 @@ Limit the data scan of *upstream* tables within the body of their incremental mo
 ```sql
 with large_source_table as (
 
+
+
     select * from {{ ref('large_source_table') }}
+
     {% if is_incremental() %}
+
         where session_start >= dateadd(day, -3, current_date)
+
     {% endif %}
 
+
+
 ),
+
+
 
 ...
 ```
@@ -200,40 +269,62 @@ When you define a `unique_key`, you'll see this behavior for each row of "new" d
 * If the same `unique_key` is present in the "new" and "old" model data, dbt will update/replace the old row with the new row of data. The exact mechanics of how that update/replace takes place will vary depending on your database, [incremental strategy](./incremental-strategy.md), and [strategy specific configs](./incremental-strategy.md#strategy-specific-configs).
 * If the `unique_key` is *not* present in the "old" data, dbt will insert the entire row into the table.
 
-Please note that if there's a unique\_key with more than one row in either the existing target table or the new incremental rows, the incremental model may fail depending on your database and [incremental strategy](./incremental-strategy.md). If you're having issues running an incremental model, it's a good idea to double check that the unique key is truly unique in both your existing database table and your new incremental rows. You can [learn more about surrogate keys here](https://www.getdbt.com/blog/guide-to-surrogate-key).
+Please note that if there's a unique_key with more than one row in either the existing target table or the new incremental rows, the incremental model may fail depending on your database and [incremental strategy](./incremental-strategy.md). If you're having issues running an incremental model, it's a good idea to double check that the unique key is truly unique in both your existing database table and your new incremental rows. You can [learn more about surrogate keys here](https://www.getdbt.com/blog/guide-to-surrogate-key).
 
 info
 
-While common incremental strategies, such as `delete+insert` + `merge`, might use `unique_key`, others don't. For example, the `insert_overwrite` strategy does not use `unique_key`, because it operates on partitions of data rather than individual rows. For more information, see [About incremental\_strategy](./incremental-strategy.md).
+While common incremental strategies, such as `delete+insert` + `merge`, might use `unique_key`, others don't. For example, the `insert_overwrite` strategy does not use `unique_key`, because it operates on partitions of data rather than individual rows. For more information, see [About incremental_strategy](./incremental-strategy.md).
 
 #### `unique_key` example
 
 Consider a model that calculates the number of daily active users (DAUs), based on an event stream. As source data arrives, you will want to recalculate the number of DAUs for both the day that dbt last ran, and any days since then. The model would look as follows:
 
-models/staging/fct\_daily\_active\_users.sql
+models/staging/fct_daily_active_users.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='date_day'
+
     )
+
 }}
 
+
+
 select
+
     date_trunc('day', event_at) as date_day,
+
     count(distinct user_id) as daily_active_users
+
+
 
 from {{ ref('app_data_events') }}
 
 
+
+
+
 {% if is_incremental() %}
 
+
+
   -- this filter will only be applied on an incremental run
+
   -- (uses >= to include records arriving later on the same day as the last run of this model)
+
   where date_day >= (select coalesce(max(date_day), '1900-01-01') from {{ this }})
 
+
+
 {% endif %}
+
+
 
 group by 1
 ```
@@ -262,22 +353,29 @@ Incremental models can be configured to include an optional `on_schema_change` p
 
 You can configure the `on_schema_change` setting as follows.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +on_schema_change: "sync_all_columns"
 ```
 
-models/staging/fct\_daily\_active\_users.sql
+models/staging/fct_daily_active_users.sql
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='date_day',
+
         on_schema_change='fail'
+
     )
+
 }}
 ```
 

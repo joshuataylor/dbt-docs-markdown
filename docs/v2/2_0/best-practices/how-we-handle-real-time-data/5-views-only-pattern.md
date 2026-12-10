@@ -57,14 +57,23 @@ Here's an example implementation of the views-only pattern, which has the follow
 
 ```yaml
 # models/sources.yml
+
 version: 2
 
+
+
 sources:
+
   - name: raw
+
     schema: raw
+
     tables:
+
       - name: realtime_events
+
         description: "Continuously updated event table from streaming pipeline."
+
         loaded_at_field: event_ts
 ```
 
@@ -72,17 +81,29 @@ sources:
 
 ```sql
 -- models/staging/stg_realtime_events.sql
+
 {{ config(
+
     materialized = 'view'
+
 ) }}
 
+
+
 select
+
     event_id,
+
     event_ts::timestamp_ntz   as event_ts,  -- Snowflake syntax for type casting
+
     to_date(event_ts)         as event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from {{ source('raw', 'realtime_events') }};
 ```
 
@@ -90,33 +111,61 @@ from {{ source('raw', 'realtime_events') }};
 
 ```sql
 -- models/marts/vw_realtime_events_enriched.sql
+
 {{ config(
+
     materialized = 'view'
+
 ) }}
 
+
+
 with base as (
+
     select *
+
     from {{ ref('stg_realtime_events') }}
+
 ),
 
+
+
 user_dim as (
+
     select
+
         user_id,
+
         user_segment,
+
         signup_date
+
     from {{ ref('dim_user') }}   -- can be a table or incremental model
+
 )
 
+
+
 select
+
     b.event_id,
+
     b.event_ts,
+
     b.event_date,
+
     b.user_id,
+
     u.user_segment,
+
     b.event_type,
+
     b.payload
+
 from base as b
+
 left join user_dim as u
+
   on b.user_id = u.user_id;
 ```
 

@@ -1,6 +1,6 @@
 # asset-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 asset-paths: [directorypath]
@@ -19,7 +19,6 @@ Paths specified in `asset-paths` must be relative to the location of your `dbt_p
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     asset-paths: ["assets"]
     ```
@@ -27,7 +26,6 @@ Paths specified in `asset-paths` must be relative to the location of your `dbt_p
 * ❌ **Don't**
 
   * Avoid absolute paths:
-
     ```yml
     asset-paths: ["/Users/username/project/assets"]
     ```
@@ -36,7 +34,7 @@ Paths specified in `asset-paths` must be relative to the location of your `dbt_p
 
 ### Compile files in the `assets` subdirectory as part of `docs generate`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 asset-paths: ["assets"]

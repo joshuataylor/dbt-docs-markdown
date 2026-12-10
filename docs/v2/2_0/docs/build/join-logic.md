@@ -59,36 +59,67 @@ models/model.yml
 
 ```yaml
 models:
+
   - name: transactions_model
+
     semantic_model:
+
       enabled: true
+
       name: transactions
+
     columns:
+
       - name: id
+
         entity:
+
           name: transaction            
+
           type: primary
+
       - name: user_id
+
         entity:
+
           name: user
+
           type: foreign
+
     metrics:
+
       - name: average_purchase_price
+
         type: simple
+
         agg: average
+
         expr: purchase_price
 
+
+
   - name: user_model
+
     semantic_model:
+
       enabled: true
+
       name: user_signup
+
     columns:
+
       - name: user_id
+
         entity:
+
           name: user
+
           type: primary
+
       - name: type
+
         dimension:
+
           type: categorical
 ```
 
@@ -115,15 +146,25 @@ Using the previous example for `transactions` and `user_signup` semantic models,
 
 ```sql
 select
+
   transactions.user_id,
+
   transactions.purchase_price,
+
   user_signup.type
+
 from transactions
+
 left outer join user_signup
+
   on transactions.user_id = user_signup.user_id
+
 where transactions.purchase_price is not null
+
 group by
+
   transactions.user_id,
+
   user_signup.type;
 ```
 
@@ -135,12 +176,19 @@ This example shows a full outer join between the `sales` and `returns` semantic 
 
 ```sql
 select
+
   sales.user_id,
+
   sales.total_sales,
+
   returns.total_returns
+
 from sales
+
 full outer join returns
+
   on sales.user_id = returns.user_id
+
 where sales.user_id is not null or returns.user_id is not null;
 ```
 
@@ -167,72 +215,139 @@ models/model.yml
 
 ```yaml
 models:
+
   - name: sales_model
+
     semantic_model:
+
       enabled: true
+
       name: sales
+
     
+
     agg_time_dimension: first_ordered_at
+
     
+
     columns:
+
       - name: id
+
         entity:
+
           type: primary
+
       
+
       - name: user_id
+
         entity:
+
           type: foreign
+
       
+
       - name: purchase_price
+
         # Column for the simple metric expression
+
       
+
       - name: first_ordered_at
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: metric_time
+
     
+
     metrics:
+
       - name: average_purchase_price
+
         type: simple
+
         agg: avg
+
         expr: purchase_price
 
+
+
   - name: user_signup_model
+
     semantic_model:
+
       enabled: true
+
       name: user_signup
+
     
+
     columns:
+
       - name: user_id
+
         entity:
+
           type: primary
+
       
+
       - name: country_id
+
         entity:
+
           type: unique
+
       
+
       - name: signup_date
+
         granularity: day
+
         dimension:
+
           type: time
+
       
+
       - name: country_dim
+
         dimension:
+
           type: categorical
 
+
+
   - name: country_model
+
     semantic_model:
+
       enabled: true
+
       name: country
+
     
+
     columns:
+
       - name: country_id
+
         entity:
+
           type: primary
+
       
+
       - name: country_name
+
         dimension:
+
           type: categorical
 ```
 

@@ -88,7 +88,7 @@ If your dbt project relies on models from another project, you can define that r
 
 As an example, let's say you work on the Marketing team at the Jaffle Shop. The name of your team's project is `jaffle_marketing`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_marketing
@@ -105,10 +105,15 @@ dependencies.yml
 
 ```yml
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: 1.1.1
 
+
+
 projects:
+
   - name: jaffle_finance  # case sensitive and matches the 'name' in the 'dbt_project.yml'
 ```
 
@@ -133,14 +138,20 @@ When you're building on top of another team's work, resolving the references in 
 
 **Writing `ref`:** Models referenced from a `project`-type dependency must use [two-argument `ref`](../../../reference/dbt-jinja-functions/ref.md#ref-project-specific-models), including the project name:
 
-models/marts/roi\_by\_channel.sql
+models/marts/roi_by_channel.sql
 
 ```sql
 with monthly_revenue as (
+
   
+
     select * from {{ ref('jaffle_finance', 'monthly_revenue') }}
 
+
+
 ),
+
+
 
 ...
 ```
@@ -217,18 +228,31 @@ dependencies.yml
 
 ```yml
 projects:
+
   - name: orders_project
+
     default_upstream_environment: production
+
     mesh_environment_routing:
+
       - in_this_project_environment: staging
+
         use_upstream_environment: production
+
       - in_this_project_environment: development
+
         use_upstream_environment: DBT_ROUTE_TO_ID
+
       - in_this_project_environment: 12001  # Downstream general environment ID
+
         use_upstream_environment: 34002      # orders_project general environment ID
+
   - name: finance_project
+
     mesh_environment_routing:
+
       - in_this_project_environment: 12001
+
         use_upstream_environment: production
 ```
 

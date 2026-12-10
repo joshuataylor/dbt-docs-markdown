@@ -28,10 +28,15 @@ By default, this flag is set to `false`. Tables with wildcard identifiers contin
 
 ```text
 WARNING: Raise an error when metadata-based source freshness is used with a
+
 wildcard table identifier (e.g. 'events_*'). BigQuery returns the current time
+
 as the modified timestamp for wildcard tables, causing freshness checks to
+
 always report ~0 seconds.
+
 You may opt into the new behavior sooner by setting
+
 `flags.bigquery_reject_wildcard_metadata_source_freshness` to `true` in `dbt_project.yml`.
 ```
 
@@ -39,8 +44,11 @@ When you set this flag to `true`, dbt raises a `DbtRuntimeError` when you run me
 
 ```text
 Runtime Error in source my_* (models/schema.yml)
+
   Metadata-based source freshness is not supported for wildcard table
+
   '`dbt-test-env`.`dbt_username`.`events_*`'. Please set 'loaded_at_field' on
+
   this source to use a query-based freshness check instead.
 ```
 
@@ -52,16 +60,27 @@ models/schema.yml
 
 ```yaml
 sources:
+
   - name: events
+
     database: dbt-test-env
+
     schema: dbt_username
+
     tables:
+
       - name: events           
+
         identifier: "events_*"  # wildcard table identifier in BigQuery
+
         config:
+
           freshness:
+
             warn_after: {count: 12, period: hour}
+
             error_after: {count: 24, period: hour}
+
           loaded_at_field: _etl_loaded_at
 ```
 

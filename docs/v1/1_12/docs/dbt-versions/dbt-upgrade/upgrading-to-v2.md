@@ -198,8 +198,11 @@ Enable it explicitly per-model or project-wide:
 
 ```yaml
 # dbt_project.yml
+
 models:
+
   your_project:
+
     +static_analysis: baseline
 ```
 
@@ -213,12 +216,15 @@ Enable it per-model or project-wide:
 
 ```yaml
 # dbt_project.yml
+
 models:
+
   your_project:
+
     +static_analysis: strict
 ```
 
-Or pass `--static-analysis strict` on the CLI (or set `DBT_STATIC_ANALYSIS=strict`). For details, refer to [static\_analysis](../../../reference/resource-configs/static-analysis.md).
+Or pass `--static-analysis strict` on the CLI (or set `DBT_STATIC_ANALYSIS=strict`). For details, refer to [static_analysis](../../../reference/resource-configs/static-analysis.md).
 
 Deprecated values
 
@@ -283,7 +289,9 @@ You can call project macros directly in YAML files such as `sources.yml` and `sc
 
 ```yaml
 sources:
+
   - name: raw_orders
+
     database: "{{ get_environment() }}"
 ```
 
@@ -306,17 +314,29 @@ Example:
 
 ```jinja
 {% set relation = adapter.get_relation(
+
 database=db_name,
+
 schema=db_schema,
+
 identifier='a')
+
 %}
+
 {{ print('relation: ' ~ relation) }}
 
+
+
 {% set relation_via_api = api.Relation.create(
+
 database=db_name,
+
 schema=db_schema,
+
 identifier='a'
+
 ) %}
+
 {{ print('relation_via_api: ' ~ relation_via_api) }}
 ```
 
@@ -324,6 +344,7 @@ The output after `dbt parse` in dbt v1:
 
 ```text
 relation: None
+
 relation_via_api: my_db.my_schema.my_table
 ```
 
@@ -331,6 +352,7 @@ The output after `dbt parse` in v2:
 
 ```text
 relation: my_db.my_schema.my_table
+
 relation_via_api: my_db.my_schema.my_table
 ```
 
@@ -397,9 +419,13 @@ When you call a nonexistent macro in dbt:
 
 ```sql
 select
+
   id as payment_id,
+
   # my_nonexistent_macro is a macro that DOES NOT EXIST
+
   {{ my_nonexistent_macro('amount') }} as amount_usd,
+
 from app_data.payments
 ```
 
@@ -419,9 +445,13 @@ When you have an undefined generic test in your project:
 
 ```yaml
 
+
 models:
+
   - name: dim_wizards
+
     data_tests:
+
       - does_not_exist
 ```
 
@@ -434,6 +464,7 @@ In v2, dbt will error out during `parse`.
 When you have an undefined variable in your project:
 
 ```sql
+
 
 select {{ var('does_not_exist') }} as my_column
 ```
@@ -498,8 +529,11 @@ For example, the following seed file (with an extra comma):
 
 ```text
 animal,  
+
 dog,  
+
 cat,  
+
 bear,  
 ```
 
@@ -534,10 +568,15 @@ If you run into this, you can choose one of the options to fix it:
 
 ```yaml
 # dbt_project.yml
+
 seeds:
+
   my_project:
+
     my_seed:
+
       +column_types:
+
         reportingdate: varchar
 ```
 
@@ -555,22 +594,39 @@ models/\_models.yml
 
 ```yml
 # id_column is not a valid name for a top-level key in the dbt authoring spec, and will raise an error
+
 id_column: &id_column_alias
+
   name: id
+
   description: This is a unique identifier.
+
   data_type: int
+
   data_tests:
+
     - not_null
+
     - unique
 
+
+
 models:
+
   - name: my_first_model
+
     columns: 
+
       - *id_column_alias
+
       - name: unrelated_column_a
+
         description: This column is not repeated in other models.
+
   - name: my_second_model
+
     columns: 
+
       - *id_column_alias
 ```
 
@@ -580,22 +636,39 @@ models/\_models.yml
 
 ```yml
 anchors: 
+
   - &id_column_alias
+
       name: id
+
       description: This is a unique identifier.
+
       data_type: int
+
       data_tests:
+
         - not_null
+
         - unique
 
+
+
 models:
+
   - name: my_first_model
+
     columns: 
+
       - *id_column_alias
+
       - name: unrelated_column_a
+
         description: This column is not repeated in other models
+
   - name: my_second_model
+
     columns: 
+
       - *id_column_alias
 ```
 
@@ -607,11 +680,17 @@ In v1, dbt could parse a YAML anchor that merges into an element of the same seq
 
 ```yml
 sources:
+
   - name: catalogue
+
     tables: &tables
+
       - name: anchor_item
+
         description: The first table in the sequence.
+
       - <<: *tables
+
         name: merged_item
 ```
 
@@ -623,12 +702,19 @@ To resolve this, remove the self-reference. Anchor only the parts of the documen
 
 ```yml
 sources:
+
   - name: catalogue
+
     tables:
+
       - &anchor_item_alias
+
         name: anchor_item
+
         description: The first table in the sequence.
+
       - <<: *anchor_item_alias
+
         name: merged_item
 ```
 
@@ -639,7 +725,11 @@ In v1, you can set algebraic functions in the return function of a Jinja macro:
 ```jinja
 {% macro my_macro() %}
 
+
+
 return('xyz') + 'abc'
+
+
 
 {% endmacro %}
 ```
@@ -648,7 +738,9 @@ This is no longer supported in v2 and will emit a warning:
 
 ```bash
 [warning] [JinjaTopLevelReturn (dbt1508)]: return is not at the top level of the block.
+
 Its value is final and cannot be modified by surrounding expressions.
+
 Example: return(0) + 1. The + 1 is ignored and the macro returns 0.
 ```
 
@@ -657,7 +749,11 @@ This is not a common use case and there is no deprecation warning for this behav
 ```jinja
 {% macro my_macro() %}
 
+
+
 return('xyzabc')
+
+
 
 {% endmacro %}
 ```
@@ -668,7 +764,9 @@ return('xyzabc')
 
 ```bash
 warning: The key 'my_key' was not found using config.get('my_key'), but was 
+
 detected as a custom config under 'meta'. Please use config.meta_get('my_key') 
+
 or config.meta_require('my_key') instead.
 ```
 
@@ -690,10 +788,11 @@ To access custom configurations stored under `meta`, use the explicit methods:
 
 ```jinja
 {% set owner = config.meta_get('owner') %}
+
 {% set has_pii = config.meta_require('pii') %}
 ```
 
-For more information, see [config.meta\_get()](../../../reference/dbt-jinja-functions/config.md#configmeta_get) and [config.meta\_require()](../../../reference/dbt-jinja-functions/config.md#configmeta_require).
+For more information, see [config.meta_get()](../../../reference/dbt-jinja-functions/config.md#configmeta_get) and [config.meta_require()](../../../reference/dbt-jinja-functions/config.md#configmeta_require).
 
 ## Quick hits
 

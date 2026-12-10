@@ -10,18 +10,32 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     quoting:
+
       database: true
+
       schema: true
+
       identifier: true
 
+
+
     tables:
+
       - name: order_items
+
       - name: orders
+
         # This overrides the `jaffle_shop` quoting config
+
         quoting:
+
           identifier: false
 ```

@@ -24,17 +24,25 @@ The following resource-specific configurations are only available to Data tests:
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   <resource-path>:
+
     +fail_calc: <string>
+
     +limit: <integer>
+
     +severity: error | warn
+
     +error_if: <string>
+
     +warn_if: <string>
+
     +store_failures: true | false
+
     +where: <string>
 ```
 
@@ -42,14 +50,23 @@ data_tests:
 
 ```jinja
 
+
 {{ config(
+
     fail_calc = "<string>",
+
     limit = <integer>,
+
     severity = "error | warn",
+
     error_if = "<string>",
+
     warn_if = "<string>",
+
     store_failures = true | false,
+
     where = "<string>"
+
 ) }}
 ```
 
@@ -57,41 +74,77 @@ data_tests:
 
 ```yaml
 <resource_type>:
+
   - name: <resource_name>
+
     data_tests:
+
       - <test_name>: # # Actual name of the test. For example, dbt_utils.equality
+
           name: # Human friendly name for the test. For example, equality_fct_test_coverage
+
           description: "markdown formatting"
+
           arguments: # Available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             <argument_name>: <argument_value>
+
           config:
+
             fail_calc: <string>
+
             limit: <integer>
+
             severity: error | warn
+
             error_if: <string>
+
             warn_if: <string>
+
             store_failures: true | false
+
             where: <string>
+
             # Available in v1.12 and higher. Requires enabling the `require_sql_header_in_test_configs` flag.
+
             sql_header: <string> 
 
+
+
     columns:
+
       - name: <column_name>
+
         data_tests:
+
           - <test_name>:
+
               name:
+
               description: "markdown formatting"
+
               arguments: # Available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 <argument_name>: <argument_value>
+
               config:
+
                 fail_calc: <string>
+
                 limit: <integer>
+
                 severity: error | warn
+
                 error_if: <string>
+
                 warn_if: <string>
+
                 store_failures: true | false
+
                 where: <string>
+
                 # Available in v1.12 and higher. Requires enabling the `require_sql_header_in_test_configs` flag.
+
                 sql_header: <string> 
 ```
 
@@ -105,17 +158,25 @@ General configurations provide broader operational settings applicable across mu
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   <resource-path>:
+
     +enabled: true | false
+
     +tags: <string> | [<string>]
+
     +meta: {dictionary}
+
     # relevant for store_failures only
+
     +database: <string>
+
     +schema: <string>
+
     +alias: <string>
 ```
 
@@ -123,13 +184,21 @@ data_tests:
 
 ```jinja
 
+
 {{ config(
+
     enabled=true | false,
+
     tags="<string>" | ["<string>"]
+
     meta={dictionary},
+
     database="<string>",
+
     schema="<string>",
+
     alias="<string>",
+
 ) }}
 ```
 
@@ -137,38 +206,71 @@ data_tests:
 
 ```yaml
 
+
 <resource_type>:
+
   - name: <resource_name>
+
     data_tests:
+
       - <test_name>: # Actual name of the test. For example, dbt_utils.equality
+
           name: # Human friendly name for the test. For example, equality_fct_test_coverage
+
           description: "markdown formatting"
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             <argument_name>: <argument_value>
+
           config:
+
             enabled: true | false
+
             tags: <string> | [<string>]
+
             meta: {dictionary}
+
             # relevant for store_failures only
+
             database: <string>
+
             schema: <string>
+
             alias: <string>
 
+
+
     columns:
+
       - name: <column_name>
+
         data_tests:
+
           - <test_name>:
+
               name: 
+
               description: "markdown formatting"
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 <argument_name>: <argument_value>
+
               config:
+
                 enabled: true | false
+
                 tags: <string> | [<string>]
+
                 meta: {dictionary}
+
                 # relevant for store_failures only
+
                 database: <string>
+
                 schema: <string>
+
                 alias: <string>
 ```
 
@@ -184,12 +286,19 @@ models/\<filename>.yml
 
 ```yml
 models:
+
   - name: my_model
+
     columns:
+
       - name: id
+
         data_tests:
+
           - unique:
+
               config:
+
                 tags: ['my_tag'] # changed to config in v1.10
 ```
 
@@ -199,6 +308,8 @@ tests/\<filename>.sql
 
 ```sql
 {{ config(tags = ['my_tag']) }}
+
+
 
 select ...
 ```
@@ -210,20 +321,28 @@ macros/\<filename>.sql
 ```sql
 {% test my_test() %}
 
+
+
     {{ config(severity = 'warn') }}
 
+
+
     select ...
+
+
 
 {% endtest %}
 ```
 
 #### Disable all data tests from a package
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   package_name:
+
     +enabled: false
 ```
 
@@ -233,16 +352,27 @@ Beginning in dbt v1.9, you can use any custom config key to specify custom confi
 
 ```yml
 
+
 models:
+
   - name: my_model
+
     columns:
+
       - name: color
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['blue', 'red']
+
               config:
+
                 severity: warn
+
                 snowflake_warehouse: my_warehouse
 ```
 
@@ -258,14 +388,23 @@ models/staging/\<filename>.yml
 
 ```yml
 
+
 models:
+
   - name: my_model
+
     columns:
+
       - name: delivery_status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['delivered', 'pending', 'failed']
+
               description: "This test checks whether there are unexpected delivery statuses. If it fails, check with logistics team"
 ```
 
@@ -273,12 +412,15 @@ You can also add descriptions to the Jinja macro that provides the core logic of
 
 For a singular test, define it in the test's directory:
 
-tests/my\_custom\_test.yml
+tests/my_custom_test.yml
 
 ```yml
 
+
 data_tests: 
+
   - name: my_custom_test
+
     description: "This test checks whether the rolling average of returns is inside of expected bounds. If it isn't, flag to customer success team"
 ```
 
@@ -294,12 +436,20 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - not_null:
+
               name: not_null_orders_order_id
+
               config:
+
                 sql_header: "-- SQL_HEADER_TEST_MARKER"
 ```

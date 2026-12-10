@@ -69,9 +69,15 @@ The SQL syntax for the Z-Order command is `OPTIMIZE table_name ZORDER BY (col1,c
 ```sql
 config(
 
+
+
 materialized='incremental',
 
+
+
 zorder="column_A" | ["column_A", "column_B"]
+
+
 
 )
 ```
@@ -82,6 +88,8 @@ The `ANALYZE TABLE` command ensures that our system has the most up-to-date stat
 
 ```sql
 ANALYZE TABLE mytable COMPUTE STATISTICS FOR
+
+
 
 COLUMNS col1, col2, col3
 ```
@@ -105,19 +113,35 @@ It can be done using `incremental_predicates` like in this example:
 ```sql
 {{
 
+
+
 config(
+
+
 
 materialized='incremental',
 
+
+
 incremental_strategy = 'merge',
+
+
 
 unique_key = 'id',
 
+
+
 incremental_predicates = [
+
+
 
 "dbt_internal_target.create_at >= '2023-01-01'",	"dbt_internal_source.create_at >= '2023-01-01'"],
 
+
+
 )
+
+
 
 }}
 ```
@@ -154,7 +178,7 @@ Remember that data is stored as files, so the unit of I/O work is a file, not a 
 
 Databricks is committed to continuously improving its performance. For example, in Delta and DBSQL, we’ve greatly improved performance of MERGE operations recently with [low-shuffle merge and Photon](https://www.databricks.com/blog/2022/10/17/faster-merge-performance-low-shuffle-merge-and-photon.html). With many future implementations in the pipeline such as deletion vectors for efficient deletes & upserts. Here’s the basic strategies to speed it up:
 
-1. Only read partitions that are important by pushing down filters to scan source and target using filters in *model* and *incremental\_predicates*
+1. Only read partitions that are important by pushing down filters to scan source and target using filters in *model* and *incremental_predicates*
 2. Only update important rows
 3. Improve key lookup by defining only *one* materialized key
 4. Only update important columns

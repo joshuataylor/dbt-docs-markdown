@@ -16,14 +16,14 @@ I want to learn about dbt evals and add my first eval to this dbt project.
 
 Read <./overview.md> and <./config.md>, and treat them as the source of truth for the YAML, commands, and properties. dbt evals are experimental, so don't use a property or command that isn't on those pages.
 
-* First, check that this folder is a dbt project (it has a dbt\_project.yml file). If it isn't, stop and ask me where my dbt project is.
+* First, check that this folder is a dbt project (it has a dbt_project.yml file). If it isn't, stop and ask me where my dbt project is.
 * Then explain, in plain language, what an agent, eval, case, assertion, and trial are and how they fit together. Use models and metrics from this project as examples.
-* Check that I'm ready: dbt is v2.1 or later (run dbt --version), the DBT\_ENGINE\_EXPERIMENTAL\_EVALS environment variable is set, and I've chosen where AI models run (dbt-managed keys from my dbt platform account, or my own provider keys). If dbt is older than v2.1, tell me before you write anything, because the dbt eval command won't exist.
+* Check that I'm ready: dbt is v2.1 or later (run dbt --version), the DBT_ENGINE_EXPERIMENTAL_EVALS environment variable is set, and I've chosen where AI models run (dbt-managed keys from my dbt platform account, or my own provider keys). If dbt is older than v2.1, tell me before you write anything, because the dbt eval command won't exist.
 * Never ask me to paste an API key into this chat, and never commit one. Tell me to add keys to .env, and check that .env is in .gitignore.
 * Look at my models and metrics, then suggest three questions my business users would ask. Ask me for the right answer to each one. Don't guess it.
-* Write one agent and one eval in a properties file. Start with data\_test assertions, and tell me when a classifier or llm\_judge assertion would fit better.
+* Write one agent and one eval in a properties file. Start with data_test assertions, and tell me when a classifier or llm_judge assertion would fit better.
 * Ask me before you run dbt eval, because it calls AI models and uses tokens.
-* After it runs, help me read the results with dbt show --info eval\_trials, and suggest what to fix in my project or the agent's instructions when a case fails.
+* After it runs, help me read the results with dbt show --info eval_trials, and suggest what to fix in my project or the agent's instructions when a case fails.
 
 ## How dbt evals work
 
@@ -149,6 +149,7 @@ Agents and judges run on either:
 
   ```bash
   OPENAI_API_KEY=sk-...
+
   ANTHROPIC_API_KEY=sk-ant-...
   ```
 
@@ -164,24 +165,43 @@ models/evals.yml
 
 ```yaml
 agents:
+
   - name: analyst
+
     type: base
+
     ai_model: openai/gpt-5.4-mini
 
+
+
 evals:
+
   - name: orders
+
     cases:
+
       - name: q1_order_count
+
         question: How many orders were placed in Q1 2026?
+
         columns:
+
           - name: n
+
             description: The number of orders.
+
             assertions:
+
               - type: data_test
+
                 test: not_null
+
         assertions:
+
           - name: is_3
+
             type: data_test
+
             sql: select n from {{ this }} where n <> 3
 ```
 
@@ -207,11 +227,17 @@ When an assertion fails, dbt says which agent, case, and assertion failed, and w
 
 ```text
 [error] [ExperimentalError (dbt1900)]: eval: 'orders' failed: 1 of 1 case results didn't pass: orders.q1_order_count.analyst passed 0 of 1 trials, needs 1 (assertion 'is_3': returned 1 row)
+
 orders.q1_order_count.analyst, trial 1 of 1, assertion 'is_3' returned:
+
 ┌───┐
+
 │ n │
+
 ╞═══╡
+
 │ 4 │
+
 └───┘
 ```
 

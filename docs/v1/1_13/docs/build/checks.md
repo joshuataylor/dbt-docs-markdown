@@ -35,10 +35,11 @@ The following steps walk you through creating your first check.
 
    The `info_schema.version` pins which version of the info schema the [`{{ info_schema() }}`](../../reference/dbt-jinja-functions/info-schema-macro.md) macro resolves to. Currently, `1` is the only available version.
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    info_schema:
+
      version: 1
    ```
 
@@ -46,11 +47,13 @@ The following steps walk you through creating your first check.
 
    Use [`{{ info_schema() }}`](../../reference/dbt-jinja-functions/info-schema-macro.md) to query project metadata. A check passes if the query returns zero rows. For available views and columns, refer to [Columns available for checks](../../reference/info-schema.md#columns-available-for-checks).
 
-   checks/all\_models\_have\_descriptions.sql
+   checks/all_models_have_descriptions.sql
 
    ```sql
    select unique_id
+
    from {{ info_schema('models') }}
+
    where description = ''
    ```
 
@@ -60,10 +63,15 @@ The following steps walk you through creating your first check.
 
    ```yaml
    version: 2
+
    checks:
+
      - name: all_models_have_descriptions
+
        description: "Fails if any model is missing a description."
+
        config:
+
          severity: warn   # default is error; 'warn' logs issues but does not fail the execution
    ```
 
@@ -75,7 +83,7 @@ The following steps walk you through creating your first check.
 
 Start with pre-built checks
 
-The [dbt\_project\_evaluator](https://github.com/dbt-labs/dbt-project-evaluator) package provides pre-built checks for modeling, testing, documentation, structure, performance, and governance. Use it as a reference for what to enforce in your own project, or add it to your `packages.yml` to run its checks directly. Refer to the [dbt\_project\_evaluator documentation](https://dbt-labs.github.io/dbt-project-evaluator/latest/).
+The [dbt_project_evaluator](https://github.com/dbt-labs/dbt-project-evaluator) package provides pre-built checks for modeling, testing, documentation, structure, performance, and governance. Use it as a reference for what to enforce in your own project, or add it to your `packages.yml` to run its checks directly. Refer to the [dbt_project_evaluator documentation](https://dbt-labs.github.io/dbt-project-evaluator/latest/).
 
 ## Example checks
 
@@ -83,41 +91,57 @@ The following examples show common project quality rules, each defined as a SQL 
 
 * Enforce that all `public` models have a description:
 
-  checks/public\_models\_have\_descriptions.sql
+  checks/public_models_have_descriptions.sql
 
   ```sql
   select unique_id
+
   from {{ info_schema('models') }}
+
   where access = 'public'
+
     and description = ''
   ```
 
 * Flag sources that aren't referenced by models. An unreferenced source has no downstream models, and is either unused or missing a model that should reference it:
 
-  checks/unused\_sources.sql
+  checks/unused_sources.sql
 
   ```sql
   select s.unique_id, s.name
+
   from {{ info_schema('sources') }} as s
+
   left join {{ info_schema('edges') }} as e on e.parent_unique_id = s.unique_id
+
   where e.child_unique_id is null
   ```
 
 * Flag `public` models with no group owner:
 
-  checks/public\_models\_have\_owners.sql
+  checks/public_models_have_owners.sql
 
   ```sql
   select m.unique_id
+
   from {{ info_schema('models') }} as m
+
   left join {{ info_schema('groups') }} as g on g.name = m."group"
+
   where m.access = 'public'
+
     and (
+
       g.unique_id is null
+
       or (
+
         (g.owner_name is null or trim(g.owner_name) = '')
+
         and (g.owner_email is null or trim(g.owner_email) = '')
+
       )
+
     )
   ```
 
@@ -135,6 +159,7 @@ By default, `dbt check` shows up to 10 violation rows per check. Use the [`--lim
 
 ```shell
 dbt check --limit 50     # show up to 50 violations per check
+
 dbt check --limit -1     # show all violations
 ```
 
@@ -150,8 +175,11 @@ To skip a specific check, set `enabled: false` in its config block in the YAML f
 
 ```yaml
 checks:
+
   - name: all_models_have_descriptions
+
     config:
+
       enabled: false
 ```
 
@@ -188,13 +216,17 @@ Use [`selection_filter_on`](../../reference/resource-configs/selection-filter-on
 
 For example, the following check returns `child_unique_id` instead of `unique_id`, so you must set `selection_filter_on`:
 
-checks/multiple\_sources\_joined.sql
+checks/multiple_sources_joined.sql
 
 ```sql
 select child_unique_id, count(*) as source_parents
+
 from {{ info_schema('edges') }}
+
 where parent_unique_id like 'source.%'
+
 group by child_unique_id
+
 having count(*) > 1
 ```
 
@@ -202,9 +234,13 @@ checks/\_checks.yml
 
 ```yaml
 checks:
+
   - name: multiple_sources_joined
+
     description: "Fails if any model reads directly from more than one source."
+
     config:
+
       selection_filter_on: child_unique_id
 ```
 

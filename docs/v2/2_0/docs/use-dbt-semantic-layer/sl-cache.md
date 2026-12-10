@@ -77,30 +77,43 @@ Refer to the following diagram, which illustrates what happens when the Semantic
 
 To populate the cache, you need to configure an export in your saved query YAML file configuration *and* set the `cache config` to `true`. You can't cache a saved query without an export defined.
 
-semantic\_model.yml
+semantic_model.yml
 
 ```yaml
 saved_queries:
+
   - name: my_saved_query
+
     ... # Rest of the saved queries configuration.
+
     config:
+
       cache:
+
         enabled: true  # Set to true to enable, defaults to false.
+
     exports:
+
       - name: order_data_key_metrics
+
         config:
+
           export_as: table
 ```
 
 To enable saved queries at the project level, you can set the `saved-queries` configuration in the [`dbt_project.yml` file](../../reference/dbt_project.yml.md). This saves you time in configuring saved queries in each file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 saved-queries:
+
   my_saved_query:
+
     config:
+
       +cache:
+
         enabled: true
 ```
 

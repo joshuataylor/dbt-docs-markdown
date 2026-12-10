@@ -69,10 +69,10 @@ dbt Wizard ships with built-in agents that it can spawn without any configuratio
 
 You don't need to declare these — dbt Wizard routes to them automatically when a task fits, or you can ask for one by name. For example, both of these prompts can use the `test_writer` agent:
 
-| Prompt style              | Example                                          |
-| ------------------------- | ------------------------------------------------ |
-| Ask naturally             | Add useful tests for stg\_customers.             |
-| Ask for the agent by name | Use test\_writer to add tests to stg\_customers. |
+| Prompt style              | Example                                        |
+| ------------------------- | ---------------------------------------------- |
+| Ask naturally             | Add useful tests for stg_customers.            |
+| Ask for the agent by name | Use test_writer to add tests to stg_customers. |
 
 To add your own roles, refer to [Custom agents](#custom-agents-cli).
 
@@ -123,28 +123,47 @@ You can also include other supported [`config.toml`](./wizard-config.md#configto
 
 Create a standalone custom agent file. The file name and `name` value must match:
 
-\~/.dbt/wizard/agents/udf\_helper.toml
+\~/.dbt/wizard/agents/udf_helper.toml
 
 ```toml
 name = "udf_helper" # matches the udf_helper.toml file name
+
 description = "Helps design and implement dbt UDFs and models that use them."
 
+
+
 developer_instructions = """
+
 You are an expert in dbt UDFs.
 
+
+
 Focus on:
+
 - choosing the right UDF pattern
+
 - writing clear function definitions
+
 - configuring function paths
+
 - using {{ function() }} references correctly
+
 - adding focused models and tests that demonstrate the UDF
+
 - keeping changes small and additive
 
+
+
 Before editing files, explain the proposed UDF design.
+
 When editing files, avoid unrelated changes.
+
 """
 
+
+
 sandbox_mode = "workspace-write"
+
 nickname_candidates = ["UDF helper", "UDF queen"]
 ```
 
@@ -172,22 +191,35 @@ Custom agent files can include MCP server configuration when the agent needs add
 
 Again, the file name and `name` value must match:
 
-\~/.dbt/wizard/agents/dbt\_docs\_helper.toml
+\~/.dbt/wizard/agents/dbt_docs_helper.toml
 
 ```toml
 name = "dbt_docs_helper"
+
 description = "Looks up relevant dbt documentation for patterns referenced in a change."
 
+
+
 developer_instructions = """
+
 Use the dbt docs MCP server to confirm APIs, options, and version-specific behavior.
+
 Return concise answers with links or exact references when available.
+
 Do not edit files.
+
 """
+
+
 
 sandbox_mode = "read-only"
 
+
+
 [mcp_servers.dbt]
+
 command = "uvx"
+
 args = ["dbt-mcp"]
 ```
 
@@ -205,8 +237,11 @@ Global subagent settings live under the `[agents]` section in `~/.dbt/wizard/con
 
 ```toml
 [agents]
+
 max_depth = 2
+
 job_max_runtime_seconds = 1800
+
 interrupt_message = true
 ```
 
@@ -222,28 +257,47 @@ interrupt_message = true
 
 Define a custom agent that specializes in dbt UDF work. Each custom agent is a standalone TOML file under `~/.dbt/wizard/agents/`.
 
-\~/.dbt/wizard/agents/udf\_helper.toml
+\~/.dbt/wizard/agents/udf_helper.toml
 
 ```toml
 name = "udf_helper"
+
 description = "Helps design and implement dbt UDFs and models that use them."
 
+
+
 developer_instructions = """
+
 You are an expert in dbt UDFs.
 
+
+
 Focus on:
+
 - choosing the right UDF pattern
+
 - writing clear function definitions
+
 - configuring function paths
+
 - using {{ function() }} references correctly
+
 - adding focused models and tests that demonstrate the UDF
+
 - keeping changes small and additive
 
+
+
 Before editing files, explain the proposed UDF design.
+
 When editing files, avoid unrelated changes.
+
 """
 
+
+
 sandbox_mode = "workspace-write"
+
 nickname_candidates = ["UDF helper", "UDF queen"]
 ```
 
@@ -253,6 +307,7 @@ Optionally, configure global subagent settings in your main `config.toml`:
 
 ```toml
 [agents]
+
 max_depth = 2
 ```
 
@@ -270,7 +325,9 @@ In the dbt platform home app, ask dbt Wizard to investigate a failed job by dele
 
 ```text
 The nightly job failed. Use one agent to pull the run error and logs,
+
 one to trace the failing model's lineage and find the root cause, and
+
 one to propose a fix. Summarize what each found.
 ```
 

@@ -1,10 +1,12 @@
 # Project flags
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 flags:
+
   <global_config>: <value>
 ```
 
@@ -27,8 +29,11 @@ Most flags can be set in all three places:
 
 ```yaml
 # dbt_project.yml
+
 flags:
+
   # set default for running this project -- anywhere, anytime, by anyone
+
   fail_fast: true
 ```
 
@@ -36,12 +41,15 @@ flags:
 
 ```bash
 # set this environment variable to 'True' (bash syntax)
+
 export DBT_ENGINE_FAIL_FAST=1
+
 dbt run
 ```
 
 ```bash
 dbt run --fail-fast # set to True for this specific invocation
+
 dbt run --no-fail-fast # set to False
 ```
 

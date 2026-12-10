@@ -23,16 +23,29 @@ This means that you are using dbt's default implementation of the macro, as defi
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if custom_schema_name is none -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- else -%}
+
+
 
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
@@ -45,7 +58,9 @@ If your `generate_schema_name` macro looks like so:
 
 ```sql
 {% macro generate_schema_name(custom_schema_name, node) -%}
+
     {{ generate_schema_name_for_env(custom_schema_name, node) }}
+
 {%- endmacro %}
 ```
 
@@ -54,16 +69,29 @@ Your project is switching out the `generate_schema_name` macro for another macro
 ```sql
 {% macro generate_schema_name_for_env(custom_schema_name, node) -%}
 
+
+
     {%- set default_schema = target.schema -%}
+
     {%- if target.name == 'prod' and custom_schema_name is not none -%}
+
+
 
         {{ custom_schema_name | trim }}
 
+
+
     {%- else -%}
+
+
 
         {{ default_schema }}
 
+
+
     {%- endif -%}
+
+
 
 {%- endmacro %}
 ```
@@ -88,7 +116,7 @@ Now, re-read through the logic of your `generate_schema_name` macro, and mentall
 
 You should find that the schema dbt is constructing for your model matches the output of your `generate_schema_name` macro.
 
-Be careful. Snapshots do not follow this behavior if target\_schema is set. To have environment-aware snapshots in v1.9+ or dbt, remove the [target\_schema config](../reference/resource-configs/target_schema.md) from your snapshots. If you still want a custom schema for your snapshots, use the [`schema`](../reference/resource-configs/schema.md) config instead.
+Be careful. Snapshots do not follow this behavior if target_schema is set. To have environment-aware snapshots in v1.9+ or dbt, remove the [target_schema config](../reference/resource-configs/target_schema.md) from your snapshots. If you still want a custom schema for your snapshots, use the [`schema`](../reference/resource-configs/schema.md) config instead.
 
 ## Prefixed schema names
 
@@ -104,12 +132,19 @@ The macro looks like this:
 
 ```sql
 {% macro generate_schema_name_for_env(custom_schema_name, node) -%}
+
     {%- set default_schema = target.schema -%}
+
     {%- if target.name == 'prod' and custom_schema_name is not none -%}
+
         {{ custom_schema_name | trim }}
+
     {%- else -%}
+
         {{ default_schema }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```
 

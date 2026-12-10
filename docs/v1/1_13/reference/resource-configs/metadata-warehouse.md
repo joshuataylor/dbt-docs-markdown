@@ -1,4 +1,4 @@
-# metadata\_warehouse
+# metadata_warehouse
 
 Snowflake only
 
@@ -8,12 +8,19 @@ profiles.yml
 
 ```yaml
 my_project:
+
   outputs:
+
     prod:
+
       type: snowflake
+
       # ... other connection settings
+
       warehouse: TRANSFORMING
+
       metadata_warehouse: METADATA_XS
+
   target: prod
 ```
 
@@ -43,14 +50,23 @@ profiles.yml
 
 ```yaml
 my_project:
+
   outputs:
+
     prod:
+
       type: snowflake
+
       account: abc12345
+
       database: ANALYTICS
+
       schema: DBT_PROD
+
       warehouse: TRANSFORMING          # used for model execution
+
       metadata_warehouse: METADATA_XS  # used for dbt State introspection
+
   target: prod
 ```
 

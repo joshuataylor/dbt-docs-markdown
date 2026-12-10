@@ -36,31 +36,57 @@ To complete the union, we have to propagate those columns as null or 0 in our qu
 
 ```sql
 select
+
 	date,
+
 	landing_page_url,
+
 	campaign,
+
 	channel,
+
 	sessions,
+
 	pageviews,
+
 	time_on_site,
+
 	null as orders,
+
 	null as customers,
+
 	null as revenue
+
 from sessions
+
+
 
 union all 
 
+
+
 select
+
 	date,
+
 	landing_page_url,
+
 	campaign,
+
 	channel,
+
 	null as sessions,
+
 	null as pageviews,
+
 	null as time_on_site,
+
 	orders,
+
 	customers,
+
 	revenue
+
 from sales
 ```
 
@@ -70,23 +96,27 @@ Without those null values, we’ll get the dreaded error:
 
 As you can imagine, this gets super painful when we want to add a new column within our UNIONs—we must add the column as a null value to every query statement within the UNION ALL stack.
 
-## Enter the union\_relations dbt macro
+## Enter the union_relations dbt macro
 
 dbt allows you to write [macro functions in Jinja](../docs/build/jinja-macros.md) to automate away this chore.
 
-The [union\_relations](https://github.com/dbt-labs/dbt-utils#union_relations-source) macro in the [dbt\_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) package completely frees us from propagating null or 0 values for each column that doesn’t exist in the other tables that we’re UNIONing.
+The [union_relations](https://github.com/dbt-labs/dbt-utils#union_relations-source) macro in the [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) package completely frees us from propagating null or 0 values for each column that doesn’t exist in the other tables that we’re UNIONing.
 
 With 3 lines of code, we can accomplish what previously required dozens:
 
 ```sql
 {{ dbt_utils.union_relations(
 
+
+
     relations=[ref('sessions'), ref('sales'), ref('ads')
+
+
 
 ) }}
 ```
 
-When dbt runs (either locally on the command line, in dbt Cloud, or wherever you choose to deploy it), the union\_relations macro generates the exact same SQL as we’d previously written by hand.
+When dbt runs (either locally on the command line, in dbt Cloud, or wherever you choose to deploy it), the union_relations macro generates the exact same SQL as we’d previously written by hand.
 
 You can see in the [macro’s source code](https://github.com/dbt-labs/dbt-utils/blob/master/macros/sql/union.sql), it finds every column in the tables you’re UNIONing, checks whether those columns exist in the other tables, and if not populates them with a `null as ,` line.
 

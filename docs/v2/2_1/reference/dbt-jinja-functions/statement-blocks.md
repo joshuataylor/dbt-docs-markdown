@@ -10,14 +10,20 @@ For DDL or utility operations (like `OPTIMIZE`, `VACUUM`, or maintenance queries
 
 `statement`s are SQL queries that hit the database and return results to your Jinja context. Here’s an example of a `statement` which gets all of the states from a users table.
 
-get\_states\_statement.sql
+get_states_statement.sql
 
 ```sql
 -- depends_on: {{ ref('users') }}
 
+
+
 {%- call statement('states', fetch_result=True) -%}
 
+
+
     select distinct state from {{ ref('users') }}
+
+
 
 {%- endcall -%}
 ```
@@ -30,18 +36,27 @@ statement(name=None, fetch_result=False, auto_begin=True)
 
 When executing a `statement`, dbt needs to understand how to resolve references to other dbt models or resources. If you are already `ref`ing the model outside of the statement block, the dependency will be automatically inferred, but otherwise you will need to [force the dependency](./ref.md#forcing-dependencies) with `-- depends_on`.
 
- Example using -- depends\_on
+ Example using -- depends_on
 
 ```sql
 -- depends_on: {{ ref('users') }}
 
+
+
 {% call statement('states', fetch_result=True) -%}
+
+
 
     select distinct state from {{ ref('users') }}
 
+
+
     /*
+
     The unique states are: {{ load_result('states')['data'] }}
+
     */
+
 {%- endcall %}
 ```
 
@@ -49,15 +64,26 @@ When executing a `statement`, dbt needs to understand how to resolve references 
 
 ```sql
 
+
 {% call statement('states', fetch_result=True) -%}
+
+
 
     select distinct state from {{ ref('users') }}
 
+
+
     /*
+
     The unique states are: {{ load_result('states')['data'] }}
+
     */
 
+
+
 {%- endcall %}
+
+
 
 select id * 2 from {{ ref('users') }}
 ```
@@ -76,11 +102,13 @@ Once the statement block has executed, the result set is accessible via the `loa
 
 For the above statement, that could look like:
 
-load\_states.sql
+load_states.sql
 
 ```sql
 {%- set states = load_result('states') -%}
+
 {%- set states_data = states['data'] -%}
+
 {%- set states_status = states['response'] -%}
 ```
 
@@ -91,11 +119,18 @@ states.sql
 ```python
 >>> log(states_data)
 
+
+
 [
+
   ['PA'],
+
   ['NY'],
+
   ['CA'],
+
 	...
+
 ]
 ```
 
@@ -105,32 +140,48 @@ states.sql
 
 For DDL or utility operations where you don't need the results (because you don't use the returned rows in Jinja), set `fetch_result=False`. This is the recommended pattern for operations like `OPTIMIZE` or `VACUUM` on Databricks, which return result sets that may contain null values in non-nullable columns.
 
-macros/optimize\_table.sql
+macros/optimize_table.sql
 
 ```jinja
 {% macro optimize_table(table, zorder_fields=[]) %}
+
   {% set zorder_str = zorder_fields | join(', ') %}
 
+
+
   {% set query %}
+
     OPTIMIZE {{ table }}
+
     {% if zorder_str | length > 0 %}
+
       ZORDER BY ({{ zorder_str }})
+
     {% endif %}
+
   {% endset %}
 
+
+
   {% call statement('optimize', fetch_result=False) %}
+
     {{ query }}
+
   {% endcall %}
+
 {% endmacro %}
 ```
 
 You can use this macro in a post-hook:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     +post-hook:
+
       - "{{ optimize_table(this, ['customer_id', 'order_date']) }}"
 ```

@@ -29,25 +29,41 @@ The complete specification for ratio metrics is as follows:
 
 (Applies to dbt v1.12 and later)
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yaml
 models:
+
   - name: file_name
+
     semantic_model:
+
       - enabled: true # required
+
       - name: my_semantic_model
+
       ... rest of config...
+
     metrics:
+
       - name: my_advanced_ratio_metric
+
         type: ratio
+
         numerator:
+
           name: my_simple_metric
+
           filter: "{{ Dimension('my_primary_entity__my_categorical_dimension_column') }} > 10"
+
           alias: joel_loves_data
+
         denominator:
+
           name: my_simple_metric_that_uses_the_other_time_dimension_but_is_also_from_another_semantic_model
+
           filter: "{{ Dimension('my_primary_entity__my_categorical_dimension_column') }} < 10"
+
           alias: joel_hates_data
 ```
 
@@ -63,15 +79,21 @@ This example is a basic ratio metric that calculates the ratio of food orders to
 
 (Applies to dbt v1.12 and later)
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yaml
 metrics:
+
   - name: food_order_pct
+
     description: "The food order count as a ratio of the total order count"
+
     label: Food order ratio
+
     type: ratio
+
     numerator: food_orders
+
     denominator: orders
 ```
 
@@ -81,21 +103,33 @@ This example is a ratio metric that calculates the ratio of food orders to total
 
 (Applies to dbt v1.12 and later)
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yaml
 metrics:
+
   - name: food_order_pct
+
     description: "The food order count as a ratio of the total order count"
+
     label: Food order ratio by location
+
     type: ratio
+
     numerator:
+
       name: food_orders
+
       filter: location = 'New York'
+
       alias: ny_food_orders
+
     denominator:
+
       name: orders
+
       filter: location = 'New York'
+
       alias: ny_orders
 ```
 
@@ -105,45 +139,85 @@ The system will simplify and turn the numerator and denominator into a ratio met
 
 ```sql
 select
+
   subq_15577.metric_time as metric_time,
+
   cast(subq_15577.mql_queries_created_test as double) / cast(nullif(subq_15582.distinct_query_users, 0) as double) as mql_queries_per_active_user
+
 from (
+
   select
+
     metric_time,
+
     sum(mql_queries_created_test) as mql_queries_created_test
+
   from (
+
     select
+
       cast(query_created_at as date) as metric_time,
+
       case when query_status in ('PENDING','MODE') then 1 else 0 end as mql_queries_created_test
+
     from prod_dbt.mql_query_base mql_queries_test_src_2552 
+
   ) subq_15576
+
   group by
+
     metric_time
+
 ) subq_15577
+
 inner join (
+
   select
+
     metric_time,
+
     count(distinct distinct_query_users) as distinct_query_users
+
   from (
+
     select
+
       cast(query_created_at as date) as metric_time,
+
       case when query_status in ('MODE','PENDING') then email else null end as distinct_query_users
+
     from prod_dbt.mql_query_base mql_queries_src_2585 
+
   ) subq_15581
+
   group by
+
     metric_time
+
 ) subq_15582
+
 on
+
   (
+
     (
+
       subq_15577.metric_time = subq_15582.metric_time
+
     ) or (
+
       (
+
         subq_15577.metric_time is null
+
       ) and (
+
         subq_15582.metric_time is null
+
       )
+
     )
+
   )
 ```
 
@@ -153,19 +227,29 @@ Users can define constraints on input metrics for a ratio metric by applying a f
 
 (Applies to dbt v1.12 and later)
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yaml
 metrics:
+
   - name: frequent_purchaser_ratio
+
     description: Fraction of active users who qualify as frequent purchasers
+
     type: ratio
+
     numerator:
+
       name: distinct_purchasers
+
       filter: | 
+
         "{{ Dimension('customer__is_frequent_purchaser') }}"
+
       alias: frequent_purchasers
+
     denominator:
+
       name: distinct_purchasers
 ```
 

@@ -38,9 +38,10 @@ Two cases don't depend on this flag:
 
 Set the flag in your `dbt_project.yml` under the `flags` key:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   snowflake_managed_iceberg_default: true
 ```

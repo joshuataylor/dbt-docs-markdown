@@ -21,7 +21,7 @@ In dbt, libraries like these are called *packages*. dbt's packages are so powerf
   * Macros to work with data loaded by [Stitch](https://hub.getdbt.com/dbt-labs/stitch_utils/latest/).
 
 * shaping unstructured data so AI agents can retrieve, trust, and cite it, for example:
-  * chunking, embedding, and semantically searching call transcripts or support tickets with the [dbt\_context\_engineering](https://hub.getdbt.com/dbt-labs/dbt_context_engineering/latest/) package. Refer to the [dbt\_context\_engineering blog](https://docs.getdbt.com/blog/dbt-context-engineering).
+  * chunking, embedding, and semantically searching call transcripts or support tickets with the [dbt_context_engineering](https://hub.getdbt.com/dbt-labs/dbt_context_engineering/latest/) package. Refer to the [dbt_context_engineering blog](https://docs.getdbt.com/blog/dbt-context-engineering).
 
 dbt *packages* are in fact standalone dbt projects, with models, macros, and other resources that tackle a specific problem area. As a dbt user, by adding a package to your project, all of the package's resources will become part of your own project. This means:
 
@@ -96,11 +96,18 @@ For instructions on creating dbt packages and additional information, refer to o
 
 ```yaml
 packages:
+
   - package: dbt-labs/snowplow
+
     version: 0.7.0
 
+
+
   - git: "https://github.com/dbt-labs/dbt-utils.git"
+
     revision: 0.9.2
+
+
 
   - local: /opt/dbt/redshift
 ```
@@ -123,7 +130,9 @@ packages.yml
 
 ```yaml
 packages:
+
   - package: dbt-labs/snowplow
+
     version: 0.7.3 # version number
 ```
 
@@ -131,7 +140,9 @@ Hub packages require a version to be specified – you can find the latest relea
 
 ```yaml
 packages:
+
   - package: dbt-labs/snowplow
+
     version: [">=0.7.0", "<0.8.0"]
 ```
 
@@ -159,14 +170,19 @@ For example, both of the following configurations would successfully install `0.
 
 ```yaml
 packages:
+
   - package: brooklyn-data/dbt_artifacts
+
     version: 0.4.5-a2
 ```
 
 ```yaml
 packages:
+
   - package: brooklyn-data/dbt_artifacts
+
     version: [">=0.4.4", "<0.4.6"]
+
     install_prerelease: true
 ```
 
@@ -178,7 +194,9 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "https://github.com/dbt-labs/dbt-utils.git" # git URL
+
     revision: 0.9.2 # tag or branch name
 ```
 
@@ -192,7 +210,9 @@ Example of a revision specifying a 40-character hash:
 
 ```yaml
 packages:
+
   - git: "https://github.com/dbt-labs/dbt-utils.git"
+
     revision: 4e28d6da126e2940d17f697de783a717f2503188
 ```
 
@@ -204,7 +224,9 @@ Some organizations have security requirements to pull resources only from intern
 
 ```yaml
 packages:
+
   - tarball: https://codeload.github.com/dbt-labs/dbt-utils/tar.gz/0.9.6
+
     name: 'dbt_utils'
 ```
 
@@ -239,9 +261,13 @@ packages.yml
 
 ```yaml
 packages:
+
   - private: dbt-labs/awesome_repo # your-org/your-repo path
+
     provider: "github" # Supported values: "github", "gitlab", "ado"
+
   - package: normal packages
+
   [...]
 ```
 
@@ -249,7 +275,9 @@ dependencies.yml
 
 ```yaml
 packages:
+
   - private: dbt-labs/awesome_repo # your-org/your-repo path
+
     provider: "github" # Supported values: "github", "gitlab", "ado"
 ```
 
@@ -265,7 +293,9 @@ There are some considerations and limitations when using native private packages
 
    ```yaml
    packages:
+
      - private: my-org/my-project/my-repo
+
        provider: "ado"
    ```
 
@@ -283,8 +313,11 @@ You can pin private packages similar to regular dbt packages:
 
 ```yaml
 packages:
+
   - private: dbt-labs/awesome_repo
+
     revision: "0.9.5" # Pin to a tag, branch, or complete 40-character commit hash
+
   
 ```
 
@@ -298,7 +331,9 @@ Add the `provider` key when:
 
 ```yaml
 packages:
+
   - private: dbt-labs/awesome_repo
+
     provider: "github" # Supported values: "github", "gitlab", "ado"
 ```
 
@@ -326,6 +361,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "git@github.com:dbt-labs/dbt-utils.git" # git SSH URL
 ```
 
@@ -349,13 +385,21 @@ packages.yml
 
 ```yaml
 packages:
+
   # use this format when accessing your repository via a github application token
+
   - git: "https://{{env_var('DBT_ENV_SECRET_GIT_CREDENTIAL')}}@github.com/dbt-labs/awesome_repo.git" # git HTTPS URL
 
+
+
   # use this format when accessing your repository via a classical personal access token
+
   - git: "https://{{env_var('DBT_ENV_SECRET_GIT_CREDENTIAL')}}@github.com/dbt-labs/awesome_repo.git" # git HTTPS URL
+
  
+
    # use this format when accessing your repository via a fine-grained personal access token (username sometimes required)
+
   - git: "https://GITHUB_USERNAME:{{env_var('DBT_ENV_SECRET_GIT_CREDENTIAL')}}@github.com/dbt-labs/awesome_repo.git" # git HTTPS URL
 ```
 
@@ -367,6 +411,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "https://{{env_var('DBT_USER_NAME')}}:{{env_var('DBT_ENV_SECRET_DEPLOY_TOKEN')}}@gitlab.example.com/dbt-labs/awesome_project.git" # git HTTPS URL
 ```
 
@@ -378,6 +423,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "https://{{env_var('DBT_ENV_SECRET_PERSONAL_ACCESS_TOKEN')}}@dev.azure.com/dbt-labs/awesome_project/_git/awesome_repo" # git HTTPS URL
 ```
 
@@ -389,6 +435,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "https://{{env_var('DBT_USER_NAME')}}:{{env_var('DBT_ENV_SECRET_PERSONAL_ACCESS_TOKEN')}}@bitbucketserver.com/scm/awesome_project/awesome_repo.git" # for Bitbucket Server
 ```
 
@@ -402,7 +449,9 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: "https://github.com/dbt-labs/dbt-labs-experimental-features" # git URL
+
     subdirectory: "materialized-views" # name of subdirectory containing `dbt_project.yml`
 ```
 
@@ -416,6 +465,7 @@ packages.yml
 
 ```yaml
 packages:
+
   - local: relative/path/to/subdirectory
 ```
 
@@ -425,8 +475,11 @@ packages.yml
 
 ```yaml
 packages:
+
   # not recommended - support for these patterns vary
+
   - local: /../../redshift   # relative path to a parent directory
+
   - local: /opt/dbt/redshift # absolute path on the system
 ```
 
@@ -494,7 +547,7 @@ When you remove a package from your `packages.yml` file, it isn't automatically 
 
 ### Pinning packages
 
-Running [`dbt deps`](../../reference/commands/deps.md) "pins" each package by creating or updating the `package-lock.yml` file in the *project\_root* where `packages.yml` is recorded.
+Running [`dbt deps`](../../reference/commands/deps.md) "pins" each package by creating or updating the `package-lock.yml` file in the *project_root* where `packages.yml` is recorded.
 
 * The `package-lock.yml` file contains a record of all packages installed.
 * If subsequent `dbt deps` runs contain no changes to `dependencies.yml` or `packages.yml`, dbt installs from `package-lock.yml`.
@@ -507,26 +560,43 @@ dbt will warn you if you install a package using the `git` syntax without specif
 
 You can configure the models and seeds in a package from the `dbt_project.yml` file, like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 vars:
+
   snowplow:
+
     'snowplow:timezone': 'America/New_York'
+
     'snowplow:page_ping_frequency': 10
+
     'snowplow:events': "{{ ref('sp_base_events') }}"
+
     'snowplow:context:web_page': "{{ ref('sp_base_web_page_context') }}"
+
     'snowplow:context:performance_timing': false
+
     'snowplow:context:useragent': false
+
     'snowplow:pass_through_columns': []
 
+
+
 models:
+
   snowplow:
+
     +schema: snowplow
 
+
+
 seeds:
+
   snowplow:
+
     +schema: snowplow_seeds
 ```
 
@@ -540,6 +610,7 @@ If your project specifies an "unpinned" Git package, you may see a warning like:
 
 ```text
 The git package "https://github.com/dbt-labs/dbt-utils.git" is not pinned.
+
 This can introduce breaking changes into your project without warning!
 ```
 
@@ -549,7 +620,9 @@ packages.yml
 
 ```yaml
 packages:
+
   - git: https://github.com/dbt-labs/dbt-utils.git
+
     warn-unpinned: false
 ```
 
@@ -559,33 +632,41 @@ If you encounter errors while working with dbt packages, see the following FAQs:
 
 Why am I receiving a Runtime Error in my packages?
 
-If you're receiving the runtime error below in your packages.yml folder, it may be due to an old version of your dbt\_utils package that isn't compatible with your current dbt version.
+If you're receiving the runtime error below in your packages.yml folder, it may be due to an old version of your dbt_utils package that isn't compatible with your current dbt version.
 
 ```shell
 Running with dbt=xxx
+
 Runtime Error
+
   Failed to read package: Runtime Error
+
     Invalid config version: 1, expected 2  
+
   Error encountered in dbt_utils/dbt_project.yml
 ```
 
-Try updating the old version of the dbt\_utils package in your packages.yml to the latest version found in the [dbt hub](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/):
+Try updating the old version of the dbt_utils package in your packages.yml to the latest version found in the [dbt hub](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/):
 
 ```shell
 packages:
+
 - package: dbt-labs/dbt_utils
+
+
 
 version: xxx
 ```
 
 If you've tried the workaround above and are still experiencing this behavior - reach out to the Support team at <support@getdbt.com> and we'll be happy to help!
 
-\[Error] Could not find my\_project package
+\[Error] Could not find my_project package
 
 If a package name is included in the `search_order` of a project-level `dispatch` config, dbt expects that package to contain macros which are viable candidates for dispatching. If an included package does not contain *any* macros, dbt will raise an error like:
 
 ```shell
 Compilation Error
+
   In dispatch: Could not find package 'my_project'
 ```
 

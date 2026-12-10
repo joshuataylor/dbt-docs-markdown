@@ -6,10 +6,16 @@ models/\<filename>.yml
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     tables:
+
       - name: orders
+
       - name: customers
 ```

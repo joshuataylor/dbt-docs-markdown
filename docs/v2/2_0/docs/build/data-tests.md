@@ -43,16 +43,23 @@ The simplest way to define a data test is by writing the exact SQL that will ret
 
 These tests are defined in `.sql` files, typically in your `tests` directory (as defined by your `test-paths` config). **Note:** The `tests/` directory (`test-paths`) is reserved for singular and generic data tests (SQL). Unit test YAML definitions must live under your project’s `model-paths` (for example, in the `models/` directory), not in `tests/`. You can use Jinja (including `ref` and `source`) in the test definition, just like you can when creating models. Each `.sql` file contains one `select` statement, and it defines one data test:
 
-tests/assert\_total\_payment\_amount\_is\_positive.sql
+tests/assert_total_payment_amount_is_positive.sql
 
 ```sql
 -- Refunds have a negative amount, so the total amount should always be >= 0.
+
 -- Therefore return records where total_amount < 0 to make the test fail.
+
 select
+
     order_id,
+
     sum(amount) as total_amount
+
 from {{ ref('fct_payments') }}
+
 group by 1
+
 having total_amount < 0
 ```
 
@@ -69,9 +76,13 @@ tests/schema.yml
 
 ```yaml
 data_tests:
+
   - name: assert_total_payment_amount_is_positive
+
     description: >
+
       Refunds have a negative amount, so the total amount should always be >= 0.
+
       Therefore return records where total amount < 0 to make the test fail.
 ```
 
@@ -84,9 +95,15 @@ Certain data tests are generic: they can be reused over and over again. A generi
 ```sql
 {% test not_null(model, column_name) %}
 
+
+
     select *
+
     from {{ model }}
+
     where {{ column_name }} is null
+
+
 
 {% endtest %}
 ```
@@ -101,23 +118,41 @@ Out of the box, dbt ships with four generic data tests already defined: `unique`
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique
+
           - not_null
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
       - name: customer_id
+
         data_tests:
+
           - relationships:
+
               arguments:
+
                 to: ref('customers')
+
                 field: id
 ```
 
@@ -150,12 +185,19 @@ models/schema.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique
+
           - not_null
 ```
 
@@ -164,18 +206,33 @@ models:
 ```text
 $ dbt test
 
+
+
 Found 3 models, 2 tests, 0 snapshots, 0 analyses, 130 macros, 0 operations, 0 seed files, 0 sources
 
+
+
 17:31:05 | Concurrency: 1 threads (target='learn')
+
 17:31:05 |
+
 17:31:05 | 1 of 2 START test not_null_order_order_id..................... [RUN]
+
 17:31:06 | 1 of 2 PASS not_null_order_order_id........................... [PASS in 0.99s]
+
 17:31:06 | 2 of 2 START test unique_order_order_id....................... [RUN]
+
 17:31:07 | 2 of 2 PASS unique_order_order_id............................. [PASS in 0.79s]
+
 17:31:07 |
+
 17:31:07 | Finished running 2 tests in 7.17s.
 
+
+
 Completed successfully
+
+
 
 Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
@@ -191,15 +248,26 @@ Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 
 ```sql
 select *
+
 from (
 
+
+
     select
+
         order_id
 
+
+
     from analytics.orders
+
     where order_id is not null
+
     group by order_id
+
     having count(*) > 1
+
+
 
 ) validation_errors
 ```
@@ -208,15 +276,26 @@ from (
 
 ```sql
 select *
+
 from (
 
+
+
     select
+
         {{ column_name }}
 
+
+
     from {{ model }}
+
     where {{ column_name }} is not null
+
     group by {{ column_name }}
+
     having count(*) > 1
+
+
 
 ) validation_errors
 ```
@@ -227,7 +306,9 @@ from (
 
 ```sql
 select *
+
 from analytics.orders
+
 where order_id is null
 ```
 
@@ -235,7 +316,9 @@ where order_id is null
 
 ```sql
 select *
+
 from {{ model }}
+
 where {{ column_name }} is null
 ```
 
@@ -276,18 +359,25 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique
+
           - not_null
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   +store_failures: true
 ```
 
@@ -303,11 +393,17 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique
+
           - not_null
 ```
 
@@ -319,18 +415,31 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. 
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
       - name: customer_id
+
         data_tests:
+
           - relationships:
+
               arguments:
+
                 to: ref('customers')
+
                 field: id
 ```
 
@@ -344,14 +453,19 @@ Data tests return one row for each failure. The columns in your test's SQL selec
 
 Built-in tests often return only the failing value. To include more context per failing row, write a [singular data test](#singular-data-tests) (or a [custom generic data test](../../best-practices/writing-custom-generic-tests.md)) that selects the extra columns you want. Building on the `accepted_values` test above, here's a singular test that also captures `customer_id` for context.
 
-tests/assert\_unexpected\_order\_status.sql
+tests/assert_unexpected_order_status.sql
 
 ```sql
 select
+
     order_id,
+
     status,
+
     customer_id
+
 from {{ ref('orders') }}
+
 where status not in ('placed', 'shipped', 'completed', 'returned')
 ```
 
@@ -415,7 +529,7 @@ By default, dbt expects your singular data test files to be located in the `test
 
 To change this, update the [test-paths](../../reference/project-configs/test-paths.md) configuration in your `dbt_project.yml` file, like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 test-paths: ["my_cool_tests"]
@@ -460,14 +574,14 @@ Yes, there's a few different options for testing the uniqueness of two columns.
 
 Consider an orders table that contains records from multiple countries, and the combination of ID and country code is unique:
 
-| order\_id | country\_code |
-| --------- | ------------- |
-| 1         | AU            |
-| 2         | AU            |
-| ...       | ...           |
-| 1         | US            |
-| 2         | US            |
-| ...       | ...           |
+| order_id | country_code |
+| -------- | ------------ |
+| 1        | AU           |
+| 2        | AU           |
+| ...      | ...          |
+| 1        | US           |
+| 2        | US           |
+| ...      | ...          |
 
 Here are some approaches:
 
@@ -477,8 +591,11 @@ models/orders.sql
 
 ```sql
 
+
 select
+
   country_code || '-' || order_id as surrogate_key,
+
   ...
 ```
 
@@ -486,10 +603,15 @@ models/orders.yml
 
 ```yml
 models:
+
   - name: orders
+
     columns:
+
       - name: surrogate_key
+
         data_tests:
+
           - unique
 ```
 
@@ -499,10 +621,15 @@ models/orders.yml
 
 ```yml
 models:
+
   - name: orders
+
     data_tests:
+
       - unique:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             column_name: "(country_code || '-' || order_id)"
 ```
 
@@ -514,11 +641,18 @@ models/orders.yml
 
 ```yml
 models:
+
   - name: orders
+
     data_tests:
+
       - dbt_utils.unique_combination_of_columns:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             combination_of_columns:
+
               - country_code
+
               - order_id
 ```

@@ -98,6 +98,7 @@ In this example, during the build process, any test that depends on the selected
 
 ```shell
 dbt test --select "orders"
+
 dbt build --select "orders"
 ```
 
@@ -107,6 +108,7 @@ In this example, dbt executes tests that reference "orders" within the selected 
 
 ```shell
 dbt test --select "orders" --indirect-selection=buildable
+
 dbt build --select "orders" --indirect-selection=buildable
 ```
 
@@ -116,6 +118,7 @@ In this example, only tests that depend *exclusively* on the "orders" model will
 
 ```shell
 dbt test --select "orders" --indirect-selection=cautious
+
 dbt build --select "orders" --indirect-selection=cautious
 ```
 
@@ -125,7 +128,9 @@ This mode does not execute any tests, whether they are directly attached to the 
 
 ```shell
 
+
 dbt test --select "orders" --indirect-selection=empty
+
 dbt build --select "orders" --indirect-selection=empty
 ```
 
@@ -139,27 +144,49 @@ The selection operators (`+`, `tags`, and so on) determine which models are sele
 
 ```bash
 # Run tests on a model (indirect selection) 
+
 dbt test --select "customers"
 
+
+
 # Run tests on two or more specific models (indirect selection)
+
 dbt test --select "customers orders"
 
+
+
 # Run tests on all models in the models/staging/jaffle_shop directory (indirect selection)
+
 dbt test --select "staging.jaffle_shop"
 
+
+
 # Run tests downstream of a model (note this will select those tests directly!)
+
 dbt test --select "stg_customers+"
 
+
+
 # Run tests upstream of a model (indirect selection)
+
 dbt test --select "+stg_customers"
 
+
+
 # Run tests on all models with a particular tag (direct + indirect)
+
 dbt test --select "tag:my_model_tag"
 
+
+
 # Run tests on all models with a particular materialization (indirect selection)
+
 dbt test --select "config.materialized:table"
 
+
+
 # To change the indirect selection mode, add the flag:
+
 dbt test --select "customers" --indirect-selection=cautious
 ```
 
@@ -168,18 +195,32 @@ The same principle can be extended to tests defined on other resource types. In 
 ```bash
 # tests on all sources
 
+
+
 dbt test --select "source:*"
 
+
+
 # tests on one source
+
 dbt test --select "source:jaffle_shop"
 
+
+
 # tests on two or more specific sources
+
  dbt test --select "source:jaffle_shop source:raffle_bakery"
 
+
+
 # tests on one source table
+
 dbt test --select "source:jaffle_shop.customers"
 
+
+
 # tests on everything _except_ sources
+
 dbt test --exclude "source:*"
 ```
 
@@ -189,7 +230,9 @@ Through the combination of direct and indirect selection, there are many ways to
 
 ```bash
 
+
 dbt test --select "assert_total_payment_amount_is_positive" # directly select the test by name
+
 dbt test --select "payments,test_type:singular" # indirect selection, v1.2
 ```
 
@@ -197,12 +240,19 @@ As long as you can select a common property of a group of resources, indirect se
 
 ```bash
 # Run tests on all models with a particular materialization
+
 dbt test --select "config.materialized:table"
 
+
+
 # Run tests on all seeds, which use the 'seed' materialization
+
 dbt test --select "config.materialized:seed"
 
+
+
 # Run tests on all snapshots, which use the 'snapshot' materialization
+
 dbt test --select "config.materialized:snapshot"
 ```
 
@@ -216,13 +266,21 @@ models/\<filename>.yml
 
 ```yml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         config:
+
           tags: [my_column_tag] # changed to config in v1.10 and backported to 1.9
+
         data_tests:
+
           - unique
 ```
 
@@ -240,13 +298,21 @@ models/\<filename>.yml
 
 ```yml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique:
+
             config:
+
               tags: [my_test_tag] # changed to config in v1.10
 ```
 

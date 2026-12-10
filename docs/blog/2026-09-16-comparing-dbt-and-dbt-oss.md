@@ -2,7 +2,7 @@ On this page
 
 # What's the difference between dbt and dbt OSS?
 
-September 16, 2026 · 10 min read
+September 16, 2026 · 11 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 
@@ -125,7 +125,7 @@ These FAQs are based on the questions we've received about the two v2 distributi
 
 [Newer post](./2026-09-16-dbt-context-engineering.md)
 
-[dbt\_context\_engineering: modeling the context your AI agents read](./2026-09-16-dbt-context-engineering.md)
+[dbt_context_engineering: modeling the context your AI agents read](./2026-09-16-dbt-context-engineering.md)
 
 [Older post](./2026-09-16-dbt-v2-is-ga.md)
 

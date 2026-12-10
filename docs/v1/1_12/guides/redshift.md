@@ -49,11 +49,11 @@ tip
 
 To avoid connectivity issues with dbt, make sure to allow inbound traffic on port 5439 from [dbt's IP addresses](../docs/platform/about-platform/access-regions-ip-addresses.md) in your Redshift security groups and Network Access Control Lists (NACLs) settings.
 
-3. Click **Next** for each page until you reach the **Select acknowledgement** checkbox. Select **I acknowledge that AWS CloudFormation might create IAM resources with custom names** and click **Create Stack**. You should land on the stack page with a CREATE\_IN\_PROGRESS status.
+3. Click **Next** for each page until you reach the **Select acknowledgement** checkbox. Select **I acknowledge that AWS CloudFormation might create IAM resources with custom names** and click **Create Stack**. You should land on the stack page with a CREATE_IN_PROGRESS status.
 
    ![Cloud Formation in Progress](/img/redshift_tutorial/images/cloud_formation_in_progress.png?v=2 "Cloud Formation in Progress")Cloud Formation in Progress
 
-4. When the stack status changes to CREATE\_COMPLETE, click the **Outputs** tab on the top to view information that you will use throughout the rest of this guide. Save those credentials for later by keeping this open in a tab.
+4. When the stack status changes to CREATE_COMPLETE, click the **Outputs** tab on the top to view information that you will use throughout the rest of this guide. Save those credentials for later by keeping this open in a tab.
 
 5. Type `Redshift` in the search bar at the top and click **Amazon Redshift**.
 
@@ -84,9 +84,9 @@ Now we are going to load our sample data into the S3 bucket that our Cloudformat
 
 1. The data used in this course is stored as CSVs in a public S3 bucket. You can use the following URLs to download these files. Download these to your computer to use in the following steps.
 
-   * [jaffle\_shop\_customers.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_customers.csv)
-   * [jaffle\_shop\_orders.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_orders.csv)
-   * [stripe\_payments.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/stripe_payments.csv)
+   * [jaffle_shop_customers.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_customers.csv)
+   * [jaffle_shop_orders.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/jaffle_shop_orders.csv)
+   * [stripe_payments.csv](https://dbt-tutorial-public.s3-us-west-2.amazonaws.com/stripe_payments.csv)
 
 2. Now we are going to use the S3 bucket that you created with CloudFormation and upload the files. Go to the search bar at the top and type in `S3` and click on S3. There will be sample data in the bucket already, feel free to ignore it or use it for other modeling exploration. The bucket will be prefixed with `dbt-data-lake`.
 
@@ -108,6 +108,7 @@ Now we are going to load our sample data into the S3 bucket that our Cloudformat
 
    ```sql
    create schema if not exists jaffle_shop;
+
    create schema if not exists stripe;
    ```
 
@@ -115,25 +116,45 @@ Now we are going to load our sample data into the S3 bucket that our Cloudformat
 
    ```sql
    create table jaffle_shop.customers(
+
        id integer,
+
        first_name varchar(50),
+
        last_name varchar(50)
+
    );
+
+
 
    create table jaffle_shop.orders(
+
        id integer,
+
        user_id integer,
+
        order_date date,
+
        status varchar(50)
+
    );
 
+
+
    create table stripe.payment(
+
        id integer,
+
        orderid integer,
+
        paymentmethod varchar(50),
+
        status varchar(50),
+
        amount integer,
+
        created date
+
    );
    ```
 
@@ -141,27 +162,49 @@ Now we are going to load our sample data into the S3 bucket that our Cloudformat
 
    ```sql
    copy jaffle_shop.customers( id, first_name, last_name)
+
    from 's3://dbt-data-lake-xxxx/jaffle_shop_customers.csv'
+
    iam_role 'arn:aws:iam::XXXXXXXXXX:role/RoleName'
+
    region 'us-east-1'
+
    delimiter ','
+
    ignoreheader 1
-   acceptinvchars;
-      
-   copy jaffle_shop.orders(id, user_id, order_date, status)
-   from 's3://dbt-data-lake-xxxx/jaffle_shop_orders.csv'
-   iam_role 'arn:aws:iam::XXXXXXXXXX:role/RoleName'
-   region 'us-east-1'
-   delimiter ','
-   ignoreheader 1
+
    acceptinvchars;
 
-   copy stripe.payment(id, orderid, paymentmethod, status, amount, created)
-   from 's3://dbt-data-lake-xxxx/stripe_payments.csv'
+      
+
+   copy jaffle_shop.orders(id, user_id, order_date, status)
+
+   from 's3://dbt-data-lake-xxxx/jaffle_shop_orders.csv'
+
    iam_role 'arn:aws:iam::XXXXXXXXXX:role/RoleName'
+
    region 'us-east-1'
+
    delimiter ','
+
    ignoreheader 1
+
+   acceptinvchars;
+
+
+
+   copy stripe.payment(id, orderid, paymentmethod, status, amount, created)
+
+   from 's3://dbt-data-lake-xxxx/stripe_payments.csv'
+
+   iam_role 'arn:aws:iam::XXXXXXXXXX:role/RoleName'
+
+   region 'us-east-1'
+
+   delimiter ','
+
+   ignoreheader 1
+
    Acceptinvchars;
    ```
 
@@ -169,7 +212,9 @@ Now we are going to load our sample data into the S3 bucket that our Cloudformat
 
    ```sql
    select * from jaffle_shop.customers;
+
    select * from jaffle_shop.orders;
+
    select * from stripe.payment;
    ```
 
@@ -247,11 +292,9 @@ Now that you have a repository configured, you can initialize your project and s
 4. You can now directly query data from your warehouse and execute `dbt run`. You can try this out now:
 
    * Click **+ Create new file**, add this query to the new file, and click **Save as** to save the new file:
-
      ```sql
      select * from jaffle_shop.customers
      ```
-
    * In the command line bar at the bottom, enter `dbt run` and click **Enter**. You should see a `dbt run succeeded` message.
 
 ## Build your first model
@@ -272,57 +315,111 @@ Name the new branch `add-customers-model`.
 ```sql
 with customers as (
 
+
+
     select
+
         id as customer_id,
+
         first_name,
+
         last_name
+
+
 
     from jaffle_shop.customers
 
+
+
 ),
+
+
 
 orders as (
 
+
+
     select
+
         id as order_id,
+
         user_id as customer_id,
+
         order_date,
+
         status
+
+
 
     from jaffle_shop.orders
 
+
+
 ),
+
+
 
 customer_orders as (
 
+
+
     select
+
         customer_id,
 
+
+
         min(order_date) as first_order_date,
+
         max(order_date) as most_recent_order_date,
+
         count(order_id) as number_of_orders
+
+
 
     from orders
 
+
+
     group by 1
+
+
 
 ),
 
+
+
 final as (
 
+
+
     select
+
         customers.customer_id,
+
         customers.first_name,
+
         customers.last_name,
+
         customer_orders.first_order_date,
+
         customer_orders.most_recent_order_date,
+
         coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
     from customers
 
+
+
     left join customer_orders using (customer_id)
 
+
+
 )
+
+
 
 select * from final
 ```
@@ -373,21 +470,38 @@ If there's a mistake in your SQL, dbt will return the error that your database r
 
 ```shell
 $ dbt run --select customers
+
 Running with dbt=1.9.0
+
 Found 3 models, 9 tests, 0 snapshots, 0 analyses, 133 macros, 0 operations, 0 seed files, 0 sources
 
+
+
 14:04:12 | Concurrency: 1 threads (target='dev')
+
 14:04:12 |
+
 14:04:12 | 1 of 1 START view model dbt_alice.customers.......................... [RUN]
+
 14:04:13 | 1 of 1 ERROR creating view model dbt_alice.customers................. [ERROR in 0.81s]
+
 14:04:13 |
+
 14:04:13 | Finished running 1 view model in 1.68s.
+
+
 
 Completed with 1 error and 0 warnings:
 
+
+
 Database Error in model customers (models/customers.sql)
+
   Syntax error: Expected ")" but got identifier `your-info-12345` at [13:15]
+
   compiled SQL at target/run/jaffle_shop/customers.sql
+
+
 
 Done. PASS=0 WARN=0 ERROR=1 SKIP=0 TOTAL=1
 ```
@@ -420,7 +534,7 @@ By default, everything gets created as a view. You can override that at the dire
 
    * Update your project `name` to:
 
-     dbt\_project.yml
+     dbt_project.yml
 
      ```yaml
      name: 'jaffle_shop'
@@ -428,13 +542,17 @@ By default, everything gets created as a view. You can override that at the dire
 
    * Configure `jaffle_shop` so everything in it will be materialized as a table; and configure `example` so everything in it will be materialized as a view. Update your `models` config in the project YAML file to:
 
-     dbt\_project.yml
+     dbt_project.yml
 
      ```yaml
      models:
+
        jaffle_shop:
+
          +materialized: table
+
          example:
+
            +materialized: view
      ```
 
@@ -452,16 +570,28 @@ By default, everything gets created as a view. You can override that at the dire
 
    ```sql
    {{
+
      config(
+
        materialized='view'
+
      )
+
    }}
+
+
 
    with customers as (
 
+
+
        select
+
            id as customer_id
+
            ...
+
+
 
    )
    ```
@@ -506,23 +636,31 @@ You can now delete the files that dbt created when you initialized the project:
 
 2. Delete the `example:` key from your `dbt_project.yml` file, and any configurations that are listed under it.
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    # before
+
    models:
+
      jaffle_shop:
+
        +materialized: table
+
        example:
+
          +materialized: view
    ```
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    # after
+
    models:
+
      jaffle_shop:
+
        +materialized: table
    ```
 
@@ -556,25 +694,36 @@ Now you can experiment by separating the logic out into separate models and usin
 
 2. Create a second new SQL file, `models/stg_orders.sql`, with the SQL from the `orders` CTE in our original query.
 
-   models/stg\_customers.sql
+   models/stg_customers.sql
 
    ```sql
    select
+
        id as customer_id,
+
        first_name,
+
        last_name
+
+
 
    from jaffle_shop.customers
    ```
 
-   models/stg\_orders.sql
+   models/stg_orders.sql
 
    ```sql
    select
+
        id as order_id,
+
        user_id as customer_id,
+
        order_date,
+
        status
+
+
 
    from jaffle_shop.orders
    ```
@@ -586,46 +735,89 @@ Now you can experiment by separating the logic out into separate models and usin
    ```sql
    with customers as (
 
+
+
        select * from {{ ref('stg_customers') }}
 
+
+
    ),
+
+
 
    orders as (
 
+
+
        select * from {{ ref('stg_orders') }}
 
+
+
    ),
+
+
 
    customer_orders as (
 
+
+
        select
+
            customer_id,
 
+
+
            min(order_date) as first_order_date,
+
            max(order_date) as most_recent_order_date,
+
            count(order_id) as number_of_orders
+
+
 
        from orders
 
+
+
        group by 1
+
+
 
    ),
 
+
+
    final as (
 
+
+
        select
+
            customers.customer_id,
+
            customers.first_name,
+
            customers.last_name,
+
            customer_orders.first_order_date,
+
            customer_orders.most_recent_order_date,
+
            coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
        from customers
 
+
+
        left join customer_orders using (customer_id)
 
+
+
    )
+
+
 
    select * from final
    ```
@@ -675,38 +867,72 @@ To add data tests to your project:
    ```yaml
    version: 2
 
+
+
    models:
+
      - name: customers
+
        columns:
+
          - name: customer_id
+
            data_tests:
+
              - unique
+
              - not_null
+
+
 
      - name: stg_customers
+
        columns:
+
          - name: customer_id
+
            data_tests:
+
              - unique
+
              - not_null
 
+
+
      - name: stg_orders
+
        columns:
+
          - name: order_id
+
            data_tests:
+
              - unique
+
              - not_null
+
          - name: status
+
            data_tests:
+
              - accepted_values:
+
                  arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                    values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
          - name: customer_id
+
            data_tests:
+
              - not_null
+
              - relationships:
+
                  arguments:
+
                    to: ref('stg_customers')
+
                    field: customer_id
    ```
 
@@ -798,46 +1024,88 @@ models/schema.yml
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: customers
+
     description: One record per customer
+
     columns:
+
       - name: customer_id
+
         description: Primary key
+
         data_tests:
+
           - unique
+
           - not_null
+
       - name: first_order_date
+
         description: NULL when a customer has not yet placed an order.
 
+
+
   - name: stg_customers
+
     description: This model cleans up customer data
+
     columns:
+
       - name: customer_id
+
         description: Primary key
+
         data_tests:
+
           - unique
+
           - not_null
 
+
+
   - name: stg_orders
+
     description: This model cleans up order data
+
     columns:
+
       - name: order_id
+
         description: Primary key
+
         data_tests:
+
           - unique
+
           - not_null
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
       - name: customer_id
+
         data_tests:
+
           - not_null
+
           - relationships:
+
               arguments:
+
                 to: ref('stg_customers')
+
                 field: customer_id
 ```
 
@@ -887,11 +1155,17 @@ If you need more than a sentence to explain a model, you can:
 
 ```yml
 models:
+
   - name: customers
+
     description: >
+
       Lorem ipsum **dolor** sit amet, consectetur adipisicing elit, sed do eiusmod
+
       tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+
       quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+
       consequat.
 ```
 
@@ -899,11 +1173,17 @@ models:
 
 ```yml
 models:
+
   - name: customers
+
     description: |
+
       ### Lorem ipsum
 
+
+
       * dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+
       * tempor incididunt ut labore et dolore magna aliqua.
 ```
 

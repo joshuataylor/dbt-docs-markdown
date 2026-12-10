@@ -8,19 +8,27 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
 - name: snapshot_name:
+
   relation: source('my_source', 'my_table')
+
   config:
+
     strategy: timestamp
+
     updated_at: column_name
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +strategy: timestamp
+
     +updated_at: column_name
 ```
 
@@ -32,19 +40,27 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
 - name: snapshot_name:
+
   relation: source('my_source', 'my_table')
+
   config:
+
     strategy: check
+
     check_cols: [column_name] | "all"
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +strategy: check
+
     +check_cols: [column_name] | all
 ```
 
@@ -62,16 +78,23 @@ This is a **required configuration**. There is no default value.
 
 (Applies to dbt v1.9 and later)
 
-snapshots/timestamp\_example.yml
+snapshots/timestamp_example.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot_timestamp
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       strategy: timestamp
+
       unique_key: id
+
       updated_at: updated_at
 ```
 
@@ -79,18 +102,27 @@ snapshots:
 
 (Applies to dbt v1.9 and later)
 
-snapshots/check\_example.yml
+snapshots/check_example.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot_check
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       unique_key: id
+
       strategy: check
+
       check_cols:
+
         - status
+
         - is_cancelled
 ```
 
@@ -112,10 +144,16 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
   - name: my_custom_snapshot
+
     relation: source('my_source', 'my_table')
+
     config:
+
       strategy: timestamp_with_deletes
+
       updated_at: updated_at_column
+
       unique_key: id
 ```

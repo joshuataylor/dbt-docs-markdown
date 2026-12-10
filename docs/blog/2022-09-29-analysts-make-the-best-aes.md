@@ -54,12 +54,12 @@ Let’s say that your analyst has defined the business need as an `Active Users`
 
 If the raw `Login` dataset below contains two different date (`Login_Date` and `Session_Date`) fields, a data engineer would be stuck. They can’t just guess because using the wrong date field will create an entirely different metric! So they must go back to the analyst for clarity on which field to use. We’ve just had a full loop with two hand-offs, and the data engineer hasn’t even begun building the model yet.
 
-| Login\_Date | Session\_Date | User\_Id |
-| ----------- | ------------- | -------- |
-| 2022-08-01  | 2022-08-01    | 123      |
-| 2022-08-01  | 2022-08-03    | 123      |
-| 2022-08-04  | 2022-08-04    | 975      |
-| 2022-08-04  | 2022-08-04    | NULL     |
+| Login_Date | Session_Date | User_Id |
+| ---------- | ------------ | ------- |
+| 2022-08-01 | 2022-08-01   | 123     |
+| 2022-08-01 | 2022-08-03   | 123     |
+| 2022-08-04 | 2022-08-04   | 975     |
+| 2022-08-04 | 2022-08-04   | NULL    |
 
 In comparison, your new analytics engineer could quickly pivot based on the findings in the raw data. They can skip the endless loops of “discovery”, because they can react in the moment. When they see the two date fields for `Login_Date` and `Session_Date`, they can instantly apply their product knowledge, compare against examples, or reach out to their business contacts to diagnose the difference and select the correct date for the model.
 
@@ -95,11 +95,11 @@ When a model is built for the first time, all parties often “don’t know what
 
 `Group A` for `Active Users` may be focused on `Participant` roles. The stakeholder had explained to the analyst that they want to exclude any `Admins` that will have a different experience in the product.
 
-| User\_Id | Location   | Role        | Level | Zone |
-| -------- | ---------- | ----------- | ----- | ---- |
-| 123      | California | Editor      | AAA   | 1    |
-| 427      | Utah       | Participant | ABA   | 1    |
-| 864      | Georgia    | Admin       | CCC   | 3    |
+| User_Id | Location   | Role        | Level | Zone |
+| ------- | ---------- | ----------- | ----- | ---- |
+| 123     | California | Editor      | AAA   | 1    |
+| 427     | Utah       | Participant | ABA   | 1    |
+| 864     | Georgia    | Admin       | CCC   | 3    |
 
 A data engineer working off of a “build list” will add a filter for `WHERE Role = 'Participant'`. During the data validation step, the analyst would discover that there is actually a third `Role` of `Editor` that no one was aware of. This would create a loop where the data engineer would have to edit the model to replace it with `WHERE Role != 'Admin'`.
 

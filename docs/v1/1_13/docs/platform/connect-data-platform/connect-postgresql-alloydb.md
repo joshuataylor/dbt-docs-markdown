@@ -68,15 +68,21 @@ To configure the SSH tunnel in dbt, you'll need to provide the hostname/IP of yo
 
    ```shell
    sudo groupadd dbtcloud
+
    sudo useradd -m -g dbtcloud dbtcloud
+
    sudo su - dbtcloud
+
    mkdir ~/.ssh
+
    chmod 700 ~/.ssh
+
    touch ~/.ssh/authorized_keys
+
    chmod 600 ~/.ssh/authorized_keys
    ```
 
-3. Copy and paste the dbt generated public key, into the authorized\_keys file.
+3. Copy and paste the dbt generated public key, into the authorized_keys file.
 
 The bastion server should now be ready for dbt to use as a tunnel into the Postgres environment.
 

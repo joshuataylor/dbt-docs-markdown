@@ -46,6 +46,7 @@ To preserve the legacy behavior for backward compatibility, you can explicitly s
 
 ```yaml
 flags:
+
   use_user_folder_for_python: false
 ```
 
@@ -78,17 +79,29 @@ schema.yml
 
 ```yaml
  
+
 models:
+
   - name: market_summary
+
     config:
+
       materialized: view
+
       view_update_via_alter: true
+
     
+
     columns:
+
       - name: country
+
         data_tests:
+
           - unique
+
           - not_null
+
 ...
 ```
 
@@ -102,17 +115,29 @@ schema.yml
 
 ```yaml
  
+
 models:
+
   - name: market_summary
+
     config:
+
       materialized: view
+
       use_safer_relation_operations: true
+
     
+
     columns:
+
       - name: country
+
         data_tests:
+
           - unique
+
           - not_null
+
 ...
 ```
 
@@ -166,11 +191,17 @@ schema.yml
 
 ```yaml
  
+
 models:
+
   - name: incremental_market_updates
+
     config:
+
       materialized: incremental
+
       incremental_apply_config_changes: false
+
 ...
 ```
 

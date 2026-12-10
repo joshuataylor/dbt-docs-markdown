@@ -41,29 +41,46 @@ To run queries in Insights, you can use:
 Let's use an example to illustrate how to run queries in Insights:
 
 * A [Jaffle Shop](https://github.com/dbt-labs/jaffle-shop) location wants to count unique orders and unique customers to understand whether they can expand their awesome Jaffle shop business to other parts of the world.
-
 * To express this logic in SQL, you (an analyst assigned to this project) want to understand yearly trends to help guide expansion decisions. Write the following SQL query to calculate the number of unique customers, cities, and total order revenue:
-
   ```sql
   with 
 
+
+
   orders as (
+
       select * from {{ ref('orders') }}
+
   ),
 
+
+
   customers as (
+
       select * from {{ ref('customers') }}
+
   )
 
+
+
   select 
+
       date_trunc('year', ordered_at) as order_year,
+
       count(distinct orders.customer_id) as unique_customers,
+
       count(distinct orders.location_id) as unique_cities,
+
       to_char(sum(orders.order_total), '999,999,999.00') as total_order_revenue
+
   from orders
+
   join customers
+
       on orders.customer_id = customers.customer_id
+
   group by 1
+
   order by 1
   ```
 

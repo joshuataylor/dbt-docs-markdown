@@ -72,18 +72,31 @@ In Snowflake, run this as `ACCOUNTADMIN`. The integration tells Snowflake how to
 
 ```sql
 -- Create an API integration for the remote dbt MCP server.
+
 -- Uses OAuth Dynamic Client Registration + PKCE (no client secret).
+
 CREATE API INTEGRATION IF NOT EXISTS INTEGRATION_NAME
+
   API_PROVIDER = EXTERNAL_MCP
+
   API_ALLOWED_PREFIXES = ('https://YOUR_DBT_HOST_URL/api/ai/v1/mcp')
+
   API_USER_AUTHENTICATION = (
+
     TYPE = OAUTH_DYNAMIC_CLIENT
+
     OAUTH_CLIENT_AUTH_METHOD = NONE
+
     OAUTH_TOKEN_ENDPOINT = 'https://YOUR_DBT_HOST_URL/oauth/token'
+
     OAUTH_AUTHORIZATION_ENDPOINT = 'https://YOUR_DBT_HOST_URL/oauth/authorize'
+
     OAUTH_RESOURCE_URL = 'https://YOUR_DBT_HOST_URL/api/ai/v1/mcp'
+
     OAUTH_ALLOWED_SCOPES = ('user_access', 'offline_access')
+
   )
+
   ENABLED = TRUE;
 ```
 
@@ -96,10 +109,16 @@ In Snowflake, grant your role the ability to create an external MCP server, then
 ```sql
 GRANT CREATE EXTERNAL MCP SERVER ON SCHEMA TARGET_DATABASE.TARGET_SCHEMA TO ROLE TARGET_ROLE;
 
+
+
 -- Create an external MCP server pointing to the remote dbt MCP endpoint.
+
 CREATE EXTERNAL MCP SERVER IF NOT EXISTS TARGET_DATABASE.TARGET_SCHEMA.MCP_SERVER_NAME
+
   WITH DISPLAY_NAME = 'dbt Semantic Layer MCP'
+
   URL = 'https://YOUR_DBT_HOST_URL/api/ai/v1/mcp'
+
   API_INTEGRATION = INTEGRATION_NAME;
 ```
 
@@ -110,29 +129,54 @@ In Snowflake, grant your role the privileges to create an agent and to use the M
 ```sql
 GRANT CREATE AGENT ON SCHEMA TARGET_DATABASE.TARGET_SCHEMA TO ROLE TARGET_ROLE;
 
+
+
 -- Grant the role access to the MCP server and its underlying integration.
+
 GRANT USAGE ON EXTERNAL MCP SERVER TARGET_DATABASE.TARGET_SCHEMA.MCP_SERVER_NAME TO ROLE TARGET_ROLE;
+
 GRANT USAGE ON INTEGRATION INTEGRATION_NAME TO ROLE TARGET_ROLE;
 
+
+
 CREATE AGENT IF NOT EXISTS TARGET_DATABASE.TARGET_SCHEMA.AGENT_NAME
+
   COMMENT = 'Analytics agent powered by the dbt Semantic Layer via MCP'
+
   PROFILE = '{"display_name": "dbt Semantic Layer Agent"}'
+
   FROM SPECIFICATION
+
   $$
+
   models:
+
     orchestration: "CORTEX_MODEL"
 
+
+
   instructions:
+
     response: 'Answer questions about business data using the dbt Semantic Layer. Present results clearly in plain English with context about what the metrics mean. When data is returned, summarize the key insight before showing details.'
+
     orchestration: 'Always use the dbt MCP tools to query metrics and dimensions rather than writing raw SQL. First explore available metrics and dimensions if you are unsure what is available, then construct and execute the appropriate semantic layer query.'
+
     sample_questions:
+
       - question: 'What are the top 10 products by revenue this quarter?'
+
       - question: 'How has inventory turnover trended over the last 12 months?'
+
       - question: 'Which regions have the highest order volume?'
 
+
+
   mcp_servers:
+
     - server_spec:
+
         name: "TARGET_DATABASE.TARGET_SCHEMA.MCP_SERVER_NAME"
+
   $$;
 ```
 

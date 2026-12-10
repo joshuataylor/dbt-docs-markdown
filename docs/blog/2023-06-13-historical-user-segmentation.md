@@ -2,7 +2,7 @@ On this page
 
 # Building a historical user segmentation model with dbt
 
-June 13, 2023 · 14 min read
+June 13, 2023 · 13 min read
 
 [![Santiago Jauregui](/img/blog/authors/santiago-jauregui.jpeg)](./authors/santiago-jauregui.md)
 
@@ -61,162 +61,235 @@ We are going to use just the Recency and Frequency matrix, and use the Monetary 
 
 We will first use a `SELECT *` CTE to load all our payments data. The columns that we will be using for the segmentation are the following:
 
-* **user\_id:** Unique identifier for each user or customer
-* **payment\_date:** Date of each customer’s payment
-* **payment\_id:** Unique identifier of each payment
-* **payment\_amount:** Transacted amount of each payment
+* **user_id:** Unique identifier for each user or customer
+* **payment_date:** Date of each customer’s payment
+* **payment_id:** Unique identifier of each payment
+* **payment_amount:** Transacted amount of each payment
 
 ```sql
 WITH payments AS(
+
     SELECT *
+
     FROM ref {{'fact_payments'}}
+
 ),
 ```
 
-| user\_id | payment\_date       | payment\_id | payment\_amount |
-| -------- | ------------------- | ----------- | --------------- |
-| A        | 2022-11-28 14:41:45 | AA          | 2588.35         |
-| B        | 2022-11-28 14:42:37 | BB          | 10104.99        |
-| C        | 2022-11-28 14:42:51 | CC          | 2588.35         |
-| D        | 2022-11-28 14:43:42 | DD          | 580.5           |
-| E        | 2022-11-28 14:44:44 | EE          | 462.36          |
+| user_id | payment_date        | payment_id | payment_amount |
+| ------- | ------------------- | ---------- | -------------- |
+| A       | 2022-11-28 14:41:45 | AA         | 2588.35        |
+| B       | 2022-11-28 14:42:37 | BB         | 10104.99       |
+| C       | 2022-11-28 14:42:51 | CC         | 2588.35        |
+| D       | 2022-11-28 14:43:42 | DD         | 580.5          |
+| E       | 2022-11-28 14:44:44 | EE         | 462.36         |
 
 Next we will calculate the RFM (recency, frequency and monetary value) for each user:
 
-* **max\_payment\_date:** Last payment date of each user. We keep it for auditing
+* **max_payment_date:** Last payment date of each user. We keep it for auditing
 * **recency:** Days that passed between the last transaction of each user and today
 * **frequency:** Quantity of user transactions in the analyzed window
 * **monetary:** Transacted amount by the user in the analyzed window
 
 ```sql
 rfm_values AS (
+
     SELECT  user_id,
+
             MAX(payment_date) AS max_payment_date,
+
             NOW() - MAX(payment_date) AS recency,
+
             COUNT(DISTINCT payment_id) AS frequency,
+
             SUM(payment_amount) AS monetary
+
     FROM payments
+
     GROUP BY user_id
+
 ),
 ```
 
-| user\_id | max\_payment\_date  | recency         | frequency | monetary |
-| -------- | ------------------- | --------------- | --------- | -------- |
-| A        | 2023-04-20 10:22:39 | 4 18:20:22.034  | 4         | 83686.65 |
-| B        | 2023-04-20 10:56:15 | 4 17:46:46.034  | 13        | 53196.06 |
-| C        | 2023-04-24 13:19:18 | 0 15:23:43.034  | 22        | 56422.6  |
-| D        | 2023-04-19 19:00:24 | 5 09:42:37.034  | 4         | 2911.16  |
-| E        | 2023-03-23 19:22:00 | 32 09:21:01.034 | 40        | 30595.15 |
+| user_id | max_payment_date    | recency         | frequency | monetary |
+| ------- | ------------------- | --------------- | --------- | -------- |
+| A       | 2023-04-20 10:22:39 | 4 18:20:22.034  | 4         | 83686.65 |
+| B       | 2023-04-20 10:56:15 | 4 17:46:46.034  | 13        | 53196.06 |
+| C       | 2023-04-24 13:19:18 | 0 15:23:43.034  | 22        | 56422.6  |
+| D       | 2023-04-19 19:00:24 | 5 09:42:37.034  | 4         | 2911.16  |
+| E       | 2023-03-23 19:22:00 | 32 09:21:01.034 | 40        | 30595.15 |
 
 There are various approaches to dividing users based on their RFM values. In this model we use percentiles to divide customers into groups based on their relative ranking in each of the three metrics, using the `PERCENT_RANK()` function.
 
 ```sql
 rfm_percentiles AS (
+
     SELECT  user_id,
+
             recency,
+
             frequency,
+
             monetary,
+
             PERCENT_RANK() OVER (ORDER BY recency DESC) AS recency_percentile,
+
             PERCENT_RANK() OVER (ORDER BY frequency ASC) AS frequency_percentile,
+
             PERCENT_RANK() OVER (ORDER BY monetary ASC) AS monetary_percentile
+
     FROM rfm_values
+
 ),
 ```
 
-| user\_id | recency          | frequency | monetary | recency\_percentile | frequency\_percentile | monetary\_percentile |
-| -------- | ---------------- | --------- | -------- | ------------------- | --------------------- | -------------------- |
-| A        | 44 22:06:59.615  | 8         | 960.01   | 0.65                | 0.75                  | 0.5                  |
-| B        | 421 15:21:49.829 | 13        | 2348.49  | 0.09                | 0.84                  | 0.78                 |
-| C        | 1 15:04:48.922   | 7         | 3532.08  | 0.97                | 0.71                  | 0.81                 |
-| D        | 4 21:16:33.112   | 4         | 490.14   | 0.91                | 0.56                  | 0.34                 |
-| E        | 2 08:08:22.921   | 14        | 7239.69  | 0.95                | 0.85                  | 0.28                 |
+| user_id | recency          | frequency | monetary | recency_percentile | frequency_percentile | monetary_percentile |
+| ------- | ---------------- | --------- | -------- | ------------------ | -------------------- | ------------------- |
+| A       | 44 22:06:59.615  | 8         | 960.01   | 0.65               | 0.75                 | 0.5                 |
+| B       | 421 15:21:49.829 | 13        | 2348.49  | 0.09               | 0.84                 | 0.78                |
+| C       | 1 15:04:48.922   | 7         | 3532.08  | 0.97               | 0.71                 | 0.81                |
+| D       | 4 21:16:33.112   | 4         | 490.14   | 0.91               | 0.56                 | 0.34                |
+| E       | 2 08:08:22.921   | 14        | 7239.69  | 0.95               | 0.85                 | 0.28                |
 
 Now that we have the percentiles of each RFM value of each user, we can assign them a score based on were they end up on the distribution, going by steps of 0.2 or 20% each:
 
-* **recency\_score:** Recency percentile values grouped from 1 to 5
-* **frequency\_score:** Frequency percentile values grouped from 1 to 5
-* **monetary\_score:** Monetary percentile values grouped from 1 to 5
+* **recency_score:** Recency percentile values grouped from 1 to 5
+* **frequency_score:** Frequency percentile values grouped from 1 to 5
+* **monetary_score:** Monetary percentile values grouped from 1 to 5
 
 ```sql
 rfm_scores AS(
+
     SELECT  *,
+
             CASE
+
                 WHEN recency_percentile >= 0.8 THEN 5
+
                 WHEN recency_percentile >= 0.6 THEN 4
+
                 WHEN recency_percentile >= 0.4 THEN 3
+
                 WHEN recency_percentile >= 0.2 THEN 2
+
                 ELSE 1
+
                 END AS recency_score,
+
             CASE
+
                 WHEN frequency_percentile >= 0.8 THEN 5
+
                 WHEN frequency_percentile >= 0.6 THEN 4
+
                 WHEN frequency_percentile >= 0.4 THEN 3
+
                 WHEN frequency_percentile >= 0.2 THEN 2
+
                 ELSE 1
+
                 END AS frequency_score,
+
             CASE
+
                 WHEN monetary_percentile >= 0.8 THEN 5
+
                 WHEN monetary_percentile >= 0.6 THEN 4
+
                 WHEN monetary_percentile >= 0.4 THEN 3
+
                 WHEN monetary_percentile >= 0.2 THEN 2
+
                 ELSE 1
+
                 END AS monetary_score
+
     FROM rfm_percentiles
+
 ),
 ```
 
-| user\_id | recency\_percentile | frequency\_percentile | monetary\_percentile | recency\_score | frequency\_score | monetary\_score |
-| -------- | ------------------- | --------------------- | -------------------- | -------------- | ---------------- | --------------- |
-| A        | 0.26                | 0.3                   | 0.12                 | 2              | 2                | 1               |
-| B        | 0.94                | 0.38                  | 0.23                 | 5              | 2                | 2               |
-| C        | 0.85                | 0.96                  | 0.87                 | 5              | 5                | 5               |
-| D        | 0.71                | 0.63                  | 0.93                 | 4              | 4                | 5               |
-| E        | 0.67                | 0.51 lo               | 0.76                 | 4              | 3                | 5               |
+| user_id | recency_percentile | frequency_percentile | monetary_percentile | recency_score | frequency_score | monetary_score |
+| ------- | ------------------ | -------------------- | ------------------- | ------------- | --------------- | -------------- |
+| A       | 0.26               | 0.3                  | 0.12                | 2             | 2               | 1              |
+| B       | 0.94               | 0.38                 | 0.23                | 5             | 2               | 2              |
+| C       | 0.85               | 0.96                 | 0.87                | 5             | 5               | 5              |
+| D       | 0.71               | 0.63                 | 0.93                | 4             | 4               | 5              |
+| E       | 0.67               | 0.51 lo              | 0.76                | 4             | 3               | 5              |
 
 Lastly, we can segment the users by their frequency and recency scores based on the proposed R-F matrix:
 
-* **rfm\_segment:** Segment of each user based on a mapping of the recency and frequency scores.
+* **rfm_segment:** Segment of each user based on a mapping of the recency and frequency scores.
 
 ```sql
 
+
 rfm_segment AS(
+
 SELECT *,
+
         CASE
+
             WHEN recency_score <= 2
+
                 AND frequency_score <= 2 THEN 'Hibernating'
+
             WHEN recency_score <= 2
+
                 AND frequency_score <= 4 THEN 'At Risk'
+
             WHEN recency_score <= 2
+
                 AND frequency_score <= 5 THEN 'Cannot Lose Them'
+
             WHEN recency_score <= 3
+
                 AND frequency_score <= 2 THEN 'About to Sleep'
+
             WHEN recency_score <= 3
+
                 AND frequency_score <= 3 THEN 'Need Attention'
+
             WHEN recency_score <= 4
+
                 AND frequency_score <= 1 THEN 'Promising'
+
             WHEN recency_score <= 4
+
                 AND frequency_score <= 3 THEN 'Potential Loyalists'
+
             WHEN recency_score <= 4
+
                 AND frequency_score <= 5 THEN 'Loyal Customers'
+
             WHEN recency_score <= 5
+
                 AND frequency_score <= 1 THEN 'New Customers'
+
             WHEN recency_score <= 5
+
                 AND frequency_score <= 3 THEN 'Potential Loyalists'
+
             ELSE 'Champions'
+
         END AS rfm_segment
+
 FROM  rfm_scores
+
 )
+
 SELECT *
+
 FROM rfm_segment
 ```
 
-| user\_id | recency\_score | frequency\_score | monetary\_score | rfm\_segment        |
-| -------- | -------------- | ---------------- | --------------- | ------------------- |
-| A        | 4              | 3                | 5               | Potential Loyalists |
-| B        | 4              | 5                | 5               | Loyal Customers     |
-| C        | 5              | 4                | 5               | Champions           |
-| D        | 1              | 5                | 5               | Cannot Lose Them    |
-| E        | 1              | 4                | 5               | At Risk             |
+| user_id | recency_score | frequency_score | monetary_score | rfm_segment         |
+| ------- | ------------- | --------------- | -------------- | ------------------- |
+| A       | 4             | 3               | 5              | Potential Loyalists |
+| B       | 4             | 5               | 5              | Loyal Customers     |
+| C       | 5             | 4               | 5              | Champions           |
+| D       | 1             | 5               | 5              | Cannot Lose Them    |
+| E       | 1             | 4               | 5              | At Risk             |
 
 ### RFM model with segmentation history
 
@@ -224,98 +297,191 @@ This next example shows how you can build a model with a snapshot of the user at
 
 ```sql
 WITH payments AS(
+
     SELECT *
+
     FROM ref {{'fact_payments'}}
+
 ),
+
 months AS(
+
 	SELECT NOW() AS date_month
+
     UNION ALL
+
     SELECT DISTINCT date_month AS date_month
+
     FROM ref {{'dim_calendar'}}
+
 ),
+
 payments_with_months AS(
+
     SELECT  user_id,
+
             date_month,
+
             payment_date,
+
             payment_id,
+
             payment_amount
+
     FROM months
+
         JOIN payments ON payment_date <= date_month 
+
 ),
+
 rfm_values AS (
+
     SELECT  user_id,
+
             date_month,
+
             MAX(payment_date) AS max_payment_date,
+
             date_month - MAX(payment_date) AS recency,
+
             COUNT(DISTINCT payment_id) AS frequency,
+
             SUM(payment_amount) AS monetary
+
     FROM payments_with_months
+
     GROUP BY user_id, date_month
+
 ),
+
 rfm_percentiles AS (
+
     SELECT  user_id,
+
             date_month,
+
             recency,
+
             frequency,
+
             monetary,
+
             PERCENT_RANK() OVER (ORDER BY recency DESC) AS recency_percentile,
+
             PERCENT_RANK() OVER (ORDER BY frequency ASC) AS frequency_percentile,
+
             PERCENT_RANK() OVER (ORDER BY monetary ASC) AS monetary_percentile
+
     FROM rfm_values
+
 ),
+
 rfm_scores AS(
+
     SELECT  *,
+
             CASE
+
                 WHEN recency_percentile >= 0.8 THEN 5
+
                 WHEN recency_percentile >= 0.6 THEN 4
+
                 WHEN recency_percentile >= 0.4 THEN 3
+
                 WHEN recency_percentile >= 0.2 THEN 2
+
                 ELSE 1
+
                 END AS recency_score,
+
             CASE
+
                 WHEN frequency_percentile >= 0.8 THEN 5
+
                 WHEN frequency_percentile >= 0.6 THEN 4
+
                 WHEN frequency_percentile >= 0.4 THEN 3
+
                 WHEN frequency_percentile >= 0.2 THEN 2
+
                 ELSE 1
+
                 END AS frequency_score,
+
             CASE
+
                 WHEN monetary_percentile >= 0.8 THEN 5
+
                 WHEN monetary_percentile >= 0.6 THEN 4
+
                 WHEN monetary_percentile >= 0.4 THEN 3
+
                 WHEN monetary_percentile >= 0.2 THEN 2
+
                 ELSE 1
+
                 END AS monetary_score
+
     FROM rfm_percentiles
+
 ),
+
 rfm_segment AS(
+
 SELECT *,
+
         CASE
+
             WHEN recency_score <= 2
+
                 AND frequency_score <= 2 THEN 'Hibernating'
+
             WHEN recency_score <= 2
+
                 AND frequency_score <= 4 THEN 'At Risk'
+
             WHEN recency_score <= 2
+
                 AND frequency_score <= 5 THEN 'Cannot Lose Them'
+
             WHEN recency_score <= 3
+
                 AND frequency_score <= 2 THEN 'About to Sleep'
+
             WHEN recency_score <= 3
+
                 AND frequency_score <= 3 THEN 'Need Attention'
+
             WHEN recency_score <= 4
+
                 AND frequency_score <= 1 THEN 'Promising'
+
             WHEN recency_score <= 4
+
                 AND frequency_score <= 3 THEN 'Potential Loyalists'
+
             WHEN recency_score <= 4
+
                 AND frequency_score <= 5 THEN 'Loyal Customers'
+
             WHEN recency_score <= 5
+
                 AND frequency_score <= 1 THEN 'New Customers'
+
             WHEN recency_score <= 5
+
                 AND frequency_score <= 3 THEN 'Potential Loyalists'
+
             ELSE 'Champions'
+
         END AS rfm_segment
+
 FROM  rfm_scores
+
 )
+
 SELECT *
+
 FROM rfm_segment
 ```
 
@@ -325,14 +491,19 @@ The original query uses the current date (obtained by using the `NOW()` function
 
 ```sql
 months AS(
+
 	SELECT NOW() AS date_month
+
     UNION ALL
+
     SELECT DISTINCT date_month AS date_month
+
     FROM ref {{'dim_calendar'}}
+
 ),
 ```
 
-| date\_month        |
+| date_month         |
 | ------------------ |
 | 2023-04-25 5:51:09 |
 | 2023-04-01 0:00:00 |
@@ -345,25 +516,33 @@ months AS(
 
 ```sql
 payments_with_months AS(
+
     SELECT  user_id,
+
             date_month,
+
             payment_date,
+
             payment_id,
+
             payment_amount
+
     FROM months
+
         JOIN payments ON payment_date <= date_month 
+
 ),
 ```
 
-| user\_id | date\_month        | payment\_date       | payment\_id | amount |
-| -------- | ------------------ | ------------------- | ----------- | ------ |
-| A        | 2023-04-25 5:55:05 | 2022-04-16 19:41:05 | BB          | 120    |
-| A        | 2023-04-25 5:55:05 | 2023-03-23 18:17:46 | AA          | 160    |
-| A        | 2023-04-01 0:00:00 | 2023-03-23 18:17:46 | AA          | 160    |
-| B        | 2023-04-25 5:55:05 | 2022-08-23 17:52:44 | CC          | 90     |
-| B        | 2023-04-01 0:00:00 | 2022-08-23 17:52:44 | CC          | 90     |
-| E        | 2023-04-25 5:55:05 | 2023-02-05 12:17:19 | EE          | 10630  |
-| E        | 2023-04-01 0:00:00 | 2023-02-05 12:17:19 | EE          | 10630  |
+| user_id | date_month         | payment_date        | payment_id | amount |
+| ------- | ------------------ | ------------------- | ---------- | ------ |
+| A       | 2023-04-25 5:55:05 | 2022-04-16 19:41:05 | BB         | 120    |
+| A       | 2023-04-25 5:55:05 | 2023-03-23 18:17:46 | AA         | 160    |
+| A       | 2023-04-01 0:00:00 | 2023-03-23 18:17:46 | AA         | 160    |
+| B       | 2023-04-25 5:55:05 | 2022-08-23 17:52:44 | CC         | 90     |
+| B       | 2023-04-01 0:00:00 | 2022-08-23 17:52:44 | CC         | 90     |
+| E       | 2023-04-25 5:55:05 | 2023-02-05 12:17:19 | EE         | 10630  |
+| E       | 2023-04-01 0:00:00 | 2023-02-05 12:17:19 | EE         | 10630  |
 
 ### Getting the latest status
 
@@ -371,15 +550,25 @@ Once we have our historical model built, we can add another model that runs afte
 
 ```sql
 WITH rfm_segments AS(
+
 	SELECT *
+
 	FROM ref {{'model_rfm_segments_hist'}}
+
 ),	
+
 current_segments AS(
+
 	SELECT *
+
 	FROM rfm_segments
+
 	WHERE date_month = (SELECT MAX(date_month) FROM rfm_segments)
+
 )
+
 SELECT *
+
 FROM current_segments
 ```
 

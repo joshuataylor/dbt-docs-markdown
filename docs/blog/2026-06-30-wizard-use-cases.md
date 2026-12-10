@@ -46,8 +46,12 @@ A common metric that I look at when thinking about the financial market is volat
 ```text
 V = σ_1yr / P_current
 
+
+
 where:
+
   σ_1yr     = trailing one-year standard deviation of the price
+
   P_current = the latest close
 ```
 
@@ -55,17 +59,23 @@ Take the one-year standard deviation of a price, divide by the current price, an
 
 ```yaml
 - name: annualized_volatility_ratio
+
   type: ratio
+
   type_params:
+
     numerator:
+
       name: price_volatility_proxy
+
     denominator:
+
       name: max_close_price
 ```
 
 This was Wizard’s first attempt, pretty simple. It failed during the validation loop because it had two modeling problems:
 
-1. `Max_close_price` was not quite the expression I wanted, current\last\_price was what I needed, not the max close over a current window.
+1. `Max_close_price` was not quite the expression I wanted, current\last_price was what I needed, not the max close over a current window.
 2. It depended on cross-metric references in metrics.yml, which became fragile once Wizard migrated metrics inline to be in support of fusion.
 
 For validation Wizard had to work within the following constraints:
@@ -80,10 +90,15 @@ The version that shipped is the least clever of the three but it worked.
 
 ```yaml
 - name: annualized_volatility_ratio
+
   label: Annualized Volatility Ratio
+
   description: Average ratio of 1-year price StdDev to close price, a dimensionless proxy for annualized volatility. Higher means more volatile relative to price level.
+
   type: simple
+
   agg: average
+
   expr: std_diff_1yr / nullif(current_price, 0)
 ```
 

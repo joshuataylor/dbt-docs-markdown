@@ -6,12 +6,19 @@ The `dbt ls` command lists resources in your dbt project. It accepts selector ar
 
 ```text
 dbt ls
+
      [--resource-type {model,semantic_model,source,seed,snapshot,metric,test,exposure,analysis,function,default,all}]
+
      [--select SELECTION_ARG [SELECTION_ARG ...]]
+
      [--models SELECTOR [SELECTOR ...]]
+
      [--exclude SELECTOR [SELECTOR ...]]
+
      [--selector YML_SELECTOR_NAME] # legacy flag; use `--select selector:SELECTOR_NAME` in v1.12+
+
      [--output {json,name,path,selector}]
+
      [--output-keys KEY_NAME [KEY_NAME]]
 ```
 
@@ -49,11 +56,17 @@ The following examples show how to use the `dbt ls` command to list resources in
 
 ```bash
 dbt ls --select snowplow.*
+
 snowplow.snowplow_base_events
+
 snowplow.snowplow_base_web_page_context
+
 snowplow.snowplow_id_map
+
 snowplow.snowplow_page_views
+
 snowplow.snowplow_sessions
+
 ...
 ```
 
@@ -61,10 +74,15 @@ snowplow.snowplow_sessions
 
 ```bash
 dbt ls --select tag:nightly --resource-type test
+
 my_project.schema_test.not_null_orders_order_id
+
 my_project.schema_test.unique_orders_order_id
+
 my_project.schema_test.not_null_products_product_id
+
 my_project.schema_test.unique_products_product_id
+
 ...
 ```
 
@@ -72,7 +90,9 @@ my_project.schema_test.unique_products_product_id
 
 ```bash
 dbt ls --select config.materialized:incremental,test_type:schema
+
 model.my_project.logs_parsed
+
 model.my_project.events_categorized
 ```
 
@@ -80,8 +100,11 @@ model.my_project.events_categorized
 
 ```bash
 dbt ls --select snowplow.* --output json
+
 {"name": "snowplow_events", "resource_type": "model", "package_name": "snowplow",  ...}
+
 {"name": "snowplow_page_views", "resource_type": "model", "package_name": "snowplow",  ...}
+
 ...
 ```
 
@@ -89,8 +112,11 @@ dbt ls --select snowplow.* --output json
 
 ```bash
 dbt ls --select snowplow.* --output json --output-keys "name resource_type description"
+
 {"name": "snowplow_events", "description": "This is a pretty cool model",  ...}
+
 {"name": "snowplow_page_views", "description": "This model is even cooler",  ...}
+
 ...
 ```
 
@@ -106,9 +132,13 @@ dbt ls -s +semantic_model:orders
 
 ```bash
 dbt ls --select snowplow.* --output path
+
 models/base/snowplow_base_events.sql
+
 models/base/snowplow_base_web_page_context.sql
+
 models/identification/snowplow_id_map.sql
+
 ...
 ```
 
@@ -118,6 +148,8 @@ List all functions in your project:
 
 ```bash
 dbt list --select "resource_type:function" # or dbt ls --resource-type function
+
 jaffle_shop.area_of_circle
+
 jaffle_shop.whoami
 ```

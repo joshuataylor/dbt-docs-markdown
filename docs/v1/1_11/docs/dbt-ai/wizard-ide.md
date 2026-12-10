@@ -132,6 +132,12 @@ You can select one of the following options:
 
 After you run a command, dbt Wizard adds an icon and a tooltip to the Studio IDE [**Commands** tab](../platform/studio-ide/ide-user-interface.md#console-section) results. This helps you distinguish agent-run commands from manually run commands in the run results and logs.
 
+### Lineage in chat
+
+When dbt Wizard looks up lineage, for example when you ask about model dependencies, it shows the result as a lineage graph in the chat.
+
+In the Studio IDE, dbt Wizard reads lineage from your development session. The graph includes models you just created or changed, even before you commit them.
+
 ### Bringing your own skills
 
 You can extend dbt Wizard with custom skills to encode your team's SQL conventions, naming rules, and modeling workflows — so you don't repeat them in every prompt. See [Skills](./wizard-platform-skills.md) for the full reference, including how to create, structure, and invoke skills.
@@ -179,23 +185,15 @@ The dbt v2 migration workflow is accessible through the dbt Wizard in the Studio
 
 1. From the job list, click the **Review job** button for a job with a successful run.
    * If you don't see the **Review job** button, enable the **Show dbt v2 eligibility** toggle in the job list.
-
 2. In the **dbt v2 eligibility unknown for this job** pop-up, click **Debug in Studio with dbt Wizard**.
-
 3. dbt redirects you to the Studio IDE and sets your personal development environment to dbt v2.
-
 4. dbt Wizard opens and automatically triggers the dbt v2 migration skill with this prompt:
-
    ```text
    I need help fixing dbt v2 compatibility issues in this project. Please investigate and resolve any deprecation warnings or incompatibilities. Please use the migrating-dbt-core-to-fusion skill to guide this.
    ```
-
 5. Review and approve dbt Wizard's permission requests so it can run the commands it needs.
-
 6. The dbt Wizard iteratively runs `dbt compile`, reads the results, and applies fixes until it reaches a successful compile or encounters an error it can't resolve. If it gets blocked, it exits cleanly, explains what it could not fix, and creates and links to a markdown file summarizing all changes made.
-
 7. When the project compiles with no warnings or errors, commit and publish your changes.
-
 8. After you merge the changes, wait for the job to run again or run it manually on dbt v2.
 
 ![The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.](/img/docs/dbt-platform/v2-migration-workflow.gif?v=2 "The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.")The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.

@@ -50,18 +50,31 @@ Add the following configuration to your `profiles.yml` file to define Confluent 
 
 ```yaml
 my_confluent_project:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: confluent
+
       cloud_provider: aws
+
       cloud_region: us-east-1
+
       organization_id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+
       compute_pool_id: lfcp-xxxxx
+
       environment_id: env-xxxxx
+
       dbname: my_kafka_cluster
+
       flink_api_key: "{{ env_var('CONFLUENT_FLINK_API_KEY') }}"
+
       flink_api_secret: "{{ env_var('CONFLUENT_FLINK_API_SECRET') }}"
+
       threads: 1
 ```
 
@@ -100,6 +113,7 @@ Use environment variables to configure your profile, especially in CI/CD pipelin
 
 ```bash
 export CONFLUENT_FLINK_API_KEY=your-api-key
+
 export CONFLUENT_FLINK_API_SECRET=your-api-secret
 ```
 
@@ -107,5 +121,6 @@ Then reference them in `profiles.yml` using the `env_var` Jinja function:
 
 ```yaml
 flink_api_key: "{{ env_var('CONFLUENT_FLINK_API_KEY') }}"
+
 flink_api_secret: "{{ env_var('CONFLUENT_FLINK_API_SECRET') }}"
 ```

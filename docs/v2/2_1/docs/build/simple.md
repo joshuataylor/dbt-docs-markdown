@@ -29,25 +29,45 @@ Note that you must define simple metrics within a semantic model's YAML entry.
 
 ```yaml
 models: 
+
   - name: my_model
+
     semantic_model: 
+
       enabled: true
+
      ...
+
     metrics:
+
       - name: my_simple_metric # Required
+
         description: The metric description # Optional
+
         label: My simple metric label # Optional
+
         type: simple  # Required
+
         agg: count_distinct # Required sum | max | min | average | median | count_distinct | percentile, and sum_boolean
+
         expr: case when is_a then 1 else 0 end # Optional for simple metric, defaults to name of metric
+
         join_to_timespine: true
+
         fill_nulls_with: 0
 
+
+
       - name: my_simple_metric_that_uses_the_other_time_dimension
+
         description: The metric description
+
         label: My simple metric that uses the other time dimension label
+
         type: simple
+
         agg: count_distinct
+
         agg_time_dimension: my_other_time_dimension_column # Optional, if not using the default time dimension
 ```
 
@@ -59,24 +79,43 @@ For advanced data modeling, you can use `fill_nulls_with` and `join_to_timespine
 
 ```yaml
   metrics:
+
     - name: customers
+
       description: Count of customers
+
       type: simple
+
       label: Count of customers
+
       agg: count
+
       expr: customers 
+
       fill_nulls_with: 0
+
       join_to_timespine: true
+
       filter: "{{ Dimension('customer__customer_total') }} >= 20"
+
       # alias is not supported on simple metrics 
+
       # use alias in input_metrics when referencing this metric in derived, ratio, or conversion metrics
 
+
+
     - name: large_orders
+
       description: "Order with order values over 20."
+
       type: simple
+
       label: Large orders
+
       agg: count
+
       expr: orders 
+
       filter: "{{ Dimension('customer__order_total_dim') }} >= 20"
 ```
 

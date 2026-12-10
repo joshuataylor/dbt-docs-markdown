@@ -1,14 +1,20 @@
-# allow\_clones
+# allow_clones
 
 profiles.yml
 
 ```yaml
 my_project:
+
   outputs:
+
     prod:
+
       type: snowflake
+
       # ... other connection settings
+
       allow_clones: true | false
+
   target: dev
 ```
 

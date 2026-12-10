@@ -33,15 +33,25 @@ To connect to RisingWave with dbt, you need to add a RisingWave profile to your 
 
 ```yaml
 default:
+
   outputs:
+
     dev:
+
       type: risingwave
+
       host: [host name] 
+
       user: [user name]
+
       pass: [password]
+
       dbname: [database name]
+
       port: [port]
+
       schema: [dbt schema]
+
   target: dev
 ```
 

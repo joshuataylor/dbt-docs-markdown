@@ -1,4 +1,4 @@
-# invalidate\_hard\_deletes legacy
+# invalidate_hard_deletes legacy
 
 Legacy opt-in configuration to enable invalidating hard deleted records while snapshotting the query.
 
@@ -14,19 +14,27 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
   - name: snapshot
+
     relation: source('my_source', 'my_table')
+
     config:
+
       strategy: timestamp
+
       invalidate_hard_deletes: true | false
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +strategy: timestamp
+
     +invalidate_hard_deletes: true
 ```
 
@@ -46,13 +54,22 @@ snapshots/orders.yml
 
 ```yaml
 snapshots:
+
   - name: orders_snapshot
+
     relation: source('jaffle_shop', 'orders')
+
     config:
+
       schema: snapshots
+
       database: analytics
+
       unique_key: id
+
       strategy: timestamp
+
       updated_at: updated_at
+
       invalidate_hard_deletes: true
 ```

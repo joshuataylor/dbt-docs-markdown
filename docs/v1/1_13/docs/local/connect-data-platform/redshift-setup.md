@@ -29,8 +29,8 @@ For Redshift-specific configuration, please refer to [Redshift configs.](../../.
 | `type`                   | redshift                                                                                                 | The type of data warehouse you are connecting to                                                                                                                                                                                 |
 | `host`                   | `hostname.region.redshift.amazonaws.com` or `workgroup.account.region.redshift-serverless.amazonaws.com` | Host of cluster                                                                                                                                                                                                                  |
 | `port`                   | 5439                                                                                                     | Port for your Redshift environment                                                                                                                                                                                               |
-| `dbname`                 | my\_db                                                                                                   | Database name                                                                                                                                                                                                                    |
-| `schema`                 | my\_schema                                                                                               | Schema name                                                                                                                                                                                                                      |
+| `dbname`                 | my_db                                                                                                    | Database name                                                                                                                                                                                                                    |
+| `schema`                 | my_schema                                                                                                | Schema name                                                                                                                                                                                                                      |
 | `connect_timeout`        | 30                                                                                                       | Number of seconds before the connection times out. Default is `None`                                                                                                                                                             |
 | `sslmode`                | prefer                                                                                                   | optional, set the sslmode to connect to the database. Defaults to `prefer`, which will use 'verify-ca' to connect. For more information on `sslmode`, see Redshift note below                                                    |
 | `role`                   | None                                                                                                     | Optional, user identifier of the current session                                                                                                                                                                                 |
@@ -47,7 +47,7 @@ For Redshift-specific configuration, please refer to [Redshift configs.](../../.
 | `tcp_keepalive_count`    | 5                                                                                                        | Number of times probes will be sent                                                                                                                                                                                              |
 | `drop_without_cascade`   | false                                                                                                    | Optional, default `False`. Omits `CASCADE` from `DROP TABLE/VIEW/MATERIALIZED VIEW` statements. Available in `dbt-redshift` v1.11.0rc3 and later.                                                                                |
 
-For your tcp\_keepalive inputs, we recommend taking a look at the [Redshift documentation](https://docs.aws.amazon.com/redshift/latest/mgmt/troubleshooting-connections.html) for more information on the right configuration for you.
+For your tcp_keepalive inputs, we recommend taking a look at the [Redshift documentation](https://docs.aws.amazon.com/redshift/latest/mgmt/troubleshooting-connections.html) for more information on the right configuration for you.
 
 ## Authentication Parameters
 
@@ -75,24 +75,43 @@ The following table contains the parameters for the database (password-based) co
 
 ```yaml
 company-name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       host: hostname.region.redshift.amazonaws.com
+
       user: username
+
       password: password1
+
       dbname: analytics
+
       schema: analytics
+
       port: 5439
 
+
+
       # Optional Redshift configs:
+
       sslmode: prefer
+
       role: None
+
       ra3_node: true
+
       datasharing: true
+
       autocommit: true
+
       threads: 4
+
       connect_timeout: None
 ```
 
@@ -104,13 +123,13 @@ To set up a Redshift profile using IAM Authentication, set the `method` paramete
 
 If you receive the "You must specify a region" error when using IAM Authentication, then your aws credentials are likely misconfigured. Try running `aws configure` to set up AWS access keys, and pick a default region. If you have any questions, please refer to the official AWS documentation on [Configuration and credential file settings](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html).
 
-| Profile field | Example     | Description                                                                      |
-| ------------- | ----------- | -------------------------------------------------------------------------------- |
-| `method`      | IAM         | use IAM to authenticate via IAM User authentication                              |
-| `iam_profile` | analyst     | dbt will use the specified profile from your \~/.aws/config file                 |
-| `cluster_id`  | cluster\_id | Required for IAM authentication only for provisioned cluster, not for Serverless |
-| `user`        | username    | User querying the database, ignored for Serverless (but field still required)    |
-| `region`      | us-east-1   | Region of your Redshift instance                                                 |
+| Profile field | Example    | Description                                                                      |
+| ------------- | ---------- | -------------------------------------------------------------------------------- |
+| `method`      | IAM        | use IAM to authenticate via IAM User authentication                              |
+| `iam_profile` | analyst    | dbt will use the specified profile from your \~/.aws/config file                 |
+| `cluster_id`  | cluster_id | Required for IAM authentication only for provisioned cluster, not for Serverless |
+| `user`        | username   | User querying the database, ignored for Serverless (but field still required)    |
+| `region`      | us-east-1  | Region of your Redshift instance                                                 |
 
 #### Example profiles.yml for IAM
 
@@ -118,30 +137,55 @@ If you receive the "You must specify a region" error when using IAM Authenticati
 
 ```yaml
   my-redshift-db:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       method: iam
+
       cluster_id: CLUSTER_ID
+
       host: hostname.region.redshift.amazonaws.com
+
       user: alice
+
       iam_profile: analyst
+
       region: us-east-1
+
       dbname: analytics
+
       schema: analytics
+
       port: 5439
 
+
+
       # Optional Redshift configs:
+
       threads: 4
+
       connect_timeout: None 
+
       retries: 1 
+
       role: None
+
       sslmode: prefer
+
       ra3_node: true
+
       datasharing: true
+
       autocommit: true
+
       autocreate: true
+
       db_groups: ['ANALYSTS']
 ```
 
@@ -176,22 +220,39 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       method: browser_identity_center
+
       host: hostname.region.redshift.amazonaws.com
+
       port: 5439
+
       dbname: analytics
+
       schema: analytics
+
       idc_region: us-east-1
+
       issuer_url: https://identitycenter.amazonaws.com/ssoins-1234567890abcdef
 
+
+
       # Optional
+
       idp_listen_port: 7890
+
       idc_client_display_name: Amazon Redshift driver
+
       idp_response_timeout: 60
+
       threads: 4
 ```
 
@@ -234,20 +295,35 @@ If desired, you can define a separate target with `autocommit=True` as such:
 
 ```yaml
 profile-to-my-RS-target:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       ...
+
       autocommit: False
+
       
+
   
+
   profile-to-my-RS-target-with-autocommit-enabled:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       ...
+
       autocommit: True
 ```
 
@@ -265,12 +341,19 @@ profiles.yml
 
 ```yml
 company-name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       host: hostname.region.redshift.amazonaws.com
+
       ...
+
       datasharing: true  # default: false
 ```
 
@@ -278,6 +361,8 @@ Once enabled, you can materialize a model into a different database by setting `
 
 ```sql
 {{ config(database='other_db') }}
+
+
 
 select * from {{ ref('my_model') }}
 ```

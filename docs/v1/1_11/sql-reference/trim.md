@@ -18,20 +18,25 @@ Like we said earlier, the default `<characters_to_remove>` is a blank space, suc
 
 ```sql
 select
+
     first_name,
+
     concat('*', first_name, '**') as test_string,
+
     trim(test_string, '*') as back_to_first_name
+
 from {{ ref('customers') }}
+
 limit 3
 ```
 
 After running this query, the resulting `orders` table will look like this:
 
-| first\_name | test\_string | back\_to\_first\_name |
-| ----------- | ------------ | --------------------- |
-| Julia       | *Julia*\*    | Julia                 |
-| Max         | *Max*\*      | Max                   |
-| Laura       | *Laura*\*    | Laura                 |
+| first_name | test_string | back_to_first_name |
+| ---------- | ----------- | ------------------ |
+| Julia      | *Julia*\*   | Julia              |
+| Max        | *Max*\*     | Max                |
+| Laura      | *Laura*\*   | Laura              |
 
 In this query, you’re adding superfluous asterisks to a string using the [CONCAT function](./concat.md) and recleaning it using the TRIM function. Even though I specified one asterisk in the TRIM function itself, it recognizes that as a pattern to remove from the beginning and end of a string, which is why the double asterisks (\*\*) were removed from the end of the `test_string` column.
 

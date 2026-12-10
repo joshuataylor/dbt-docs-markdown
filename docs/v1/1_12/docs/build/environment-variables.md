@@ -1,6 +1,6 @@
 # Environment variables
 
-Environment variables can be used to customize the behavior of a dbt project depending on where the project is running. Refer to the docs on [env\_var](../../reference/dbt-jinja-functions/env_var.md) for more information on how to call the Jinja function `{{env_var('DBT_KEY','OPTIONAL_DEFAULT')}}` in your project code.
+Environment variables can be used to customize the behavior of a dbt project depending on where the project is running. Refer to the docs on [env_var](../../reference/dbt-jinja-functions/env_var.md) for more information on how to call the Jinja function `{{env_var('DBT_KEY','OPTIONAL_DEFAULT')}}` in your project code.
 
 Environment Variable Naming and Prefixing
 
@@ -91,7 +91,7 @@ While all environment variables are encrypted at rest in dbt, dbt has additional
 
 Environment variables prefixed with `DBT_ENV_SECRET_` are protected with additional security controls. They are encrypted at rest using an encryption key (for example, AWS KMS when your deployment is hosted on AWS) and can only be accessed by decrypting them with that key. Decryption is restricted to specific flows where the value is required, such as when a job runs. Secret keys are never written to logs or error messages and are obfuscated in dbt, so they are not exposed in the UI or artifacts, and are only available to dbt at runtime as needed.
 
-![DBT\_ENV\_SECRET prefix obfuscation](</img/docs/dbt-platform/using-dbt-platform/Environment Variables/DBT_ENV_SECRET.png?v=2> "DBT_ENV_SECRET prefix obfuscation")DBT\_ENV\_SECRET prefix obfuscation
+![DBT_ENV_SECRET prefix obfuscation](</img/docs/dbt-platform/using-dbt-platform/Environment Variables/DBT_ENV_SECRET.png?v=2> "DBT_ENV_SECRET prefix obfuscation")DBT_ENV_SECRET prefix obfuscation
 
 **Note**: An environment variable can be used to store a [git token for repo cloning](./environment-variables.md#clone-private-packages). We recommend you make the git token's permissions read only and consider using a machine account or service user's PAT with limited repo access in order to practice good security hygiene.
 
@@ -174,7 +174,7 @@ Environment variables make it possible to dynamically change the Snowflake virtu
 
 For example, suppose you'd like to run a full-refresh job in an XL warehouse, but your incremental job only needs to run in a medium-sized warehouse. Both jobs are configured in the same dbt environment. In your connection configuration, you can use an environment variable to set the warehouse name to `{{env_var('DBT_WAREHOUSE')}}`. Then in the job settings, you can set a different value for the `DBT_WAREHOUSE` environment variable depending on the job's workload.
 
-Currently, it's not possible to dynamically set environment variables across models within a single run. This is because each env\_var can only have a single set value for the entire duration of the run.
+Currently, it's not possible to dynamically set environment variables across models within a single run. This is because each env_var can only have a single set value for the entire duration of the run.
 
 **Note** — You can also use this method with Databricks SQL Warehouse.
 
@@ -196,24 +196,44 @@ Here's another motivating example that uses the dbt run ID, which is set automat
 
 ```sql
 
+
 {{ config(materialized='incremental', unique_key='user_id') }}
+
+
 
 with users_aggregated as (
 
+
+
     select
+
         user_id,
+
         min(event_time) as first_event_time,
+
         max(event_time) as last_event_time,
+
         count(*) as count_total_events
 
+
+
     from {{ ref('users') }}
+
     group by 1
+
+
 
 )
 
+
+
 select *,
+
     -- Inject the run id if present, otherwise use "manual"
+
     '{{ env_var("DBT_CLOUD_RUN_ID", "manual") }}' as _audit_run_id
+
+
 
 from users_aggregated
 ```

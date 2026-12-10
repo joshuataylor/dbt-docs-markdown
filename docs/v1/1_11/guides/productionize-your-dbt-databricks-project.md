@@ -91,8 +91,8 @@ dbt allows you to write [data tests](../docs/build/data-tests.md) for your data 
 Your CI job will ensure that the models build properly and pass any tests applied to them. We recommend creating a separate *test* environment and having a dedicated service principal. This will ensure the temporary schemas created during CI tests are in their own catalog and cannot unintentionally expose data to other users. Repeat the steps in [Set up your dbt project with Databricks](./set-up-your-databricks-dbt-project.md) to create your *prod* environment to create a *test* environment. After setup, you should have:
 
 * A catalog called *test*
-* A service principal called *dbt\_test\_sp*
-* A new dbt environment called *test* that defaults to the *test* catalog and uses the *dbt\_test\_sp* token in the deployment credentials
+* A service principal called *dbt_test_sp*
+* A new dbt environment called *test* that defaults to the *test* catalog and uses the *dbt_test_sp* token in the deployment credentials
 
 We recommend setting up a dbt CI job. This will decrease the job’s runtime by running and testing only modified models, which also reduces compute spend on the lakehouse. To create a CI job, refer to [Set up CI jobs](../docs/deploy/ci-jobs.md) for details.
 
@@ -165,12 +165,15 @@ Our [Best Practices for dbt and Unity Catalog](../best-practices/dbt-unity-catal
 
 Databricks leverages [Dynamic Views](https://docs.databricks.com/data-governance/unity-catalog/create-views.html#create-a-dynamic-view) to enable data masking based on group membership. Because views in Unity Catalog use Spark SQL, you can implement advanced data masking by using more complex SQL expressions and regular expressions. You can now also apply fine grained access controls like row filters in preview and column masks in preview on tables in Databricks Unity Catalog, which will be the recommended approach to protect sensitive data once this goes GA. Additionally, in the near term, Databricks Unity Catalog will also enable Attribute Based Access Control natively, which will make protecting sensitive data at scale simpler.
 
-To implement data masking in a dbt model, ensure the model materialization configuration is set to view. Next, add a case statement using the is\_account\_group\_member function to identify groups permitted to view plain text values. Then, use regex to mask data for all other users. For example:
+To implement data masking in a dbt model, ensure the model materialization configuration is set to view. Next, add a case statement using the is_account_group_member function to identify groups permitted to view plain text values. Then, use regex to mask data for all other users. For example:
 
 ```sql
 CASE
+
 WHEN is_account_group_member('auditors') THEN email
+
 ELSE regexp_extract(email, '^.*@(.*)$', 1)
+
 END
 ```
 

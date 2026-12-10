@@ -46,19 +46,33 @@ The complexity is hidden in the connector and it’s very intuitive to use. For 
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'insert_overwrite',
+
     partition_by = {
+
       "field": "day",
+
       "data_type": "date"
+
     }
+
 ) }}
 
+
+
 select
+
     day,
+
     campaign_id,
+
     NULLIF(COUNTIF(action = 'impression'), 0) impressions_count
+
 from {{ source('logs', 'tracking_events') }}
+
 group by day, campaign_id
 ```
 
@@ -66,20 +80,35 @@ We only need to add a field to move to ingestion-time partitioning: `"time_inge
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'insert_overwrite',
+
     partition_by = {
+
       "field": "day",
+
       "data_type": "date",
+
       "time_ingestion_partitioning": true
+
     }
+
 ) }}
 
+
+
 select
+
     day,
+
     campaign_id,
+
     NULLIF(COUNTIF(action = 'impression'), 0) impressions_count
+
 from {{ source('logs', 'tracking_events') }}
+
 group by day, campaign_id
 ```
 
@@ -87,6 +116,7 @@ The resulting table schema will be:
 
 ```yaml
 campaign_id INT64
+
 impressions_count INT64
 ```
 
@@ -142,19 +172,33 @@ To move a model to use partition copy instead of a `MERGE` statement, let’s 
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'insert_overwrite',
+
     partition_by = {
+
       "field": "day",
+
       "data_type": "date"
+
     }
+
 ) }}
 
+
+
 select
+
     day,
+
     campaign_id,
+
     NULLIF(COUNTIF(action = 'impression'), 0) impressions_count
+
 from {{ source('logs', 'tracking_events') }}
+
 group by day, campaign_id
 ```
 
@@ -162,20 +206,35 @@ Again we only need to add a field to move to partition copy: `"copy_partitions"
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'insert_overwrite',
+
     partition_by = {
+
       "field": "day",
+
       "data_type": "date",
+
       "copy_partitions": true
+
     }
+
 ) }}
 
+
+
 select
+
     day,
+
     campaign_id,
+
     NULLIF(COUNTIF(action = 'impression'), 0) impressions_count
+
 from {{ source('logs', 'tracking_events') }}
+
 group by day, campaign_id
 ```
 
@@ -201,7 +260,7 @@ Lastly, I wanted to share [Jeremy Cohen’s post](https://discourse.getdbt.com/
 
 [Newer post](./2023-03-24-audit-helper-for-migration.md)
 
-[Audit\_helper in dbt: Bringing data auditing to a higher level](./2023-03-24-audit-helper-for-migration.md)
+[Audit_helper in dbt: Bringing data auditing to a higher level](./2023-03-24-audit-helper-for-migration.md)
 
 [Older post](./2023-02-16-tips-for-the-dbt-certification-exam.md)
 

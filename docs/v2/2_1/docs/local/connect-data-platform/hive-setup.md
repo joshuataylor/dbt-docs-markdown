@@ -45,13 +45,21 @@ This method is only recommended if you have a local install of Hive and want to 
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: hive
+
       host: localhost
+
       port: PORT # default value: 10000
+
       schema: SCHEMA_NAME
+
       
 ```
 
@@ -65,18 +73,31 @@ This is the recommended authentication mechanism to use with Cloudera Data Platf
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
      type: hive
+
      host: HOST_NAME
+
      http_path: YOUR/HTTP/PATH # optional, http path to Hive default value: None
+
      port: PORT # default value: 10000
+
      auth_type: ldap
+
      use_http_transport: BOOLEAN # default value: true
+
      use_ssl: BOOLEAN # TLS should always be used with LDAP to ensure secure transmission of credentials, default value: true
+
      user: USERNAME
+
      password: PASSWORD
+
      schema: SCHEMA_NAME
 ```
 
@@ -90,23 +111,34 @@ The Kerberos authentication mechanism uses GSSAPI to share Kerberos credentials 
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: hive
+
       host: HOSTNAME
+
       port: PORT # default value: 10000
+
       auth_type: GSSAPI
+
       kerberos_service_name: KERBEROS_SERVICE_NAME # default value: None
+
       use_http_transport: BOOLEAN # default value: true
+
       use_ssl: BOOLEAN # TLS should always be used to ensure secure transmission of credentials, default value: true
+
       schema: SCHEMA_NAME
 ```
 
 Note: A typical setup of Cloudera Private Cloud will involve the following steps to setup Kerberos before one can execute dbt commands:
 
 * Get the correct realm config file for your installation (krb5.conf)
-* Set environment variable to point to the config file (export KRB5\_CONFIG=/path/to/krb5.conf)
+* Set environment variable to point to the config file (export KRB5_CONFIG=/path/to/krb5.conf)
 * Set correct permissions for config file (sudo chmod 644 /path/to/krb5.conf)
 * Obtain keytab using kinit (kinit <username@YOUR_REALM.YOUR_DOMAIN>)
 * The keytab is valid for certain period after which you will need to run kinit again to renew validity of the keytab.

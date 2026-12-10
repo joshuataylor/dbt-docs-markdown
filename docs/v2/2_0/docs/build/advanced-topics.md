@@ -6,7 +6,7 @@ This section covers advanced topics for the Semantic Layer and MetricFlow, such 
 
 #### [Fill null values for metrics](./fill-nulls-advanced.md)
 
-[Use fill\_nulls\_with to set null metric values to zero, ensuring numeric values for every data row.](./fill-nulls-advanced.md)
+[Use fill_nulls_with to set null metric values to zero, ensuring numeric values for every data row.](./fill-nulls-advanced.md)
 
 [![](/img/icons/dbt-bit.svg)](./ref-metrics-in-filters.md)
 

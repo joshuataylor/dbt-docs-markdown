@@ -23,20 +23,31 @@ The following resource-specific configurations are only available to Snapshots:
 
 (Applies to dbt v1.9 and later)
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 snapshots:
+
   <resource-path>:
+
     +schema: <string>
+
     +database: <string>
+
     +alias: <string>
+
     +unique_key: <column_name_or_expression>
+
     +strategy: timestamp | check
+
     +updated_at: <column_name>
+
     +check_cols: [<column_name>] | all
+
     +snapshot_meta_column_names: {<dictionary>}
+
     +dbt_valid_to_current: <string> 
+
     +hard_deletes: string
 ```
 
@@ -50,17 +61,29 @@ snapshots/schema.yml
 
 ```yml
 snapshots:
+
   - name: <string>
+
     relation: ref() | source()
+
     config:
+
       database: <string>
+
       schema: <string>
+
       unique_key: <column_name_or_expression>
+
       strategy: timestamp | check
+
       updated_at: <column_name>
+
       check_cols: [<column_name>] | all
+
       snapshot_meta_column_names: {<dictionary>}
+
       hard_deletes: string
+
       dbt_valid_to_current: <string>
 ```
 
@@ -80,6 +103,7 @@ Here's how you can do it:
 
    ```sql
    create table my_snapshot_table_backup as
+
    select * from my_snapshot_table;
    ```
 
@@ -89,7 +113,9 @@ Here's how you can do it:
 
    ```sql
    alter table my_snapshot_table
+
    add column dbt_valid_from timestamp,
+
    add column dbt_valid_to timestamp;
    ```
 
@@ -97,15 +123,25 @@ Here's how you can do it:
 
    ```yaml
    snapshots:
+
      - name: orders_snapshot
+
        relation: source('something','orders')
+
        config:
+
          strategy: timestamp
+
          updated_at: updated_at
+
          unique_key: id
+
          dbt_valid_to_current: "to_date('9999-12-31')"
+
          snapshot_meta_column_names:
+
            dbt_valid_from: start_date
+
            dbt_valid_to: end_date
    ```
 
@@ -131,20 +167,29 @@ General configurations provide broader operational settings applicable across mu
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yaml
 snapshots:
+
   <resource-path>:
+
     +enabled: true | false
+
     +tags: <string> | [<string>]
+
     +alias: <string>
+
     +pre-hook: <sql-statement> | [<sql-statement>]
+
     +post-hook: <sql-statement> | [<sql-statement>]
+
     +persist_docs: {<dict>}
+
     +grants: {<dict>}
+
     +event_time: my_time_field
 ```
 
@@ -156,17 +201,29 @@ snapshots/properties.yml
 
 ```yaml
 
+
 snapshots:
+
   - name: [<snapshot-name>]
+
     relation: source('my_source', 'my_table')
+
     config:
+
       enabled: true | false
+
       tags: <string> | [<string>]
+
       alias: <string>
+
       pre_hook: <sql-statement> | [<sql-statement>]
+
       post_hook: <sql-statement> | [<sql-statement>]
+
       persist_docs: {<dict>}
+
       grants: {<dictionary>}
+
       event_time: my_time_field
 ```
 
@@ -197,10 +254,11 @@ The following examples demonstrate how to configure snapshots using the `dbt_pro
 
   To apply a configuration to all snapshots, including those in any installed [packages](../docs/build/packages.md), nest the configuration directly under the `snapshots` key:
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yml
   snapshots:
+
     +unique_key: id
   ```
 
@@ -210,11 +268,13 @@ The following examples demonstrate how to configure snapshots using the `dbt_pro
 
   For a project named `jaffle_shop`:
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yml
   snapshots:
+
     jaffle_shop:
+
       +unique_key: id
   ```
 
@@ -224,18 +284,27 @@ The following examples demonstrate how to configure snapshots using the `dbt_pro
 
   (Applies to dbt v1.9 and later)
 
-  snapshots/postgres\_app/order\_snapshot.yml
+  snapshots/postgres_app/order_snapshot.yml
 
   ```yaml
   snapshots:
+
    - name: orders_snapshot
+
      relation: source('jaffle_shop', 'orders')
+
      config:
+
        unique_key: id
+
        strategy: timestamp
+
        updated_at: updated_at
+
        persist_docs:
+
          relation: true
+
          columns: true
   ```
 
@@ -245,27 +314,38 @@ The following examples demonstrate how to configure snapshots using the `dbt_pro
 
   For a project named `jaffle_shop`, with a snapshot file within the `snapshots/postgres_app/` directory, where the snapshot is named `orders_snapshot` (as above), this would look like:
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yml
   snapshots:
+
     jaffle_shop:
+
       postgres_app:
+
         orders_snapshot:
+
           +unique_key: id
+
           +strategy: timestamp
+
           +updated_at: updated_at
   ```
 
   You can also define some common configs in a snapshot's `config` block. However, we don't recommend this for a snapshot's required configuration.
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yml
 
+
   snapshots:
+
     - name: orders_snapshot
+
       +persist_docs:
+
         relation: true
+
         columns: true
   ```

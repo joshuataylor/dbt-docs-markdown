@@ -33,34 +33,63 @@ You can reuse the incremental `merge` from [Snowflake pattern 1](./2-incremental
 
 ```sql
 -- models/fct_events.sql
+
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'merge',
+
     unique_key = 'event_id',
+
     cluster_by = ['event_date'],
+
     snowflake_warehouse = 'TRANSFORM_WH'
+
 ) }}
+
+
 
 with source_events as (
 
+
+
     select
+
         event_id,
+
         event_ts::timestamp_ntz       as event_ts,
+
         to_date(event_ts)            as event_date,
+
         user_id,
+
         event_type,
+
         payload
+
     from {{ source('raw', 'events') }}
 
+
+
     {% if is_incremental() %}
+
       -- Only pull new/changed rows since last successful load
+
       where event_ts >
+
             (select max(event_ts) from {{ this }})
+
     {% endif %}
+
+
 
 )
 
+
+
 select *
+
 from source_events;
 ```
 
@@ -72,29 +101,53 @@ The NRT view returns only events with `event_ts` greater than the maximum timest
 
 ```sql
 -- models/fct_events_nrt.sql
+
 {{ config(
+
     materialized = 'view'
+
 ) }}
 
+
+
 with base_max as (
+
     select max(event_ts) as max_event_ts
+
     from {{ ref('fct_events') }}
+
 ),
 
+
+
 fresh_events as (
+
     select
+
         e.event_id,
+
         e.event_ts::timestamp_ntz   as event_ts,
+
         to_date(e.event_ts)         as event_date,
+
         e.user_id,
+
         e.event_type,
+
         e.payload
+
     from {{ source('raw', 'events') }} as e
+
     cross join base_max
+
     where e.event_ts > base_max.max_event_ts
+
 )
 
+
+
 select *
+
 from fresh_events;
 ```
 
@@ -109,28 +162,51 @@ The lambda view combines historical data from the base incremental table with th
 
 ```sql
 -- models/fct_events_lambda.sql
+
 {{ config(
+
     materialized = 'view'
+
 ) }}
 
+
+
 select
+
     event_id,
+
     event_ts,
+
     event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from {{ ref('fct_events') }}
+
+
 
 union all
 
+
+
 select
+
     event_id,
+
     event_ts,
+
     event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from {{ ref('fct_events_nrt') }};
 ```
 

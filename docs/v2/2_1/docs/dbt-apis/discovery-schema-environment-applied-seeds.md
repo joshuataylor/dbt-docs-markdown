@@ -18,29 +18,53 @@ You can specify the `environmentId`, filter by the database, and limit to the fi
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!, $filter: GenericMaterializedFilter) {
+
   environment(id: $environmentId) {
+
     applied {
+
       seeds(
+
         first: 100,
+
         filter: {
+
           database: "analytics"
+
         }
+
       ) {
+
         edges {
+
           node {
+
             description
+
             name
+
             filePath
+
             projectId
+
             fqn
+
             tags
+
             uniqueId
+
             resourceType
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

@@ -8,7 +8,7 @@ Topics include: incremental strategies, segmentation, and partitioning.
 
 ## Configuration of Incremental Models
 
-### Using the on\_schema\_change config parameter
+### Using the on_schema_change config parameter
 
 You can use `on_schema_change` parameter with values `ignore`, `fail` and `append_new_columns`. Value `sync_all_columns` is not supported at this time.
 
@@ -16,25 +16,33 @@ You can use `on_schema_change` parameter with values `ignore`, `fail` and `appen
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     
+
     {{config(materialized = 'incremental',on_schema_change='ignore')}} 
+
     
+
     select * from {{ ref('seed_added') }}
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     
+
       insert into "VMart"."public"."merge" ("id", "name", "some_date")
+
     (
+
         select "id", "name", "some_date"
+
         from "merge__dbt_tmp"
+
     )
 ```
 
@@ -42,30 +50,43 @@ vertica\_incremental.sql
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
       {{config(materialized = 'incremental',on_schema_change='fail')}} 
+
       
+
       
+
       select * from {{ ref('seed_added') }}
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```text
     
+
             The source and target schemas on this incremental model are out of sync!
+
               They can be reconciled in several ways:
+
                 - set the `on_schema_change` config to either append_new_columns or sync_all_columns, depending on your situation.
+
                 - Re-run the incremental model with `full_refresh: True` to update the target schema.
+
                 - update the schema manually and re-run the process.
 
+
+
               Additional troubleshooting context:
+
                  Source columns not in target: {{ schema_changes_dict['source_not_in_target'] }}
+
                  Target columns not in source: {{ schema_changes_dict['target_not_in_source'] }}
+
                  New column types: {{ schema_changes_dict['new_target_types'] }}
 ```
 
@@ -73,12 +94,18 @@ vertica\_incremental.sql
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     
+
    
+
 {{ config( materialized='incremental', on_schema_change='append_new_columns') }}
+
+
+
+
 
 
 
@@ -87,14 +114,19 @@ vertica\_incremental.sql
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     
+
           insert into "VMart"."public"."over" ("id", "name", "some_date", "w", "w1", "t1", "t2", "t3")
+
           (
+
                 select "id", "name", "some_date", "w", "w1", "t1", "t2", "t3"
+
                 from "over__dbt_tmp"
+
           )
 ```
 
@@ -106,78 +138,119 @@ Insert new records without updating or overwriting any existing data. append onl
 
 #### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
 {{ config(  materialized='incremental',     incremental_strategy='append'  ) }} 
+
+
+
 
 
     select * from  public.product_dimension
 
 
+
+
+
     {% if is_incremental() %} 
+
     
+
         where product_key > (select max(product_key) from {{this }}) 
+
     
+
     
+
     {% endif %}
 ```
 
 #### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     
+
    insert into "VMart"."public"."samp" (
 
+
+
         "product_key", "product_version", "product_description", "sku_number", "category_description", 
+
         "department_description", "package_type_description", "package_size", "fat_content", "diet_type",
+
         "weight", "weight_units_of_measure", "shelf_width", "shelf_height", "shelf_depth", "product_price",
+
         "product_cost", "lowest_competitor_price", "highest_competitor_price", "average_competitor_price", "discontinued_flag")
+
     (
+
           select "product_key", "product_version", "product_description", "sku_number", "category_description", "department_description", "package_type_description", "package_size", "fat_content", "diet_type", "weight", "weight_units_of_measure", "shelf_width", "shelf_height", "shelf_depth", "product_price", "product_cost", "lowest_competitor_price", "highest_competitor_price", "average_competitor_price", "discontinued_flag"
 
+
+
           from "samp__dbt_tmp"
+
     )
 ```
 
 **The `merge` strategy**:
 
-Match records based on a unique\_key; update old records, insert new ones. (If no unique\_key is specified, all new data is inserted, similar to append.) The unique\_key config parameter is required for using the merge strategy, the value accepted by this parameter is a single table column.
+Match records based on a unique_key; update old records, insert new ones. (If no unique_key is specified, all new data is inserted, similar to append.) The unique_key config parameter is required for using the merge strategy, the value accepted by this parameter is a single table column.
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
       {{ config( materialized = 'incremental', incremental_strategy = 'merge',  unique_key='promotion_key'   )  }}
+
       
+
       
+
           select * FROM  public.promotion_dimension
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
        
 
+
+
       merge into "VMart"."public"."samp" as DBT_INTERNAL_DEST using "samp__dbt_tmp" as DBT_INTERNAL_SOURCE
+
           on DBT_INTERNAL_DEST."promotion_key" = DBT_INTERNAL_SOURCE."promotion_key"
+
   
+
         when matched then update set
+
         "promotion_key" = DBT_INTERNAL_SOURCE."promotion_key", "price_reduction_type" = DBT_INTERNAL_SOURCE."price_reduction_type", "promotion_media_type" = DBT_INTERNAL_SOURCE."promotion_media_type", "display_type" = DBT_INTERNAL_SOURCE."display_type", "coupon_type" = DBT_INTERNAL_SOURCE."coupon_type", "ad_media_name" = DBT_INTERNAL_SOURCE."ad_media_name", "display_provider" = DBT_INTERNAL_SOURCE."display_provider", "promotion_cost" = DBT_INTERNAL_SOURCE."promotion_cost", "promotion_begin_date" = DBT_INTERNAL_SOURCE."promotion_begin_date", "promotion_end_date" = DBT_INTERNAL_SOURCE."promotion_end_date"
+
         
+
         when not matched then insert
+
           ("promotion_key", "price_reduction_type", "promotion_media_type", "display_type", "coupon_type",
+
            "ad_media_name", "display_provider", "promotion_cost", "promotion_begin_date", "promotion_end_date")
+
         values
+
         (
+
           DBT_INTERNAL_SOURCE."promotion_key", DBT_INTERNAL_SOURCE."price_reduction_type", DBT_INTERNAL_SOURCE."promotion_media_type", DBT_INTERNAL_SOURCE."display_type", DBT_INTERNAL_SOURCE."coupon_type", DBT_INTERNAL_SOURCE."ad_media_name", DBT_INTERNAL_SOURCE."display_provider", DBT_INTERNAL_SOURCE."promotion_cost", DBT_INTERNAL_SOURCE."promotion_begin_date", DBT_INTERNAL_SOURCE."promotion_end_date"
+
         )
 ```
 
@@ -187,30 +260,43 @@ The `merge_update_columns` config parameter is passed to only update the columns
 
 ###### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
     {{ config( materialized = 'incremental', incremental_strategy='merge', unique_key = 'id', merge_update_columns = ["names", "salary"] )}}
+
     
+
         select * from {{ref('seed_tc1')}}
 ```
 
 ###### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
         merge into "VMart"."public"."test_merge" as DBT_INTERNAL_DEST using "test_merge__dbt_tmp" as DBT_INTERNAL_SOURCE on  DBT_INTERNAL_DEST."id" = DBT_INTERNAL_SOURCE."id"
+
         
+
         when matched then update set
+
           "names" = DBT_INTERNAL_SOURCE."names", "salary" = DBT_INTERNAL_SOURCE."salary"
+
         
+
         when not matched then insert
+
         ("id", "names", "salary")
+
         values
+
         (
+
           DBT_INTERNAL_SOURCE."id", DBT_INTERNAL_SOURCE."names", DBT_INTERNAL_SOURCE."salary"
+
         )
 ```
 
@@ -220,11 +306,15 @@ Through the `delete+insert` incremental strategy, you can instruct dbt to use 
 
 ###### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
     {{ config( materialized = 'incremental', incremental_strategy = 'delete+insert',  unique_key='date_key'   )  }}
+
+
+
 
 
           select * FROM  public.date_dimension
@@ -232,21 +322,33 @@ vertica\_incremental.sql
 
 ###### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
         delete from "VMart"."public"."samp"
+
             where (
+
                 date_key) in (
+
                 select (date_key)
+
                 from "samp__dbt_tmp"
+
             );
 
+
+
         insert into "VMart"."public"."samp" (
+
              "date_key", "date", "full_date_description", "day_of_week", "day_number_in_calendar_month", "day_number_in_calendar_year", "day_number_in_fiscal_month", "day_number_in_fiscal_year", "last_day_in_week_indicator", "last_day_in_month_indicator", "calendar_week_number_in_year", "calendar_month_name", "calendar_month_number_in_year", "calendar_year_month", "calendar_quarter", "calendar_year_quarter", "calendar_half_year", "calendar_year", "holiday_indicator", "weekday_indicator", "selling_season")
+
         (
+
             select "date_key", "date", "full_date_description", "day_of_week", "day_number_in_calendar_month", "day_number_in_calendar_year", "day_number_in_fiscal_month", "day_number_in_fiscal_year", "last_day_in_week_indicator", "last_day_in_month_indicator", "calendar_week_number_in_year", "calendar_month_name", "calendar_month_number_in_year", "calendar_year_month", "calendar_quarter", "calendar_year_quarter", "calendar_half_year", "calendar_year", "holiday_indicator", "weekday_indicator", "selling_season"
+
             from "samp__dbt_tmp"
+
         );
 ```
 
@@ -283,10 +385,13 @@ If you want to use `partitions` parameter then you have to partition the table b
 
 ###### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 {{config(materialized = 'incremental',incremental_strategy = 'insert_overwrite',partition_by_string='YEAR(cc_open_date)',partitions=['2023'])}}
+
+
+
 
 
         select * from online_sales.call_center_dimension
@@ -294,29 +399,49 @@ vertica\_incremental.sql
 
 ###### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
         select PARTITION_TABLE('online_sales.update_call_center_dimension');
 
+
+
         SELECT DROP_PARTITIONS('online_sales.update_call_center_dimension', '2023', '2023');
+
       
+
         SELECT PURGE_PARTITION('online_sales.update_call_center_dimension', '2023');
+
       
+
         insert into "VMart"."online_sales"."update_call_center_dimension"
 
+
+
         ("call_center_key", "cc_closed_date", "cc_open_date", "cc_name", "cc_class", "cc_employees",
+
        
+
         "cc_hours", "cc_manager", "cc_address", "cc_city", "cc_state", "cc_region")
+
       
+
         (
 
+
+
             select "call_center_key", "cc_closed_date", "cc_open_date", "cc_name", "cc_class", "cc_employees",
+
         
+
             "cc_hours", "cc_manager", "cc_address", "cc_city", "cc_state", "cc_region"
 
+
+
             from "update_call_center_dimension__dbt_tmp"
+
         );
 ```
 
@@ -336,24 +461,31 @@ To leverage the `ORDER BY` clause of the `CREATE TABLE` statement use the `order
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
         {{ config(  materialized='table',  order_by='product_key') }} 
+
     
+
         select * from public.product_dimension
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
         create  table  "VMart"."public"."order_s__dbt_tmp" as 
+
             
+
              ( select * from public.product_dimension)
+
               
+
                  order by product_key;
 ```
 
@@ -369,27 +501,37 @@ To learn more about segmented by clause check [here](https://www.vertica.com/doc
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
    
+
         {{ config( materialized='table', segmented_by_string='product_key'  )  }}  
+
         
+
         
+
         select * from public.product_dimension
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
       create  table
+
         
+
         "VMart"."public"."segmented_by__dbt_tmp"
+
         
+
         as (select * from public.product_dimension)
+
           
+
              segmented by product_key  ALL NODES;
 ```
 
@@ -403,24 +545,31 @@ If you want to pass `segmented_by_all_nodes` parameter then you have to segment 
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
         {{ config( materialized='table', segmented_by_string='product_key' ,segmented_by_all_nodes='True' )  }}  
+
         
+
             select * from public.product_dimension
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
           
+
         create  table   "VMart"."public"."segmented_by__dbt_tmp" as
+
               
+
           (select * from public.product_dimension)
+
                   
+
             segmented by product_key  ALL NODES;
 ```
 
@@ -432,11 +581,15 @@ To leverage the`UNSEGMENTED ALL NODES` clause of the `CREATE TABLE` statement, u
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
       
+
      {{config(materialized='table',no_segmentation='true')}}
+
+
+
 
 
           select * from public.product_dimension
@@ -444,20 +597,31 @@ vertica\_incremental.sql
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
        
+
   
+
            create  table
+
                       "VMart"."public"."ww__dbt_tmp"
+
     
+
                    INCLUDE SCHEMA PRIVILEGES as (
+
     
+
                 select * from public.product_dimension )
+
                 
+
                         UNSEGMENTED ALL NODES ;
+
     
+
   
 ```
 
@@ -473,27 +637,37 @@ To learn more about partition by clause check [here](https://www.vertica.com/doc
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
       
+
       {{ config( materialized='table', partition_by_string='employee_age' )}} 
+
     
+
       
+
         select * FROM public.employee_dimension
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
         create table "VMart"."public"."test_partition__dbt_tmp" as 
+
         
+
         ( select * FROM public.employee_dimension); 
+
         
+
         alter table "VMart"."public"."test_partition__dbt_tmp"
+
          
+
         partition BY employee_age
 ```
 
@@ -507,42 +681,67 @@ If you want to pass `partition_by_active_count` parameter then you have to parti
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     {{ config( materialized='table', 
+
     partition_by_string='employee_age',    
+
     partition_by_group_by_string="""
+
                                   CASE WHEN employee_age < 5 THEN 1
+
                                   WHEN employee_age>50 THEN 2
+
                                   ELSE 3 END""",
+
     
+
     partition_by_active_count = 2) }}
 
 
+
+
+
       select * FROM public.employee_dimension
+
  
+
  
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
     
+
     create  table "VMart"."public"."test_partition__dbt_tmp" as
+
       
+
       ( select * FROM public.employee_dimension );
+
           
+
           alter table "VMart"."public"."test_partition__dbt_tmp" partition BY employee_ag  
+
           
+
             group by CASE WHEN employee_age < 5 THEN 1
+
         
+
         WHEN employee_age>50 THEN 2
+
         
+
         ELSE 3 END
+
         
+
         SET ACTIVEPARTITIONCOUNT 2  ;
 ```
 
@@ -560,30 +759,43 @@ If you want to pass `partition_by_group_by_string` parameter then you have to pa
 
 ##### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 
+
     {{config(materialized='table',
+
     partition_by_string='number_of_children', 
+
     partition_by_group_by_string="""
+
                                   CASE WHEN number_of_children <= 2 THEN 'small_family'
+
                                   ELSE 'big_family' END""")}}
+
 select * from public.customer_dimension
 ```
 
 ##### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
       create  table "VMart"."public"."test_partition__dbt_tmp"  INCLUDE SCHEMA PRIVILEGES as 
+
     
+
         ( select * from public.customer_dimension ) ; 
+
         
+
       alter table "VMart"."public"."test_partition__dbt_tmp" 
+
       partition BY number_of_children
+
       group by CASE WHEN number_of_children <= 2 THEN 'small_family'
+
                                              ELSE 'big_family' END  ;
 ```
 
@@ -593,21 +805,26 @@ To leverage the `KSAFE` clause of the `CREATE TABLE` statement, use the `ksafe` 
 
 #### Source code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
 {{  config(  materialized='table',    ksafe='1'   ) }} 
+
         
+
           select * from  public.product_dimension
 ```
 
 #### Run code
 
-vertica\_incremental.sql
+vertica_incremental.sql
 
 ```sql
         create  table "VMart"."public"."segmented_by__dbt_tmp" as 
+
   
+
         (select * from  public.product_dimension ) 
+
             ksafe 1;
 ```

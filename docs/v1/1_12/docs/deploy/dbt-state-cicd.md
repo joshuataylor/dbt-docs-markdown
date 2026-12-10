@@ -38,7 +38,9 @@ Set the following environment variables in your orchestration environment:
 
 ```bash
 DBT_CLOUD_TOKEN=YOUR_SERVICE_TOKEN
+
 DBT_CLOUD_ACCOUNT_HOST=YOUR_ACCOUNT_HOST
+
 DBT_CLOUD_ACCOUNT_ID=YOUR_ACCOUNT_ID
 ```
 

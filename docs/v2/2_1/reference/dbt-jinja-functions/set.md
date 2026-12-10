@@ -15,13 +15,17 @@ You can use the `set` context method to convert any iterable to a sequence of it
 
 ```text
 {% set my_list = [1, 2, 2, 3] %}
+
 {% set my_set = set(my_list) %}
+
 {% do log(my_set) %}  {# {1, 2, 3} #}
 ```
 
 ```text
 {% set my_invalid_iterable = 1234 %}
+
 {% set my_set = set(my_invalid_iterable) %}
+
 {% do log(my_set) %}  {# None #}
 ```
 
@@ -29,7 +33,7 @@ You can use the `set` context method to convert any iterable to a sequence of it
 {% set email_id = "'admin@example.com'" %}
 ```
 
-### set\_strict
+### set_strict
 
 The `set_strict` context method can be used to convert any iterable to a sequence of iterable elements that are unique (a set). The difference to the `set` context method is that the `set_strict` method will raise an exception on a `TypeError`, if the provided value is not a valid iterable and cannot be converted to a set.
 
@@ -39,15 +43,22 @@ The `set_strict` context method can be used to convert any iterable to a sequenc
 
 ```text
 {% set my_list = [1, 2, 2, 3] %}
+
 {% set my_set = set(my_list) %}
+
 {% do log(my_set) %}  {# {1, 2, 3} #}
 ```
 
 ```text
 {% set my_invalid_iterable = 1234 %}
+
 {% set my_set = set_strict(my_invalid_iterable) %}
+
 {% do log(my_set) %}
 
+
+
 Compilation Error in ... (...)
+
   'int' object is not iterable
 ```

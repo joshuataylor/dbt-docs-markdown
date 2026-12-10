@@ -22,7 +22,7 @@ Note, refer to [YAML tips](./dbt-tips.md#yaml-tips) for more YAML information.
 
 ### Defining variables in `vars.yml`
 
-`vars.yml` is a dedicated file for project variables located at the project root. Because dbt parses it *before* `dbt_project.yml`, variables from `vars.yml` are available when `dbt_project.yml` is evaluated, so you can reference them in `dbt_project.yml` using `{{ var('...') }}`. For more information, refer to [Using vars.yml variables in dbt\_project.yml](#using-varsyml-variables-in-dbt_projectyml).
+`vars.yml` is a dedicated file for project variables located at the project root. Because dbt parses it *before* `dbt_project.yml`, variables from `vars.yml` are available when `dbt_project.yml` is evaluated, so you can reference them in `dbt_project.yml` using `{{ var('...') }}`. For more information, refer to [Using vars.yml variables in dbt_project.yml](#using-varsyml-variables-in-dbt_projectyml).
 
 To define variables in a `vars.yml` file, add a `vars` config. You can scope these variables globally, or to a specific package imported in your project. The following example shows variables in a `vars.yml` file:
 
@@ -30,15 +30,25 @@ vars.yml
 
 ```yaml
 vars:
+
   # The `start_date` variable is accessible to all resources
+
   start_date: '2016-06-01'
+
   
+
   # The `platforms` variable is only accessible to resources in the my_dbt_project project
+
   my_dbt_project:
+
     platforms: ['web', 'mobile']
+
   
+
   # The `app_ids` variable is only accessible to resources in the snowplow package
+
   snowplow:
+
     app_ids: ['marketing', 'app', 'landing-page']
 ```
 
@@ -56,18 +66,23 @@ vars.yml
 
 ```yaml
 vars:
+
   schema_name: analytics
+
   materialization: table
 ```
 
 You can reference them in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_dbt_project:
+
     +schema: "{{ var('schema_name') }}"
+
     +materialized: "{{ var('materialization') }}"
 ```
 
@@ -79,27 +94,45 @@ Jinja is not supported within the `vars` config, and all values will be interpre
 
 To define variables in a dbt project, add a `vars` config to your `dbt_project.yml` file. These `vars` can be scoped globally, or to a specific package imported in your project.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_dbt_project
+
 version: 1.0.0
+
+
 
 config-version: 2
 
+
+
 vars:
+
   # The `start_date` variable will be accessible in all resources
+
   start_date: '2016-06-01'
 
+
+
   # The `platforms` variable is only accessible to resources in the my_dbt_project project
+
   my_dbt_project:
+
     platforms: ['web', 'mobile']
 
+
+
   # The `app_ids` variable is only accessible to resources in the snowplow package
+
   snowplow:
+
     app_ids: ['marketing', 'app', 'landing-page']
 
+
+
 models:
+
     ...
 ```
 
@@ -153,6 +186,7 @@ Both of the following are valid and equivalent:
 
 ```shell
 $ dbt run --vars '{"key": "value", "date": 20180101}'
+
 $ dbt run --vars '{key: value, date: 20180101}'
 ```
 

@@ -29,16 +29,27 @@ Check out the dbt profile configuration below for details.
 
 ```yaml
 dbt-alibaba-cloud-hologres: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: hologres
+
       host: HOST_NAME
+
       port: 80
+
       user: USER_NAME
+
       password: PASSWORD
+
       database: DATABASE_NAME
+
       schema: SCHEMA_NAME
+
       threads: 4
 ```
 
@@ -71,18 +82,31 @@ You can authenticate using your Alibaba Cloud account credentials. For security 
 
 ```yaml
 jaffle_shop: # this needs to match the profile in your dbt_project.yml file
+
   target: dev
+
   outputs:
+
     dev:
+
       type: hologres
+
       host: hgxxx-cn-shanghai.hologres.aliyuncs.com  # Replace with your Hologres endpoint
+
       port: 80
+
       user: your_access_key_id  # Replace with your AccessKeyId
+
       password: your_access_key_secret  # Replace with your AccessKeySecret
+
       database: my_database  # Replace with your database name
+
       schema: public  # Replace with your schema name
+
       threads: 4
+
       connect_timeout: 10
+
       sslmode: disable
 ```
 
@@ -112,10 +136,15 @@ Dynamic tables are Hologres's implementation of materialized views with automati
 
 ```yaml
 models:
+
   my_model:
+
     materialized: dynamic_table
+
     freshness: "30 minutes"
+
     auto_refresh_mode: auto
+
     computing_resource: serverless
 ```
 

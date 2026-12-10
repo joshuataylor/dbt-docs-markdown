@@ -8,13 +8,18 @@ Several data platforms offer their own "managed" catalogs that support the Icebe
 
 If you're using dbt with a data platform that offers a managed Iceberg catalog, then the simplest way to materialize your first dbt model as an Iceberg table is to set the `table_format` configuration:
 
-models/hello\_iceberg.sql
+models/hello_iceberg.sql
 
 ```sql
 {{ config(
+
   materialized = 'table',
+
   table_format = 'iceberg'
+
 ) }}
+
+
 
 select 'hello_iceberg' as message
 ```
@@ -45,10 +50,11 @@ dbt defines `catalogs` in a single top-level file, `catalogs.yml`, that lives in
 
 To use the new spec, first set this behavior flag:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 flags:
+
   use_catalogs_v2: true
 ```
 
@@ -64,28 +70,35 @@ catalogs.yml
 
 ```yml
 catalogs:
+
   - name: my_iceberg_catalog
+
     type: CATALOG_TYPE     # see below
+
     table_format: iceberg  # required
+
     config:
+
       ADAPTER:
+
         # Configuration for a specific adapter to integrate with this catalog.
+
         # See available configs for each adapter + catalog combination.
 ```
 
 #### Catalog types
 
-| catalog `type`     | default for | supported by                  | Notes                                                                                                                                                                                                      |
-| ------------------ | ----------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| horizon            | snowflake   | snowflake, duckdb             |                                                                                                                                                                                                            |
-| glue               | athena      | athena, snowflake, duckdb     | Default catalog type for Athena. Refer to [Iceberg catalogs](../../../reference/resource-configs/athena-configs.md#iceberg-catalogs).                                                       |
-| s3\_tables         |             | athena                        | Iceberg catalogs managed by Amazon S3 Tables (`dbt-athena` 1.11.1 and later). Refer to [AWS S3 Tables](../../../reference/resource-configs/athena-configs.md#aws-s3-tables).                |
-| biglake\_metastore | bigquery    | bigquery, snowflake           | Supports BigQuery [Lakehouse Runtime Catalog tables](./adapters/bigquery-iceberg-support.md#lakehouse-runtime-catalog-lrc) through the `lakehouse_catalog` config |
-| unity              | databricks  | databricks, snowflake, duckdb | Supports Iceberg (native), Delta, "Uniform" formats                                                                                                                                                        |
-| hive\_metastore    |             | databricks                    | Supports Hudi format, in addition to Iceberg + Delta                                                                                                                                                       |
-| ducklake           |             | duckdb                        |                                                                                                                                                                                                            |
-| local\_filesystem  |             | duckdb                        |                                                                                                                                                                                                            |
-| iceberg\_rest      |             | snowflake, duckdb             | In theory, this option can support any catalog that implements an Iceberg-compatible REST API                                                                                                              |
+| catalog `type`    | default for | supported by                  | Notes                                                                                                                                                                                                      |
+| ----------------- | ----------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| horizon           | snowflake   | snowflake, duckdb             |                                                                                                                                                                                                            |
+| glue              | athena      | athena, snowflake, duckdb     | Default catalog type for Athena. Refer to [Iceberg catalogs](../../../reference/resource-configs/athena-configs.md#iceberg-catalogs).                                                       |
+| s3_tables         |             | athena                        | Iceberg catalogs managed by Amazon S3 Tables (`dbt-athena` 1.11.1 and later). Refer to [AWS S3 Tables](../../../reference/resource-configs/athena-configs.md#aws-s3-tables).                |
+| biglake_metastore | bigquery    | bigquery, snowflake           | Supports BigQuery [Lakehouse Runtime Catalog tables](./adapters/bigquery-iceberg-support.md#lakehouse-runtime-catalog-lrc) through the `lakehouse_catalog` config |
+| unity             | databricks  | databricks, snowflake, duckdb | Supports Iceberg (native), Delta, "Uniform" formats                                                                                                                                                        |
+| hive_metastore    |             | databricks                    | Supports Hudi format, in addition to Iceberg + Delta                                                                                                                                                       |
+| ducklake          |             | duckdb                        |                                                                                                                                                                                                            |
+| local_filesystem  |             | duckdb                        |                                                                                                                                                                                                            |
+| iceberg_rest      |             | snowflake, duckdb             | In theory, this option can support any catalog that implements an Iceberg-compatible REST API                                                                                                              |
 
 #### Config inheritance
 
@@ -97,22 +110,31 @@ catalogs.yml
 
 ```yml
 catalogs:
+
   - name: finance_db
+
     type: unity
+
     config:
+
       snowflake:
+
         base_location_root: 's3://my-bucket/finance_db'
 ```
 
 But then you override that config for one particular model:
 
-models/finance/my\_special\_model.sql
+models/finance/my_special_model.sql
 
 ```sql
 {{ config(
+
     catalog_name = 'finance_db',
+
     base_location_root = 's3://my-bucket/somewhere_else'
+
 ) 
+
 }}
 ```
 
@@ -138,13 +160,22 @@ catalogs.yml
 
 ```yml
 catalogs:
+
   - name: my_glue_catalog
+
     active_write_integration: glue_rest
+
     write_integrations:
+
       - name: glue_rest
+
         catalog_type: iceberg_rest
+
         table_format: iceberg
+
         adapter_properties:
+
           catalog_linked_database: catalog_linked_db_glue
+
           catalog_linked_database_type: glue
 ```

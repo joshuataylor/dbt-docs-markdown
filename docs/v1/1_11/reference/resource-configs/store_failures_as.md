@@ -1,4 +1,4 @@
-# store\_failures\_as
+# store_failures_as
 
 For the `test` resource type, `store_failures_as` is an optional config that specifies how test failures should be stored in the database. If [`store_failures`](./store_failures.md) is also configured, `store_failures_as` takes precedence.
 
@@ -8,7 +8,7 @@ The three supported values are:
 * `table` — test failures stored as a database table
 * `view` — test failures stored as a database view
 
-You can configure it in all the same places as `store_failures`, including singular tests (.sql files), generic tests (.yml files), and dbt\_project.yml.
+You can configure it in all the same places as `store_failures`, including singular tests (.sql files), generic tests (.yml files), and dbt_project.yml.
 
 ### Examples
 
@@ -19,8 +19,12 @@ You can configure it in all the same places as `store_failures`, including singu
 ```sql
 {{ config(store_failures_as="table") }}
 
+
+
 -- custom singular test
+
 select 1 as id
+
 where 1=0
 ```
 
@@ -30,15 +34,25 @@ where 1=0
 
 ```yaml
 models:
+
   - name: my_model
+
     columns:
+
       - name: id
+
         data_tests:
+
           - not_null:
+
               config:
+
                 store_failures_as: view
+
           - unique:
+
               config:
+
                 store_failures_as: ephemeral
 ```
 
@@ -48,16 +62,27 @@ Config in `dbt_project.yml`
 
 ```yaml
 name: "my_project"
+
 version: "1.0.0"
+
 config-version: 2
+
 profile: "sandcastle"
 
+
+
 data_tests:
+
   my_project:
+
     +store_failures_as: table
+
     my_subfolder_1:
+
       +store_failures_as: view
+
     my_subfolder_2:
+
       +store_failures_as: ephemeral
 ```
 
@@ -69,5 +94,5 @@ Additional resources:
 
 * [Data test configurations](../data-test-configs.md#related-documentation)
 * [Data test-specific configurations](../data-test-configs.md#test-data-specific-configurations)
-* [Configuring directories of models in dbt\_project.yml](../model-configs.md#configuring-directories-of-models-in-dbt_projectyml)
+* [Configuring directories of models in dbt_project.yml](../model-configs.md#configuring-directories-of-models-in-dbt_projectyml)
 * [Config inheritance](../define-configs.md#config-inheritance)

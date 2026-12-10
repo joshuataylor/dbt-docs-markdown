@@ -295,7 +295,7 @@ Phew! As our company grows, so too does our changelog! Look at all these! The bi
 * Fixed tab dirty indicator on open tab
 * Fixed password reset flow
 * Fixed docs and sources links in dashboard page for read only users
-* Fixed truncating first\_name to 30 characters
+* Fixed truncating first_name to 30 characters
 
 ## dbt Cloud v1.1.23 (March 31, 2021)
 
@@ -343,7 +343,7 @@ Rolling out a few long-term bets to ensure that our beloved dbt does not fall ov
 * Guarantee unique notification settings per account, user, and type
 * Fix for account notification settings
 * Don't show deleted projects on notifications page
-* Fix unicode error while decoding last\_chunk
+* Fix unicode error while decoding last_chunk
 * Show more relevant errors to customers
 * Groups are now editable by non-sudo requests
 * Normalize domain names across inputs/outputs
@@ -425,6 +425,6 @@ Most notable things here are around foundational work toward future feature rele
 * Page through Stripe results when listing subscriptions
 * Prevent enqueueing runs in deleted projects
 * Fix Studio IDE git actions causing open tab contents to be lost on Studio IDE re-entry
-* Add DBT\_CLOUD\_CONTEXT environment variable
+* Add DBT_CLOUD_CONTEXT environment variable
 * Add logic to hide IP whitelist message for on-prem customers
 * fix 0.19.0rc1 run image dependencies

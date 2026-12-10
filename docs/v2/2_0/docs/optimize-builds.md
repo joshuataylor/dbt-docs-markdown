@@ -18,6 +18,7 @@ To enable dbt State:
 
   ```bash
   cd path/to/your/project
+
   pip install dbt-state
   ```
 
@@ -25,6 +26,7 @@ To enable dbt State:
 
   ```bash
   cd path/to/your/project
+
   dbt login
   ```
 

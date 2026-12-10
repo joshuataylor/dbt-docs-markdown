@@ -2,15 +2,17 @@ Did you know\...
 
 Available from dbt v1.12 or with the [dbt "v1 Latest" release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-# on\_error
+# on_error
 
 ## Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +on_error: skip_children | continue
 ```
 
@@ -20,18 +22,23 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: [<model-name>]
+
     config:
+
       on_error: skip_children | continue
 ```
 
 ## SQL config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 {{ config(
+
     on_error="skip_children" | "continue"
+
 ) }}
 ```
 
@@ -48,13 +55,18 @@ The `on_error` config controls what happens to downstream (child) models when a 
 
 Set `on_error: continue` when downstream models can still run meaningfully even if an upstream model fails (for example, when they have fallback logic or independent data sources).
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     materialized='table',
+
     on_error='continue'
+
 ) }}
+
+
 
 select 1 as id
 ```

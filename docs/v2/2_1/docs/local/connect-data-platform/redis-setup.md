@@ -51,8 +51,11 @@ Export the driver location and your connection settings in the shell where you r
 
 ```shell
 export REDIS_ADBC_DRIVER=/ABSOLUTE/PATH/TO/libadbc_driver_redis.dylib
+
 export REDIS_URI=rediss://YOUR_REDIS_HOST:YOUR_REDIS_PORT/0
+
 export REDIS_USERNAME=YOUR_REDIS_USERNAME
+
 export REDIS_PASSWORD=YOUR_REDIS_PASSWORD
 ```
 
@@ -68,24 +71,37 @@ Add this profile to `~/.dbt/profiles.yml`. The profile reads the variables you e
 
 ```yaml
 redis_project:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redis_adbc
+
       driver: "{{ env_var('REDIS_ADBC_DRIVER') }}"
+
       uri: "{{ env_var('REDIS_URI') }}"
+
       username: "{{ env_var('REDIS_USERNAME', '') }}"
+
       password: "{{ env_var('REDIS_PASSWORD', '') }}"
+
       driver_options:
+
         adbc.redis.tls_ca_file: "{{ env_var('REDIS_TLS_CA_FILE', '') }}"
+
       database: redis
+
       schema: analytics
+
       threads: 4
 ```
 
 Then set your project's `profile` to `redis_project`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 profile: redis_project

@@ -35,6 +35,7 @@ Switch to the directory containing the repo you cloned in step 1:
 
 ```shell
 #example: replace with your actual path
+
 cd ~/Documents/GitHub/dbt-cloud-webhooks-pagerduty
 ```
 

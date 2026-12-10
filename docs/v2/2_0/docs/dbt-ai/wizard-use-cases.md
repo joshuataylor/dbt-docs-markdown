@@ -136,7 +136,9 @@ You have clean source data and want a new mart model without writing all the SQL
 
 ```text
 Create a model called `fct_monthly_revenue` that joins `stg_orders` and `stg_payments`,
+
 groups by `month` and `customer_id`, and materializes as a table. Add `not_null` tests
+
 to the primary key and a unique test on the grain.
 ```
 
@@ -160,6 +162,7 @@ A full-refresh mart is getting slow. You want to switch it to incremental withou
 
 ```text
 Refactor `fct_orders` to use incremental materialization with a `unique_key` on `order_id`
+
 and an updated_at filter. Keep all existing tests and don't change the output schema.
 ```
 
@@ -183,7 +186,9 @@ You've inherited a model with no tests or YAML. You want coverage without writin
 
 ```text
 Generate tests and documentation for dim_customers. Add not_null and unique on
+
 customer_id, not_null on email, and accepted_values on customer_status with values
+
 active, churned, and prospect. Write a column description for each.
 ```
 
@@ -232,6 +237,7 @@ Before modifying a stg model, you want to know what other downstream models migh
 
 ```text
 If I change the grain of stg_payments from one row per payment to one row per
+
 payment attempt, which downstream models break?
 ```
 
@@ -244,7 +250,7 @@ payment attempt, which downstream models break?
 
 **Tips:**
 
-* You don't need to be precise about the change: even a "what depends on stg\_payments?" gives you the blast radius
+* You don't need to be precise about the change: even a "what depends on stg_payments?" gives you the blast radius
 * Follow up with: "Write a migration plan for making this change safely"
 
 ### Rename a column project-wide
@@ -255,6 +261,7 @@ A source column has been renamed. You need to update all references without miss
 
 ```text
 The source column user_id in raw_customers has been renamed to customer_id.
+
 Update stg_customers and find any downstream models that reference user_id directly.
 ```
 
@@ -268,7 +275,7 @@ Update stg_customers and find any downstream models that reference user_id direc
 **Tips:**
 
 * Always run `dbt compile` after dbt Wizard's changes to catch any references it might have missed
-* Ask Wizard to "check for user\_id in any raw SQL strings or Jinja macros too" for thorough coverage
+* Ask Wizard to "check for user_id in any raw SQL strings or Jinja macros too" for thorough coverage
 
 ### Multi-file changes
 
@@ -278,6 +285,7 @@ You need to make a change that touches multiple files at once — a model rename
 
 ```text
 Rename dim_users to dim_customers. Update the model file, its YAML, every
+
 downstream ref(), the tests, the documentation, and any exposures that point to it.
 ```
 
@@ -303,6 +311,7 @@ For changes where correctness matters more than speed, ask dbt Wizard to assess 
 
 ```text
 Add not_null and unique tests to the primary key of dim_customers. Use heavy
+
 validation, investigate any failures, and summarize skipped checks.
 ```
 
@@ -328,7 +337,9 @@ You have a mart model and want to expose it via the dbt Semantic Layer.
 
 ```text
 Create a semantic model for fct_orders. Include a revenue metric that sums
+
 order_total, a count of orders, and time dimensions on order_date at day,
+
 week, and month granularity.
 ```
 
@@ -341,7 +352,7 @@ week, and month granularity.
 
 **Tips:**
 
-* If you're unsure what entities to use, ask first: "What would be good entities for a semantic model on fct\_orders?"
+* If you're unsure what entities to use, ask first: "What would be good entities for a semantic model on fct_orders?"
 * dbt Wizard follows the [dbt Semantic Layer documentation](../build/semantic-models.md): you can ask it to explain any generated field
 
 For version-specific examples and validation steps, refer to [Build Semantic Layer definitions with dbt Wizard](../../best-practices/how-to-use-wizard/wizard-7-semantic-layer.md).

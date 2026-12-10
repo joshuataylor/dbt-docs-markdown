@@ -1,10 +1,10 @@
 # Cumulative metrics
 
-| require\_nested\_cumulative\_type\_params | dbt **v1 Latest** | dbt v1 |
-| ----------------------------------------- | ----------------- | ------ |
-| Introduced                                | 2024.11           | 1.9.0  |
-| Matured (default → `true`)                | 2026.09           | 1.12.0 |
-| Removed                                   | —                 | —      |
+| require_nested_cumulative_type_params | dbt **v1 Latest** | dbt v1 |
+| ------------------------------------- | ----------------- | ------ |
+| Introduced                            | 2024.11           | 1.9.0  |
+| Matured (default → `true`)            | 2026.09           | 1.12.0 |
+| Removed                               | —                 | —      |
 
 [Cumulative-type metrics](../../../docs/build/cumulative.md#parameters) are nested under the `cumulative_type_params` field in [the dbt **v1 Latest** release track](../../../docs/dbt-versions/dbt-release-tracks.md), dbt v1.9 and newer. Starting in dbt v1.12, this flag defaults to `true`, which causes dbt to raise an error instead of a warning when cumulative metrics use the un-nested syntax.
 
@@ -12,8 +12,11 @@ Use the following metric configured with the syntax before v1.9 as an example:
 
 ```yaml
     type: cumulative
+
     type_params:
+
       measure: order_count
+
       window: 7 days
 ```
 
@@ -21,10 +24,15 @@ If you run `dbt parse` with that syntax on dbt v1.9 or [the dbt **v1 Latest** re
 
 ```bash
 15:36:22  [WARNING]: Cumulative fields `type_params.window` and
+
 `type_params.grain_to_date` has been moved and will soon be deprecated. Please
+
 nest those values under `type_params.cumulative_type_params.window` and
+
 `type_params.cumulative_type_params.grain_to_date`. See documentation on
+
 behavior changes:
+
 https://docs.getdbt.com/reference/global-configs/behavior-changes
 ```
 
@@ -38,10 +46,15 @@ Once the metric is updated, it will work as expected:
 
 ```yaml
     type: cumulative
+
     type_params:
+
       measure:
+
         name: order_count
+
       cumulative_type_params:
+
         window: 7 days
 ```
 
@@ -55,27 +68,49 @@ If `dbt parse` fails with `Semantic Manifest validation failed` referencing one 
 
 ```yaml
 # Legacy
+
 metrics:
+
   - name: weekly_active_users
+
     type: cumulative
+
     type_params:
+
       measure: distinct_users
+
       window: 7 days
 
+
+
 # Nested
+
 metrics:
+
   - name: weekly_active_users
+
     type: cumulative
+
     type_params:
+
       measure: distinct_users
+
       cumulative_type_params:
+
         window: 7 days
 
+
+
 # Latest spec
+
 metrics:
+
   - name: weekly_active_users
+
     type: cumulative
+
     input_metric: distinct_users
+
     window: 7 days
 ```
 
@@ -83,9 +118,10 @@ Re-run `dbt parse` to confirm the manifest validates.
 
 To opt out of this behavior, set the flag to `false`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   require_nested_cumulative_type_params: false
 ```

@@ -16,12 +16,15 @@ The following examples set `2024-01-01 00:00:00` as the `begin` config for the `
 
 #### Example in the `dbt_project.yml` file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_project:
+
     user_sessions:
+
       +begin: "2024-01-01 00:00:00"
 ```
 
@@ -31,18 +34,23 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: user_sessions
+
     config:
+
       begin: "2024-01-01 00:00:00"
 ```
 
 #### Example in a SQL config block for a model
 
-models/user\_sessions.sql
+models/user_sessions.sql
 
 ```sql
 {{ config(
+
     begin='2024-01-01 00:00:00'
+
 ) }}
 ```
 
@@ -54,13 +62,22 @@ For example, to set `begin` to yesterday's date:
 
 ```sql
 {{
+
     config(
+
         materialized = 'incremental',
+
         incremental_strategy='microbatch',
+
         unique_key = 'run_id',
+
         begin=(modules.datetime.datetime.now() - modules.datetime.timedelta(1)).isoformat(),
+
         event_time='created_at',
+
         batch_size='day',
+
     )
+
 }}
 ```

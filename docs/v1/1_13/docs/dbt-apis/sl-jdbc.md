@@ -59,7 +59,9 @@ You can use this query to fetch all defined metrics in your dbt project:
 
 ```bash
 select * from {{ 
+
 	semantic_layer.metrics() 
+
 }}
 ```
 
@@ -71,6 +73,7 @@ Note, metrics is a required argument that lists one or multiple metrics in it.
 
 ```bash
 select * from {{ 
+
     semantic_layer.dimensions(metrics=['food_order_amount'])}}
 ```
 
@@ -78,12 +81,13 @@ select * from {{
 
 You can use this query to fetch queryable granularities for a list of metrics.
 
-This API request allows you to only show the time granularities that make sense for the primary time dimension of the metrics (such as metric\_time), but if you want queryable granularities for other time dimensions, you can use the dimensions() call, and find the column queryable\_granularities.
+This API request allows you to only show the time granularities that make sense for the primary time dimension of the metrics (such as metric_time), but if you want queryable granularities for other time dimensions, you can use the dimensions() call, and find the column queryable_granularities.
 
 Note, metrics is a required argument that lists one or multiple metrics.
 
 ```bash
 select * from {{
+
     semantic_layer.queryable_granularities(metrics=['food_order_amount', 'order_gross_profit'])}}
 ```
 
@@ -91,11 +95,13 @@ select * from {{
 
 You can use this query to fetch available metrics given dimensions. This command is essentially the opposite of getting dimensions given a list of metrics.
 
-Note, group\_by is a required argument that lists one or multiple dimensions.
+Note, group_by is a required argument that lists one or multiple dimensions.
 
 ```bash
 select * from {{
+
     semantic_layer.metrics_for_dimensions(group_by=['customer__customer_type'])
+
 }}
 ```
 
@@ -107,9 +113,13 @@ The following call is a derivative of the dimensions() call and specifically sel
 
 ```bash
 select NAME, QUERYABLE_GRANULARITIES from {{
+
     semantic_layer.dimensions(
+
         metrics=["order_total"]
+
     )
+
 }}
 ```
 
@@ -124,12 +134,19 @@ Examples:
 
 ```sql
 -- Retrieves the 5th page with a page size of 10 metrics
+
 select * from {{ semantic_layer.metrics(page_size=10, page_number=5) }}
 
+
+
 -- Retrieves the 1st page with a page size of 10 metrics
+
 select * from {{ semantic_layer.metrics(page_size=10) }}
 
+
+
 -- Retrieves all metrics without pagination
+
 select * from {{ semantic_layer.metrics() }}
 ```
 
@@ -157,7 +174,9 @@ You can query metrics using aliases for simpler or more intuitive names, even if
 
 ```sql
 select * from {{
+
     semantic_layer.query(metrics=[Metric("metric_name", alias="metric_alias")])
+
 }}
 ```
 
@@ -215,8 +234,11 @@ You can filter/add any SQL outside of the templating syntax. For example, you ca
 
 ```bash
 select name, dimensions from {{ 
+
 	semantic_layer.metrics() 
+
 	}}
+
 	WHERE name='food_order_amount'
 ```
 
@@ -226,7 +248,9 @@ You can select common dimensions for multiple metrics. Use the following query t
 
 ```bash
 select * from {{ 
+
 	semantic_layer.dimensions(metrics=['food_order_amount', 'order_gross_profit'])
+
 	}}
 ```
 
@@ -236,8 +260,11 @@ The following example query uses the [shorthand method](#faqs) to fetch revenue 
 
 ```bash
 select * from {{
+
 	semantic_layer.query(metrics=['food_order_amount','order_gross_profit'], 
+
 	group_by=['metric_time'])
+
 	}}
 ```
 
@@ -247,8 +274,11 @@ Use the following example query to fetch multiple metrics with a change in time 
 
 ```bash
 select * from {{
+
 	semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'], 
+
 	group_by=[Dimension('metric_time').grain('month')])
+
 	}}
 ```
 
@@ -258,8 +288,11 @@ Use the following query to group by a categorical dimension:
 
 ```bash
 select * from {{
+
 	semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'], 
+
 	group_by=[Dimension('metric_time').grain('month'), 'customer__customer_type'])
+
 	}}
 ```
 
@@ -269,7 +302,9 @@ In this case, you'll get the full list of dimension values for the chosen dimens
 
 ```bash
 select * from {{
+
     semantic_layer.query(group_by=['customer__customer_type'])
+
                   }}
 ```
 
@@ -279,8 +314,11 @@ You can use the `semantic_layer.query_with_all_group_bys` endpoint to query by a
 
 ```sql
 select * from {{
+
     semantic_layer.query_with_all_group_bys(metrics =['revenue','orders','food_orders'],
+
     compile= True)
+
 }}
 ```
 
@@ -302,9 +340,13 @@ You can use the following example to query using a `where` filter with the strin
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
 group_by=[Dimension('metric_time').grain('month'),'customer__customer_type'],
+
 where="{{ Dimension('metric_time').grain('month')  }} >= '2017-03-09' AND {{ Dimension('customer__customer_type' }} in ('new') AND {{ Entity('order_id') }} = 10")
+
 }}
 ```
 
@@ -312,9 +354,13 @@ where="{{ Dimension('metric_time').grain('month')  }} >= '2017-03-09' AND {{ Dim
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
 group_by=[Dimension('metric_time').grain('month'),'customer__customer_type'],
+
 where=["{{ Dimension('metric_time').grain('month') }} >= '2017-03-09'", "{{ Dimension('customer__customer_type') }} in ('new')", "{{ Entity('order_id') }} = 10"])
+
 }}
 ```
 
@@ -324,9 +370,13 @@ Use the following example to query using a `limit` or `order_by` clause:
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
   group_by=[Dimension('metric_time')],
+
   limit=10)
+
   }}
 ```
 
@@ -336,10 +386,15 @@ Order By can take a basic string that's a Dimension, Metric, or Entity, and this
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
   group_by=[Dimension('metric_time')],
+
   limit=10,
+
   order_by=['order_gross_profit'])
+
   }}
 ```
 
@@ -347,10 +402,15 @@ For descending order, you can add a `-` sign in front of the object. However, yo
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
   group_by=[Dimension('metric_time')],
+
   limit=10,
+
   order_by=['-order_gross_profit'])
+
   }}
 ```
 
@@ -358,10 +418,15 @@ If you are ordering by an object that's been operated on (for example, you chang
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
   group_by=[Dimension('metric_time').grain('week')],
+
   limit=10,
+
   order_by=[Metric('order_gross_profit').descending(True), Dimension('metric_time').grain('week').descending(True) ])
+
   }}
 ```
 
@@ -369,10 +434,15 @@ Similarly, this will yield ascending order:
 
 ```bash
 select * from {{
+
 semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
   group_by=[Dimension('metric_time').grain('week')],
+
   limit=10,
+
   order_by=[Metric('order_gross_profit'), Dimension('metric_time').grain('week')])
+
   }}
 ```
 
@@ -382,9 +452,13 @@ semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
 
   ```sql
   select * from {{
+
   semantic_layer.query(metrics=['food_order_amount', 'order_gross_profit'],
+
       group_by=[Dimension('metric_time').grain('month'),'customer__customer_type'],
+
       compile=True)
+
       }}
   ```
 
@@ -414,7 +488,9 @@ You can query metrics using aliases, which allow you to use simpler or more intu
 
 ```sql
 select * from {{
+
     semantic_layer.query(metrics=[Metric("revenue", alias="metric_alias")])
+
 }}
 ```
 
@@ -422,7 +498,9 @@ For example, let's say your metric configuration includes an alias like `total_r
 
 ```sql
 select * from {{
+
     semantic_layer.query(metrics=[Metric("order_total", alias="total_revenue_global")], group_by=['metric_time'])
+
 }}
 ```
 
@@ -430,9 +508,13 @@ The result will be:
 
 ```text
 | METRIC_TIME   | TOTAL_REVENUE_GLOBAL |
+
 |:-------------:|:------------------:  |
+
 | 2023-12-01    |              1500.75 |
+
 | 2023-12-02    |              1725.50 |
+
 | 2023-12-03    |              1850.00 |
 ```
 
@@ -449,13 +531,10 @@ semantic_layer.query(metrics=[Metric("revenue", alias="banana")], where="{{ Metr
 In cases where you need to query across multiple related tables (multi-hop joins), use the `entity_path` argument to specify the path between related entities. The following are examples of how you can define these joins:
 
 * In this example, you're querying the `location_name` dimension but specifying that it should be joined using the `order_id` field.
-
   ```sql
   {{Dimension('location__location_name', entity_path=['order_id'])}}
   ```
-
 * In this example, the `salesforce_account_owner` dimension is joined to the `region` field, with the path going through `salesforce_account`.
-
   ```sql
   {{ Dimension('salesforce_account_owner__region',['salesforce_account']) }}
   ```
@@ -473,7 +552,7 @@ The root cause is typically the proxy interfering with the TLS handshake as the 
 
 This should help in successfully establishing the connection without the Failed ALPN error.
 
- Why do some dimensions use different syntax, like \`metric\_time\` versus \`Dimension('metric\_time')\`?
+ Why do some dimensions use different syntax, like \`metric_time\` versus \`Dimension('metric_time')\`?
 
 When you select a dimension on its own, such as `metric_time` you can use the shorthand method which doesn't need the “Dimension” syntax.
 

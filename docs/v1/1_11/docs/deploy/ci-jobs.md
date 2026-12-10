@@ -183,6 +183,7 @@ To validate semantic nodes that are downstream of a model change, add the two co
 
 ```bash
 dbt build --select state:modified+
+
 dbt sl validate --select state:modified+
 ```
 
@@ -295,11 +296,17 @@ If you receive the following error message at the **Clone Git Repository** step 
 
 ```text
 Error message:
+
 Cloning into '/tmp/jobs/123456/target'...
+
 Successfully cloned repository.
+
 Checking out to e845be54e6dc72342d5a8f814c8b3316ee220312...>
+
 Failed to checkout to specified revision.
+
 git checkout e845be54e6dc72342d5a8f814c8b3316ee220312
+
 fatal: reference is not a tree: e845be54e6dc72342d5a8f814c8b3316ee220312
 ```
 

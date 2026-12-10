@@ -71,36 +71,67 @@ If you created your Teradata Vantage database instance at <https://clearscape.te
 
    ```sql
    CREATE FOREIGN TABLE jaffle_shop.customers (
+
        id integer,
+
        first_name varchar (100),
+
        last_name varchar (100),
+
        email varchar (100)
+
    )
+
    USING (
+
        LOCATION ('/gs/storage.googleapis.com/clearscape_analytics_demo_data/dbt/raw_customers.csv')
+
    )
+
    NO PRIMARY INDEX;
+
+
 
    CREATE FOREIGN TABLE jaffle_shop.orders (
+
        id integer,
+
        user_id integer,
+
        order_date date,
+
        status varchar(100)
+
    )
+
    USING (
+
        LOCATION ('/gs/storage.googleapis.com/clearscape_analytics_demo_data/dbt/raw_orders.csv')
+
    )
+
    NO PRIMARY INDEX;
 
+
+
    CREATE FOREIGN TABLE jaffle_shop.payments (
+
        id integer,
+
        orderid integer,
+
        paymentmethod varchar (100),
+
        amount integer
+
    )
+
    USING (
+
        LOCATION ('/gs/storage.googleapis.com/clearscape_analytics_demo_data/dbt/raw_payments.csv')
+
    )
+
    NO PRIMARY INDEX;
    ```
 
@@ -163,23 +194,31 @@ You can now delete the files that dbt created when you initialized the project:
 
 2. Delete the `example:` key from your `dbt_project.yml` file, and any configurations that are listed under it.
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    # before
+
    models:
+
      my_new_project:
+
        +materialized: table
+
        example:
+
          +materialized: view
    ```
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    # after
+
    models:
+
      my_new_project:
+
        +materialized: table
    ```
 
@@ -220,59 +259,114 @@ Name the new branch `add-customers-model`.
 
 ```sql
 
+
 with customers as (
 
+
+
    select
+
        id as customer_id,
+
        first_name,
+
        last_name
+
+
 
    from jaffle_shop.customers
 
+
+
 ),
+
+
 
 orders as (
 
+
+
    select
+
        id as order_id,
+
        user_id as customer_id,
+
        order_date,
+
        status
+
+
 
    from jaffle_shop.orders
 
+
+
 ),
+
+
 
 customer_orders as (
 
+
+
    select
+
        customer_id,
 
+
+
        min(order_date) as first_order_date,
+
        max(order_date) as most_recent_order_date,
+
        count(order_id) as number_of_orders
+
+
 
    from orders
 
+
+
    group by 1
+
+
 
 ),
 
+
+
 final as (
 
+
+
    select
+
        customers.customer_id,
+
        customers.first_name,
+
        customers.last_name,
+
        customer_orders.first_order_date,
+
        customer_orders.most_recent_order_date,
+
        coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
    from customers
 
+
+
    left join customer_orders on customers.customer_id = customer_orders.customer_id
 
+
+
 )
+
+
 
 select * from final
 ```
@@ -307,7 +401,7 @@ By default, everything gets created as a view. You can override that at the dire
 
    * Update your project `name` to:
 
-     dbt\_project.yml
+     dbt_project.yml
 
      ```yaml
      name: 'jaffle_shop'
@@ -315,11 +409,13 @@ By default, everything gets created as a view. You can override that at the dire
 
    * Configure `jaffle_shop` so everything in it will be materialized as a table; and configure `example` so everything in it will be materialized as a view. Update your `models` config in the project YAML file to:
 
-     dbt\_project.yml
+     dbt_project.yml
 
      ```yaml
      models:
+
        jaffle_shop:
+
          +materialized: table
      ```
 
@@ -333,20 +429,32 @@ By default, everything gets created as a view. You can override that at the dire
 
 3. Edit `models/bi_customers.sql` to override the `dbt_project.yml` for the `customers` model only by adding the following snippet to the top, and click **Save**:
 
-   models/bi\_customers.sql
+   models/bi_customers.sql
 
    ```sql
    {{
+
      config(
+
        materialized='view'
+
      )
+
    }}
+
+
 
    with customers as (
 
+
+
        select
+
            id as customer_id
+
            ...
+
+
 
    )
    ```
@@ -389,78 +497,132 @@ Now you can experiment by separating the logic out into separate models and usin
 
 1. Create a new SQL file, `models/stg_customers.sql`, with the SQL from the `customers` CTE in your original query.
 
-   models/stg\_customers.sql
+   models/stg_customers.sql
 
    ```sql
    select
+
       id as customer_id,
+
       first_name,
+
       last_name
+
+
 
    from jaffle_shop.customers
    ```
 
 2. Create a second new SQL file, `models/stg_orders.sql`, with the SQL from the `orders` CTE in your original query.
 
-   models/stg\_orders.sql
+   models/stg_orders.sql
 
    ```sql
    select
+
       id as order_id,
+
       user_id as customer_id,
+
       order_date,
+
       status
+
+
 
    from jaffle_shop.orders
    ```
 
 3. Edit the SQL in your `models/bi_customers.sql` file as follows:
 
-   models/bi\_customers.sql
+   models/bi_customers.sql
 
    ```sql
    with customers as (
 
+
+
       select * from {{ ref('stg_customers') }}
 
+
+
    ),
+
+
 
    orders as (
 
+
+
       select * from {{ ref('stg_orders') }}
 
+
+
    ),
+
+
 
    customer_orders as (
 
+
+
       select
+
           customer_id,
 
+
+
           min(order_date) as first_order_date,
+
           max(order_date) as most_recent_order_date,
+
           count(order_id) as number_of_orders
+
+
 
       from orders
 
+
+
       group by 1
+
+
 
    ),
 
+
+
    final as (
 
+
+
       select
+
           customers.customer_id,
+
           customers.first_name,
+
           customers.last_name,
+
           customer_orders.first_order_date,
+
           customer_orders.most_recent_order_date,
+
           coalesce(customer_orders.number_of_orders, 0) as number_of_orders
+
+
 
       from customers
 
+
+
       left join customer_orders on customers.customer_id = customer_orders.customer_id
 
+
+
    )
+
+
 
    select * from final
    ```
@@ -512,41 +674,63 @@ Sources make it possible to name and describe the data loaded into your warehous
    ```yml
    version: 2
 
+
+
    sources:
+
       - name: jaffle_shop
+
         description: This is a replica of the Postgres database used by the app
+
         database: raw
+
         schema: jaffle_shop
+
         tables:
+
             - name: customers
+
               description: One record per customer.
+
             - name: orders
+
               description: One record per order. Includes canceled and deleted orders.
    ```
 
 3. Edit the `models/stg_customers.sql` file to select from the `customers` table in the `jaffle_shop` source.
 
-   models/stg\_customers.sql
+   models/stg_customers.sql
 
    ```sql
    select
+
       id as customer_id,
+
       first_name,
+
       last_name
+
+
 
    from {{ source('jaffle_shop', 'customers') }}
    ```
 
 4. Edit the `models/stg_orders.sql` file to select from the `orders` table in the `jaffle_shop` source.
 
-   models/stg\_orders.sql
+   models/stg_orders.sql
 
    ```sql
    select
+
       id as order_id,
+
       user_id as customer_id,
+
       order_date,
+
       status
+
+
 
    from {{ source('jaffle_shop', 'orders') }}
    ```
@@ -570,38 +754,72 @@ To add data tests to your project:
    ```yaml
    version: 2
 
+
+
    models:
+
      - name: bi_customers
+
        columns:
+
          - name: customer_id
+
            data_tests:
+
              - unique
+
              - not_null
+
+
 
      - name: stg_customers
+
        columns:
+
          - name: customer_id
+
            data_tests:
+
              - unique
+
              - not_null
 
+
+
      - name: stg_orders
+
        columns:
+
          - name: order_id
+
            data_tests:
+
              - unique
+
              - not_null
+
          - name: status
+
            data_tests:
+
              - accepted_values:
+
                  arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                    values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
          - name: customer_id
+
            data_tests:
+
              - not_null
+
              - relationships:
+
                  arguments:
+
                    to: ref('stg_customers')
+
                    field: customer_id
    ```
 
@@ -692,46 +910,87 @@ Adding [documentation](../docs/build/documentation.md) to your project allows yo
 
    ```yaml
 
+
    models:
+
      - name: bi_customers
+
        description: One record per customer
+
        columns:
+
          - name: customer_id
+
            description: Primary key
+
            data_tests:
+
              - unique
+
              - not_null
+
          - name: first_order_date
+
            description: NULL when a customer has not yet placed an order.
 
+
+
      - name: stg_customers
+
        description: This model cleans up customer data
+
        columns:
+
          - name: customer_id
+
            description: Primary key
+
            data_tests:
+
              - unique
+
              - not_null
 
+
+
      - name: stg_orders
+
        description: This model cleans up order data
+
        columns:
+
          - name: order_id
+
            description: Primary key
+
            data_tests:
+
              - unique
+
              - not_null
+
          - name: status
+
            data_tests:
+
              - accepted_values:
+
                  arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                    values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
          - name: customer_id
+
            data_tests:
+
              - not_null
+
              - relationships:
+
                  arguments:
+
                    to: ref('stg_customers')
+
                    field: customer_id
    ```
 
@@ -749,11 +1008,17 @@ If you need more than a sentence to explain a model, you can:
 
 ```yml
 models:
+
   - name: customers
+
     description: >
+
       Lorem ipsum **dolor** sit amet, consectetur adipisicing elit, sed do eiusmod
+
       tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+
       quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+
       consequat.
 ```
 
@@ -761,11 +1026,17 @@ models:
 
 ```yml
 models:
+
   - name: customers
+
     description: |
+
       ### Lorem ipsum
 
+
+
       * dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+
       * tempor incididunt ut labore et dolore magna aliqua.
 ```
 

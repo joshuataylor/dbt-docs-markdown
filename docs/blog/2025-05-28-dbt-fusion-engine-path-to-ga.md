@@ -2,7 +2,7 @@ On this page
 
 # Path to GA: How the dbt Fusion engine rolls out from beta to production
 
-May 28, 2025 · 13 min read
+May 28, 2025 · 15 min read
 
 [![Jeremy Cohen](/img/blog/authors/jerco.png)](./authors/jeremy-cohen.md)
 
@@ -120,7 +120,7 @@ Some of the most relevant ones include:
 * A new [stable logging system](https://github.com/dbt-labs/dbt-fusion/issues/7)
 * A new [local documentation experience](https://github.com/dbt-labs/dbt-fusion/issues/9) that replaces dbt-docs (!)
 * [Programmatic invocations](https://github.com/dbt-labs/dbt-fusion/issues/10)
-* [Model governance](https://github.com/dbt-labs/dbt-fusion/issues/25) (contracts, constraints, access, deprecation\_date)
+* [Model governance](https://github.com/dbt-labs/dbt-fusion/issues/25) (contracts, constraints, access, deprecation_date)
 * A grab bag of CLI commands like [`dbt clone`](https://github.com/dbt-labs/dbt-fusion/issues/22), [`state:modified.subselector`](https://github.com/dbt-labs/dbt-fusion/issues/33), [`--empty`](https://github.com/dbt-labs/dbt-fusion/issues/34), ...
 
 It's worth noting that *resolution* doesn't necessarily mean identical behaviours. As a couple of examples:

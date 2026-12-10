@@ -43,21 +43,39 @@ To run operations against the Semantic Layer APIs, instantiate (create an instan
 ```python
 from dbtsl import SemanticLayerClient
 
+
+
 client = SemanticLayerClient(
+
     environment_id=123,
+
     auth_token="<your-semantic-layer-api-token>",
+
     host="semantic-layer.cloud.getdbt.com",
+
 )
 
+
+
 # query the first metric by `metric_time`
+
 def main():
+
     with client.session():
+
         metrics = client.metrics()
+
         table = client.query(
+
             metrics=[metrics[0].name],
+
             group_by=["metric_time"],
+
         )
+
         print(table)
+
+
 
 main()
 ```
@@ -72,22 +90,40 @@ If you're using asyncio, import `AsyncSemanticLayerClient` from `dbtsl.asyncio`.
 
 ```python
 import asyncio
+
 from dbtsl.asyncio import AsyncSemanticLayerClient
 
+
+
 client = AsyncSemanticLayerClient(
+
     environment_id=123,
+
     auth_token="<your-semantic-layer-api-token>",
+
     host="semantic-layer.cloud.getdbt.com",
+
 )
 
+
+
 async def main():
+
     async with client.session():
+
         metrics = await client.metrics()
+
         table = await client.query(
+
             metrics=[metrics[0].name],
+
             group_by=["metric_time"],
+
         )
+
         print(table)
+
+
 
 asyncio.run(main())
 ```
@@ -100,61 +136,113 @@ To improve performance, you can opt into lazy loading by passing `lazy=True` whe
 
 For example, the following code fetches all available metrics from the metadata API and displays only the dimensions of certain metrics:
 
-list\_metrics\_lazy\_sync.py
+list_metrics_lazy_sync.py
 
 ```python
 """Fetch all available metrics from the metadata API and display only the dimensions of certain metrics."""
 
+
+
 from argparse import ArgumentParser
+
+
 
 from dbtsl import SemanticLayerClient
 
 
+
+
+
 def get_arg_parser() -> ArgumentParser:
+
     p = ArgumentParser()
 
+
+
     p.add_argument("--env-id", required=True, help="The dbt environment ID", type=int)
+
     p.add_argument("--token", required=True, help="The API auth token")
+
     p.add_argument("--host", required=True, help="The API host")
+
+
 
     return p
 
 
+
+
+
 def main() -> None:
+
     arg_parser = get_arg_parser()
+
     args = arg_parser.parse_args()
 
+
+
     client = SemanticLayerClient(
+
         environment_id=args.env_id,
+
         auth_token=args.token,
+
         host=args.host,
+
         lazy=True,
+
     )
 
+
+
     with client.session():
+
         metrics = client.metrics()
+
         for i, m in enumerate(metrics):
+
             print(f"📈 {m.name}")
+
             print(f"     type={m.type}")
+
             print(f"     description={m.description}")
+
+
 
             assert len(m.dimensions) == 0
 
+
+
             # skip if index is odd
+
             if i & 1:
+
                 print("     dimensions=skipped")
+
                 continue
 
+
+
             # load dimensions only if index is even
+
             m.load_dimensions()
 
+
+
             print("     dimensions=[")
+
             for dim in m.dimensions:
+
                 print(f"        {dim.name},")
+
             print("     ]")
 
 
+
+
+
 if __name__ == "__main__":
+
     main()
 ```
 
@@ -173,7 +261,10 @@ To use the data with libraries like Polars or Pandas, manually convert the data 
 ```python
 # ... initialize client
 
+
+
 arrow_table = client.query(...)
+
 pandas_df = arrow_table.to_pandas()
 ```
 
@@ -182,9 +273,14 @@ pandas_df = arrow_table.to_pandas()
 ```python
 import polars as pl
 
+
+
 # ... initialize client
 
+
+
 arrow_table = client.query(...)
+
 polars_df = pl.from_arrow(arrow_table)
 ```
 
@@ -202,7 +298,10 @@ By default, the Python SDK sends some [platform-related information](https://git
 
 ```python
 from dbtsl.env import PLATFORM
+
 PLATFORM.anonymous = True
+
+
 
 # ... initialize client
 ```

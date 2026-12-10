@@ -25,7 +25,7 @@ Topics include: table storage, partitions, Iceberg, snapshots, Lake Formation ta
 | `native_drop`             | N/A     | Relation drop operations will be performed with SQL, not direct Glue API calls. No S3 calls will be made to manage data in S3. Data in S3 will only be cleared up for Iceberg tables. See the [AWS docs](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-managing-tables.html) for more info. Iceberg DROP TABLE operations may timeout if they take longer than 60 seconds.                 |
 | `seed_by_insert`          | False   | Creates seeds using an SQL insert statement. Large seed files can't exceed the Athena 262144 bytes limit.                                                                                                                                                                                                                                                                                                  |
 | `force_batch`             | False   | Run the table creation directly in batch insert mode. Useful when the standard table creation fails due to partition limitation.                                                                                                                                                                                                                                                                           |
-| `unique_tmp_table_suffix` | False   | Replace the "\_\_dbt\_tmp table" suffix with a unique UUID for incremental models using insert overwrite on Hive tables.                                                                                                                                                                                                                                                                                   |
+| `unique_tmp_table_suffix` | False   | Replace the "\_\_dbt_tmp table" suffix with a unique UUID for incremental models using insert overwrite on Hive tables.                                                                                                                                                                                                                                                                                    |
 | `temp_schema`             | None    | Defines a schema to hold temporary create statements used in incremental model runs. Scheme will be created in the models target database if it does not exist.                                                                                                                                                                                                                                            |
 | `lf_tags_config`          | None    | [AWS Lake Formation](#aws-lake-formation-integration) tags to associate with the table and columns. Existing tags will be removed.<br />\* `enabled` (`default=False`) whether LF tags management is enabled for a model<br />\* `tags` dictionary with tags and their values to assign for the model<br />\* `tags_columns` dictionary with a tag key, value and list of columns they must be assigned to |
 | `lf_inherited_tags`       | None    | List of the Lake Formation tag keys that are to be inherited from the database level and shouldn't be removed during the assignment of those defined in `ls_tags_config`.                                                                                                                                                                                                                                  |
@@ -39,43 +39,73 @@ models/schema.yml
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     incremental_strategy='append',
+
     on_schema_change='append_new_columns',
+
     table_type='iceberg',
+
     schema='test_schema',
+
     lf_tags_config={
+
           'enabled': true,
+
           'tags': {
+
             'tag1': 'value1',
+
             'tag2': 'value2'
+
           },
+
           'tags_columns': {
+
             'tag1': {
+
               'value1': ['column1', 'column2'],
+
               'value2': ['column3', 'column4']
+
             }
+
           },
+
           'inherited_tags': ['tag1', 'tag2']
+
     }
+
   )
+
 }}
 ```
 
-##### dbt\_project.yml
+##### dbt_project.yml
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
   +lf_tags_config:
+
     enabled: true
+
     tags:
+
       tag1: value1
+
       tag2: value2
+
     tags_columns:
+
       tag1:
+
         value1: [ column1, column2 ]
+
     inherited_tags: [ tag1, tag2 ]
 ```
 
@@ -83,15 +113,25 @@ dbt\_project.yml
 
 ```python
 lf_grants={
+
         'data_cell_filters': {
+
             'enabled': True | False,
+
             'filters': {
+
                 'filter_name': {
+
                     'row_filter': '<filter_condition>',
+
                     'principals': ['principal_arn1', 'principal_arn2']
+
                 }
+
             }
+
         }
+
     }
 ```
 
@@ -120,7 +160,7 @@ The following options are available for `s3_data_naming`:
 * `schema_table`: `{s3_data_dir}/{schema}/{table}/`
 * `schema_table_unique`: `{s3_data_dir}/{schema}/{table}/{uuid4()}/`
 
-To set the `s3_data_naming` globally in the target profile, overwrite the value in the table config, or set up the value for groups of the models in dbt\_project.yml.
+To set the `s3_data_naming` globally in the target profile, overwrite the value in the table config, or set up the value for groups of the models in dbt_project.yml.
 
 Note: If you're using a workgroup with a default output location configured, `s3_data_naming` ignores any configured buckets and uses the location configured in the workgroup.
 
@@ -157,21 +197,37 @@ For example:
 
 ```sql
 {{ config(
+
     materialized='table',
+
     table_type='iceberg',
+
     format='parquet',
+
     partitioned_by=['bucket(user_id, 5)'],
+
     table_properties={
+
      'optimize_rewrite_delete_file_threshold': '2'
+
      }
+
 ) }}
 
+
+
 select 'A'          as user_id,
+
        'pi'         as name,
+
        'active'     as status,
+
        17.89        as cost,
+
        1            as quantity,
+
        100000000    as quantity_big,
+
        current_date as my_date
 ```
 
@@ -196,13 +252,21 @@ This example hashes `user_id` into 5 buckets:
 
 ```sql
 {{ config(
+
     materialized='table',
+
     table_type='iceberg',
+
     format='parquet',
+
     partitioned_by=['bucket(user_id, 5)']
+
 ) }}
 
+
+
 select 'A' as user_id,
+
        'pi' as name
 ```
 
@@ -214,12 +278,20 @@ This example hashes `user_id` into 5 buckets:
 
 ```python
 def model(dbt, session):
+
     dbt.config(
+
         materialized='table',
+
         table_type='iceberg',
+
         format='parquet',
+
         partitioned_by=['bucket(5, user_id)']
+
     )
+
+
 
     return session.createDataFrame([("A", "pi")], ["user_id", "name"])
 ```
@@ -248,77 +320,133 @@ The following are the supported strategies for using Iceberg incrementally:
 
 `incremental_predicates`, `delete_condition`, `update_condition` and `insert_condition` can include any column of the incremental table (`src`) or the final table (`target`). Column names must be prefixed by either `src` or `target` to prevent a `Column is ambiguous` error.
 
-##### delete\_condition
+##### delete_condition
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     table_type='iceberg',
+
     incremental_strategy='merge',
+
     unique_key='user_id',
+
     incremental_predicates=["src.quantity > 1", "target.my_date >= now() - interval '4' year"],
+
     delete_condition="src.status != 'active' and target.my_date < now() - interval '2' year",
+
     format='parquet'
+
 ) }}
 
+
+
 select 'A' as user_id,
+
        'pi' as name,
+
        'active' as status,
+
        17.89 as cost,
+
        1 as quantity,
+
        100000000 as quantity_big,
+
        current_date as my_date
 ```
 
-##### update\_condition
+##### update_condition
 
 ```sql
 {{ config(
+
         materialized='incremental',
+
         incremental_strategy='merge',
+
         unique_key=['id'],
+
         update_condition='target.id > 1',
+
         schema='sandbox'
+
     )
+
 }}
+
+
 
 {% if is_incremental() %}
 
+
+
 select * from (
+
     values
+
     (1, 'v1-updated')
+
     , (2, 'v2-updated')
+
 ) as t (id, value)
+
+
 
 {% else %}
 
+
+
 select * from (
+
     values
+
     (-1, 'v-1')
+
     , (0, 'v0')
+
     , (1, 'v1')
+
     , (2, 'v2')
+
 ) as t (id, value)
+
+
 
 {% endif %}
 ```
 
-##### insert\_condition
+##### insert_condition
 
 ```sql
 {{ config(
+
         materialized='incremental',
+
         incremental_strategy='merge',
+
         unique_key=['id'],
+
         insert_condition='target.status != 0',
+
         schema='sandbox'
+
     )
+
 }}
 
+
+
 select * from (
+
     values
+
     (1, 0)
+
     , (2, 1)
+
 ) as t (id, status)
 ```
 
@@ -338,10 +466,11 @@ In `dbt-athena` 1.11.1 and later, you can write Iceberg models to [Amazon S3 Tab
 
 1. Enable the `use_catalogs_v2` flag in your `dbt_project.yml`:
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yml
    flags:
+
      use_catalogs_v2: true
    ```
 
@@ -351,11 +480,17 @@ In `dbt-athena` 1.11.1 and later, you can write Iceberg models to [Amazon S3 Tab
 
    ```yml
    catalogs:
+
      - name: my_s3_tables
+
        type: s3_tables
+
        table_format: iceberg
+
        config:
+
          athena:
+
            catalog_database: s3tablescatalog/my-table-bucket
    ```
 
@@ -363,9 +498,14 @@ In `dbt-athena` 1.11.1 and later, you can write Iceberg models to [Amazon S3 Tab
 
    ```sql
    {{ config(
+
        materialized='table',
+
        catalog_name='my_s3_tables'
+
    ) }}
+
+
 
    select 1 as id
    ```
@@ -384,20 +524,35 @@ By default, the materialization keeps the last 4 table versions, but you can cha
 
 ```sql
 {{ config(
+
     materialized='table',
+
     ha=true,
+
     format='parquet',
+
     table_type='hive',
+
     partitioned_by=['status'],
+
     s3_data_naming='table_unique'
+
 ) }}
 
+
+
 select 'a' as user_id,
+
        'pi'     as user_name,
+
        'active' as status
+
 union all
+
 select 'b'        as user_id,
+
        'sh'       as user_name,
+
        'disabled' as status
 ```
 
@@ -428,22 +583,35 @@ For example:
 
 ```yaml
 models:
+
   - name: test_deduplicate
+
     description: another value
+
     config:
+
       persist_docs:
+
         relation: true
+
         columns: true
+
       meta:
+
         test: value
+
     columns:
+
       - name: id
+
         config:
+
           meta: # changed to config in v1.10 and backported to 1.9
+
             primary_key: true
 ```
 
-Refer to [persist\_docs](./persist_docs.md) for more details.
+Refer to [persist_docs](./persist_docs.md) for more details.
 
 ## Snapshots
 
@@ -484,8 +652,8 @@ It's important to understand the following points:
 
 That's why it's important to take care of this yourself or use an automation tool such as terraform and AWS CDK. For more details, refer to:
 
-* [terraform aws\_lakeformation\_permissions](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lakeformation_permissions)
-* [terraform aws\_lakeformation\_resource\_lf\_tags](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lakeformation_resource_lf_tags)
+* [terraform aws_lakeformation_permissions](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lakeformation_permissions)
+* [terraform aws_lakeformation_resource_lf_tags](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lakeformation_resource_lf_tags)
 
 ## Python models
 
@@ -520,10 +688,18 @@ The adapter supports Python models using [`spark`](https://docs.aws.amazon.com/a
 import pandas as pd
 
 
+
+
+
 def model(dbt, session):
+
     dbt.config(materialized="table")
 
+
+
     model_df = pd.DataFrame({"A": [1, 2, 3, 4]})
+
+
 
     return model_df
 ```
@@ -532,11 +708,18 @@ def model(dbt, session):
 
 ```python
 def model(dbt, spark_session):
+
     dbt.config(materialized="table")
+
+
 
     data = [(1,), (2,), (3,), (4,)]
 
+
+
     df = spark_session.createDataFrame(data, ["A"])
+
+
 
     return df
 ```
@@ -545,14 +728,24 @@ def model(dbt, spark_session):
 
 ```python
 def model(dbt, spark_session):
+
     dbt.config(materialized="incremental")
+
     df = dbt.ref("model")
 
+
+
     if dbt.is_incremental:
+
         max_from_this = (
+
             f"select max(run_date) from {dbt.this.schema}.{dbt.this.identifier}"
+
         )
+
         df = df.filter(df.run_date >= spark_session.sql(max_from_this).collect()[0][0])
+
+
 
     return df
 ```
@@ -561,23 +754,42 @@ def model(dbt, spark_session):
 
 ```python
 def model(dbt, spark_session):
+
     dbt.config(
+
         materialized="table",
+
         engine_config={
+
             "CoordinatorDpuSize": 1,
+
             "MaxConcurrentDpus": 3,
+
             "DefaultExecutorDpuSize": 1
+
         },
+
         spark_encryption=True,
+
         spark_cross_account_catalog=True,
+
         spark_requester_pays=True
+
         polling_interval=15,
+
         timeout=120,
+
     )
+
+
 
     data = [(1,), (2,), (3,), (4,)]
 
+
+
     df = spark_session.createDataFrame(data, ["A"])
+
+
 
     return df
 ```
@@ -588,28 +800,52 @@ Using imported external python files:
 
 ```python
 def model(dbt, spark_session):
+
     dbt.config(
+
         materialized="incremental",
+
         incremental_strategy="merge",
+
         unique_key="num",
+
     )
+
     sc = spark_session.sparkContext
+
     sc.addPyFile("s3://athena-dbt/test/file1.py")
+
     sc.addPyFile("s3://athena-dbt/test/file2.py")
 
+
+
     def func(iterator):
+
         from file2 import transform
+
+
 
         return [transform(i) for i in iterator]
 
+
+
     from pyspark.sql.functions import udf
+
     from pyspark.sql.functions import col
+
+
 
     udf_with_import = udf(func)
 
+
+
     data = [(1, "a"), (2, "b"), (3, "c")]
+
     cols = ["num", "alpha"]
+
     df = spark_session.createDataFrame(data, cols)
+
+
 
     return df.withColumn("udf_test_col", udf_with_import(col("alpha")))
 ```

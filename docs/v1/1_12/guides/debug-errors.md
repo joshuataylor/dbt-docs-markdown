@@ -45,8 +45,11 @@ Let's dive into some of these errors and how to debug 👇. Note: not all errors
 
 ```text
 Running with dbt=1.7.1
+
 Encountered an error:
+
 Runtime Error
+
   fatal: Not a dbt project (or any of the parent directories). Missing dbt_project.yml file
 ```
 
@@ -60,9 +63,14 @@ Debugging
 ```text
 Running with dbt=1.7.1
 
+
+
 Encountered an error:
+
 Runtime Error
+
   Could not run dbt
+
   Could not find profile named 'jaffle_shops'
 ```
 
@@ -70,7 +78,7 @@ Debugging
 
 * Check the `profile:` key in your `dbt_project.yml`. For example, this project uses the `jaffle_shops` (note plural) profile:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 profile: jaffle_shops # note the plural
@@ -82,12 +90,19 @@ profiles.yml
 
 ```yaml
 jaffle_shop: # this does not match the profile: key
+
   target: dev
 
+
+
   outputs:
+
     dev:
+
       type: postgres
+
       schema: dbt_alice
+
       ... # other connection details
 ```
 
@@ -96,8 +111,12 @@ jaffle_shop: # this does not match the profile: key
 
 ```text
 $ dbt debug --config-dir
+
 Running with dbt=1.7.1
+
 To view your profiles.yml file, run:
+
+
 
 open /Users/alice/.dbt
 ```
@@ -108,9 +127,13 @@ open /Users/alice/.dbt
 
 ```text
 Encountered an error:
+
 Runtime Error
+
   Database error while listing schemas in database "analytics"
+
   Database Error
+
     250001 (08001): Failed to connect to DB: your_db.snowflakecomputing.com:443. Incorrect username or password was specified.
 ```
 
@@ -122,19 +145,33 @@ Debugging
 
 ```text
 $ dbt debug
+
 Running with dbt=1.7.1
+
 Using profiles.yml file at /Users/alice/.dbt/profiles.yml
+
 Using dbt_project.yml file at /Users/alice/jaffle-shop-dbt/dbt_project.yml
 
+
+
 Configuration:
+
   profiles.yml file [OK found and valid]
+
   dbt_project.yml file [OK found and valid]
 
+
+
 Required dependencies:
+
  - git [OK found]
 
+
+
 Connection:
+
   ...
+
   Connection test: OK connection ok
 ```
 
@@ -142,12 +179,19 @@ Connection:
 
 ```text
 Encountered an error while reading the project:
+
   ERROR: Runtime Error
+
   at path []: Additional properties are not allowed ('hello' was unexpected)
 
+
+
 Error encountered in /Users/alice/jaffle-shop-dbt/dbt_project.yml
+
 Encountered an error:
+
 Runtime Error
+
   Could not run dbt
 ```
 
@@ -156,10 +200,11 @@ Debugging
 * Open your `dbt_project.yml` file.
 * Find the offending key (e.g. `hello`, as per "'hello' was unexpected")
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 hello: world # this is not allowed
 ```
 
@@ -174,10 +219,15 @@ hello: world # this is not allowed
 
 ```text
 $ dbt run -s customers
+
 Running with dbt=1.1.0
 
+
+
 Encountered an error:
+
 Compilation Error in model customers (models/customers.sql)
+
   Model 'model.jaffle_shop.customers' (models/customers.sql) depends on a node named 'stg_customer' which was not found
 ```
 
@@ -191,8 +241,11 @@ Debugging
 
 ```text
 $ dbt run
+
 Running with dbt=1.7.1
+
 Compilation Error in macro (macros/cents_to_dollars.sql)
+
   Reached EOF without finding a close tag for macro (searched from line 1)
 ```
 
@@ -220,24 +273,43 @@ dbt wasn't able to turn your YAML into a valid dictionary.
 
 ```text
 $ dbt run
+
 Running with dbt=1.7.1
 
+
+
 Encountered an error:
+
 Compilation Error
+
   Error reading jaffle_shop: schema.yml - Runtime Error
+
     Syntax error near line 5
+
     ------------------------------
+
     2  |
+
     3  | models:
+
     4  | - name: customers
+
     5  |     columns:
+
     6  |       - name: customer_id
+
     7  |         data_tests:
+
     8  |           - unique
 
+
+
     Raw Error:
+
     ------------------------------
+
     mapping values are not allowed in this context
+
       in "<unicode string>", line 5, column 12
 ```
 
@@ -247,12 +319,19 @@ Usually, it's to do with indentation — here's the offending YAML that caused t
 
 ```yaml
 
+
 models:
+
   - name: customers
+
       columns: # this is indented too far!
+
       - name: customer_id
+
         data_tests:
+
           - unique
+
           - not_null
 ```
 
@@ -273,10 +352,15 @@ Slightly different error — the YAML structure is right (i.e. the YAML parser c
 
 ```text
 $ dbt run
+
 Running with dbt=1.7.1
 
+
+
 Encountered an error:
+
 Compilation Error
+
   Invalid models config given in models/schema.yml @ models: {'name': 'customers', 'hello': 'world', 'columns': [{'name': 'customer_id', 'tests': ['unique', 'not_null']}], 'original_file_path': 'models/schema.yml', 'yaml_key': 'models', 'package_name': 'jaffle_shop'} - at path []: Additional properties are not allowed ('hello' was unexpected)
 ```
 
@@ -291,9 +375,13 @@ Debugging
 
 ```text
 $ dbt run
+
 Running with dbt=1.7.1-rc
 
+
+
 Encountered an error:
+
 Found a cycle: model.jaffle_shop.customers --> model.jaffle_shop.stg_customers --> model.jaffle_shop.customers
 ```
 
@@ -308,12 +396,19 @@ The thorniest errors of all! These errors come from your data warehouse, and dbt
 
 ```text
 $ dbt run
+
 ...
+
 Completed with 1 error and 0 warnings:
 
+
+
 Database Error in model customers (models/customers.sql)
+
   001003 (42000): SQL compilation error:
+
   syntax error line 14 at position 4 unexpected 'from'.
+
   compiled SQL at target/run/jaffle_shop/models/customers.sql
 ```
 
@@ -457,7 +552,7 @@ Here are some useful FAQs to help you debug your dbt project:
 
   If you've tried these steps and are still getting this error, please contact the Support team at <support@getdbt.com> for further assistance.
 
-* Receiving a 'Could not parse dbt\_project.yml' error in dbt job
+* Receiving a 'Could not parse dbt_project.yml' error in dbt job
 
   The error message `Could not parse dbt_project.yml: while scanning for...` in your dbt job run or development usually occurs for several reasons:
 
@@ -484,9 +579,13 @@ Here are some useful FAQs to help you debug your dbt project:
 
   ```bash
   target/
+
   dbt_packages/
+
   logs/
+
   # legacy -- renamed to dbt_packages in dbt v1
+
   dbt_modules/
   ```
 
@@ -535,33 +634,41 @@ Here are some useful FAQs to help you debug your dbt project:
 
 * Why am I receiving a Runtime Error in my packages?
 
-  If you're receiving the runtime error below in your packages.yml folder, it may be due to an old version of your dbt\_utils package that isn't compatible with your current dbt version.
+  If you're receiving the runtime error below in your packages.yml folder, it may be due to an old version of your dbt_utils package that isn't compatible with your current dbt version.
 
   ```shell
   Running with dbt=xxx
+
   Runtime Error
+
     Failed to read package: Runtime Error
+
       Invalid config version: 1, expected 2  
+
     Error encountered in dbt_utils/dbt_project.yml
   ```
 
-  Try updating the old version of the dbt\_utils package in your packages.yml to the latest version found in the [dbt hub](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/):
+  Try updating the old version of the dbt_utils package in your packages.yml to the latest version found in the [dbt hub](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/):
 
   ```shell
   packages:
+
   - package: dbt-labs/dbt_utils
+
+
 
   version: xxx
   ```
 
   If you've tried the workaround above and are still experiencing this behavior - reach out to the Support team at <support@getdbt.com> and we'll be happy to help!
 
-* \[Error] Could not find my\_project package
+* \[Error] Could not find my_project package
 
   If a package name is included in the `search_order` of a project-level `dispatch` config, dbt expects that package to contain macros which are viable candidates for dispatching. If an included package does not contain *any* macros, dbt will raise an error like:
 
   ```shell
   Compilation Error
+
     In dispatch: Could not find package 'my_project'
   ```
 
@@ -575,21 +682,38 @@ Here are some useful FAQs to help you debug your dbt project:
 
   ```shell
   $ dbt run --select customers
+
   Running with dbt=1.9.0
+
   Found 3 models, 9 tests, 0 snapshots, 0 analyses, 133 macros, 0 operations, 0 seed files, 0 sources
 
+
+
   14:04:12 | Concurrency: 1 threads (target='dev')
+
   14:04:12 |
+
   14:04:12 | 1 of 1 START view model dbt_alice.customers.......................... [RUN]
+
   14:04:13 | 1 of 1 ERROR creating view model dbt_alice.customers................. [ERROR in 0.81s]
+
   14:04:13 |
+
   14:04:13 | Finished running 1 view model in 1.68s.
+
+
 
   Completed with 1 error and 0 warnings:
 
+
+
   Database Error in model customers (models/customers.sql)
+
     Syntax error: Expected ")" but got identifier `your-info-12345` at [13:15]
+
     compiled SQL at target/run/jaffle_shop/customers.sql
+
+
 
   Done. PASS=0 WARN=0 ERROR=1 SKIP=0 TOTAL=1
   ```

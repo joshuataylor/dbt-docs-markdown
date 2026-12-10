@@ -115,16 +115,27 @@ profiles.yml
 
 ```yaml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       database: TRANSFORMING
+
       schema: JANE_SMITH
+
       host: YOUR.HOST.COM
+
       http_path: YOUR/PATH/HERE
+
       token: ABC123
+
       auth_type: databricks_cli
+
       threads: 16
 ```
 
@@ -138,16 +149,27 @@ profiles.yml
 
 ```yaml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       database: TRANSFORMING
+
       schema: JANE_SMITH
+
       host: YOUR.HOST.COM
+
       http_path: YOUR/PATH/HERE
+
       token: ABC123
+
       auth_type: databricks_cli
+
       threads: 16
 ```
 
@@ -161,15 +183,25 @@ profiles.yml
 
 ```yaml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       database: TRANSFORMING
+
       schema: JANE_SMITH
+
       host: YOUR.HOST.COM
+
       http_path: YOUR/PATH/HERE
+
       auth_type: oauth
+
       threads: 16
 ```
 
@@ -185,15 +217,25 @@ profiles.yml
 
 ```yaml
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       database: TRANSFORMING
+
       schema: JANE_SMITH
+
       host: YOUR.HOST.COM
+
       http_path: YOUR/PATH/HERE
+
       auth_type: env-oidc
+
       client_id: CLIENT_ID
+
       threads: 16
 ```
 
@@ -207,17 +249,29 @@ profiles.yml
 
 ```yaml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: databricks
+
       database: TRANSFORMING
+
       schema: JANE_SMITH
+
       host: YOUR.HOST.COM
+
       http_path: YOUR/PATH/HERE
+
       auth_type: file-oidc
+
       client_id: CLIENT_ID
+
       oidc_token_filepath: PATH/TO/TOKEN/FILE
+
       threads: 16
 ```
 
@@ -241,9 +295,13 @@ profiles.yml
 
 ```yaml
 outputs:
+
   dev:
+
     type: databricks
+
     # ...your other connection fields
+
     connect_timeout: 600
 ```
 

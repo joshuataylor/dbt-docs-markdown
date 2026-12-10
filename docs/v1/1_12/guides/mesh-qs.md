@@ -139,83 +139,138 @@ models/staging/sources.yml
 
 ```yaml
 
+
 sources:
+
   - name: jaffle_shop
+
     description: This is a replica of the Postgres database used by our app
+
     database: raw
+
     schema: jaffle_shop
+
     tables:
+
       - name: customers
+
         description: One record per customer.
+
       - name: orders
+
         description: One record per order. Includes cancelled and deleted orders.
 ```
 
 3. Create a `models/staging/stg_customers.sql` file to select from the `customers` table in the `jaffle_shop` source.
 
-models/staging/stg\_customers.sql
+models/staging/stg_customers.sql
 
 ```sql
 select
+
     id as customer_id,
+
     first_name,
+
     last_name
+
+
 
 from {{ source('jaffle_shop', 'customers') }}
 ```
 
 4. Create a `models/staging/stg_orders.sql` file to select from the `orders` table in the `jaffle_shop` source.
 
-models/staging/stg\_orders.sql
+models/staging/stg_orders.sql
 
 ```sql
 select
+
     id as order_id,
+
     user_id as customer_id,
+
     order_date,
+
     status
+
+
 
 from {{ source('jaffle_shop', 'orders') }}
 ```
 
 5. Create a `models/core/fct_orders.sql` file to build a fact table with customer and order details.
 
-models/core/fct\_orders.sql
+models/core/fct_orders.sql
 
 ```sql
 with customers as (
+
     select * 
+
     from {{ ref('stg_customers') }}
+
 ),
+
+
 
 orders as (
+
     select * 
+
     from {{ ref('stg_orders') }}
+
 ),
+
+
 
 customer_orders as (
+
     select
+
         customer_id,
+
         min(order_date) as first_order_date
+
     from orders
+
     group by customer_id
+
 ),
 
+
+
 final as (
+
     select
+
         o.order_id,
+
         o.order_date,
+
         o.status,
+
         c.customer_id,
+
         c.first_name,
+
         c.last_name,
+
         co.first_order_date,
+
         -- Note that we've used a macro for this so that the appropriate DATEDIFF syntax is used for each respective data platform
+
         {{ datediff('first_order_date', 'order_date', 'day') }} as days_as_customer_at_purchase
+
     from orders o
+
     left join customers c using (customer_id)
+
     left join customer_orders co using (customer_id)
+
 )
+
+
 
 select * from final
 ```
@@ -242,42 +297,79 @@ models/core/core.yml
 
 ```yaml
 
+
 models:
+
   - name: fct_orders
+
     config:
+
       access: public # changed to config in v1.10
+
     description: "Customer and order details"
+
     columns:
+
       - name: order_id
+
         data_type: number
+
         description: ""
+
+
 
       - name: order_date
+
         data_type: date
+
         description: ""
+
+
 
       - name: status
+
         data_type: varchar
+
         description: "Indicates the status of the order"
 
+
+
       - name: customer_id
+
         data_type: number
+
         description: ""
+
+
 
       - name: first_name
+
         data_type: varchar
+
         description: ""
+
+
 
       - name: last_name
+
         data_type: varchar
+
         description: ""
+
+
 
       - name: first_order_date
+
         data_type: date
+
         description: ""
 
+
+
       - name: days_as_customer_at_purchase
+
         data_type: number
+
         description: "Days between this purchase and customer's first purchase"
 ```
 
@@ -326,11 +418,17 @@ dependencies.yml
 
 ```yaml
 
+
 packages:
+
   - package: dbt-labs/dbt_utils
+
     version: 1.1.1
 
+
+
 projects:
+
   - name: analytics
 ```
 
@@ -344,33 +442,54 @@ Now that you've set up the foundational project, let's start building the data a
 
    ```yml
 
+
    sources:
+
      - name: stripe
+
        database: raw
+
        schema: stripe 
+
        tables:
+
          - name: payment
    ```
 
 2. Create `models/staging/stg_payments.sql` to select from the `payment` table in the `stripe` source.
 
-   models/staging/stg\_payments.sql
+   models/staging/stg_payments.sql
 
    ```sql
 
+
    with payments as (
+
        select * from {{ source('stripe', 'payment') }}
+
    ),
 
+
+
    final as (
+
        select 
+
            id as payment_id,
+
            orderID as order_id,
+
            paymentMethod as payment_method,
+
            amount,
+
            created as payment_date 
+
        from payments
+
    )
+
+
 
    select * from final
    ```
@@ -381,35 +500,62 @@ You're now set to add a model that explores how payment types vary throughout a 
 
 1. To reference the model, use the following logic to ascertain this:
 
-   models/core/agg\_customer\_payment\_journey.sql
+   models/core/agg_customer_payment_journey.sql
 
    ```sql
 
+
    with stg_payments as (
+
        select * from {{ ref('stg_payments') }}
+
    ),
+
+
 
    fct_orders as (
+
        select * from {{ ref('analytics', 'fct_orders') }}
+
    ),
 
+
+
    final as (
+
        select 
+
            days_as_customer_at_purchase,
+
            -- we use the pivot macro in the dbt_utils package to create columns that total payments for each method
+
            {{ dbt_utils.pivot(
+
                'payment_method',
+
                dbt_utils.get_column_values(ref('stg_payments'), 'payment_method'),
+
                agg='sum',
+
                then_value='amount',
+
                prefix='total_',
+
                suffix='_amount'
+
            ) }}, 
+
            sum(amount) as total_amount
+
        from fct_orders
+
        left join stg_payments using (order_id)
+
        group by 1
+
    )
+
+
 
    select * from final
    ```
@@ -441,14 +587,23 @@ As part of the Data Analytics team, you may want to ensure the `fct_orders` mode
 
 ```yaml
 models:
+
   - name: fct_orders
+
     description: “Customer and order details”
+
     config:
+
       access: public # changed to config in v1.10
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: order_id
+
         .....
 ```
 
@@ -483,65 +638,126 @@ models/core/core.yml
 ```yaml
 
 
+
+
 models:
+
   - name: fct_orders
+
     description: "Customer and order details"
+
     latest_version: 2
+
     config:
+
       access: public # changed to config in v1.10
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: order_id
+
         data_type: number
+
         description: ""
+
+
 
       - name: order_date
+
         data_type: date
+
         description: ""
+
+
 
       - name: status
+
         data_type: varchar
+
         description: "Indicates the status of the order"
 
+
+
       - name: is_return
+
         data_type: boolean
+
         description: "Indicates if an order was returned"
 
+
+
       - name: customer_id
+
         data_type: number
+
         description: ""
+
+
 
       - name: first_name
+
         data_type: varchar
+
         description: ""
+
+
 
       - name: last_name
+
         data_type: varchar
+
         description: ""
+
+
 
       - name: first_order_date
+
         data_type: date
+
         description: ""
 
+
+
       - name: days_as_customer_at_purchase
+
         data_type: number
+
         description: "Days between this purchase and customer's first purchase"
 
+
+
     # Declare the versions, and highlight the diffs
+
     versions:
+
     
+
       - v: 1
+
         deprecation_date: 2024-06-30 00:00:00.00+00:00
+
         columns:
+
           # This means: use the 'columns' list from above, but exclude is_return
+
           - include: all
+
             exclude: [is_return]
+
         
+
       - v: 2
+
         columns:
+
           # This means: use the 'columns' list from above, but exclude status
+
           - include: all
+
             exclude: [status]
 ```
 
@@ -549,7 +765,9 @@ models:
 
 ```sql
 select * from {{ ref('fct_orders', v=1) }}
+
 select * from {{ ref('fct_orders', v=2) }}
+
 select * from {{ ref('fct_orders') }}
 ```
 
@@ -579,35 +797,62 @@ To find out how long the Finance team has to migrate from `fct_orders_v1` to `fc
 1. In the “Jaffle | Finance” project, navigate to the **Develop** page.
 2. Edit the cross-project ref to use v=1 in `models/marts/agg_customer_payment_journey.sql`:
 
-models/core/agg\_customer\_payment\_journey.sql
+models/core/agg_customer_payment_journey.sql
 
 ```sql
 
+
 with stg_payments as (
+
     select * from {{ ref('stg_payments') }}
+
 ),
+
+
 
 fct_orders as (
+
     select * from {{ ref('analytics', 'fct_orders', v=1) }}
+
 ),
 
+
+
 final as (
+
     select 
+
         days_as_customer_at_purchase,
+
         -- we use the pivot macro in the dbt_utils package to create columns that total payments for each method
+
         {{ dbt_utils.pivot(
+
             'payment_method',
+
             dbt_utils.get_column_values(ref('stg_payments'), 'payment_method'),
+
             agg='sum',
+
             then_value='amount',
+
             prefix='total_',
+
             suffix='_amount'
+
         ) }}, 
+
         sum(amount) as total_amount
+
     from fct_orders
+
     left join stg_payments using (order_id)
+
     group by 1
+
 )
+
+
 
 select * from final
 ```

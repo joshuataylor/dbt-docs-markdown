@@ -216,9 +216,9 @@ This typically happens when Microsoft Entra ID can't find a SAML signing certifi
 
 To confirm this is the cause:
 
-1. Check your Entra ID **Enterprise Applications → YOUR\_APP → Sign-in logs**
+1. Check your Entra ID **Enterprise Applications → YOUR_APP → Sign-in logs**
 2. Filter by **Failure** status.
-3. If you see the `AADSTS500031` error there, resolve it by going to **Enterprise Applications → YOUR\_APP → Single sign-on → SAML Signing Certificate**, and add the missing certificate.
+3. If you see the `AADSTS500031` error there, resolve it by going to **Enterprise Applications → YOUR_APP → Single sign-on → SAML Signing Certificate**, and add the missing certificate.
 4. If a certificate exists but is corrupted, create a new certificate, set an expiration date, mark it **Active** to override the existing one, and then remove the unused certificate.
 
 For additional troubleshooting — including "Admin consent required" prompts for new users, "Access Denied" after SAML authentication, and issues with Entity ID or ACS URL changes — refer to [SSO FAQs and troubleshooting](./sso-faq.md).

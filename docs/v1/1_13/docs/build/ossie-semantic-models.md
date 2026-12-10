@@ -25,18 +25,31 @@ To define semantic models with Ossie documents:
 
    ```json
    {
+
      "version": "0.1.1",
+
      "semantic_model": [
+
        {
+
          "name": "orders",
+
          "datasets": [
+
            {
+
              "name": "orders",
+
              "source": "my_database.my_schema.fct_orders"
+
            }
+
          ]
+
        }
+
      ]
+
    }
    ```
 

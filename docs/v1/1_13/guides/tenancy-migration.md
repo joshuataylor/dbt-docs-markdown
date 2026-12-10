@@ -94,6 +94,7 @@ Create and activate a Python virtual environment:
 
 ```shell
 python3 -m venv tf_acct_migrator_env
+
 source tf_acct_migrator_env/bin/activate
 ```
 
@@ -115,6 +116,7 @@ Clone the migration tool repo and navigate into it:
 
 ```shell
 git clone https://github.com/dpguthrie/dbt-cloud-migration-tool
+
 cd dbt-cloud-migration-tool
 ```
 
@@ -122,7 +124,9 @@ Set environment variables for your source dbt platform account:
 
 ```shell
 export DBT_CLOUD_HOST_URL="https://YOUR_SOURCE_REGION.getdbt.com/api"
+
 export DBT_CLOUD_TOKEN="your_source_service_token"
+
 export DBT_CLOUD_ACCOUNT_ID="your_source_account_id"
 ```
 
@@ -138,6 +142,7 @@ Copy the example vars file and add your target account's details:
 
 ```shell
 cp terraform.tfvars.example terraform.tfvars
+
 # Edit terraform.tfvars with your target account details
 ```
 
@@ -145,7 +150,9 @@ Apply the configuration to your target account:
 
 ```shell
 terraform init
+
 terraform plan
+
 terraform apply
 ```
 
@@ -167,6 +174,7 @@ After installation, restart your terminal and verify:
 
 ```shell
 python --version
+
 terraform --version
 ```
 
@@ -178,6 +186,7 @@ The following steps should be run in a bash environment (for example, Git Bash).
 
 ```shell
 git clone https://github.com/dpguthrie/dbt-cloud-migration-tool.git
+
 cd dbt-cloud-migration-tool
 ```
 
@@ -187,7 +196,9 @@ Set environment variables for your source dbt platform account (these reset when
 
 ```shell
 export DBT_CLOUD_HOST_URL="https://YOUR_SOURCE_REGION.getdbt.com/api"
+
 export DBT_CLOUD_TOKEN="your_source_service_token"
+
 export DBT_CLOUD_ACCOUNT_ID="your_source_account_id"
 ```
 
@@ -201,6 +212,7 @@ Copy the example vars file and add your target account's details:
 
 ```shell
 cp terraform.tfvars.example terraform.tfvars
+
 # Edit terraform.tfvars with your target account details
 ```
 
@@ -208,7 +220,9 @@ Apply the configuration to your target account:
 
 ```shell
 terraform init
+
 terraform plan
+
 terraform apply
 ```
 

@@ -25,17 +25,25 @@ Use `mode = "wizard"` when your `profiles.yml` contains a target that represents
 
 Add or update the project entry, replacing the path and target with your own values:
 
-\~/.dbt/wizard/wizard\_config.toml
+\~/.dbt/wizard/wizard_config.toml
 
 ```toml
 version = 1
 
+
+
 [projects."/Users/you/jaffle-shop"]
+
 path = "/Users/you/jaffle-shop/.venv/bin/dbt"
 
+
+
 [projects."/Users/you/jaffle-shop".deferral]
+
 mode = "wizard"
+
 target = "prod"
+
 favor_state = true
 ```
 
@@ -43,13 +51,17 @@ At startup, dbt Wizard parses the production target and stores a snapshot under 
 
 Configure the refresh behavior globally when your project needs different parse arguments or a different snapshot location:
 
-\~/.dbt/wizard/wizard\_config.toml
+\~/.dbt/wizard/wizard_config.toml
 
 ```toml
 [global]
+
 prod_parse_on_startup = true
+
 prod_parse_args = ["parse", "--target", "prod"]
+
 prod_state_ttl_hours = 12
+
 prod_state_dir = "/Users/you/.cache/dbt/prod-state"
 ```
 
@@ -59,12 +71,15 @@ If you set `global.prod_parse_args` explicitly, those arguments take precedence 
 
 Use `mode = "manual"` when another process downloads or creates the production artifacts:
 
-\~/.dbt/wizard/wizard\_config.toml
+\~/.dbt/wizard/wizard_config.toml
 
 ```toml
 [projects."/Users/you/jaffle-shop".deferral]
+
 mode = "manual"
+
 state = "/Users/you/dbt-state/production"
+
 favor_state = true
 ```
 
@@ -87,7 +102,9 @@ Restart `wizard` after editing `wizard_config.toml`, then use a prompt that make
 
 ```text
 I am changing fct_orders. Use the configured production deferral state for
+
 unchanged upstream models. Before running any dbt command, show me the selector,
+
 target, state directory, and whether favor-state will be applied.
 ```
 

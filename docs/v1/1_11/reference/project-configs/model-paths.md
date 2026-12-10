@@ -1,6 +1,6 @@
 # model-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 model-paths: [directorypath]
@@ -19,7 +19,6 @@ Paths specified in `model-paths` must be relative to the location of your `dbt_p
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     model-paths: ["models"]
     ```
@@ -27,7 +26,6 @@ Paths specified in `model-paths` must be relative to the location of your `dbt_p
 * ❌ **Don't:**
 
   * Avoid absolute paths:
-
     ```yml
     model-paths: ["/Users/username/project/models"]
     ```
@@ -36,7 +34,7 @@ Paths specified in `model-paths` must be relative to the location of your `dbt_p
 
 ### Use a subdirectory named `transformations` instead of `models`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 model-paths: ["transformations"]

@@ -16,24 +16,28 @@ Let’s take a look at a practical example using MAX and GROUP BY below.
 
 ### MAX example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle\_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select
+
 	date_part('month', order_date) as order_month,
+
 	max(amount) as max_amaount
+
 from {{ ref('orders') }}
+
 group by 1
 ```
 
 This simple query is something you may do while doing initial exploration of your data; it will return the maximum order `amount` per order month that appear in the Jaffle Shop’s `orders` table:
 
-| order\_month | max\_amount |
-| ------------ | ----------- |
-| 1            | 58          |
-| 2            | 30          |
-| 3            | 56          |
-| 4            | 26          |
+| order_month | max_amount |
+| ----------- | ---------- |
+| 1           | 58         |
+| 2           | 30         |
+| 3           | 56         |
+| 4           | 26         |
 
 ## SQL MAX function syntax in Snowflake, Databricks, BigQuery, and Redshift
 

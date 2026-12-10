@@ -112,17 +112,30 @@ The following is an example of the 403 response error:
 
 ```json
         {
+
             "status": {
+
                 "code": 403,
+
                 "is_success": False,
+
                 "user_message": ("Forbidden: Access denied"),
+
                 "developer_message": None,
+
             },
+
             "data": {
+
                 "account_id": <account_id>,
+
                 "user_id": <user_id>,
+
                 "is_service_token": <boolean describing if it's a service token request>,
+
                 "account_access_denied": True,
+
             },
+
         }
 ```

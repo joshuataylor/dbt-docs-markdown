@@ -18,6 +18,7 @@ To upgrade later, run `python -m pip install --upgrade dbt`.
 
 ```shell
 brew tap dbt-labs/dbt
+
 brew install dbt-labs/dbt/dbt
 ```
 
@@ -104,9 +105,13 @@ Common issues and resolutions:
 
      ```shell
      # Added by dbt installer
+
      export PATH="$PATH:$HOME/.local/bin"
 
+
+
      # dbt aliases
+
      alias dbtf=$HOME/.local/bin/dbt
      ```
 

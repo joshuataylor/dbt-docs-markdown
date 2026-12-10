@@ -2,7 +2,7 @@ On this page
 
 # November 2021 dbt Update: v1.0, Environment Variables, and a Question About the Size of Waves 🌊
 
-November 15, 2021 · 3 min read
+November 15, 2021 · 4 min read
 
 [![Lauren Craigie](/img/blog/authors/craigie.png)](./authors/lauren-craigie.md)
 

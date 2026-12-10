@@ -10,9 +10,13 @@ Like all joins, you need some database objects (ie tables/views), keys to join o
 
 ```text
 select
+
     <fields>
+
 from <table_1> as t1
+
 left join <table_2> as t2
+
 on t1.id = t2.id 
 ```
 
@@ -22,37 +26,43 @@ In this example above, there’s only one field from each table being used to jo
 
 Table A `car_type`
 
-| **user\_id** | **car\_type** |
-| ------------ | ------------- |
-| 1            | van           |
-| 2            | sedan         |
-| 3            | truck         |
+| **user_id** | **car_type** |
+| ----------- | ------------ |
+| 1           | van          |
+| 2           | sedan        |
+| 3           | truck        |
 
 Table B `car_color`
 
-| user\_id | car\_color |
-| -------- | ---------- |
-| 1        | red        |
-| 3        | green      |
-| 4        | yellow     |
+| user_id | car_color |
+| ------- | --------- |
+| 1       | red       |
+| 3       | green     |
+| 4       | yellow    |
 
 ```sql
 select
+
    car_type.user_id as user_id,
+
    car_type.car_type as type,
+
    car_color.car_color as color
+
 from {{ ref('car_type') }} as car_type
+
 left join {{ ref('car_color') }} as car_color
+
 on car_type.user_id = car_color.user_id
 ```
 
 This simple query will return *all rows* from Table A and adds the `color` column to rows where there’s a successful match to Table B:
 
-| **user\_id** | **type** | **color** |
-| ------------ | -------- | --------- |
-| 1            | van      | red       |
-| 2            | sedan    | null      |
-| 3            | truck    | green     |
+| **user_id** | **type** | **color** |
+| ----------- | -------- | --------- |
+| 1           | van      | red       |
+| 2           | sedan    | null      |
+| 3           | truck    | green     |
 
 Because there’s no `user_id` = 2 in Table B, there is no `color` available, thus a null result `color` column for `user_id` 2.
 

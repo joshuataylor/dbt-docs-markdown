@@ -1,4 +1,4 @@
-# fail\_calc
+# fail_calc
 
 Test queries are written to return a set of failing records, ones not matching the expectation or assertion declared by that test: duplicate records, null values, etc.
 
@@ -17,10 +17,16 @@ If no rows are returned, the test won't pass or fail but will return the followi
 ```text
 None is not of type 'integer'
 
+
+
 Failed validating 'type' in schema['properties']['failures']:
+
     {'type': 'integer'}
 
+
+
 On instance['failures']:
+
     None
 ```
 
@@ -38,13 +44,21 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: my_model
+
     columns:
+
       - name: my_columns
+
         data_tests:
+
           - unique:
+
               config:
+
                 fail_calc: "case when count(*) > 0 then sum(n_records) else 0 end"
 ```
 
@@ -56,6 +70,8 @@ tests/\<filename>.sql
 
 ```sql
 {{ config(fail_calc = "sum(total_revenue) - sum(revenue_accounted_for)") }}
+
+
 
 select ...
 ```
@@ -69,9 +85,15 @@ macros/\<filename>.sql
 ```sql
 {% test <testname>(model, column_name) %}
 
+
+
 {{ config(fail_calc = "missing_in_a + missing_in_b") }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
@@ -80,12 +102,16 @@ select ...
 
 Set the default for all tests in a package or project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   +fail_calc: count(*)  # all tests
+
   
+
   <package_name>:
+
     +fail_calc: count(distinct id) # tests in <package_name>
 ```

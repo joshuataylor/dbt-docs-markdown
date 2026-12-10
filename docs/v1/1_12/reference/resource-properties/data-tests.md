@@ -14,23 +14,41 @@ models/\<filename>.yml
 
 ```yml
 
+
 models:
+
   - name: <model_name>
+
     data_tests:
+
       - <test_name>:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             <argument_name>: <argument_value>
+
           config:
+
             <test_config>: <config-value>
 
+
+
     columns:
+
       - name: <column_name>
+
         data_tests:
+
           - <test_name>
+
           - <test_name>:
+
               arguments:
+
                 <argument_name>: <argument_value>
+
               config:
+
                 <test_config>: <config-value>
 ```
 
@@ -40,26 +58,47 @@ models/\<filename>.yml
 
 ```yml
 
+
 sources:
+
   - name: <source_name>
+
     tables:
+
     - name: <table_name>
+
       data_tests:
+
         - <test_name>
+
         - <test_name>:
+
             arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
               <argument_name>: <argument_value>
+
             config:
+
               <test_config>: <config-value>
 
+
+
       columns:
+
         - name: <column_name>
+
           data_tests:
+
             - <test_name>
+
             - <test_name>:
+
                 arguments:
+
                   <argument_name>: <argument_value>
+
                 config:
+
                   <test_config>: <config-value>
 ```
 
@@ -69,24 +108,43 @@ seeds/\<filename>.yml
 
 ```yml
 
+
 seeds:
+
   - name: <seed_name>
+
     data_tests:
+
       - <test_name>
+
       - <test_name>:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             <argument_name>: <argument_value>
+
           config:
+
             <test_config>: <config-value>
 
+
+
     columns:
+
       - name: <column_name>
+
         data_tests:
+
           - <test_name>
+
           - <test_name>:
+
               arguments:
+
                 <argument_name>: <argument_value>
+
               config:
+
                 <test_config>: <config-value>
 ```
 
@@ -96,24 +154,43 @@ snapshots/\<filename>.yml
 
 ```yml
 
+
 snapshots:
+
   - name: <snapshot_name>
+
     data_tests:
+
       - <test_name>
+
       - <test_name>:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             <argument_name>: <argument_value>
+
           config:
+
             <test_config>: <config-value>
 
+
+
     columns:
+
       - name: <column_name>
+
         data_tests:
+
           - <test_name>
+
           - <test_name>:
+
               arguments:
+
                 <argument_name>: <argument_value>
+
               config:
+
                 <test_config>: <config-value>
 ```
 
@@ -133,12 +210,19 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - not_null
+
       ...
 ```
 
@@ -154,13 +238,21 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique:
+
               config:
+
                 where: "order_id > 21"
 ```
 
@@ -174,20 +266,35 @@ schema.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'returned']
 
+
+
       - name: status_id
+
         data_tests:
+
           - accepted_values:
+
               arguments:
+
                 values: [1, 2, 3, 4]
+
                 quote: false
 ```
 
@@ -201,14 +308,23 @@ schema.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: customer_id
+
         data_tests:
+
           - relationships:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 to: ref('customers')
+
                 field: id
 ```
 
@@ -224,16 +340,27 @@ models/orders.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     description: 
+
         Order overview data mart, offering key details for each order including if it's a customer's first order and a food vs. drink item breakdown. One row per order.
+
     data_tests:
+
       - dbt_utils.expression_is_true:
+
           arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
             expression: "order_items_subtotal = subtotal"
+
       - dbt_utils.expression_is_true:
+
           arguments:
+
             expression: "order_total = subtotal + tax_paid"
 ```
 
@@ -247,11 +374,17 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - primary_key  # name of my custom generic test
 ```
 
@@ -276,33 +409,57 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               name: unexpected_order_status_today
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
               config:
+
                 where: "order_date = current_date"
 ```
 
 ```sh
 $ dbt test --select unexpected_order_status_today
+
 12:43:41  Running with dbt=1.1.0
+
 12:43:41  Found 1 model, 1 test, 0 snapshots, 0 analyses, 167 macros, 0 operations, 1 seed file, 0 sources, 0 exposures, 0 metrics
+
 12:43:41
+
 12:43:41  Concurrency: 5 threads (target='dev')
+
 12:43:41
+
 12:43:41  1 of 1 START test unexpected_order_status_today ................................ [RUN]
+
 12:43:41  1 of 1 PASS unexpected_order_status_today ...................................... [PASS in 0.03s]
+
 12:43:41
+
 12:43:41  Finished running 1 test in 0.13s.
+
 12:43:41
+
 12:43:41  Completed successfully
+
 12:43:41
+
 12:43:41  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
 ```
 
@@ -314,33 +471,57 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
               config:
+
                 where: "order_date = current_date"
+
           - accepted_values:
+
               arguments:
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
               config:
+
                 # only difference is in the 'where' config
+
                 where: "order_date = (current_date - interval '1 day')" # PostgreSQL syntax
 ```
 
 ```sh
 Compilation Error
+
   dbt found two tests with the name "accepted_values_orders_status__placed__shipped__completed__returned" defined on column "status" in "models.orders".
 
+
+
   Since these resources have the same name, dbt will be unable to find the correct resource
+
   when running tests.
 
+
+
   To fix this, change the name of one of these resources:
+
   - test.testy.accepted_values_orders_status__placed__shipped__completed__returned.69dce9e5d5 (models/one_file.yml)
+
   - test.testy.accepted_values_orders_status__placed__shipped__completed__returned.69dce9e5d5 (models/one_file.yml)
 ```
 
@@ -350,41 +531,73 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: status
+
         data_tests:
+
           - accepted_values:
+
               name: unexpected_order_status_today
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
               config:
+
                 where: "order_date = current_date"
+
           - accepted_values:
+
               name: unexpected_order_status_yesterday
+
               arguments:
+
                 values: ['placed', 'shipped', 'completed', 'returned']
+
               config:
+
                 where: "order_date = (current_date - interval '1 day')" # PostgreSQL
 ```
 
 ```sh
 $ dbt test
+
 12:48:03  Running with dbt=1.1.0-b1
+
 12:48:04  Found 1 model, 2 tests, 0 snapshots, 0 analyses, 167 macros, 0 operations, 1 seed file, 0 sources, 0 exposures, 0 metrics
+
 12:48:04
+
 12:48:04  Concurrency: 5 threads (target='dev')
+
 12:48:04
+
 12:48:04  1 of 2 START test unexpected_order_status_today ................................ [RUN]
+
 12:48:04  2 of 2 START test unexpected_order_status_yesterday ............................ [RUN]
+
 12:48:04  1 of 2 PASS unexpected_order_status_today ...................................... [PASS in 0.04s]
+
 12:48:04  2 of 2 PASS unexpected_order_status_yesterday .................................. [PASS in 0.04s]
+
 12:48:04
+
 12:48:04  Finished running 2 tests in 0.21s.
+
 12:48:04
+
 12:48:04  Completed successfully
+
 12:48:04
+
 12:48:04  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
 
@@ -400,20 +613,35 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: orders
+
     columns:
+
       - name: status
+
         data_tests:
+
           - name: unexpected_order_status_today
+
             test_name: accepted_values  # name of the generic test to apply
+
             arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
               values:
+
                 - placed
+
                 - shipped
+
                 - completed
+
                 - returned
+
             config:
+
               where: "order_date = current_date"
 ```
 

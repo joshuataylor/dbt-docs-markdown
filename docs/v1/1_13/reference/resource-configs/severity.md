@@ -1,4 +1,4 @@
-# severity, error\_if, and warn\_if
+# severity, error_if, and warn_if
 
 Tests return a number of failures—most often, this is the count of rows returned by the test query, but it could be a [custom calculation](./fail_calc.md). Generally, if the number of failures is nonzero, the test returns an error. This makes sense, as test queries are designed to return all the rows you *don't* want: duplicate records, null values, and more.
 
@@ -32,15 +32,25 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: large_table
+
     columns:
+
       - name: slightly_unreliable_column
+
         data_tests:
+
           - unique:
+
               config:
+
                 severity: error
+
                 error_if: ">1000"
+
                 warn_if: ">10"
 ```
 
@@ -52,6 +62,8 @@ tests/\<filename>.sql
 
 ```sql
 {{ config(error_if = '>50') }}
+
+
 
 select ...
 ```
@@ -65,9 +77,15 @@ macros/\<filename>.sql
 ```sql
 {% test <testname>(model, column_name) %}
 
+
+
 {{ config(severity = 'warn') }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
@@ -76,13 +94,17 @@ select ...
 
 Set the default for all tests in a package or project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   +severity: warn  # all tests
 
+
+
   <package_name>:
+
     +warn_if: >10 # tests in <package_name>
 ```
 
@@ -92,17 +114,25 @@ You can use `error_if` to assert an expected failure. This is useful in package 
 
 In the following example, the test passes only when it returns one or more failing rows. If the test returns `0` rows, dbt raises an error because `0` satisfies `error_if: '<1'`.
 
-models/always\_bad.yml
+models/always_bad.yml
 
 ```yaml
 models:
+
   - name: always_bad
+
     data_tests:
+
       - dbt_utils.expression_is_true:
+
           arguments:
+
             expression: "amount > 0"
+
           config:
+
             error_if: "<1"
+
             warn_if: "<0"
 ```
 

@@ -15,13 +15,21 @@
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "/full/path/to/uvx",
+
       "args": ["dbt-mcp"],
+
       "env": { }
+
     }
+
   }
+
 }
 ```
 

@@ -65,16 +65,27 @@ If your token came from a non-production deployment, a production default reject
 
 ```yaml
 # A Fivetran token exchanged against a non-production API and host
+
 - type: lakecompute
+
   method: fivetran
+
   base_url: https://api.dbt-compute.staging.fivetran.com/
+
   fivetran_auth_url: https://api-staging.fivetran.com/
+
   fivetran_credential: "{{ env_var('LAKE_COMPUTE_TOKEN') }}"
 
+
+
 # A token that the compute host issues directly, sent as-is
+
 - type: lakecompute
+
   method: token
+
   base_url: http://localhost:8080
+
   token: "{{ env_var('LAKE_COMPUTE_TOKEN') }}"
 ```
 
@@ -104,16 +115,27 @@ Replace `MDLS_INSTANCE_NAME` with your MDLS instance name, `SCHEMA_NAME` with th
 
 ```yaml
 # new spec
+
 my_profile:
+
   target: default
+
   outputs:
+
     default:
+
       - name: lakecompute
+
         type: lakecompute
+
         method: fivetran
+
         fivetran_credential: LAKE_COMPUTE_TOKEN
+
         # database + schema are required when lakecompute is default
+
         database: MDLS_INSTANCE_NAME
+
         schema: SCHEMA_NAME
 ```
 
@@ -149,7 +171,9 @@ As a temporary workaround during private beta, you can set Lake Compute configur
 
 ```yaml
 lakecompute:
+
   method: fivetran
+
   fivetran_credential: "{{ env_var('DBT_ENV_SECRET_LAKE_COMPUTE_TOKEN') }}"
 ```
 
@@ -181,25 +205,37 @@ Given a dbt DAG of `model_a -> model_b -> model_c`, you can configure:
 
 ```sql
 -- models/model_a.sql
+
 {{ config(
+
     table_format = 'iceberg',
+
     materialized = 'table'
+
 ) }}
+
+
 
 select 1 as id
 ```
 
 ```sql
 -- models/model_b.sql
+
 {{ config(
+
     adapter = 'lakecompute'
+
 ) }}
+
+
 
 select * from {{ ref('model_a') }}
 ```
 
 ```sql
 -- models/model_c.sql
+
 select * from {{ ref('model_b') }}
 ```
 

@@ -9,19 +9,35 @@ You can create a `.dbtignore` file in the root of your [dbt project](../docs/bui
 ```md
 # .dbtignore
 
+
+
 # ignore individual .py files
+
 not-a-dbt-model.py
+
 another-non-dbt-model.py
 
+
+
 # ignore all .py files
+
 **.py
 
+
+
 # ignore all .py files with "codegen" in the filename
+
 *codegen*.py
 
+
+
 # ignore all folders in a directory
+
 path/to/folders/**
 
+
+
 # ignore some folders in a directory
+
 path/to/folders/subfolder/**
 ```

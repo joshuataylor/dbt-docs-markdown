@@ -1,4 +1,4 @@
-# About selected\_resources context variable
+# About selected_resources context variable
 
 The `selected_resources` context variable contains a list of all the *nodes* selected by the current dbt command.
 
@@ -26,32 +26,60 @@ check-node-selected.sql
 
 ```sql
 
+
 /*
+
   Check if a given model is selected and trigger a different action, depending on the result
+
 */
 
+
+
 {% if execute %}
+
   {% if 'model.my_project.model1' in selected_resources %}
+
   
+
     {% do log("model1 is included based on the current selection", info=true) %}
+
   
+
   {% else %}
+
+
 
     {% do log("model1 is not included based on the current selection", info=true) %}
 
+
+
   {% endif %}
+
 {% endif %}
 
+
+
 /*
+
   Example output when running the code in on-run-start 
+
   when doing `dbt build`, including all models
+
 ---------------------------------------------------------------
+
   model1 is included based on the current selection
 
 
+
+
+
   Example output when running the code in on-run-start 
+
   when doing `dbt run --select model2` 
+
 ---------------------------------------------------------------
+
   model1 is not included based on the current selection
+
 */
 ```

@@ -2,7 +2,7 @@ On this page
 
 # Putting Your DAG on the internet
 
-June 14, 2024 · 5 min read
+June 14, 2024 · 6 min read
 
 [![Ernesto Ongaro](/img/blog/authors/ernesto-ongaro.png)](./authors/ernesto-ongaro.md)
 
@@ -56,26 +56,41 @@ For simplicity’s sake, we will show how to create them using [pre-hooks](../re
 
 ```yml
 models:
+
   - name: external_access_sample
+
     config:
+
       pre_hook: 
+
         - "create or replace network rule test_network_rule type = host_port mode = egress value_list= ('api.carbonintensity.org.uk:443');"
+
         - "create or replace external access integration test_external_access_integration allowed_network_rules = (test_network_rule) enabled = true;"
 ```
 
-Then we can simply use the new external\_access\_integrations configuration parameter to use our network rule within a Python model (called external\_access\_sample.py):
+Then we can simply use the new external_access_integrations configuration parameter to use our network rule within a Python model (called external_access_sample.py):
 
 ```python
 import snowflake.snowpark as snowpark
+
 def model(dbt, session: snowpark.Session):
+
     dbt.config(
+
         materialized="table",
+
         external_access_integrations=["test_external_access_integration"],
+
         packages=["httpx==0.26.0"]
+
     )
+
     import httpx
+
     return session.create_dataframe(
+
             [{"carbon_intensity": httpx.get(url="https://api.carbonintensity.org.uk/intensity").text}]
+
     )
 ```
 
@@ -83,25 +98,45 @@ The result is a model with some JSON I can parse, for example, in a SQL model to
 
 ```sql
 {{
+
     config(
+
         materialized='incremental',
+
         unique_key='dbt_invocation_id'
+
     )
+
 }}
 
+
+
 with raw as (
+
     select parse_json(carbon_intensity) as carbon_intensity_json
+
     from {{ ref('external_access_demo') }}
+
 )
 
+
+
 select
+
     '{{ invocation_id }}' as dbt_invocation_id,
+
     value:from::TIMESTAMP_NTZ as start_time,
+
     value:to::TIMESTAMP_NTZ as end_time,
+
     value:intensity.actual::NUMBER as actual_intensity,
+
     value:intensity.forecast::NUMBER as forecast_intensity,
+
     value:intensity.index::STRING as intensity_index
+
 from raw,
+
     lateral flatten(input => raw.carbon_intensity_json:data)
 ```
 

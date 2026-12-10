@@ -1,10 +1,10 @@
 # Package ref search order
 
-| require\_ref\_searches\_node\_package\_before\_root | dbt **v1 Latest** | dbt v1 |
-| --------------------------------------------------- | ----------------- | ------ |
-| Introduced                                          | 2025.12           | 1.11.0 |
-| Matured (default → `true`)                          | —                 | —      |
-| Removed                                             | —                 | —      |
+| require_ref_searches_node_package_before_root | dbt **v1 Latest** | dbt v1 |
+| --------------------------------------------- | ----------------- | ------ |
+| Introduced                                    | 2025.12           | 1.11.0 |
+| Matured (default → `true`)                    | —                 | —      |
+| Removed                                       | —                 | —      |
 
 The `require_ref_searches_node_package_before_root` flag controls the search order when dbt resolves `ref()` calls defined within a package.
 
@@ -12,7 +12,7 @@ The flag is set to `false` by default in **v1 Latest** and dbt v1.11. When dbt r
 
 For example, the following model in the package `my_package` is imported by the project `my_project`:
 
-my\_package/model\_downstream.sql
+my_package/model_downstream.sql
 
 ```sql
 select * from {{ ref('model_upstream') }}

@@ -93,106 +93,169 @@ The primary annoyance when creating surrogate keys comes when you try and concat
 ```sql
 with 
 
+
+
 example_ids as (
+
   select
+
   123 as user_id,
+
   123 as product_id
+
+
 
   union all
 
+
+
   select
+
   123 as user_id,
+
   null as product_id
 
+
+
   union all
 
+
+
   select
+
   null as user_id,
+
   123 as product_id
+
+
 
 )
 
+
+
 select
+
   *,
+
   concat(user_id, product_id) as _surrogate_key
+
 from example_ids
 ```
 
 output:
 
-| USER\_ID | PRODUCT\_ID | \_SURROGATE\_KEY |
-| -------- | ----------- | ---------------- |
-| 123      | 123         | 123123           |
-| 123      | `null`      | `null`           |
-| `null`   | 123         | `null`           |
+| USER_ID | PRODUCT_ID | \_SURROGATE_KEY |
+| ------- | ---------- | --------------- |
+| 123     | 123        | 123123          |
+| 123     | `null`     | `null`          |
+| `null`  | 123        | `null`          |
 
 You can get around this by wrapping each of your columns in a `coalesce` function to default nulls to an alternate value, which is pretty tedious. You can also run into problems if the fields are different datatypes (string vs numeric), so sometimes you need to cast as well.
 
 ```sql
 ...
+
 select
+
   *,
+
   concat(
+
     coalesce(cast(user_id as string), '_this_used_to_be_null_'),
+
     coalesce(cast(product_id as string), '_this_used_to_be_null_')
+
     ) as _surrogate_key
+
 from example_ids
 ```
 
 output:
 
-| USER\_ID | PRODUCT\_ID | \_SURROGATE\_KEY                |
-| -------- | ----------- | ------------------------------- |
-| 123      | 123         | 123123                          |
-| 123      | `null`      | 123\_this\_used\_to\_be\_null\_ |
-| `null`   | 123         | \_this\_used\_to\_be\_null\_123 |
+| USER_ID | PRODUCT_ID | \_SURROGATE_KEY            |
+| ------- | ---------- | -------------------------- |
+| 123     | 123        | 123123                     |
+| 123     | `null`     | 123_this_used_to_be_null\_ |
+| `null`  | 123        | \_this_used_to_be_null_123 |
 
 Much better! But let's add another row to our dataset:
 
 ```sql
 with 
 
+
+
 example_ids as (
+
   select
+
   123 as user_id,
+
   123 as product_id
+
+
 
   union all
 
+
+
   select
+
   123 as user_id,
+
   null as product_id
 
+
+
   union all
 
+
+
   select
+
   null as user_id,
+
   123 as product_id
 
+
+
   union all 
+
   
+
   select 1231 as user_id,
+
   23 as product_id
+
+
 
 )
 
+
+
 select
+
   *,
+
   concat(
+
     coalesce(cast(user_id as string), '_this_used_to_be_null_'),
+
     coalesce(cast(product_id as string), '_this_used_to_be_null_')
+
     ) as _surrogate_key
+
 from example_ids
 ```
 
 output:
 
-| USER\_ID | PRODUCT\_ID | \_SURROGATE\_KEY                |
-| -------- | ----------- | ------------------------------- |
-| 123      | 123         | 123123                          |
-| 123      | `null`      | 123\_this\_used\_to\_be\_null\_ |
-| `null`   | 123         | \_this\_used\_to\_be\_null\_123 |
-| 1231     | 23          | 123123                          |
+| USER_ID | PRODUCT_ID | \_SURROGATE_KEY            |
+| ------- | ---------- | -------------------------- |
+| 123     | 123        | 123123                     |
+| 123     | `null`     | 123_this_used_to_be_null\_ |
+| `null`  | 123        | \_this_used_to_be_null_123 |
+| 1231    | 23         | 123123                     |
 
 At first glance, this looks like it works, but in reality there are two identical keys: `123123`.
 
@@ -200,30 +263,38 @@ To remedy this, you need to add a separator between fields you wish to concatena
 
 ```sql
 ...
+
 select
+
   *,
+
   concat(
+
     coalesce(cast(user_id as string), ''),
+
     '|',
+
     coalesce(cast(product_id as string), '')
+
     ) as _surrogate_key
+
 from example_ids
 ```
 
 output:
 
-| USER\_ID | PRODUCT\_ID | \_SURROGATE\_KEY                  |
-| -------- | ----------- | --------------------------------- |
-| 123      | 123         | 123\|123                          |
-| 123      | `null`      | 123\|\_this\_used\_to\_be\_null\_ |
-| `null`   | 123         | \_this\_used\_to\_be\_null\_\|123 |
-| 1231     | 23          | 1231\|23                          |
+| USER_ID | PRODUCT_ID | \_SURROGATE_KEY               |
+| ------- | ---------- | ----------------------------- |
+| 123     | 123        | 123\|123                      |
+| 123     | `null`     | 123\|\_this_used_to_be_null\_ |
+| `null`  | 123        | \_this_used_to_be_null\_\|123 |
+| 1231    | 23         | 1231\|23                      |
 
-Let’s take a look at how generating surrogate keys specifically looks in practice across data warehouses, and how you can use one simple dbt macro ([dbt\_utils.generate\_surrogate\_key](https://github.com/dbt-labs/dbt-utils#surrogate_key-source)) to abstract away the null value problem.
+Let’s take a look at how generating surrogate keys specifically looks in practice across data warehouses, and how you can use one simple dbt macro ([dbt_utils.generate_surrogate_key](https://github.com/dbt-labs/dbt-utils#surrogate_key-source)) to abstract away the null value problem.
 
-### A surrogate\_key macro to the rescue
+### A surrogate_key macro to the rescue
 
-Thanks to a handy function called [generate\_surrogate\_key](https://github.com/dbt-labs/dbt-utils#generate_surrogate_key-source) in the [dbt\_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/), you can fire yourself from the business of wrapping your columns in `coalesce` every time you want to generate a surrogate key.
+Thanks to a handy function called [generate_surrogate_key](https://github.com/dbt-labs/dbt-utils#generate_surrogate_key-source) in the [dbt_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/), you can fire yourself from the business of wrapping your columns in `coalesce` every time you want to generate a surrogate key.
 
 Forming your surrogate keys with this macro has the benefit of **elegant + DRY null handling**.
 
@@ -239,7 +310,9 @@ and with conditional logic, adding separator between fields:
 
 ```sql
   {%- if not loop.last %}
+
     {%- set _ = fields.append("'-'") -%}
+
   {%- endif -%}
 ```
 

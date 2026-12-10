@@ -194,16 +194,16 @@ One of the most important choices you will make during the cookiecutter generati
 
 Regardless if you decide to use the cookiecutter template or manually create the plugin, this section will go over each method that is required to be implemented. The following table provides a high-level overview of the classes, methods, and macros you may have to define for your data platform.
 
-| File                                              | Component                                                           | Purpose                                                                                                                                                                                      |
-| ------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `./setup.py`                                      | `setup()` function                                                  | adapter meta-data (package name, version, author, homepage, and more)                                                                                                                        |
-| `myadapter/dbt/adapters/myadapter/__init__.py`    | `AdapterPlugin`                                                     | bundle all the information below into a dbt plugin                                                                                                                                           |
-| `myadapter/dbt/adapters/myadapter/connections.py` | `MyAdapterCredentials` class                                        | parameters to connect to and configure the database, using the chosen Python driver                                                                                                          |
-| `myadapter/dbt/adapters/myadapter/connections.py` | `MyAdapterConnectionManager` class                                  | telling dbt how to interact with the database, including opening and closing connections, executing queries, and fetching data. Effectively a wrapper around the db API or driver.           |
-| `myadapter/dbt/include/bigquery/`                 | a dbt project of macro "overrides" in the format of "myadapter\_\_" | any differences in SQL syntax for regular db operations will be modified here from the global\_project (for example, "Create Table As Select" and "Get all relations in the current schema") |
-| `myadapter/dbt/adapters/myadapter/impl.py`        | `MyAdapterConfig`                                                   | database- and relation-level configs and                                                                                                                                                     |
-| `myadapter/dbt/adapters/myadapter/impl.py`        | `MyAdapterAdapter`                                                  | for changing *how* dbt performs operations like macros and other needed Python functionality                                                                                                 |
-| `myadapter/dbt/adapters/myadapter/column.py`      | `MyAdapterColumn`                                                   | for defining database-specific column such as datatype mappings                                                                                                                              |
+| File                                              | Component                                                           | Purpose                                                                                                                                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `./setup.py`                                      | `setup()` function                                                  | adapter meta-data (package name, version, author, homepage, and more)                                                                                                                       |
+| `myadapter/dbt/adapters/myadapter/__init__.py`    | `AdapterPlugin`                                                     | bundle all the information below into a dbt plugin                                                                                                                                          |
+| `myadapter/dbt/adapters/myadapter/connections.py` | `MyAdapterCredentials` class                                        | parameters to connect to and configure the database, using the chosen Python driver                                                                                                         |
+| `myadapter/dbt/adapters/myadapter/connections.py` | `MyAdapterConnectionManager` class                                  | telling dbt how to interact with the database, including opening and closing connections, executing queries, and fetching data. Effectively a wrapper around the db API or driver.          |
+| `myadapter/dbt/include/bigquery/`                 | a dbt project of macro "overrides" in the format of "myadapter\_\_" | any differences in SQL syntax for regular db operations will be modified here from the global_project (for example, "Create Table As Select" and "Get all relations in the current schema") |
+| `myadapter/dbt/adapters/myadapter/impl.py`        | `MyAdapterConfig`                                                   | database- and relation-level configs and                                                                                                                                                    |
+| `myadapter/dbt/adapters/myadapter/impl.py`        | `MyAdapterAdapter`                                                  | for changing *how* dbt performs operations like macros and other needed Python functionality                                                                                                |
+| `myadapter/dbt/adapters/myadapter/column.py`      | `MyAdapterColumn`                                                   | for defining database-specific column such as datatype mappings                                                                                                                             |
 
 ### Editing `setup.py`
 
@@ -227,35 +227,65 @@ connections.py
 
 ```python
 
+
 from dataclasses import dataclass
+
 from typing import Optional
+
+
 
 from dbt.adapters.base import Credentials
 
 
+
+
+
 @dataclass
+
 class MyAdapterCredentials(Credentials):
+
     host: str
+
     port: int = 1337
+
     username: Optional[str] = None
+
     password: Optional[str] = None
 
+
+
     @property
+
     def type(self):
+
         return 'myadapter'
 
+
+
     @property
+
     def unique_field(self):
+
         """
+
         Hashed and included in anonymous telemetry to track adapter adoption.
+
         Pick a field that can uniquely identify one team/organization building with this adapter
+
         """
+
         return self.host
 
+
+
     def _connection_keys(self):
+
         """
+
         List of keys to display in the `dbt debug` output.
+
         """
+
         return ('host', 'port', 'database', 'username')
 ```
 
@@ -269,14 +299,23 @@ connections.py
 
 ```python
 @dataclass
+
 class MyAdapterCredentials(Credentials):
+
     host: str
+
     port: int = 1337
+
     username: Optional[str] = None
+
     password: Optional[str] = None
 
+
+
     ALIASES = {
+
         'collection': 'database',
+
     }
 ```
 
@@ -323,23 +362,41 @@ connections.py
 
 ```python
     @classmethod
+
     def open(cls, connection):
+
         if connection.state == 'open':
+
             logger.debug('Connection is already open, skipping open.')
+
             return connection
+
+
 
         credentials = connection.credentials
 
+
+
         try:
+
             handle = myadapter_library.connect(
+
                 host=credentials.host,
+
                 port=credentials.port,
+
                 username=credentials.username,
+
                 password=credentials.password,
+
                 catalog=credentials.database
+
             )
+
             connection.state = 'open'
+
             connection.handle = handle
+
         return connection
 ```
 
@@ -351,14 +408,23 @@ connections.py
 
 ```python
     @classmethod
+
     def get_response(cls, cursor) -> AdapterResponse:
+
         code = cursor.sqlstate or "OK"
+
         rows = cursor.rowcount
+
         status_message = f"{code} {rows}"
+
         return AdapterResponse(
+
             _message=status_message,
+
             code=code,
+
             rows_affected=rows
+
         )
 ```
 
@@ -370,11 +436,17 @@ connections.py
 
 ```python
     def cancel(self, connection):
+
         tid = connection.handle.transaction_id()
+
         sql = 'select cancel_transaction({})'.format(tid)
+
         logger.debug("Cancelling query '{}' ({})".format(connection_name, pid))
+
         _, cursor = self.add_query(sql, 'master')
+
         res = cursor.fetchone()
+
         logger.debug("Canceled query '{}': {}".format(connection_name, res))
 ```
 
@@ -388,18 +460,31 @@ connections.py
 
 ```python
     @contextmanager
+
     def exception_handler(self, sql: str):
+
         try:
+
             yield
+
         except myadapter_library.DatabaseError as exc:
+
             self.release(connection_name)
 
+
+
             logger.debug('myadapter error: {}'.format(str(e)))
+
             raise dbt.exceptions.DatabaseException(str(exc))
+
         except Exception as exc:
+
             logger.debug("Error running SQL: {}".format(sql))
+
             logger.debug("Rolling back transaction.")
+
             self.release(connection_name)
+
             raise dbt.exceptions.RuntimeException(str(exc))
 ```
 
@@ -413,21 +498,37 @@ impl.py
 
 ```python
     @available
+
     def standardize_grants_dict(self, grants_table: agate.Table) -> dict:
+
         """
+
         :param grants_table: An agate table containing the query result of
+
             the SQL returned by get_show_grant_sql
+
         :return: A standardized dictionary matching the `grants` config
+
         :rtype: dict
+
         """
+
         grants_dict: Dict[str, List[str]] = {}
+
         for row in grants_table:
+
             grantee = row["grantee"]
+
             privilege = row["privilege_type"]
+
             if privilege in grants_dict.keys():
+
                 grants_dict[privilege].append(grantee)
+
             else:
+
                 grants_dict.update({privilege: [grantee]})
+
         return grants_dict
 ```
 
@@ -445,7 +546,9 @@ impl.py
 
 ```python
     @classmethod
+
     def date_function(cls):
+
         return 'datenow()'
 ```
 
@@ -478,34 +581,63 @@ adapters.sql
 
 ```jinja2
 
+
 {# dbt will call this macro by name, providing any arguments #}
+
 {% macro create_table_as(temporary, relation, sql) -%}
 
+
+
   {# dbt will dispatch the macro call to the relevant macro #}
+
   {{ return(
+
       adapter.dispatch('create_table_as')(temporary, relation, sql)
+
      ) }}
+
 {%- endmacro %}
+
+
+
+
 
 
 
 {# If no macro matches the specified adapter, "default" will be used #}
+
 {% macro default__create_table_as(temporary, relation, sql) -%}
+
    ...
+
 {%- endmacro %}
+
+
+
+
 
 
 
 {# Example which defines special logic for Redshift #}
+
 {% macro redshift__create_table_as(temporary, relation, sql) -%}
+
    ...
+
 {%- endmacro %}
 
 
 
+
+
+
+
 {# Example which defines special logic for BigQuery #}
+
 {% macro bigquery__create_table_as(temporary, relation, sql) -%}
+
    ...
+
 {%- endmacro %}
 ```
 
@@ -523,12 +655,19 @@ impl.py
 
 ```python
     def drop_schema(self, relation: BaseRelation):
+
         relations = self.list_relations(
+
             database=relation.database,
+
             schema=relation.schema
+
         )
+
         for relation in relations:
+
             self.drop_relation(relation)
+
         super().drop_schema(relation)
 ```
 
@@ -548,22 +687,39 @@ impl.py
 
 ```python
 class ABCAdapter(BaseAdapter):
+
     ...
+
     @property
+
     def _behavior_flags(self) -> List[BehaviorFlag]:
+
         return [
+
             {
+
                 "name": "enable_new_functionality_requiring_higher_permissions",
+
                 "default": False,
+
                 "source": "dbt-abc",
+
                 "description": (
+
                     "The dbt-abc adapter is implementing a new method for sourcing metadata. "
+
                     "This is a more performant way for dbt to source metadata but requires higher permissions on the platform. "
+
                     "Enabling this without granting the requisite permissions will result in an error. "
+
                     "This feature is expected to be required by Spring 2025."
+
                 ),
+
                 "docs_url": "https://docs.getdbt.com/reference/global-configs/behavior-changes#abc-enable_new_functionality_requiring_higher_permissions",
+
             }
+
         ]
 ```
 
@@ -573,11 +729,17 @@ impl.py
 
 ```python
 class ABCAdapter(BaseAdapter):
+
     ...
+
     def some_method(self, *args, **kwargs):
+
         if self.behavior.enable_new_functionality_requiring_higher_permissions:
+
             # do the new thing
+
         else:
+
             # do the old thing
 ```
 
@@ -585,11 +747,17 @@ adapters.sql
 
 ```sql
 {% macro some_macro(**kwargs) %}
+
     {% if adapter.behavior.enable_new_functionality_requiring_higher_permissions %}
+
         {# do the new thing #}
+
     {% else %}
+
         {# do the old thing #}
+
     {% endif %}
+
 {% endmacro %}
 ```
 
@@ -603,11 +771,17 @@ impl.py
 
 ```python
     class ABCAdapter(BaseAdapter):
+
         ...
+
         def some_method(self, *args, **kwargs):
+
             if self.behavior.enable_new_functionality_requiring_higher_permissions.no_warn:
+
                 # do the new thing
+
             else:
+
                 # do the old thing
 ```
 
@@ -615,11 +789,17 @@ adapters.sql
 
 ```sql
 {% macro some_macro(**kwargs) %}
+
     {% if adapter.behavior.enable_new_functionality_requiring_higher_permissions.no_warn %}
+
         {# do the new thing #}
+
     {% else %}
+
         {# do the old thing #}
+
     {% endif %}
+
 {% endmacro %}
 ```
 
@@ -686,116 +866,211 @@ tests/functional/example/fixtures.py
 
 ```python
 # seeds/my_seed.csv
+
 my_seed_csv = """
+
 id,name,some_date
+
 1,Easton,1981-05-20T06:46:51
+
 2,Lillian,1978-09-03T18:10:33
+
 3,Jeremiah,1982-03-11T03:59:51
+
 4,Nolan,1976-05-06T20:21:35
+
 """.lstrip()
 
+
+
 # models/my_model.sql
+
 my_model_sql = """
+
 select * from {{ ref('my_seed') }}
+
 union all
+
 select null as id, null as name, null as some_date
+
 """
 
+
+
 # models/my_model.yml
+
 my_model_yml = """
+
 version: 2
+
 models:
+
   - name: my_model
+
     columns:
+
       - name: id
+
         data_tests:
+
           - unique
+
           - not_null  # this test will fail
+
 """
 ```
 
 2. Use the "fixtures" to define the project for your test case. These fixtures are always scoped to the **class**, where the class represents one test case—that is, one dbt project or scenario. (The same test case can be used for one or more actual tests, which we'll see in step 3.) Following the default pytest configurations, the file name must begin with `test_`, and the class name must begin with `Test`.
 
-tests/functional/example/test\_example\_failing\_test.py
+tests/functional/example/test_example_failing_test.py
 
 ```python
 import pytest
+
 from dbt.tests.util import run_dbt
 
+
+
 # our file contents
+
 from tests.functional.example.fixtures import (
+
     my_seed_csv,
+
     my_model_sql,
+
     my_model_yml,
+
 )
 
+
+
 # class must begin with 'Test'
+
 class TestExample:
+
     """
+
     Methods in this class will be of two types:
+
     1. Fixtures defining the dbt "project" for this test case.
+
        These are scoped to the class, and reused for all tests in the class.
+
     2. Actual tests, whose names begin with 'test_'.
+
        These define sequences of dbt commands and 'assert' statements.
+
     """
+
     
+
     # configuration in dbt_project.yml
+
     @pytest.fixture(scope="class")
+
     def project_config_update(self):
+
         return {
+
           "name": "example",
+
           "models": {"+materialized": "view"}
+
         }
+
+
 
     # everything that goes in the "seeds" directory
+
     @pytest.fixture(scope="class")
+
     def seeds(self):
+
         return {
+
             "my_seed.csv": my_seed_csv,
+
         }
 
+
+
     # everything that goes in the "models" directory
+
     @pytest.fixture(scope="class")
+
     def models(self):
+
         return {
+
             "my_model.sql": my_model_sql,
+
             "my_model.yml": my_model_yml,
+
         }
+
         
+
     # continues below
 ```
 
 3. Now that we've set up our project, it's time to define a sequence of dbt commands and assertions. We define one or more methods in the same file, on the same class (`TestExampleFailingTest`), whose names begin with `test_`. These methods share the same setup (project scenario) from above, but they can be run independently by pytest—so they shouldn't depend on each other in any way.
 
-tests/functional/example/test\_example\_failing\_test.py
+tests/functional/example/test_example_failing_test.py
 
 ```python
     # continued from above
 
+
+
     # The actual sequence of dbt commands and assertions
+
     # pytest will take care of all "setup" + "teardown"
+
     def test_run_seed_test(self, project):
+
         """
+
         Seed, then run, then test. We expect one of the tests to fail
+
         An alternative pattern is to use pytest "xfail" (see below)
+
         """
+
         # seed seeds
+
         results = run_dbt(["seed"])
+
         assert len(results) == 1
+
         # run models
+
         results = run_dbt(["run"])
+
         assert len(results) == 1
+
         # test tests
+
         results = run_dbt(["test"], expect_pass = False) # expect failing test
+
         assert len(results) == 2
+
         # validate that the results include one pass and one failure
+
         result_statuses = sorted(r.status for r in results)
+
         assert result_statuses == ["fail", "pass"]
 
+
+
     @pytest.mark.xfail
+
     def test_build(self, project):
+
         """Expect a failing test"""
+
         # do it all
+
         results = run_dbt(["build"])
 ```
 
@@ -805,12 +1080,20 @@ terminal
 
 ```sh
 $ python3 -m pytest tests/functional/test_example.py
+
 =========================== test session starts ============================
+
 platform ... -- Python ..., pytest-..., pluggy-...
+
 rootdir: ...
+
 plugins: ...
 
+
+
 tests/functional/test_example.py .X                                  [100%]
+
+
 
 ======================= 1 passed, 1 xpassed in 1.38s =======================
 ```
@@ -857,11 +1140,13 @@ You should already have a virtual environment with `dbt-core` and your adapter p
 
 Or specify all dependencies in a requirements file like:
 
-dev\_requirements.txt
+dev_requirements.txt
 
 ```txt
 pytest
+
 pytest-dotenv
+
 dbt-tests-adapter
 ```
 
@@ -877,15 +1162,25 @@ pytest.ini
 
 ```python
 [pytest]
+
 filterwarnings =
+
     ignore:.*'soft_unicode' has been renamed to 'soft_str'*:DeprecationWarning
+
     ignore:unclosed file .*:ResourceWarning
+
 env_files =
+
     test.env  # uses pytest-dotenv plugin
+
               # this allows you to store env vars for database connection in a file named test.env
+
               # rather than passing them in every CLI command, or setting in `PYTEST_ADDOPTS`
+
               # be sure to add "test.env" to .gitignore as well!
+
 testpaths =
+
     tests/functional  # name per convention
 ```
 
@@ -895,22 +1190,39 @@ tests/conftest.py
 
 ```python
 import pytest
+
 import os
 
+
+
 # Import the standard functional fixtures as a plugin
+
 # Note: fixtures with session scope need to be local
+
 pytest_plugins = ["dbt.tests.fixtures.project"]
 
+
+
 # The profile dictionary, used to write out profiles.yml
+
 # dbt will supply a unique schema per test, so we do not specify 'schema' here
+
 @pytest.fixture(scope="class")
+
 def dbt_profile_target():
+
     return {
+
         'type': '<myadapter>',
+
         'threads': 1,
+
         'host': os.getenv('HOST_ENV_VAR_NAME'),
+
         'user': os.getenv('USER_ENV_VAR_NAME'),
+
         ...
+
     }
 ```
 
@@ -918,59 +1230,109 @@ def dbt_profile_target():
 
 As in the example above, each test case is defined as a class, and has its own "project" setup. To get started, you can import all basic test cases and try running them without changes.
 
-tests/functional/adapter/test\_basic.py
+tests/functional/adapter/test_basic.py
 
 ```python
 import pytest
 
+
+
 from dbt.tests.adapter.basic.test_base import BaseSimpleMaterializations
+
 from dbt.tests.adapter.basic.test_singular_tests import BaseSingularTests
+
 from dbt.tests.adapter.basic.test_singular_tests_ephemeral import BaseSingularTestsEphemeral
+
 from dbt.tests.adapter.basic.test_empty import BaseEmpty
+
 from dbt.tests.adapter.basic.test_ephemeral import BaseEphemeral
+
 from dbt.tests.adapter.basic.test_incremental import BaseIncremental
+
 from dbt.tests.adapter.basic.test_generic_tests import BaseGenericTests
+
 from dbt.tests.adapter.basic.test_snapshot_check_cols import BaseSnapshotCheckCols
+
 from dbt.tests.adapter.basic.test_snapshot_timestamp import BaseSnapshotTimestamp
+
 from dbt.tests.adapter.basic.test_adapter_methods import BaseAdapterMethod
 
+
+
 class TestSimpleMaterializationsMyAdapter(BaseSimpleMaterializations):
+
     pass
+
+
+
 
 
 class TestSingularTestsMyAdapter(BaseSingularTests):
+
     pass
+
+
+
 
 
 class TestSingularTestsEphemeralMyAdapter(BaseSingularTestsEphemeral):
+
     pass
+
+
+
 
 
 class TestEmptyMyAdapter(BaseEmpty):
+
     pass
+
+
+
 
 
 class TestEphemeralMyAdapter(BaseEphemeral):
+
     pass
+
+
+
 
 
 class TestIncrementalMyAdapter(BaseIncremental):
+
     pass
+
+
+
 
 
 class TestGenericTestsMyAdapter(BaseGenericTests):
+
     pass
+
+
+
 
 
 class TestSnapshotCheckColsMyAdapter(BaseSnapshotCheckCols):
+
     pass
+
+
+
 
 
 class TestSnapshotTimestampMyAdapter(BaseSnapshotTimestamp):
+
     pass
 
 
+
+
+
 class TestBaseAdapterMethod(BaseAdapterMethod):
+
     pass
 ```
 
@@ -986,33 +1348,57 @@ You may need to make slight modifications in a specific test case to get it pass
 
 For instance, on Redshift, we need to explicitly cast a column in the fixture input seed to use data type `varchar(64)`:
 
-tests/functional/adapter/test\_basic.py
+tests/functional/adapter/test_basic.py
 
 ```python
 import pytest
+
 from dbt.tests.adapter.basic.files import seeds_base_csv, seeds_added_csv, seeds_newcolumns_csv
+
 from dbt.tests.adapter.basic.test_snapshot_check_cols import BaseSnapshotCheckCols
 
+
+
 # set the datatype of the name column in the 'added' seed so it
+
 # can hold the '_update' that's added
+
 schema_seed_added_yml = """
+
 version: 2
+
 seeds:
+
   - name: added
+
     config:
+
       column_types:
+
         name: varchar(64)
+
 """
 
+
+
 class TestSnapshotCheckColsRedshift(BaseSnapshotCheckCols):
+
     # Redshift defines the 'name' column such that it's not big enough
+
     # to hold the '_update' added in the test.
+
     @pytest.fixture(scope="class")
+
     def models(self):
+
         return {
+
             "base.csv": seeds_base_csv,
+
             "added.csv": seeds_added_csv,
+
             "seeds.yml": schema_seed_added_yml,
+
         }
 ```
 
@@ -1020,16 +1406,23 @@ As another example, the `dbt-bigquery` adapter asks users to "authorize" replaci
 
 Knowing this possibility, the "base" test case offers a `require_full_refresh` switch on the `test_config` fixture class. For BigQuery, we'll switch it on:
 
-tests/functional/adapter/test\_basic.py
+tests/functional/adapter/test_basic.py
 
 ```python
 import pytest
+
 from dbt.tests.adapter.basic.test_base import BaseSimpleMaterializations
 
+
+
 class TestSimpleMaterializationsBigQuery(BaseSimpleMaterializations):
+
     @pytest.fixture(scope="class")
+
     def test_config(self):
+
         # effect: add '--full-refresh' flag in requisite 'dbt run' step
+
         return {"require_full_refresh": True}
 ```
 
@@ -1045,48 +1438,91 @@ tests/conftest.py
 
 ```python
 def pytest_addoption(parser):
+
     parser.addoption("--profile", action="store", default="apache_spark", type=str)
 
 
+
+
+
 # Using @pytest.mark.skip_profile('apache_spark') uses the 'skip_by_profile_type'
+
 # autouse fixture below
+
 def pytest_configure(config):
+
     config.addinivalue_line(
+
         "markers",
+
         "skip_profile(profile): skip test for the given profile",
+
     )
 
+
+
 @pytest.fixture(scope="session")
+
 def dbt_profile_target(request):
+
     profile_type = request.config.getoption("--profile")
+
     elif profile_type == "databricks_sql_endpoint":
+
         target = databricks_sql_endpoint_target()
+
     elif profile_type == "apache_spark":
+
         target = apache_spark_target()
+
     else:
+
         raise ValueError(f"Invalid profile type '{profile_type}'")
+
     return target
 
+
+
 def apache_spark_target():
+
     return {
+
         "type": "spark",
+
         "host": "localhost",
+
         ...
+
     }
+
+
 
 def databricks_sql_endpoint_target():
+
     return {
+
         "type": "spark",
+
         "host": os.getenv("DBT_DATABRICKS_HOST_NAME"),
+
         ...
+
     }
 
+
+
 @pytest.fixture(autouse=True)
+
 def skip_by_profile_type(request):
+
     profile_type = request.config.getoption("--profile")
+
     if request.node.get_closest_marker("skip_profile"):
+
         for skip_profile_type in request.node.get_closest_marker("skip_profile").args:
+
             if skip_profile_type == profile_type:
+
                 pytest.skip("skipped on '{profile_type}' profile")
 ```
 
@@ -1096,18 +1532,31 @@ tests/functional/adapter/basic.py
 
 ```python
 # Snapshots require access to the Delta file format, available on our Databricks connection,
+
 # so let's skip on Apache Spark
+
 @pytest.mark.skip_profile('apache_spark')
+
 class TestSnapshotCheckColsSpark(BaseSnapshotCheckCols):
+
     @pytest.fixture(scope="class")
+
     def project_config_update(self):
+
         return {
+
             "seeds": {
+
                 "+file_format": "delta",
+
             },
+
             "snapshots": {
+
                 "+file_format": "delta",
+
             }
+
         }
 ```
 
@@ -1115,6 +1564,7 @@ Finally:
 
 ```sh
 python3 -m pytest tests/functional --profile apache_spark
+
 python3 -m pytest tests/functional --profile databricks_sql_endpoint
 ```
 
@@ -1140,8 +1590,11 @@ Each `.md` file you create needs a header as shown below. The document id will a
 
 ```md
 ---
+
 title: "Documenting a new adapter"
+
 id: "documenting-a-new-adapter"
+
 ---
 ```
 
@@ -1159,12 +1612,12 @@ The following subjects need to be addressed across three pages of this docs site
 
 To contribute, all you will have to do make the changes listed in the table below.
 
-| How To...            | File to change within `/website/docs/`                          | Action | Information to include                                                                                                                                                                                        |
-| -------------------- | --------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connect              | `/docs/local/connect-data-platform/{MY-DATA-PLATFORM}-setup.md` | Create | Give all information needed to define a target in `~/.dbt/profiles.yml` and get `dbt debug` to connect to the database successfully. All possible configurations should be mentioned.                         |
-| Configure            | `reference/resource-configs/{MY-DATA-PLATFORM}-configs.md`      | Create | What options and configuration specific to your data platform do users need to know? for example, table distribution and indexing options, column\_quoting policy, which incremental strategies are supported |
-| Discover and Install | `docs/community-adapters.md`                                    | Modify | Add the adapter to the available adapters list. Include how to install the Python adapter package, ideally with pip and a PyPI package, or a `git+` link to the GitHub repo.                                  |
-| Add link to sidebar  | `website/sidebars.js`                                           | Modify | Add the document id to the correct location in the sidebar menu                                                                                                                                               |
+| How To...            | File to change within `/website/docs/`                          | Action | Information to include                                                                                                                                                                                       |
+| -------------------- | --------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Connect              | `/docs/local/connect-data-platform/{MY-DATA-PLATFORM}-setup.md` | Create | Give all information needed to define a target in `~/.dbt/profiles.yml` and get `dbt debug` to connect to the database successfully. All possible configurations should be mentioned.                        |
+| Configure            | `reference/resource-configs/{MY-DATA-PLATFORM}-configs.md`      | Create | What options and configuration specific to your data platform do users need to know? for example, table distribution and indexing options, column_quoting policy, which incremental strategies are supported |
+| Discover and Install | `docs/community-adapters.md`                                    | Modify | Add the adapter to the available adapters list. Include how to install the Python adapter package, ideally with pip and a PyPI package, or a `git+` link to the GitHub repo.                                 |
+| Add link to sidebar  | `website/sidebars.js`                                           | Modify | Add the document id to the correct location in the sidebar menu                                                                                                                                              |
 
 For example say I want to document my new adapter: `dbt-ders`. For the "Connect" page, I will make a new Markdown file, `ders-setup.md` and add it to the `/website/docs/local/connect-data-platform/` directory.
 
@@ -1180,6 +1633,8 @@ Note — Use the following re-usable component to auto-fill the frontmatter cont
 
 ```markdown
 import SetUpPages from '/snippets/_setup-pages-intro.md';
+
+
 
 <SetUpPages meta={frontMatter.meta} />
 ```

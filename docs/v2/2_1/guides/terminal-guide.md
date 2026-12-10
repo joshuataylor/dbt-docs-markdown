@@ -67,6 +67,7 @@ Verify you're in the right place:
 
 ```bash
 ls          # macOS/Linux — you should see dbt_project.yml
+
 dir         # Windows
 ```
 

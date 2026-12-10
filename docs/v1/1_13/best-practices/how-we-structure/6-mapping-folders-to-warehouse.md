@@ -26,19 +26,29 @@ The [Jaffle Shop](https://github.com/dbt-labs/jaffle-shop) example can load seed
 
 When you set `+schema` on the folder in `dbt_project.yml`, every model in that folder inherits it. Configure a schema on an individual model only when that model should use a different schema.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   jaffle_shop:
+
     staging:
+
       +materialized: view
+
       +schema: staging
+
     intermediate:
+
       +materialized: view
+
       +schema: intermediate
+
     marts:
+
       +materialized: table
+
       +schema: marts
 ```
 

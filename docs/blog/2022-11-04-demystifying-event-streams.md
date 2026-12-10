@@ -66,7 +66,7 @@ So we started consuming events from Kafka into Snowflake using [Kafka’s Snowfl
 
 ![](/img/blog/2022-10-24-demystifying-event-streams/merit-platform-kafka-load.png?v=2)
 
-The Snowflake Connector creates a new table for every Kafka topic and adds a new row for every event. In each row there’s a record\_metadata column and a record\_content column. Each column is a variant type in Snowflake.
+The Snowflake Connector creates a new table for every Kafka topic and adds a new row for every event. In each row there’s a record_metadata column and a record_content column. Each column is a variant type in Snowflake.
 
 ![](/img/blog/2022-10-24-demystifying-event-streams/kafka-topic-table.png?v=2)
 
@@ -89,8 +89,8 @@ In order to make the dbt macros easier to write, we requested that engineering a
 
 The OMG contract states that every Kafka message related to a domain model:
 
-1. Must have its topic name added to a dbt variable associated with that domain model in our dbt\_project.yml
-2. Must have a single uniquely identifying field for each object. We provide a default - id - and a way to override it in our dbt\_project.yml. We currently disallow composite ids, but they wouldn’t be too hard to support in the future.
+1. Must have its topic name added to a dbt variable associated with that domain model in our dbt_project.yml
+2. Must have a single uniquely identifying field for each object. We provide a default - id - and a way to override it in our dbt_project.yml. We currently disallow composite ids, but they wouldn’t be too hard to support in the future.
 3. Must have a field `changeType` set to one of the following values: INSERT, UPDATE, DELETE.
 4. If an INSERT or UPDATE, it must specify a field **data** that encodes the state of the domain model object after the change.
 5. If a DELETE, it must specify a field `deletedID` that is set to the identifying field for the deleted domain model object.
@@ -101,25 +101,40 @@ We now can run obvious model generation streams processing on all data that comp
 
 ## Generic table pipelines via dbt macros
 
-After solidifying the OMG contract, we built the macros to execute obvious model generation. We wanted to make these as generic as possible while also following good engineering practices. We ended up building three macros that together process event streams into tables. All three macros take in `streams_var` - a list of all the event stream tables related to this domain model. We pull streams\_var in from dbt\_project.yml. We also take in `streams_schema` which defaults to ‘streams’ but allows overriding for our internal testing.
+After solidifying the OMG contract, we built the macros to execute obvious model generation. We wanted to make these as generic as possible while also following good engineering practices. We ended up building three macros that together process event streams into tables. All three macros take in `streams_var` - a list of all the event stream tables related to this domain model. We pull streams_var in from dbt_project.yml. We also take in `streams_schema` which defaults to ‘streams’ but allows overriding for our internal testing.
 
 The first model is called `stream_model_extract_columns` which iterates through every row in the event stream tables to identify all of the columns that will be part of the domain model table.
 
 ```sql
 {%- macro stream_model_extract_columns_macro(streams_var, streams_schema='streams') -%}
 
+
+
 SELECT DISTINCT
+
     CONCAT('DATA:', KEY, ' ', 'AS', ' ', UPPER(e.KEY)) AS COLUMN_NAME
+
 FROM
+
 (
+
 {% for stream in streams_var %}
+
     SELECT
+
         '{{ stream }}' as streamName,
+
         RECORD_CONTENT:data AS data
+
     FROM {{ source(streams_schema, stream ) }}
+
     {%- if not loop.last %} UNION ALL{% endif -%}
+
 {% endfor %}
+
 ), LATERAL FLATTEN( INPUT => data ) AS e
+
+
 
 {%- endmacro -%}
 ```
@@ -128,73 +143,136 @@ The second macro is called `stream_model_latest_snapshot`. It includes the logic
 
 ```sql
 {%- macro stream_model_latest_snapshot_macro(streams_var, streams_schema='streams') -%}
+
 {%- set identityFields = var("overriddenIdentityFields") -%}
 
+
+
 WITH changeStream AS (
+
 {% for stream in streams_var %}
+
     SELECT
+
         '{{ stream }}' as streamName,
+
         -- Need to alias ID column here to custom column if its overwritten in the variable
+
         RECORD_CONTENT:data.{{ identityFields.get(stream,'id') }} AS idCol,
+
         RECORD_METADATA:CreateTime AS createTime,
+
         RECORD_CONTENT:changeType::STRING AS changeType,
+
         RECORD_CONTENT:data AS data,
+
         GET(RECORD_CONTENT,'deletedID') AS deletedID
+
     FROM {{ source(streams_schema, stream ) }}
+
     {%- if not loop.last %} UNION ALL{% endif -%}
+
 {% endfor %}
+
 ),
 
+
+
 orderedStream AS (
+
     SELECT
+
         cs.*
+
         , cs.deletedID IN (SELECT deletedID FROM changeStream WHERE changeType = 'DELETE') AS isDeleted
+
         , ROW_NUMBER() OVER (PARTITION BY cs.idCol ORDER BY cs.createTime DESC, cs.changeType DESC) AS LatestRow
+
     FROM changeStream AS cs
+
     WHERE changeType IN ('INSERT', 'UPDATE')
+
 ),
+
 selectedStream AS (
+
     SELECT
+
         *
+
     FROM orderedStream
+
     WHERE LatestRow = 1
+
 )
+
+
 
 {%- endmacro -%}
 ```
 
-The final macro is called `stream_model` and it coordinates the usage of the first two. Particularly, it uses [run\_query()](https://docs.getdbt.com/reference/dbt-jinja-functions/run_query) to run the first macro, then uses the results to execute the final query which leverages the second macro.
+The final macro is called `stream_model` and it coordinates the usage of the first two. Particularly, it uses [run_query()](https://docs.getdbt.com/reference/dbt-jinja-functions/run_query) to run the first macro, then uses the results to execute the final query which leverages the second macro.
 
 ```sql
 {%- macro stream_model_macro(streams_var, streams_schema='streams') -%}
 
+
+
 {%- set column_name_query -%}
+
 {{ stream_model_extract_columns_macro(streams_var, streams_schema) }}
+
 {%- endset -%}
+
+
 
 {%- set results = run_query(column_name_query) -%}
 
+
+
 {% if execute %}
+
 {# Return the first column #}
+
 {%- set column_names = results.columns[0].values() -%}
+
 {% else %}
+
 {%- set column_names = [] -%}
+
 {% endif %}
 
+
+
 {{ stream_model_latest_snapshot_macro(streams_var, streams_schema) }}
+
 ,
+
 dynamicStream AS (
+
     SELECT
+
         {# rendering_a_new_line_in_sql_block_code #}
+
         {%- for columns in column_names -%}
+
         {{ ", " if not loop.first }}{{columns}}
+
         {%- if not loop.last -%}
+
             {# rendering_a_new_line_in_sql_block_code #}
+
         {% endif %}
+
         {%- endfor %}
+
     FROM selectedStream AS e
+
 )
+
 SELECT * FROM dynamicStream
+
+
 
 {%- endmacro -%}
 ```
@@ -209,57 +287,105 @@ In `src_container.yml` we explicitly set and have tests for the columns we expec
 
 ```yaml
 ---
+
 version: 2
 
+
+
 models:
+
   - name: src_container
+
     description: pass the OMG model variable to generate the data
+
     columns:
+
       - name: templateName
+
         description: STRING Specifies the templateName
+
         tests:
+
           - not_null
+
       - name: complete
+
         description: STRING Specifies the complete
+
       - name: aggregateID
+
         description: STRING Specifies the aggregateID
+
       - name: recipientID
+
         description: STRING Specifies the recipientID
+
       - name: templateID
+
         description: STRING Specifies the templateID
+
       - name: templateType
+
         description: STRING Specifies the templateType
+
       - name: state
+
         description: STRING Specifies the state
+
       - name: id
+
         description: STRING Specifies the id
+
       - name: orgID
 ```
 
 ```yaml
 ---
+
 version: 2
 
+
+
 models:
+
   - name: users
+
     description: Lovely humans that use our app
+
     columns:
+
       - name: id
+
         description: INT The id of this user
+
         tests:
+
           - not_null
+
           - unique
+
       - name: email
+
         description: STRING User's contact email
+
         tests:
+
           - not_null
+
       - name: state
+
         description: STRING The current state of the user
+
         tests:
+
           - accepted_values:
+
              values:
+
                - "active"
+
                - "invited"
+
           - not_null
 ```
 
@@ -271,7 +397,7 @@ One consideration that we haven’t discussed yet is [materialization](https://d
 
 We also plan on adding a dbt test that alerts whenever the columns of any domain model table changes. This may indicate that an unexpected change has happened to an event schema, which could affect dashboards.
 
-These were certainly the most complicated dbt macros that we’ve built so far. This has inspired us to build a test framework to make sure that macros work as expected - including features like mocking run\_query() calls. We’re considering open sourcing this framework - if you’re interested then let us know!
+These were certainly the most complicated dbt macros that we’ve built so far. This has inspired us to build a test framework to make sure that macros work as expected - including features like mocking run_query() calls. We’re considering open sourcing this framework - if you’re interested then let us know!
 
 ## Let's talk!
 

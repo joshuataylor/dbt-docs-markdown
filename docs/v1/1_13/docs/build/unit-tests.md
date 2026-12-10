@@ -77,34 +77,65 @@ This example creates a new `dim_customers` model with a field `is_valid_email_ad
 ```sql
 with customers as (
 
+
+
     select * from {{ ref('stg_customers') }}
 
+
+
 ),
+
+
 
 accepted_email_domains as (
 
+
+
     select * from {{ ref('top_level_email_domains') }}
 
+
+
 ),
+
 	
+
 check_valid_emails as (
 
+
+
     select
+
         customers.customer_id,
+
         customers.first_name,
+
         customers.last_name,
+
         customers.email,
+
 	      coalesce (regexp_like(
+
             customers.email, '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'
+
         )
+
         = true
+
         and accepted_email_domains.tld is not null,
+
         false) as is_valid_email_address
+
     from customers
+
 		left join accepted_email_domains
+
         on customers.email_top_level_domain = lower(accepted_email_domains.tld)
 
+
+
 )
+
+
 
 select * from check_valid_emails
 ```
@@ -113,28 +144,51 @@ The logic posed in this example can be challenging to validate. You can add a un
 
 ```yaml
 unit_tests:
+
   - name: test_is_valid_email_address
+
     description: "Check my is_valid_email_address logic captures all known edge cases - emails without ., emails without @, and emails from invalid domains."
+
     model: dim_customers
+
     given:
+
       - input: ref('stg_customers')
+
         format: dict
+
         rows:
+
           - {email: cool@example.com,    email_top_level_domain: example.com}
+
           - {email: cool@unknown.com,    email_top_level_domain: unknown.com}
+
           - {email: badgmail.com,        email_top_level_domain: gmail.com}
+
           - {email: missingdot@gmailcom, email_top_level_domain: gmail.com}
+
       - input: ref('top_level_email_domains')
+
         format: dict
+
         rows:
+
           - {tld: example.com}
+
           - {tld: gmail.com}
+
     expect:
+
       format: dict
+
       rows:
+
         - {email: cool@example.com,    is_valid_email_address: true}
+
         - {email: cool@unknown.com,    is_valid_email_address: false}
+
         - {email: badgmail.com,        is_valid_email_address: false}
+
         - {email: missingdot@gmailcom, is_valid_email_address: false}
 ```
 
@@ -146,24 +200,43 @@ models/schema.yml
 
 ```yaml
 unit_tests:
+
   - name: test_is_valid_email_address__csv
+
     model: dim_customers
+
     given:
+
       - input: ref('stg_customers')
+
         format: dict
+
         rows:
+
           - {email: cool@example.com,    email_top_level_domain: example.com}
+
           - {email: cool@unknown.com,    email_top_level_domain: unknown.com}
+
           - {email: badgmail.com,        email_top_level_domain: gmail.com}
+
           - {email: missingdot@gmailcom, email_top_level_domain: gmail.com}
+
       - input: ref('top_level_email_domains')
+
         format: csv
+
         rows: |
+
           tld
+
           example.com
+
           gmail.com
+
     expect:
+
       format: csv
+
       fixture: valid_email_address_fixture_output
 ```
 
@@ -171,23 +244,41 @@ models/schema.yml
 
 ```yaml
 unit_tests:
+
   - name: test_is_valid_email_address__sql
+
     model: dim_customers
+
     given:
+
       - input: ref('stg_customers')
+
         format: dict
+
         rows:
+
           - {email: cool@example.com,    email_top_level_domain: example.com}
+
           - {email: cool@unknown.com,    email_top_level_domain: unknown.com}
+
           - {email: badgmail.com,        email_top_level_domain: gmail.com}
+
           - {email: missingdot@gmailcom, email_top_level_domain: gmail.com}
+
       - input: ref('top_level_email_domains')
+
         format: sql
+
         rows: |
+
           select 'example.com' as tld union all
+
           select 'gmail.com' as tld
+
     expect:
+
       format: sql
+
       fixture: valid_email_address_fixture_output
 ```
 
@@ -200,6 +291,7 @@ The direct parents of the model that you’re unit testing (in this example, `st
 Use the [`--empty`](../../reference/commands/build.md#the---empty-flag) flag to build an empty version of the models to save warehouse spend.
 
 ```bash
+
 
 dbt run --select "stg_customers top_level_email_domains" --empty
 ```
@@ -218,34 +310,63 @@ Now you’re ready to run this unit test. You have a couple of options for comma
 
 ```shell
 
+
 dbt test --select test_is_valid_email_address
+
 16:03:49  Running with dbt=1.8.0-a1
+
 16:03:49  Registered adapter: postgres=1.8.0-a1
+
 16:03:50  Found 6 models, 5 seeds, 4 data tests, 0 sources, 0 exposures, 0 metrics, 410 macros, 0 groups, 0 semantic models, 1 unit test
+
 16:03:50  
+
 16:03:50  Concurrency: 5 threads (target='postgres')
+
 16:03:50  
+
 16:03:50  1 of 1 START unit_test dim_customers::test_is_valid_email_address ................... [RUN]
+
 16:03:51  1 of 1 FAIL 1 dim_customers::test_is_valid_email_address ............................ [FAIL 1 in 0.26s]
+
 16:03:51  
+
 16:03:51  Finished running 1 unit_test in 0 hours 0 minutes and 0.67 seconds (0.67s).
+
 16:03:51  
+
 16:03:51  Completed with 1 error and 0 warnings:
+
 16:03:51  
+
 16:03:51  Failure in unit_test test_is_valid_email_address (models/marts/unit_tests.yml)
+
 16:03:51    
+
+
 
 actual differs from expected:
 
+
+
 @@ ,email           ,is_valid_email_address
+
 →  ,cool@example.com,True→False
+
    ,cool@unknown.com,False
+
 ...,...             ,...
 
 
+
+
+
 16:03:51  
+
 16:03:51    compiled Code at models/marts/unit_tests.yml
+
 16:03:51  
+
 16:03:51  Done. PASS=0 WARN=0 ERROR=1 SKIP=0 TOTAL=1
 ```
 
@@ -255,20 +376,35 @@ Updating the regex logic to `'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'`
 
 ```shell
 
+
 dbt test --select test_is_valid_email_address
+
 16:09:11  Running with dbt=1.8.0-a1
+
 16:09:12  Registered adapter: postgres=1.8.0-a1
+
 16:09:12  Found 6 models, 5 seeds, 4 data tests, 0 sources, 0 exposures, 0 metrics, 410 macros, 0 groups, 0 semantic models, 1 unit test
+
 16:09:12  
+
 16:09:13  Concurrency: 5 threads (target='postgres')
+
 16:09:13  
+
 16:09:13  1 of 1 START unit_test dim_customers::test_is_valid_email_address ................... [RUN]
+
 16:09:13  1 of 1 PASS dim_customers::test_is_valid_email_address .............................. [PASS in 0.26s]
+
 16:09:13  
+
 16:09:13  Finished running 1 unit_test in 0 hours 0 minutes and 0.75 seconds (0.75s).
+
 16:09:13  
+
 16:09:13  Completed successfully
+
 16:09:13  
+
 16:09:13  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
 ```
 
@@ -292,19 +428,29 @@ When testing an incremental model, the expected output is the **result of the ma
 
 For example, say you have an incremental model in your project:
 
-my\_incremental\_model.sql
+my_incremental_model.sql
 
 ```sql
 
+
 {{
+
     config(
+
         materialized='incremental'
+
     )
+
 }}
 
+
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
 where event_time > (select max(event_time) from {{ this }})
+
 {% endif %}
 ```
 
@@ -312,41 +458,77 @@ You can define unit tests on `my_incremental_model` to ensure your incremental l
 
 ```yaml
 
+
 unit_tests:
+
   - name: my_incremental_model_full_refresh_mode
+
     model: my_incremental_model
+
     overrides:
+
       macros:
+
         # unit test this model in "full refresh" mode
+
         is_incremental: false 
+
     given:
+
       - input: ref('events')
+
         rows:
+
           - {event_id: 1, event_time: 2020-01-01}
+
     expect:
+
       rows:
+
         - {event_id: 1, event_time: 2020-01-01}
 
+
+
   - name: my_incremental_model_incremental_mode
+
     model: my_incremental_model
+
     overrides:
+
       macros:
+
         # unit test this model in "incremental" mode
+
         is_incremental: true 
+
     given:
+
       - input: ref('events')
+
         rows:
+
           - {event_id: 1, event_time: 2020-01-01}
+
           - {event_id: 2, event_time: 2020-01-02}
+
           - {event_id: 3, event_time: 2020-01-03}
+
       - input: this 
+
         # contents of current my_incremental_model
+
         rows:
+
           - {event_id: 1, event_time: 2020-01-01}
+
     expect:
+
       # what will be inserted/merged into my_incremental_model
+
       rows:
+
         - {event_id: 2, event_time: 2020-01-02}
+
         - {event_id: 3, event_time: 2020-01-03}
 ```
 
@@ -358,15 +540,25 @@ If you want to unit test a model that depends on an ephemeral model, you must us
 
 ```yaml
 unit_tests:
+
   - name: my_unit_test
+
     model: dim_customers
+
     given:
+
       - input: ref('ephemeral_model')
+
         format: sql
+
         rows: |
+
           select 1 as id, 'emily' as first_name
+
     expect:
+
       rows:
+
         - {id: 1, first_name: emily}
 ```
 

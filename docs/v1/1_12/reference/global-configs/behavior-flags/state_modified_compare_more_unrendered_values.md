@@ -4,15 +4,15 @@ Removed in v2
 
 This flag was removed in v2. The new behavior is always enabled. If you're upgrading, remove this flag from your `dbt_project.yml`.
 
-| state\_modified\_compare\_more\_unrendered\_values | dbt **v1 Latest** | dbt v1 |
-| -------------------------------------------------- | ----------------- | ------ |
-| Introduced                                         | 2024.10           | 1.9.0  |
-| Matured (default → `true`)                         | 2026.09           | 1.12.0 |
-| Removed                                            | —                 | v2.0   |
+| state_modified_compare_more_unrendered_values | dbt **v1 Latest** | dbt v1 |
+| --------------------------------------------- | ----------------- | ------ |
+| Introduced                                    | 2024.10           | 1.9.0  |
+| Matured (default → `true`)                    | 2026.09           | 1.12.0 |
+| Removed                                       | —                 | v2.0   |
 
 info
 
-You need to build the state directory using dbt v1.9 or higher, or [the dbt **v1 Latest** release track](../../../docs/dbt-versions/dbt-release-tracks.md), and you need to set `state_modified_compare_more_unrendered_values` to `true` within your dbt\_project.yml.
+You need to build the state directory using dbt v1.9 or higher, or [the dbt **v1 Latest** release track](../../../docs/dbt-versions/dbt-release-tracks.md), and you need to set `state_modified_compare_more_unrendered_values` to `true` within your dbt_project.yml.
 
 If the state directory was built with an older dbt version or if the `state_modified_compare_more_unrendered_values` behavior change flag was either not set or set to `false`, you need to rebuild the state directory to avoid false positives during state comparison with `state:modified`.
 
@@ -43,10 +43,11 @@ This new behavior fixes the legacy behavior. Previously, the comparison silently
 
 To opt out, set the flag to `false` in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   state_modified_compare_more_unrendered_values: false
 ```
 

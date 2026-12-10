@@ -2,7 +2,7 @@ On this page
 
 # How to Build a Mature dbt Project from Scratch
 
-December 6, 2021 · 15 min read
+December 6, 2021 · 16 min read
 
 [![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
 
@@ -42,7 +42,7 @@ Let’s pretend that we are an analytics engineer at Seeq Wellness, a hypothetic
 
 **You are the pace setter**
 
-*There is no sense of timescale in this presentation! Some teams may mature their project in weeks rather than months. It's more important to think about ****how**** features build upon themselves (and each other) rather than ****how quickly**** they do so.*
+*There is no sense of timescale in this presentation! Some teams may mature their project in weeks rather than months. It's more important to think about ***_how_*** features build upon themselves (and each other) rather than ***_how quickly_*** they do so.*
 
 ## Level 1 - Infancy - Running your first model
 
@@ -64,11 +64,11 @@ In addition to learning the basic pieces of dbt, we're familiarizing ourselves w
 
 If we decide not to do this, we end up missing out on what the dbt workflow has to offer. If you want to learn more about why we think analytics engineering with dbt is the way to go, I encourage you to read the [dbt Viewpoint](../community/resources/viewpoint.md#analytics-is-collaborative)!
 
-In order to learn the basics, we’re going to [port over the SQL file](../guides/refactoring-legacy-sql.md) that powers our existing "patient\_claim\_summary" report that we use in our KPI dashboard in parallel to our old transformation process. We’re not ripping out the old plumbing just yet. In doing so, we're going to try dbt on for size and get used to interfacing with a dbt project.
+In order to learn the basics, we’re going to [port over the SQL file](../guides/refactoring-legacy-sql.md) that powers our existing "patient_claim_summary" report that we use in our KPI dashboard in parallel to our old transformation process. We’re not ripping out the old plumbing just yet. In doing so, we're going to try dbt on for size and get used to interfacing with a dbt project.
 
 **Project Appearance**
 
-We have one single SQL model in our models folder, and really, that's it. At this stage, the README and dbt\_project.yml are just artifacts from the [dbt init command](../reference/commands/init.md), and don’t yet have specific documentation or configuration. At this stage of our journey, we just want to get up and running with a functional dbt project.
+We have one single SQL model in our models folder, and really, that's it. At this stage, the README and dbt_project.yml are just artifacts from the [dbt init command](../reference/commands/init.md), and don’t yet have specific documentation or configuration. At this stage of our journey, we just want to get up and running with a functional dbt project.
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_2.png?v=2 "Image alt text")Image alt text
 
@@ -90,7 +90,7 @@ The most important thing we’re introducing when your project is an infant is t
 
 Now that we're comfortable translating SQL into a model from our infant project, it's time to teach our project to take its very first steps.
 
-Specifically, now is when it's useful to introduce ***modularity*** to our project.
+Specifically, now is when it's useful to introduce **_modularity_** to our project.
 
 We’re going to:
 
@@ -198,7 +198,7 @@ That end to end awareness is visible on the DAG too — we can see the dashboard
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_10.png?v=2 "Image alt text")Image alt text
 
-Making the jump to thinking about metadata is a really powerful way to find areas for improvement in your project. For example, you can develop macros to measure things like your test coverage, and test to model ratio. You can look into packages like dbt\_meta\_testing to ensure your hitting minimum testing and documentation requirements.
+Making the jump to thinking about metadata is a really powerful way to find areas for improvement in your project. For example, you can develop macros to measure things like your test coverage, and test to model ratio. You can look into packages like dbt_meta_testing to ensure your hitting minimum testing and documentation requirements.
 
 If you're on cloud, you can do all of these and more in a more programmatic way with the metadata API — you can dig into model runtimes and bottlenecks, and leverage exposures directly in your BI tool to bring that metadata to your end users! Neat!
 

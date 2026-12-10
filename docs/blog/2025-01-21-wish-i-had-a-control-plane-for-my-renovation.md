@@ -66,7 +66,7 @@ dbt Cloud is like having that design-and-build firm for your data pipelines. Itâ
 **Tags:**
 
 * [analytics craft](./tags/analytics-craft.md)
-* [data\_ecosystem](./tags/data-ecosystem.md)
+* [data_ecosystem](./tags/data-ecosystem.md)
 
 [Newer post](./2025-01-23-the-levels-of-sql-comprehension.md)
 

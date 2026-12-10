@@ -2,7 +2,7 @@ On this page
 
 # Inside the dbt Wizard harness: building an agent that thinks in DAGs
 
-October 14, 2026 · 15 min read
+October 14, 2026 · 17 min read
 
 [![Jason Lin](/img/blog/authors/jason-lin.jpg)](./authors/jason-lin.md)
 
@@ -81,7 +81,7 @@ To avoid this behavior, Wizard routes every dbt command through its own tools in
 
 Wizard [handles deferral for you](../docs/dbt-ai/wizard-how-it-works.md#deferral-and-state) by default, and it also works with [dbt State](../docs/deploy/dbt-state-about.md) or a manual setup if you already have one. Either way, validation runs against realistic state without the cost of a full rebuild.
 
-![How Wizard uses deferral: after an agent edits fct\_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.](/img/blog/2026-10-14-wizard-agent-harness/wizard-deferral-animation.gif?v=2 "How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.")How Wizard uses deferral: after an agent edits fct\_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.
+![How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.](/img/blog/2026-10-14-wizard-agent-harness/wizard-deferral-animation.gif?v=2 "How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.")How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.
 
 Validation in dbt was never just "does this file parse?" The real question is whether the change can run in a real warehouse without blowing up cost, run time, dependencies, contracts, or downstream models. That's what the loop is built to answer.
 
@@ -138,7 +138,7 @@ The built-in roles reflect how we think about analytics engineering workflows:
 * **explorer**: read-only, answers scoped project questions by navigating lineage and metadata
 * **worker**: implements file changes
 * **validation**: runs structured dbt validation including SQL checks, `dbt run --defer`, prod-vs-dev comparison, and impact analysis
-* **test\_writer**: finds test coverage gaps and writes schema tests
+* **test_writer**: finds test coverage gaps and writes schema tests
 
 So instead of one agent trying to hold an entire refactor in its head (under that pointy hat), Wizard acts as a coordinator that hands complex work to specialists.
 
@@ -194,4 +194,4 @@ To see Wizard work through real tasks on a personal project, read [No babysittin
 
 [Older post](./2026-09-16-dbt-context-engineering.md)
 
-[dbt\_context\_engineering: modeling the context your AI agents read](./2026-09-16-dbt-context-engineering.md)
+[dbt_context_engineering: modeling the context your AI agents read](./2026-09-16-dbt-context-engineering.md)

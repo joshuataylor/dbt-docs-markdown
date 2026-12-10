@@ -32,11 +32,17 @@ models/marts/orders.yml
 
 ```yml
 metrics:
+
   - name: revenue
+
     description: Sum of the order total.
+
     label: Revenue
+
     type: simple
+
     type_params:
+
       measure: order_total
 ```
 
@@ -46,6 +52,7 @@ You can use the dbt platform CLI for metric validation or queries during develop
 
 ```bash
 dbt sl query revenue --group-by metric_time__month
+
 dbt sl list dimensions --metrics revenue # list all dimensions available for the revenue metric
 ```
 

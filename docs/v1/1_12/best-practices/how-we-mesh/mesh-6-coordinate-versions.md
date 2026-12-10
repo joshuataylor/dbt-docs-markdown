@@ -77,18 +77,31 @@ After deciding that a change needs a new [version](../../reference/resource-prop
 
    ```yaml
    models:
+
      - name: fishtown_analytics_orders
+
        latest_version: 1
+
        columns:
+
          - name: column_to_remove
+
          - name: column_to_keep
 
+
+
        versions:
+
          - v: 1                 # old version (uses all top-level columns)
+
            deprecation_date: "2025-12-31"
+
          - v: 2                 # new version
+
            columns:
+
              - include: all
+
                exclude: [column_to_remove]   # columns removed in v2
    ```
 
@@ -118,10 +131,15 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: fishtown_analytics_orders
+
     latest_version: 2 # update from 1 to 2 to set the new version as the latest version
+
     versions:
+
       - v: 1 # this represents the old version
+
       - v: 2 # this represents the new version
 ```
 
@@ -164,20 +182,35 @@ If the model has an enforced contract, complete the workflow in the callout abov
 
    ```yaml
    models:
+
      - name: fishtown_analytics_orders
+
        latest_version: 2
+
        columns:
+
          - name: column_to_remove
+
          - name: column_to_keep
 
+
+
        versions:
+
          - v: 1                 # old version (uses all top-level columns)
+
            deprecation_date: "2025-12-31"
+
            config:
+
              enabled: false  #  disable deprecated version so it no longer runs
+
          - v: 2                 # new version
+
            columns:
+
              - include: all
+
                exclude: [column_to_remove]   # columns removed in v2
    ```
 

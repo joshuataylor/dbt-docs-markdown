@@ -146,6 +146,7 @@ For example, this view will be rebuilt even if `stg_orders` hasn't changed becau
 
 ```sql
 -- stg_orders_view.sql (materialized: view)
+
 select * from {{ ref('stg_orders') }}
 ```
 
@@ -153,8 +154,12 @@ However, if you use `select *` on a CTE, dbt can resolve the columns from the CT
 
 ```sql
 with renamed as (
+
     select order_id, customer_id, order_total from {{ ref('stg_orders') }}
+
 )
+
+
 
 select * from renamed
 ```
@@ -163,16 +168,28 @@ If a CTE explicitly names its columns, a `select *` that reads from that CTE won
 
 ```sql
 with source as (
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
 ),
 
+
+
 renamed as (
+
     select
+
         id as order_id,
+
         user_id as customer_id,
+
         amount as order_total
+
     from source
+
 )
+
+
 
 select * from renamed
 ```
@@ -195,6 +212,8 @@ To avoid these unnecessary rebuilds, enable [`compare_unrendered_code`](../../re
 
 ```sql
 {{ config(state={"compare_unrendered_code": true}) }}
+
+
 
 select '{{ env_var("AIRFLOW_RUN_ID") }}' as airflow_run_id, ...
 ```
@@ -241,6 +260,7 @@ You can specify your org ID in `dbt_project.yml`:
 
 ```yaml
 dbt-cloud:
+
   state-org-id: <your-org-id>
 ```
 
@@ -250,9 +270,13 @@ You can specify the defer-to environment using the [`defer_to_target`](../../ref
 
 ```yaml
 my_project:
+
   outputs:
+
     prod:
+
       type: snowflake
+
       defer_to_target: production
 ```
 

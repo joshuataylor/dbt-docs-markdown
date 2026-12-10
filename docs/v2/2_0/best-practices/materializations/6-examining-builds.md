@@ -39,6 +39,7 @@ If youâ€™ve ever run dbt, whether `build`, `test`, `run` or something else, youâ
 
 ```shell
 20:24:51  5 of 10 START sql view model main.stg_products ......... [RUN]
+
 20:24:51  5 of 10 OK created sql view model main.stg_products .... [OK in 0.13s]
 ```
 

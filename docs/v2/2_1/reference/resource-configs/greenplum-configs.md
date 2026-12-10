@@ -26,12 +26,21 @@ By default dbt-greenplum distributes data `RANDOMLY`. To implement a distributio
 
 ```sql
 {{
+
     config(
+
         ...
+
         distributed_by='<field_name>'
+
         ...
+
     )
+
 }}
+
+
+
 
 
 select ...
@@ -41,12 +50,21 @@ Also you can choose `DISTRIBUTED REPLICATED` option:
 
 ```sql
 {{
+
     config(
+
         ...
+
         distributed_replicated=true
+
         ...
+
     )
+
 }}
+
+
+
 
 
 select ...
@@ -58,12 +76,21 @@ Greenplum supports two type of [orientation](https://gpdb.docs.pivotal.io/6-6/ad
 
 ```sql
 {{
+
     config(
+
         ...
+
         orientation='column'
+
         ...
+
     )
+
 }}
+
+
+
 
 
 select ...
@@ -73,22 +100,34 @@ select ...
 
 Compression allows reducing read-write time. Greenplum suggest several [algorithms](https://gpdb.docs.pivotal.io/6-6/admin_guide/ddl/ddl-storage.html#topic40) algorithms to compress append-optimized tables:
 
-* RLE\_TYPE(only for column oriented table)
+* RLE_TYPE(only for column oriented table)
 * ZLIB
 * ZSTD
 * QUICKLZ
 
 ```sql
 {{
+
     config(
+
         ...
+
         appendonly='true',
+
         compresstype='ZLIB',
+
         compresslevel=3,
+
         blocksize=32768
+
         ...
+
     )
+
 }}
+
+
+
 
 
 select ...
@@ -110,29 +149,54 @@ To implement partitions into your dbt-model you need to specify the following co
 
 ```sql
 {% set fields_string %}
+
     some_filed int4 null,
+
     date_field timestamp NULL
+
 {% endset %}
+
+
+
 
 
 {% set raw_partition %}
+
    PARTITION BY RANGE (date_field)
+
    (
+
        START ('2021-01-01'::timestamp) INCLUSIVE
+
        END ('2023-01-01'::timestamp) EXCLUSIVE
+
        EVERY (INTERVAL '1 day'),
+
        DEFAULT PARTITION default_part
+
    );
+
 {% endset %}
 
+
+
 {{
+
    config(
+
        ...
+
        fields_string=fields_string,
+
        raw_partition=raw_partition,
+
        ...
+
    )
+
 }}
+
+
 
 select *
 ```

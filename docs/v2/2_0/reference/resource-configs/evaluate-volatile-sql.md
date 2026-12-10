@@ -1,13 +1,16 @@
-# evaluate\_volatile\_sql
+# evaluate_volatile_sql
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       evaluate_volatile_sql: true | false
 ```
 
@@ -17,9 +20,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         evaluate_volatile_sql: true | false
 ```
 
@@ -29,9 +36,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "evaluate_volatile_sql": true | false
+
     }
+
 ) }}
 ```
 
@@ -59,9 +70,14 @@ models/\<filename>.sql
 ```sql
 {{ config(state={"evaluate_volatile_sql": true}) }}
 
+
+
 select
+
   *,
+
   account_created_at >= current_date() as signed_up_today
+
 from {{ ref('dim_customers') }}
 ```
 
@@ -75,8 +91,11 @@ models/\<filename>.sql
 
 ```sql
 select
+
   *,
+
   getdate() as _dbt_built_at
+
 from {{ ref('dim_customers') }}
 ```
 

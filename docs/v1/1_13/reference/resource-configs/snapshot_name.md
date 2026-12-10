@@ -1,4 +1,4 @@
-# snapshot\_name
+# snapshot_name
 
 (Applies to dbt v1.9 and later)
 
@@ -6,13 +6,21 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
   - name: snapshot_name
+
     relation: source('my_source', 'my_table')
+
     config:
+
       schema: string
+
       database: string
+
       unique_key: column_name_or_expression
+
       strategy: timestamp | check
+
       updated_at: column_name  # Required if strategy is 'timestamp'
 ```
 
@@ -30,17 +38,25 @@ The name does not need to match the file name. As a result, snapshot filenames d
 
 (Applies to dbt v1.9 and later)
 
-snapshots/order\_snapshot.yml
+snapshots/order_snapshot.yml
 
 ```yaml
 snapshots:
+
   - name: order_snapshot
+
     relation: source('my_source', 'my_table')
+
     config:
+
       schema: string
+
       database: string
+
       unique_key: column_name_or_expression
+
       strategy: timestamp | check
+
       updated_at: column_name  # Required if strategy is 'timestamp'
 ```
 

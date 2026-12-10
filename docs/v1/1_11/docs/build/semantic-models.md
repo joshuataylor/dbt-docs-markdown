@@ -48,18 +48,31 @@ The complete spec for semantic models is below:
 
 ```yaml
 semantic_models:
+
   - name: the_name_of_the_semantic_model ## Required
+
     description: same as always ## Optional
+
     model: ref('some_model') ## Required
+
     defaults: ## Required
+
       agg_time_dimension: dimension_name ## Required if the model contains measures
+
     entities: ## Required
+
       - see more information in entities
+
     measures: ## Optional
+
       - see more information in the measures section
+
     dimensions: ## Required
+
       - see more information in the dimensions section
+
     primary_entity: >-
+
       if the semantic model has no primary entity, then this property is required. #Optional if a primary entity exists, otherwise Required
 ```
 
@@ -71,56 +84,107 @@ The following example displays a complete configuration and detailed description
 
 ```yaml
 semantic_models:
+
   - name: transaction # A semantic model with the name Transactions
+
     model: ref('fact_transactions') # References the dbt model named `fact_transactions`
+
     description: "Transaction fact table at the transaction level. This table contains one row per transaction and includes the transaction timestamp."
+
     defaults:
+
       agg_time_dimension: transaction_date
 
+
+
     entities: # Entities included in the table are defined here. MetricFlow will use these columns as join keys.
+
       - name: transaction
+
         type: primary
+
         expr: transaction_id
+
       - name: customer
+
         type: foreign
+
         expr: customer_id
+
+
 
     dimensions: # dimensions are qualitative values such as names, dates, or geographical data. They provide context to metrics and allow "metric by group" data slicing.
+
       - name: transaction_date
+
         type: time
+
         type_params:
+
           time_granularity: day
 
+
+
       - name: transaction_location
+
         type: categorical
+
         expr: order_country
 
+
+
     measures: # Measures are columns we perform an aggregation over. Measures are inputs to metrics.
+
       - name: transaction_total
+
         description: "The total value of the transaction."
+
         agg: sum
+
+
 
       - name: sales
+
         description: "The total sale of the transaction."
+
         agg: sum
+
         expr: transaction_total
+
+
 
       - name: median_sales
+
         description: "The median sale of the transaction."
+
         agg: median
+
         expr: transaction_total
 
+
+
   - name: customers # Another semantic model called customers.
+
     model: ref('dim_customers')
+
     description: "A customer dimension table."
 
+
+
     entities: 
+
       - name: customer
+
         type: primary
+
         expr: customer_id
 
+
+
     dimensions:
+
       - name: first_name
+
         type: categorical
 ```
 
@@ -132,11 +196,17 @@ Semantic models support [`meta`](../../reference/resource-configs/meta.md), [`gr
 
   ```yml
   semantic_models:
+
     - name: orders
+
       config:
+
         enabled: true | false
+
         group: some_group
+
         meta:
+
           some_key: some_value
   ```
 
@@ -144,14 +214,19 @@ Semantic models support [`meta`](../../reference/resource-configs/meta.md), [`gr
 
   ```yml
   semantic-models:
+
     my_project_name:
+
       +enabled: true | false
+
       +group: some_group
+
       +meta:
+
         some_key: some_value
   ```
 
-For more information on `dbt_project.yml` and config naming conventions, see the [dbt\_project.yml reference page](../../reference/dbt_project.yml.md#naming-convention).
+For more information on `dbt_project.yml` and config naming conventions, see the [dbt_project.yml reference page](../../reference/dbt_project.yml.md#naming-convention).
 
 (Applies to dbt v1.11 and earlier)
 
@@ -193,15 +268,25 @@ You can define a primary entity using the following configs:
 
 ```yaml
 semantic_model:
+
   name: bookings_monthly_source
+
   description: bookings_monthly_source
+
   defaults:
+
     agg_time_dimension: ds
+
   model: ref('bookings_monthly_source')
+
   measures:
+
     - name: bookings_monthly
+
       agg: sum
+
       create_metric: true
+
   primary_entity: booking_id
 ```
 
@@ -222,13 +307,21 @@ To reference a desired column, use the actual column name from the model in the 
 
 ```yaml
 entity:
+
   - name: transaction
+
     type: primary
+
   - name: order
+
     type: foreign
+
     expr: id_order
+
   - name: user
+
     type: foreign
+
     expr: substring(id_order FROM 2)
 ```
 

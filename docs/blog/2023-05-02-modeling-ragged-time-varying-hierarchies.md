@@ -2,7 +2,7 @@ On this page
 
 # Modeling ragged time-varying hierarchies
 
-May 2, 2023 · 18 min read
+May 2, 2023 · 17 min read
 
 [![Sterling Paramore](/img/blog/authors/sterling-paramore.png)](./authors/sterling-paramore.md)
 
@@ -114,15 +114,25 @@ There is a simple many-to-one relationship between `fct_daily_mileage` and `dim_
 
 ```sql
 select
+
     dim_bikes.bike_id,
+
     sum(fct_daily_mileage.miles) as miles
+
 from
+
     fct_daily_mileage
+
 inner join
+
     dim_bikes
+
     on
+
         fct_daily_mileage.bike_sk = dim_bikes.bike_sk
+
 group by
+
     1
 ```
 
@@ -161,17 +171,29 @@ Suppose we wanted to know the total mileage accumulated on "Wheel-1". The SQL co
 
 ```sql
 select
+
     mdim_components.component_id,
+
     sum(fct_daily_mileage.miles) as miles
+
 from
+
     fct_daily_mileage
+
 inner join
+
     mdim_components
+
     on
+
         fct_daily_mileage.component_sk = mdim_components.component_sk
+
 group by
+
     1
+
 where
+
     component_id = 'Wheel-1'
 ```
 
@@ -185,10 +207,15 @@ This structure simplifies other kinds of interesting analysis. Suppose we wanted
 
 ```sql
 select distinct
+
     component_id
+
 from
+
     mdim_components
+
 qualify
+
     sum(iff(component_id = 'Tube-3', 1, 0)) over (partition by valid_from_at, valid_to_at) > 0
 ```
 
@@ -204,101 +231,198 @@ The key here is to use a [recursive join](https://docs.snowflake.com/en/sql-refe
 
 ```sql
 with recursive
+
 -- Contains our source data with records that link a child to a parent
+
 components as (
+
     select
+
         *,
+
         -- Valid dates start as installed/removed, but may be modified as we traverse the hierarchy below
+
         installed_at as valid_from_at,
+
         removed_at as valid_to_at
+
     from
+
         erp_components
+
 ),
+
+
 
 -- Get all the source records that are at the top of hierarchy
+
 top_assemblies as (
+
     select * from components where assembly_id is null
+
 ),
 
+
+
 -- This is where the recursion happens that traverses the hierarchy
+
 traversal as (
+
     -- Start at the top of hierarchy
+
     select
+
         -- Keep track of the depth as we traverse down
+
         0 as component_hierarchy_depth,
+
         -- Flag to determine if we've entered a circular relationship
+
         false as is_circular,
+
         -- Define an array that will keep track of all of the ancestors of a component
+
         [component_id] as component_trace,
+
         -- At the top of the hierarchy, the component is the top assembly
+
         component_id as top_assembly_id,
 
+
+
         assembly_id,
+
         component_id,
 
+
+
         installed_at,
+
         removed_at,
+
         valid_from_at,
+
         valid_to_at
+
     from
+
         top_assemblies
+
+
 
     union all
 
+
+
     -- Join the current layer of the hierarchy with the next layer down by linking
+
     -- the current component id to the assembly id of the child
+
     select
+
         traversal.component_hierarchy_depth + 1 as component_hierarchy_depth,
+
         -- Check for any circular dependencies
+
         array_contains(components.component_id::variant, traversal.component_trace) as is_circular,
+
         -- Append trace array
+
         array_append(traversal.component_trace, components.component_id) as component_trace,
+
         -- Keep track of the top of the assembly
+
         traversal.top_assembly_id,
 
+
+
         components.assembly_id,
+
         components.component_id,
 
+
+
         components.installed_at,
+
         components.removed_at,
+
         -- As we recurse down the hierarchy, only want to consider time ranges where both
+
         -- parent and child are installed; so choose the latest "from" timestamp and the earliest "to".
+
         greatest(traversal.valid_from_at, components.valid_from_at) as valid_from_at,
+
         least(traversal.valid_to_at, components.valid_to_at) as valid_to_at
+
     from
+
         traversal
+
     inner join
+
         components
+
         on
+
             traversal.component_id = components.assembly_id
+
             and
+
             -- Exclude component assemblies that weren't installed at the same time
+
             -- This may happen due to source data quality issues
+
             (
+
                 traversal.valid_from_at < components.valid_to_at
+
                 and
+
                 traversal.valid_to_at >= components.valid_from_at
+
             )
+
     where
+
         -- Stop if a circular hierarchy is detected
+
         not array_contains(components.component_id::variant, traversal.component_trace)
+
         -- There can be some bad data that might end up in hierarchies that are artificially extremely deep
+
         and traversal.component_hierarchy_depth < 20
+
 ),
 
+
+
 final as (
+
     -- Note that there may be duplicates at this point (thus "distinct").
+
     -- Duplicates can happen when a component's parent is moved from one grandparent to another.
+
     -- At this point, we only traced the ancestry of a component, and fixed the valid/from dates
+
     -- so that all child ranges are contained in parent ranges.
 
+
+
     select distinct *
+
     from
+
         traversal
+
     where
+
         -- Prevent zero-time (or less) associations from showing up
+
         valid_from_at < valid_to_at
+
 )
+
+
 
 select * from final
 ```
@@ -316,78 +440,151 @@ The last step is perform a [temporal range join](https://discourse.getdbt.com/t/
 
 ```sql
 -- Start with all of the assemblies at the top (hierarchy depth = 0)
+
 with l0_assemblies as (
+
     select
+
         top_assembly_id,
+
         component_id,
+
         -- Prep fields required for temporal range join
+
         {{ dbt_utils.surrogate_key(['component_id', 'valid_from_at']) }} as dbt_scd_id,
+
         valid_from_at as dbt_valid_from,
+
         valid_to_at as dbt_valid_to
+
     from
+
         component_traversal
+
     where
+
         component_hierarchy_depth = 0
+
 ),
+
+
 
 components as (
+
     select
+
         top_assembly_id,
+
         component_hierarchy_depth,
+
         component_trace,
+
         assembly_id,
+
         component_id,
+
         installed_at,
+
         removed_at,
+
         -- Prep fields required for temporal range join
+
         {{ dbt_utils.surrogate_key(['component_trace', 'valid_from_at'])}} as dbt_scd_id,
+
         valid_from_at as dbt_valid_from,
+
         valid_to_at as dbt_valid_to
+
     from
+
         component_traversal
+
 ),
 
+
+
 -- Perform temporal range join
+
 {{
+
     trange_join(
+
       left_model='l0_assemblies',
+
       left_fields=[
+
         'top_assembly_id',
+
       ],
+
       left_primary_key='top_assembly_id',
+
       right_models={
+
         'components': {
+
           'fields': [
+
               'component_hierarchy_depth',
+
               'component_trace',
+
               'assembly_id',
+
               'component_id',
+
               'installed_at',
+
               'removed_at',
+
           ],
+
           'left_on': 'component_id',
+
           'right_on': 'top_assembly_id',
+
         }
+
       }
+
     )
+
 }}
 
+
+
 select
+
     surrogate_key,
+
     top_assembly_id,
+
     component_hierarchy_depth,
+
     component_trace,
+
     assembly_id,
+
     component_id,
+
     installed_at,
+
     removed_at,
+
     valid_from_at,
+
     valid_to_at
+
 from
+
     trange_final
+
 order by
+
     top_assembly_id,
+
     valid_from_at,
+
     component_hierarchy_depth
 ```
 

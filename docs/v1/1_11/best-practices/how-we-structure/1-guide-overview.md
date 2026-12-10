@@ -51,48 +51,92 @@ Below is the complete file tree of the project we’ll be working through. Don�
 
 ```shell
 jaffle_shop
+
 ├── README.md
+
 ├── analyses
+
 ├── data-tests
+
 ├── dbt_project.yml
+
 ├── macros
+
 │   └── cents_to_dollars.sql
+
 ├── models
+
 │   ├── marts
+
 │   │   ├── customers.sql
+
 │   │   ├── customers.yml
+
 │   │   ├── locations.sql
+
 │   │   ├── locations.yml
+
 │   │   ├── order_items.sql
+
 │   │   ├── order_items.yml
+
 │   │   ├── orders.sql
+
 │   │   ├── orders.yml
+
 │   │   ├── products.sql
+
 │   │   ├── products.yml
+
 │   │   ├── supplies.sql
+
 │   │   └── supplies.yml
+
 │   └── staging
+
 │       ├── __sources.yml
+
 │       ├── stg_customers.sql
+
 │       ├── stg_customers.yml
+
 │       ├── stg_locations.sql
+
 │       ├── stg_locations.yml
+
 │       ├── stg_order_items.sql
+
 │       ├── stg_order_items.yml
+
 │       ├── stg_orders.sql
+
 │       ├── stg_orders.yml
+
 │       ├── stg_products.sql
+
 │       ├── stg_products.yml
+
 │       ├── stg_supplies.sql
+
 │       └── stg_supplies.yml
+
 ├── packages.yml
+
 ├── seeds
+
 │   └── jaffle-data
+
 │       ├── raw_customers.csv
+
 │       ├── raw_items.csv
+
 │       ├── raw_orders.csv
+
 │       ├── raw_products.csv
+
 │       ├── raw_stores.csv
+
 │       └── raw_supplies.csv
+
 └── snapshots
 ```

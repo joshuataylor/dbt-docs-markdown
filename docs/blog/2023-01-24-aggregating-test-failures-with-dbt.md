@@ -32,15 +32,25 @@ Data Integrity tests (Generic Tests)  are simple — they’re tests akin to a 
 
 ```yaml
 version: 2
+
 models:
+
   - name: customer
+
     columns:
+
       - name: id
+
         description: Unique ID associated with the record
+
         tests:
+
           - unique:
+
               alias: id__unique
+
           - not_null:
+
               alias: id__not_null
 ```
 
@@ -50,22 +60,33 @@ Context Driven Tests are more complex and look a lot more like models. Essential
 
 ```sql
 {{ config(
+
         tags=['check_purchase_date_in_range', 'customer'],
+
         alias='ad_hoc__check_purchase_date_in_range
+
     )
+
 }}
 
+
+
 SELECT
+
     id,
+
     purchase_date
+
 FROM
+
     {{ ref('customer') }}
+
 WHERE purchase_date < '1900-01-01'
 ```
 
 *The above test selects all customers who have made a purchase before 1900. The idea is that any customer that exists before 1900 probably isn't real.*
 
-Importantly, we leverage [Test Aliasing](https://docs.getdbt.com/reference/resource-configs/alias) to ensure that our tests all follow a standard and predictable naming convention; our naming convention for Data Integrity tests is *table\_name\_ \_column\_name\_\_test\_name*, and our naming convention for Context Driven Tests is *ad\_hoc\_\_test\_name*. Finally, to ensure all of our tests can then be aggregated, we modify the `dbt_project.yml` file  and [set the `store_failures` tag to ‘TRUE’](https://docs.getdbt.com/reference/resource-configs/store_failures), thus persisting test failures into SQL tables.
+Importantly, we leverage [Test Aliasing](https://docs.getdbt.com/reference/resource-configs/alias) to ensure that our tests all follow a standard and predictable naming convention; our naming convention for Data Integrity tests is *table_name\_ \_column_name__test_name*, and our naming convention for Context Driven Tests is *ad_hoc__test_name*. Finally, to ensure all of our tests can then be aggregated, we modify the `dbt_project.yml` file  and [set the `store_failures` tag to ‘TRUE’](https://docs.getdbt.com/reference/resource-configs/store_failures), thus persisting test failures into SQL tables.
 
 At this point in development, we have Data Integrity Tests defined in the YAML and Context Driven Tests defined as SQL files. Tests are specific, actionable, and realistic, and each comes with an idea of severity, and a group of users who care when it fails. All of our tests are aliased according to a specific naming convention so that we know the table names they will put data into, and we have modified our dbt project config to set `store_failures` true for all tests.
 
@@ -79,38 +100,71 @@ After defining our metadata Seed file, we begin the process of aggregating our d
 
 ```sql
 {{ config(
+
        materialized = 'incremental',
+
        partition_by = {'field': 'load_date', 'data_type': 'date'},
+
        incremental_strategy = 'merge',
+
        unique_key='row_key',
+
        full_refresh=false,
+
        tags=['dq_test_warning_failures','customer_mart', 'data_health']
+
    )
+
 }}
 
+
+
 WITH failures as (
+
    SELECT
+
        count(*) as test_failures,
+
        _TABLE_SUFFIX as table_suffix,
+
    FROM {{ var('customer_mart_schema') }}_dbt_test__audit.`*`
+
    GROUP BY _TABLE_SUFFIX
+
 ),
+
+
 
 metadata as (
+
    SELECT
+
        test_owner,
+
        test_alias,
+
        test_description,
+
        split(test_alias, '__')[SAFE_ORDINAL(2)] as test_name,
+
        test_severity
+
    FROM {{ref('test_warning_metadata')}}
+
 ),
 
+
+
 SELECT
+
    m.*,
+
    f.*
+
 FROM metadata m
+
 LEFT JOIN failures f on m.test_alias = f.table_suffix
+
 WHERE m.is_active is TRUE
 ```
 

@@ -1,6 +1,6 @@
 # Using the + prefix
 
-Use the + prefix to help clarify the difference between resource paths and configs in dbt\_project.yml files.
+Use the + prefix to help clarify the difference between resource paths and configs in dbt_project.yml files.
 
 The `+` prefix is a dbt syntax feature which helps disambiguate between [resource paths](./resource-path.md) and configs in [`dbt_project.yml` files](../dbt_project.yml.md).
 
@@ -13,18 +13,27 @@ The `+` prefix is a dbt syntax feature which helps disambiguate between [resourc
 
 For example:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 config-version: 2
+
+
 
 ...
 
+
+
 models:
+
   +materialized: view
+
   jaffle_shop:
+
     marts:
+
       +materialized: table
 ```
 
@@ -46,27 +55,45 @@ This deprecation warning is only raised for the following adapters:
 * BigQuery
 * Redshift
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 config-version: 2
+
+
 
 ...
 
+
+
 models:
+
   +persist_docs: # this config is a dictionary, so needs a + prefix
+
     relation: true
+
     columns: true
 
+
+
   jaffle_shop:
+
     +schema: my_schema
+
     +tags: # this is the tags config
+
       - "hello"
+
     config:
+
       tags: # resource path (models/tags/), not the tags config
+
         # config: disambiguates path vs. config (required in v1.10+)
+
         # The below config applies to models in the models/tags/ directory.
+
         +materialized: view
 ```
 

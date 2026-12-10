@@ -14,9 +14,13 @@ models/orders.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_total_cents
+
         description: "Total order amount in cents. This value is always a positive integer and excludes taxes and shipping."
 ```
 
@@ -34,7 +38,9 @@ models/docs/example.md
 
 ```text
 {% docs order_total_cents %}
+
 Total order amount in cents. This value is always a positive integer and excludes taxes and shipping.
+
 {% enddocs %}
 ```
 
@@ -46,9 +52,13 @@ models/orders.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_total_cents
+
         description: "{{ doc('order_total_cents') }}"
 ```
 
@@ -68,26 +78,44 @@ models/docs/example.md
 
 ```text
 {% docs order_total_cents %}
+
 Total order amount in cents. This value is always a positive integer and excludes taxes and shipping.
+
 {% enddocs %}
+
  
+
 {% docs order_total_cents %}
+
 Total order amount in cents, excluding taxes and shipping fees.
+
 {% enddocs %}
 ```
 
 ```shell
 dbt parse
+
 09:55:55  Running with dbt=1.11.8
+
 09:55:55  Registered adapter: duckdb=1.10.1
+
 09:55:56  Encountered an error:
+
 Compilation Error
+
   dbt found two docs with the name "order_total_cents".
+
   
+
   Since these resources have the same name, dbt will be unable to find the correct resource
+
   when looking for doc("order_total_cents").
+
   
+
   To fix this, change the name of one of these resources:
+
   - doc.orders.order_total_cents (models/docs/example.md)
+
   - doc.orders.order_total_cents (models/docs/example.md)
 ```

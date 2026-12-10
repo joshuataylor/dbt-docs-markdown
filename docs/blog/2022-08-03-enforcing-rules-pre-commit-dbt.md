@@ -2,7 +2,7 @@ On this page
 
 # Enforcing rules at scale with pre-commit-dbt
 
-August 3, 2022 · 13 min read
+August 3, 2022 · 14 min read
 
 [![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
 
@@ -52,15 +52,25 @@ To configure pre-commit, we have to create a file called `.pre-commit-config.yam
 
 ```yaml
 repos:
+
 - repo: https://github.com/offbi/pre-commit-dbt
+
   rev: v1.0.0
+
   hooks:
+
   - id: dbt-docs-generate
+
   - id: check-model-has-properties-file
+
     name: Check that all models are listed in a YAML file
+
     files: ^models/
+
   - id: check-model-has-tests
+
     name: Check that all models have tests
+
     files: ^models/
 ```
 
@@ -125,90 +135,167 @@ In our case, let’s create a file called `profiles.yml` at the root of our dbt 
 
 ```yaml
 jaffle_shop:
+
   target: ci
+
   outputs:
+
     ci:
+
       type: postgres
+
       host: <your_host>
+
       user: <user>
+
       password: "{{ env_var('DB_PASSWORD') }}"
+
       port: 5432
+
       dbname: <database>
+
       schema: ci
+
       threads: 4
 ```
 
-We don’t want to save the password of our user in a clear text file. For that purpose, we use the ability to read it from an environment variable. The next step is to save the value of our password as a secret in GitHub. In our GitHub repository, under Settings > Security > Secrets > Action, let’s create a secret called DB\_PASSWORD to store our sensitive password.
+We don’t want to save the password of our user in a clear text file. For that purpose, we use the ability to read it from an environment variable. The next step is to save the value of our password as a secret in GitHub. In our GitHub repository, under Settings > Security > Secrets > Action, let’s create a secret called DB_PASSWORD to store our sensitive password.
 
 Finally, we can create a new YAML file to define our GitHub action. e.g. `.github/workflows/pre_commit_checks.yml` The name is not important but this file must be saved under the folders `.github/workflows/` (create those if they don’t exist yet)
 
 ```yaml
 name: pre-commit-check
 
+
+
 on:
+
   pull_request:
+
     branches: 
+
       - main
 
+
+
 jobs:
+
   pre-commit-pip:
+
     name: Install pre-commit via pip
+
     runs-on: ${{ matrix.os }}
+
     strategy:
+
       fail-fast: false
+
       matrix:
+
         os: ['ubuntu-latest']
+
         python-version: [3.8]
 
+
+
     # Set environment variables used throughout workflow
+
     env:
+
       DBT_PROFILES_DIR: .
+
       DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+
+
 
     steps:
 
+
+
       - name: Checkout branch
+
         uses: actions/checkout@v3
 
+
+
     # Using bash and pip to install dbt and pre-commit
+
     # Update the dbt installation command to include the adapter you need
+
       - name: Install dbt and pre-commit
+
         shell: bash -l {0}
+
         run: |
+
           python -m pip install dbt-postgres pre-commit
 
+
+
     # This action will output all the files that are being created and modified in our PR
+
       - name: Get changed files
+
         id: get_file_changes
+
         uses: trilom/file-changes-action@v1.2.4
+
         with:
+
           output: ' '
 
+
+
     # Transforming the output of get_file_changes to a string we can use for our next step
+
     # We want to take in account both new files and files that have been modified
+
       - name: Get changed .sql files in /models to lint
+
         id: get_files_to_lint
+
         shell: bash -l {0}
+
         run: |
+
           # Set the command in the $() brackets as an output to use in later steps
+
           echo "::set-output name=files::$(
+
           # Issue where grep regular expressions don't work as expected on the
+
           # Github Actions shell, check dbt/models/ folder
+
           echo \
+
           $(echo ${{ steps.get_file_changes.outputs.files_modified }} |
+
           tr -s ' ' '\n' |
+
           grep -E '^models.*[.]sql$' |
+
           tr -s '\n' ' ') \
+
           $(echo ${{ steps.get_file_changes.outputs.files_added }} |
+
           tr -s ' ' '\n' |
+
           grep -E '^models.*[.]sql$' |
+
           tr -s '\n' ' ')
+
           )"
 
+
+
     # Finally run pre-commit
+
       - name: Run pre-commit
+
         shell: bash -l {0}
+
         run: |
+
           pre-commit run --files ${{ steps.get_files_to_lint.outputs.files }}
 ```
 

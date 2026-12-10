@@ -8,7 +8,7 @@ You can find more information about the databases, platforms, and query engines 
 
 Want to go a little deeper on how this works? Consider a snippet of SQL that works on each warehouse:
 
-models/test\_model.sql
+models/test_model.sql
 
 ```sql
 select 1 as my_column
@@ -21,21 +21,39 @@ To replace an existing table, here's an *illustrative* example of the SQL dbt wi
 ```sql
 -- you can't create or replace on redshift, so use a transaction to do this in an atomic way
 
+
+
 begin;
 
+
+
 create table "dbt_alice"."test_model__dbt_tmp" as (
+
     select 1 as my_column
+
 );
+
+
 
 alter table "dbt_alice"."test_model" rename to "test_model__dbt_backup";
 
+
+
 alter table "dbt_alice"."test_model__dbt_tmp" rename to "test_model"
+
+
 
 commit;
 
+
+
 begin;
 
+
+
 drop table if exists "dbt_alice"."test_model__dbt_backup" cascade;
+
+
 
 commit;
 ```
@@ -44,10 +62,15 @@ commit;
 
 ```sql
 
+
 -- Make an API call to create a dataset (no DDL interface for this)!!;
 
+
+
 create or replace table `dbt-dev-87681`.`dbt_alice`.`test_model` as (
+
   select 1 as my_column
+
 );
 ```
 
@@ -56,7 +79,11 @@ create or replace table `dbt-dev-87681`.`dbt_alice`.`test_model` as (
 ```sql
 create schema if not exists analytics.dbt_alice;
 
+
+
 create or replace table analytics.dbt_alice.test_model as (
+
     select 1 as my_column
+
 );
 ```

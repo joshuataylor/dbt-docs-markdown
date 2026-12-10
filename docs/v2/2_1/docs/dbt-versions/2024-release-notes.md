@@ -17,12 +17,15 @@ Release notes are grouped by month for both multi-tenant and virtual private clo
 
 * **New**: Saved queries now support [tags](../../reference/resource-configs/tags.md), which allow you to categorize your resources and filter them. Add tags to your [saved queries](../build/saved-queries.md) in the `semantic_model.yml` file or `dbt_project.yml` file. For example:
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yml
   saved-queries:
+
     jaffle_shop:
+
       customer_order_metrics:
+
         +tags: order_metrics
   ```
 
@@ -375,7 +378,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
 
   This enhancement is currently available to all dbt Cloud multi-tenant regions and will soon be available to single-tenant accounts.
 
-  The primary branch of the connected git repo has traditionally been *read-only* in the IDE. This update changes the branch to *protected* and allows direct edits. When a commit is made, dbt Cloud will prompt you to create a new branch. dbt Cloud will pre-populate the new branch name with the GIT\_USERNAME-patch-#; however, you can edit the field with a custom branch name.
+  The primary branch of the connected git repo has traditionally been *read-only* in the IDE. This update changes the branch to *protected* and allows direct edits. When a commit is made, dbt Cloud will prompt you to create a new branch. dbt Cloud will pre-populate the new branch name with the GIT_USERNAME-patch-#; however, you can edit the field with a custom branch name.
 
   Previously, the primary branch was displayed as read-only, but now the branch is displayed with a lock icon to identify it as protected:
 
@@ -449,7 +452,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
   * Updated [PrivateLink for VCS docs](../platform/secure/private-connectivity/aws/aws-self-hosted.md)
   * Added a new `job_runner` role in our [Enterprise project role permissions docs](../platform/manage-access/enterprise-permissions.md#project-role-permissions)
   * Added saved queries to [Metricflow commands](../build/metricflow-commands.md#list-saved-queries)
-  * Removed [as\_text docs](https://github.com/dbt-labs/docs.getdbt.com/pull/4726) that were wildly outdated
+  * Removed [as_text docs](https://github.com/dbt-labs/docs.getdbt.com/pull/4726) that were wildly outdated
 
 * **New:** New metric type that allows you to measure conversion events. For example, users who viewed a web page and then filled out a form. For more details, refer to [Conversion metrics](../build/conversion.md).
 
@@ -477,7 +480,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
 
 * **Enhancement:** You can now query entities using our Tableau integration (similar to querying dimensions).
 
-* **Enhancement:** A new data source is available in our Tableau integration called "ALL", which contains all semantic objects defined. This has the same information as "METRICS\_AND\_DIMENSIONS". In the future, we will deprecate "METRICS\_AND\_DIMENSIONS" in favor of "ALL" for clarity.
+* **Enhancement:** A new data source is available in our Tableau integration called "ALL", which contains all semantic objects defined. This has the same information as "METRICS_AND_DIMENSIONS". In the future, we will deprecate "METRICS_AND_DIMENSIONS" in favor of "ALL" for clarity.
 
 * **Fix:** Support for numeric types with precision greater than 38 (like `BIGDECIMAL`) in BigQuery is now available. Previously, it was unsupported so would return an error.
 

@@ -62,7 +62,7 @@ An Entra ID admin needs to provide your new app access to Azure DevOps:
 2. Remove the **Microsoft Graph / User Read** permission.
 3. Click **Add a permission**.
 4. Select **Azure DevOps**.
-5. Select the **user\_impersonation** permission. This is the only permission available for Azure DevOps.
+5. Select the **user_impersonation** permission. This is the only permission available for Azure DevOps.
 
 ![Adding permissions to the app](/img/docs/dbt-platform/connecting-azure-devops/user-impersonation.gif?v=2 "Adding permissions to the app")Adding permissions to the app
 
@@ -194,9 +194,13 @@ To re-enable MFA for the user, select them again and click **Enable**. Note, you
 
 ```json
 {
+
     "bit": 1,
+
     "displayName": "View Subscriptions",
+
     "name": "ViewSubscriptions"
+
 }
 ```
 
@@ -205,7 +209,7 @@ To re-enable MFA for the user, select them again and click **Enable**. Note, you
 **Token (where applicable - API only):**
 
 * PublisherSecurity for access to all projects
-* PublisherSecurity/\<azure\_devops\_project\_object\_id> for per project access
+* PublisherSecurity/\<azure_devops_project_object_id> for per project access
 
 **UI/API/CLI:** API/CLI only
 
@@ -225,9 +229,13 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 
 ```json
 {
+
     "bit": 2,
+
     "displayName": "Edit Subscription",
+
     "name": "EditSubscriptions"
+
 }
 ```
 
@@ -236,7 +244,7 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 **Token (where applicable - API only):**
 
 * PublisherSecurity for access to all projects
-* PublisherSecurity/\<azure\_devops\_project\_object\_id> for per project access
+* PublisherSecurity/\<azure_devops_project_object_id> for per project access
 
 **UI/API/CLI:** API/CLI only
 
@@ -256,9 +264,13 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 
 ```json
 {
+
     "bit": 4,
+
     "displayName": "Delete Subscriptions",
+
     "name": "DeleteSubscriptions"
+
 }
 ```
 
@@ -267,7 +279,7 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 **Token (where applicable - API only):**
 
 * PublisherSecurity for access to all projects
-* PublisherSecurity/\<azure\_devops\_project\_object\_id> for per project access
+* PublisherSecurity/\<azure_devops_project_object_id> for per project access
 
 **UI/API/CLI:** API/CLI only
 
@@ -289,9 +301,13 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 
 ```json
 { 	
+
     "bit": 16384,  
+
     "displayName": "Contribute to pull requests",
+
     "name": "PullRequestContribute"
+
 }
 ```
 
@@ -300,8 +316,8 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 **Token (where applicable - API only):**
 
 * repoV2 for access to all projects
-* repoV2/\<azure\_devops\_project\_object\_id> for per project access
-* repoV2/\<azure\_devops\_project\_object\_id>/\<azure\_devops\_repository\_object\_id> for per repo access
+* repoV2/\<azure_devops_project_object_id> for per project access
+* repoV2/\<azure_devops_project_object_id>/\<azure_devops_repository_object_id> for per repo access
 
 **UI/API/CLI:** UI, API, and CLI
 
@@ -323,9 +339,13 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 
 ```json
 {
+
     "bit": 4,
+
     "displayName": "Contribute",
+
     "name": "GenericContribute"
+
 }
 ```
 
@@ -334,8 +354,8 @@ az devops security permission update --organization https://dev.azure.com/<org_n
 **Token (where applicable - API only):**
 
 * repoV2 for access to all projects
-* repoV2/\<azure\_devops\_project\_object\_id> for access to a single project at a time
-* repoV2/\<azure\_devops\_project\_object\_id>/\<azure\_devops\_repository\_object\_id> for access to a single repo at a time
+* repoV2/\<azure_devops_project_object_id> for access to a single project at a time
+* repoV2/\<azure_devops_project_object_id>/\<azure_devops_repository_object_id> for access to a single repo at a time
 
 **UI/API/CLI:** UI, API, and CLI
 

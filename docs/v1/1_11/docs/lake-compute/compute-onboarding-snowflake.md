@@ -69,6 +69,7 @@ First, check whether your account or your user already has a network policy assi
 
 ```sql
 SHOW PARAMETERS LIKE 'NETWORK_POLICY' IN ACCOUNT;
+
 SHOW PARAMETERS LIKE 'NETWORK_POLICY' IN USER USER_NAME;
 ```
 
@@ -79,13 +80,21 @@ SHOW PARAMETERS LIKE 'NETWORK_POLICY' IN USER USER_NAME;
 
 ```sql
 CREATE NETWORK RULE lakecompute_ipv4
+
   TYPE = IPV4
+
   MODE = INGRESS
+
   VALUE_LIST = (
+
     '34.85.252.27/32',
+
     '35.197.105.90/32',
+
     '3.239.194.48/29', -- AWS us-east-1
+
     '35.80.36.104/29' -- AWS us-west-2
+
   );
 ```
 
@@ -93,8 +102,11 @@ CREATE NETWORK RULE lakecompute_ipv4
 
 ```sql
 ALTER NETWORK POLICY EXISTING_POLICY_NAME SET ALLOWED_NETWORK_RULE_LIST = (
+
   'EXISTING_RULE_NAME',
+
   'lakecompute_ipv4'
+
 );
 ```
 
@@ -112,20 +124,35 @@ Replace `YOUR_ACCOUNT` with your Snowflake account identifier, `DATABASE_NAME` a
 
 ```yaml
 my_profile:
+
   target: default
+
   outputs:
+
     default:
+
       - name: snowflake
+
         type: snowflake
+
         default: true
+
         account: YOUR_ACCOUNT
+
         database: DATABASE_NAME
+
         schema: SCHEMA_NAME
+
         ...
+
       - name: lakecompute
+
         type: lakecompute
+
         method: fivetran
+
         fivetran_credential: LAKE_COMPUTE_TOKEN
+
         # database + schema are inherited from default adapter config 
 ```
 
@@ -159,25 +186,37 @@ Given a dbt DAG of `model_a -> model_b -> model_c`, you can configure:
 
 ```sql
 -- models/model_a.sql
+
 {{ config(
+
     table_format = 'iceberg',
+
     materialized = 'table'
+
 ) }}
+
+
 
 select 1 as id
 ```
 
 ```sql
 -- models/model_b.sql
+
 {{ config(
+
     adapter = 'lakecompute'
+
 ) }}
+
+
 
 select * from {{ ref('model_a') }}
 ```
 
 ```sql
 -- models/model_c.sql
+
 select * from {{ ref('model_b') }}
 ```
 

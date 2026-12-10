@@ -57,7 +57,7 @@ As part of this change, the `loaded_at_field` is no longer required to generate 
 
 This is a relatively small behavior change, but worth calling out in case you notice that dbt is calculating freshness for *more* sources than before. To exclude a source from freshness calculations, explicitly set `freshness: null`.
 
-Beginning with v1.7, running [`dbt deps`](../../../reference/commands/deps.md) creates or updates the `package-lock.yml` file in the *project\_root* where `packages.yml` is recorded. The `package-lock.yml` file contains a record of all packages installed and, if subsequent `dbt deps` runs contain no updated packages in `dependencies.yml` or `packages.yml`, dbt-core installs from `package-lock.yml`.
+Beginning with v1.7, running [`dbt deps`](../../../reference/commands/deps.md) creates or updates the `package-lock.yml` file in the *project_root* where `packages.yml` is recorded. The `package-lock.yml` file contains a record of all packages installed and, if subsequent `dbt deps` runs contain no updated packages in `dependencies.yml` or `packages.yml`, dbt-core installs from `package-lock.yml`.
 
 To retain the behavior prior to v1.7, there are two main options:
 
@@ -72,7 +72,7 @@ To retain the behavior prior to v1.7, there are two main options:
 ### MetricFlow enhancements
 
 * Automatically create metrics on measures with [`create_metric: true`](../../build/semantic-models.md).
-* Optional [`label`](../../build/semantic-models.md) in semantic\_models, measures, dimensions, and entities.
+* Optional [`label`](../../build/semantic-models.md) in semantic_models, measures, dimensions, and entities.
 * New configurations for semantic models - [enable/disable](../../../reference/resource-configs/enabled.md), [group](../../../reference/resource-configs/group.md), and [meta](../../../reference/resource-configs/meta.md).
 * Support `fill_nulls_with` and `join_to_timespine` for metric nodes.
 * `saved_queries` extends governance beyond the semantic objects to their consumption.
@@ -81,7 +81,7 @@ To retain the behavior prior to v1.7, there are two main options:
 
 * The [manifest](../../../reference/artifacts/manifest-json.md) schema version has been updated to v11.
 
-* The [run\_results](../../../reference/artifacts/run-results-json.md) schema version has been updated to v5.
+* The [run_results](../../../reference/artifacts/run-results-json.md) schema version has been updated to v5.
 
 * There are a few specific changes to the [catalog.json](../../../reference/artifacts/catalog-json.md):
 
@@ -106,9 +106,9 @@ Supported flags:
 * `--clean-project-files-only` (default)
 * `--no-clean-project-files-only`
 
-### Additional attributes in run\_results.json
+### Additional attributes in run_results.json
 
-The run\_results.json now includes three attributes related to the `applied` state that complement `unique_id`:
+The run_results.json now includes three attributes related to the `applied` state that complement `unique_id`:
 
 * `compiled`: Boolean entry of the node compilation status (`False` after parsing, but `True` after compiling).
 * `compiled_code`: Rendered string of the code that was compiled (empty after parsing, but full string after compiling).
@@ -126,7 +126,9 @@ The ability for installed packages to override built-in materializations without
 
   ```text
   {% materialization view, default %}
+
   {{ return(my_cool_package.materialization_view_default()) }}
+
   {% endmaterialization %}
   ```
 

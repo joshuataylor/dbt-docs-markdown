@@ -34,13 +34,13 @@ The list of general configs available in dbt.
 
 [Enabled - Read this in-depth guide to learn about configurations in dbt.](../reference/resource-configs/enabled.md)
 
-## [event\_time](../reference/resource-configs/event-time.md)
+## [event_time](../reference/resource-configs/event-time.md)
 
-[dbt uses event\_time to understand when an event occurred. When defined, event\_time enables microbatch incremental models, the sample flag, and more refined comparison of datasets during Advanced CI.](../reference/resource-configs/event-time.md)
+[dbt uses event_time to understand when an event occurred. When defined, event_time enables microbatch incremental models, the sample flag, and more refined comparison of datasets during Advanced CI.](../reference/resource-configs/event-time.md)
 
-## [full\_refresh](../reference/resource-configs/full_refresh.md)
+## [full_refresh](../reference/resource-configs/full_refresh.md)
 
-[Set the full\_refresh config for models and other resources in dbt.](../reference/resource-configs/full_refresh.md)
+[Set the full_refresh config for models and other resources in dbt.](../reference/resource-configs/full_refresh.md)
 
 ## [grants](../reference/resource-configs/grants.md)
 
@@ -54,13 +54,13 @@ The list of general configs available in dbt.
 
 [Attach arbitrary metadata as key-value pairs to dbt resources such as models, sources, seeds, and snapshots.](../reference/resource-configs/meta.md)
 
-## [persist\_docs](../reference/resource-configs/persist_docs.md)
+## [persist_docs](../reference/resource-configs/persist_docs.md)
 
-[Persist\_docs - Read this in-depth guide to learn about configurations in dbt.](../reference/resource-configs/persist_docs.md)
+[Persist_docs - Read this in-depth guide to learn about configurations in dbt.](../reference/resource-configs/persist_docs.md)
 
 ## [Using the + prefix](../reference/resource-configs/plus-prefix.md)
 
-[The + prefix helps disambiguate between resource paths and configs in dbt\_project.yml files.](../reference/resource-configs/plus-prefix.md)
+[The + prefix helps disambiguate between resource paths and configs in dbt_project.yml files.](../reference/resource-configs/plus-prefix.md)
 
 ## [pre-hook & post-hook](../reference/resource-configs/pre-hook-post-hook.md)
 
@@ -70,17 +70,17 @@ The list of general configs available in dbt.
 
 [Override the default schema when dbt creates resources in your data platform.](../reference/resource-configs/schema.md)
 
-## [static\_analysis](../reference/resource-configs/static-analysis.md)
+## [static_analysis](../reference/resource-configs/static-analysis.md)
 
-[Use the static\_analysis config to control how dbt v2 performs static SQL analysis for models, tests, seeds, and snapshots.](../reference/resource-configs/static-analysis.md)
+[Use the static_analysis config to control how dbt v2 performs static SQL analysis for models, tests, seeds, and snapshots.](../reference/resource-configs/static-analysis.md)
 
 ## [tags](../reference/resource-configs/tags.md)
 
 [Configure tags to label and organize your dbt models and resources.](../reference/resource-configs/tags.md)
 
-## [unique\_key](../reference/resource-configs/unique_key.md)
+## [unique_key](../reference/resource-configs/unique_key.md)
 
-[Learn more about unique\_key configurations in dbt.](../reference/resource-configs/unique_key.md)
+[Learn more about unique_key configurations in dbt.](../reference/resource-configs/unique_key.md)
 
 [Previous](../reference/resource-properties/versions.md)
 

@@ -13,9 +13,9 @@
 
 [Troubleshooting: Claude Desktop errors](../faqs/dbt-mcp/troubleshooting/mcp-troubleshoot-claude-desktop-errors.md)
 
-## [execute\_sql tool not working](../faqs/dbt-mcp/troubleshooting/mcp-troubleshoot-execute-sql.md)
+## [execute_sql tool not working](../faqs/dbt-mcp/troubleshooting/mcp-troubleshoot-execute-sql.md)
 
-[Troubleshooting: execute\_sql tool not working](../faqs/dbt-mcp/troubleshooting/mcp-troubleshoot-execute-sql.md)
+[Troubleshooting: execute_sql tool not working](../faqs/dbt-mcp/troubleshooting/mcp-troubleshoot-execute-sql.md)
 
 ## [Multi-cell or static subdomain account connection issues](../faqs/dbt-mcp/troubleshooting/mcp-troubleshoot-multicell.md)
 

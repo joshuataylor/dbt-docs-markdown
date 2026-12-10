@@ -262,7 +262,7 @@ Archived release notes for dbt from 2023
 
   However, temporary schemas will not be automatically deleted if:
 
-  * Your project overrides the [generate\_schema\_name macro](../build/custom-schemas.md) but it doesn't contain the required prefix `dbt_cloud_pr_`. For details, refer to [Troubleshooting](../deploy/ci-jobs.md#troubleshooting).
+  * Your project overrides the [generate_schema_name macro](../build/custom-schemas.md) but it doesn't contain the required prefix `dbt_cloud_pr_`. For details, refer to [Troubleshooting](../deploy/ci-jobs.md#troubleshooting).
   * You're using a [non-native Git integration](../deploy/ci-jobs.md#trigger-a-ci-job-with-the-api). This is because automatic deletion relies on incoming webhooks from Git providers, which is only available through the native integrations.
 
 *  Product docs updates
@@ -330,10 +330,15 @@ Archived release notes for dbt from 2023
 
   ```graphql
 
+
   query ($jobId: Int!) {
+
   models(jobId: $jobId){
+
       uniqueId
+
   }
+
   }
   ```
 
@@ -341,12 +346,19 @@ Archived release notes for dbt from 2023
 
   ```graphql
 
+
   query ($jobId: BigInt!) {
+
   job(id: $jobId) {
+
       models {
+
       uniqueId
+
       }
+
   }
+
   }
   ```
 
@@ -358,12 +370,19 @@ Archived release notes for dbt from 2023
 
   ```graphql
 
+
   query ($environmentId: Int!, $uniqueId: String) {
+
   modelByEnvironment(environmentId: $environmentId, uniqueId: $uniqueId) {
+
       uniqueId
+
       executionTime
+
       executeCompletedAt
+
   }
+
   }
   ```
 
@@ -371,16 +390,27 @@ Archived release notes for dbt from 2023
 
   ```graphql
 
+
   query ($environmentId: BigInt!, $uniqueId: String) {
+
   environment(id: $environmentId) {
+
       applied {
+
       modelHistoricalRuns(uniqueId: $uniqueId) {
+
           uniqueId
+
           executionTime
+
           executeCompletedAt
+
       }
+
       }
+
   }
+
   }
   ```
 
@@ -392,21 +422,37 @@ Archived release notes for dbt from 2023
 
   ```graphql
 
+
   query ($environmentId: Int!, $first: Int!) {
+
   environment(id: $environmentId) {
+
       applied {
+
       models(first: $first) {
+
           edges {
+
           node {
+
               uniqueId
+
               executionInfo {
+
               lastRunId
+
               }
+
           }
+
           }
+
       }
+
       }
+
   }
+
   }
   ```
 
@@ -414,21 +460,37 @@ Archived release notes for dbt from 2023
 
   ```graphql
 
+
   query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
       applied {
+
       models(first: $first) {
+
           edges {
+
           node {
+
               uniqueId
+
               executionInfo {
+
               lastRunId
+
               }
+
           }
+
           }
+
       }
+
       }
+
   }
+
   }
   ```
 
@@ -743,7 +805,7 @@ Archived release notes for dbt from 2023
   * `created_at` and `-created_at`
   * `finished_at` and `-finished_at`
 
-  We recommend that you change your API requests to https\://\<YOUR\_ACCESS\_URL>/api/v2/accounts/{accountId}/runs/ to use a supported `order_by` before this date.
+  We recommend that you change your API requests to https\://\<YOUR_ACCESS_URL>/api/v2/accounts/{accountId}/runs/ to use a supported `order_by` before this date.
 
   Access URLs
 
@@ -801,7 +863,7 @@ Archived release notes for dbt from 2023
     * [How to optimize and troubleshoot dbt Models on Databricks](../../guides/optimize-dbt-models-on-databricks.md)
     * [The missing guide to debug() in dbt](https://docs.getdbt.com/blog/guide-to-jinja-debug)
     * [dbt Squared: Leveraging dbt Core and dbt Cloud together at scale](https://docs.getdbt.com/blog/dbt-squared)
-    * [Audit\_helper in dbt: Bringing data auditing to a higher level](https://docs.getdbt.com/blog/audit-helper-for-migration)
+    * [Audit_helper in dbt: Bringing data auditing to a higher level](https://docs.getdbt.com/blog/audit-helper-for-migration)
 
 ## March 2023
 

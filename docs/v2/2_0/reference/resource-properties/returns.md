@@ -9,10 +9,16 @@ functions/\<filename>.yml
 ```yml
 
 
+
+
 functions:
+
   - name: <function name>
+
     returns:
+
       data_type: <string> # required, warehouse-specific
+
       description: <markdown_string> # optional
 ```
 
@@ -22,7 +28,7 @@ The `returns` property defines the output of a user-defined function (UDF). This
 
 ## Properties
 
-### data\_type (required)
+### data_type (required)
 
 The `data_type` field specifies the data type that the function returns. This is a required field and must match the data types supported by your specific data platform.
 
@@ -50,15 +56,25 @@ functions/properties.yml
 
 ```yml
 
+
 functions:
+
   - name: is_valid_email
+
     description: Validates if a string is a properly formatted email address
+
     arguments:
+
       - name: email_string
+
         data_type: STRING
+
         description: The email address to validate
+
     returns:
+
       data_type: BOOLEAN
+
       description: Returns true if the string is a valid email format, false otherwise
 ```
 
@@ -68,16 +84,27 @@ functions/properties.yml
 
 ```yml
 
+
 functions:
+
   - name: calculate_metrics
+
     description: Calculates revenue and profit metrics
+
     arguments:
+
       - name: revenue
+
         data_type: DECIMAL(18,2)
+
       - name: cost
+
         data_type: DECIMAL(18,2)
+
     returns:
+
       data_type: DECIMAL(18,2)
+
       description: The calculated profit margin as a percentage
 ```
 
@@ -87,14 +114,23 @@ functions/properties.yml
 
 ```yml
 
+
 functions:
+
   - name: split_tags
+
     description: Splits a comma-separated string into an array of tags
+
     arguments:
+
       - name: tag_string
+
         data_type: STRING
+
     returns:
+
       data_type: ARRAY<STRING>
+
       description: An array of individual tag strings
 ```
 

@@ -6,11 +6,17 @@ You can define a custom target name for any dbt job to correspond to settings in
 
 ```sql
 select *
+
 from a_big_table
 
+
+
 -- limit the amount of data queried in dev
+
 {% if target.name != 'prod' %}
+
 where created_at > date_trunc('month', current_date)
+
 {% endif %}
 ```
 

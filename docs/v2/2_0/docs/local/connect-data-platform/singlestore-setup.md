@@ -31,16 +31,27 @@ SingleStore targets should be set up using the following configuration in your `
 
 ```yaml
 singlestore:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: singlestore
+
       host: [hostname]  # optional, default localhost
+
       port: [port number]  # optional, default 3306
+
       user: [user]  # optional, default root
+
       password: [password]  # optional, default empty
+
       database: [database name]  # required
+
       schema: [prefix for tables that dbt will generate]  # required
+
       threads: [1 or more]  # optional, default 1
 ```
 
@@ -66,12 +77,19 @@ In order to support concurrent development, `schema` can be used to prefix table
 
 ```sql
 -- macros/generate_alias_name.sql
+
 {% macro generate_alias_name(custom_alias_name=none, node=none) -%}
+
     {%- if custom_alias_name is none -%}
+
         {{ node.schema }}__{{ node.name }}
+
     {%- else -%}
+
         {{ node.schema }}__{{ custom_alias_name | trim }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```
 

@@ -24,20 +24,25 @@ You can cast the `order_id` and `customer_id` fields of the [Jaffle Shop’s](ht
 
 ```sql
 select 
+
 	cast(order_id as string) as order_id,
+
 	cast(customer_id as string) as customer_id,
+
 	order_date,
+
 	status
+
 from {{ ref('orders') }}
 ```
 
 After running this query, the `orders` table will look a little something like this:
 
-| order\_id | customer\_id | order\_date | status    |
-| --------- | ------------ | ----------- | --------- |
-| 1         | 1            | 2018-01-01  | returned  |
-| 2         | 3            | 2018-01-02  | completed |
-| 3         | 94           | 2018-01-04  | completed |
+| order_id | customer_id | order_date | status    |
+| -------- | ----------- | ---------- | --------- |
+| 1        | 1           | 2018-01-01 | returned  |
+| 2        | 3           | 2018-01-02 | completed |
+| 3        | 94          | 2018-01-04 | completed |
 
 Let’s be clear: the resulting data from this query looks exactly the same as the upstream `orders` model. However, the `order_id` and `customer_id` fields are now strings, meaning you could easily concat different string variables to them.
 

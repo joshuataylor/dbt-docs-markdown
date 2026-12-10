@@ -252,21 +252,33 @@ In the [latest YAML spec](../build/latest-metrics-spec.md), semantic models are 
 
 For example, let's say you have a public model (`fct_orders`) that lives in the `jaffle_finance` project. As you build your semantic model, use the following syntax to ref the model:
 
-models/metrics/semantic\_model\_name.yml
+models/metrics/semantic_model_name.yml
 
 ```yaml
 semantic_models:
+
   - name: customer_orders
+
     defaults:
+
       agg_time_dimension: first_ordered_at
+
     description: |
+
       Customer grain mart that aggregates customer orders.
+
     model: ref('jaffle_finance', 'fct_orders') # ref('project_name', 'model_name')
+
     entities:
+
       ...rest of configuration...
+
     dimensions:
+
       ...rest of configuration...
+
     measures:
+
       ...rest of configuration...
 ```
 

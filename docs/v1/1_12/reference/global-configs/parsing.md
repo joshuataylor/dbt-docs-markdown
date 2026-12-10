@@ -4,11 +4,13 @@
 
 The `PARTIAL_PARSE` flag can turn partial parsing on or off in your project. See [the docs on parsing](../parsing.md#partial-parsing) for more details.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 flags:
+
   partial_parse: true
 ```
 
@@ -26,7 +28,9 @@ profiles.yml
 
 ```yaml
 
+
 config:
+
   static_parser: true
 ```
 
@@ -48,10 +52,11 @@ You can enable the v2 parser in three ways:
 * Environment variable: `DBT_ENGINE_USE_V2_PARSER=true`
 * `dbt_project.yml` under `flags:`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   use_v2_parser: true
 ```
 
@@ -63,9 +68,13 @@ Usage
 
 ```bash
 # Test v2 parser compatibility without running models (recommended)
+
 dbt parse --use-v2-parser
 
+
+
 # Or use it with any command
+
 dbt run --use-v2-parser
 ```
 

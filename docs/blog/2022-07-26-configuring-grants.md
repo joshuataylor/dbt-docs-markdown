@@ -49,10 +49,17 @@ Let’s say you’ve been working on an incremental model. Previously, you grant
 ```sql
 -- models/my_incremental_model.sql
 
+
+
 {{ config(
+
 	materialized = 'incremental',
+
 	post_hook = ["grant select on {{ this }} to reporter"]
+
 ) }}
+
+
 
 select ...
 ```
@@ -62,7 +69,11 @@ Over time, this model took on more and more responsibilities and you decided to 
 ```sql
 -- models/my_incremental_model.sql
 
+
+
 {{ config(materialized = 'incremental') }}
+
+
 
 select ...
 ```
@@ -77,12 +88,20 @@ Try it out!
 
 ```sql
 
+
 -- models/my_incremental_model.sql
 
+
+
 {{ config(
+
 	materialized = 'incremental',
+
 	grants = {'select': ['another_user']}
+
 ) }}
+
+
 
 select ...
 ```
@@ -92,10 +111,17 @@ Run that, verify that `another_user` can select from your model. Then change you
 ```sql
 -- models/my_incremental_model.sql
 
+
+
 {{ config(
+
 	materialized = 'incremental',
+
 	grants = {'select': []}
+
 ) }}
+
+
 
 select ...
 ```
@@ -126,7 +152,9 @@ Here's a couple ways you could approach it:
 
 ```yaml
 on-run-end:
+
 	# better as a macro
+
 	- "{% for schema in schemas %}grant usage on schema {{ schema }} to reporter;{% endfor %}"
 ```
 
@@ -140,37 +168,69 @@ Now that `grants` is a real config in dbt, available via dbt metadata, you can d
 
 ```sql
 -- macros/operations/reporting_grants.sql
+
 {% macro grant_usage_on_schemas_where_select() %}
+
     /*
+
       Note: This is pseudo code only, for demonstration purposes
+
       For every role that can access at least one object in a schema,
+
       grant 'usage' on that schema to the role.
+
       That way, users with the role can run metadata queries showing objects
+
       in that schema (a common need for BI tools)
+
     */
+
     {% set schema_grants = {} %}
+
     {% if execute %}
+
       {% for node in graph.nodes.values() %}
+
         {% set grants = node.config.get('grants') %}
+
         {% set select_roles = grants['select'] if grants else [] %}
+
         {% if select_roles %}
+
           {% set database_schema = node.database ~ "." ~ node.schema %}
+
           {% if database_schema in database_schemas %}
+
             {% do schema_grants[database_schema].add(select_roles) %}
+
           {% else %}
+
             {% do schema_grants.update({database_schema: set(select_roles)}) %}
+
           {% endif %}
+
         {% endif %}
+
       {% endfor %}
+
     {% endif %}
+
     {% set grant_list %}
+
       {% for schema in schema_grants %}
+
         {% for role in schema_grants[schema] %}
+
           grant usage on schema {{ schema }} to {{ role }};
+
         {% endfor %}
+
       {% endfor %}
+
     {% endset %}
+
     {{ return(grant_list) }}
+
 {% endmacro %}
 ```
 
@@ -180,6 +240,7 @@ You can even do this at the *start* of the run, right after dbt creates its sche
 
 ```yaml
 on-run-start:
+
 	- {{ grant_usage_on_schemas_where_select() }}
 ```
 
@@ -213,8 +274,8 @@ The biggest problems:
 This is just a sample of the issues we've seen:
 
 * [Post hooks that call macros get parsed with execute = False #2370](https://github.com/dbt-labs/dbt/issues/2370)
-* [get\_relation returns none in hook context #2938](https://github.com/dbt-labs/dbt/issues/2938)
-* [this.is\_view and this.is\_table not working in BigQuery inside a hook #3529](https://github.com/dbt-labs/dbt/issues/3529)
+* [get_relation returns none in hook context #2938](https://github.com/dbt-labs/dbt/issues/2938)
+* [this.is_view and this.is_table not working in BigQuery inside a hook #3529](https://github.com/dbt-labs/dbt/issues/3529)
 * [custom table schema path of {{ this }} parsed in correctly in post-hook macro #3985](https://github.com/dbt-labs/dbt/issues/3985)
 * [Post-hook doesn't resolve custom schema #4023](https://github.com/dbt-labs/dbt/issues/4023)
 * [\[CT-80\] \[Bug\] post-hook macro generates SQL with incorrect source table #4606](https://github.com/dbt-labs/dbt/issues/4606)

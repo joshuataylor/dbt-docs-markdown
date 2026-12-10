@@ -9,7 +9,9 @@ For example:
 
 ```jinja
 {% if model.config.materialized == 'view' %}
+
   {{ log(model.name ~ " is a view.", info=True) }}
+
 {% endif %}
 ```
 
@@ -53,9 +55,13 @@ We recommend to always check if `model.batch` is populated before accessing its 
 
 ```jinja
 {% if model.batch %}
+
   {{ log(model.batch.id) }}  # Log the batch ID #
+
   {{ log(model.batch.event_time_start) }}  # Log the start time of the batch #
+
   {{ log(model.batch.event_time_end) }}  # Log the end time of the batch #
+
 {% endif %}
 ```
 
@@ -67,8 +73,11 @@ This is a practical example of how you might use `model.batch` in a microbatch m
 
 ```jinja
 {% if model.batch %}
+
   {{ log("Processing batch with ID: " ~ model.batch.id, info=True) }}
+
   {{ log("Batch event time range: " ~ model.batch.event_time_start ~ " to " ~ model.batch.event_time_end, info=True) }}
+
 {% endif %}
 ```
 

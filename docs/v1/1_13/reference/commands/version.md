@@ -20,10 +20,15 @@ dbt v1
 
 ```text
 $ dbt --version
+
 Core:
+
   - installed: 1.7.6
+
   - latest:    1.7.6 - Up to date!
+
 Plugins:
+
   - snowflake: 1.7.1 - Up to date!
 ```
 
@@ -33,6 +38,7 @@ dbt platform CLI
 
 ```text
 $ dbt --version
+
 Cloud CLI - 0.35.7 (fae78a6f5f6f2d7dff3cab3305fe7f99bd2a36f3 2024-01-18T22:34:52Z)
 ```
 
@@ -40,6 +46,7 @@ dbt v2 example:
 
 ```shell
 $ dbt --version
+
 dbt 2.0.1
 ```
 
@@ -51,6 +58,8 @@ dbt --version --format json
 
 ```json
 {
+
   "version": "2.0.1"
+
 }
 ```

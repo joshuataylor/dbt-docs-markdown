@@ -48,6 +48,7 @@ Once you have the client ID and secret, set the following environment variables 
 
 ```bash
 DBT_ENGINE_STATE_OAUTH_CLIENT_ID=YOUR_CLIENT_ID
+
 DBT_ENV_SECRET_STATE_OAUTH_CLIENT_SECRET=YOUR_CLIENT_SECRET
 ```
 

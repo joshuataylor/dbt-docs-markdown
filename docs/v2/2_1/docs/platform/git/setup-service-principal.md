@@ -87,7 +87,7 @@ An Entra ID admin needs to provide your new app access to Azure DevOps:
 2. Remove the **Microsoft Graph / User Read** permission.
 3. Click **Add a permission**.
 4. Select **Azure DevOps**.
-5. Select the **user\_impersonation** permission. This is the only permission available for Azure DevOps.
+5. Select the **user_impersonation** permission. This is the only permission available for Azure DevOps.
 
 ## Connect Azure DevOps to your new app
 

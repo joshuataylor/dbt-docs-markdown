@@ -45,40 +45,77 @@
 ```sql
 with
 
+
+
 source as (
+
+
 
     select * from {{ source('ecom', 'raw_orders') }}
 
+
+
 ),
+
+
 
 renamed as (
 
+
+
     select
 
+
+
         ----------  ids
+
         id as order_id,
+
         store_id as location_id,
+
         customer as customer_id,
 
+
+
         ---------- strings
+
         status as order_status,
 
+
+
         ---------- numerics
+
         (order_total / 100.0)::float as order_total,
+
         (tax_paid / 100.0)::float as tax_paid,
 
+
+
         ---------- booleans
+
         is_fulfilled,
 
+
+
         ---------- dates
+
         date(order_date) as ordered_date,
 
+
+
         ---------- timestamps
+
         ordered_at
+
+
 
     from source
 
+
+
 )
+
+
 
 select * from renamed
 ```

@@ -21,7 +21,10 @@ TOML (Tom's Obvious, Minimal Language) is a config file format. If you've writte
 ```toml
 model = "gpt-4o"
 
+
+
 [projects."/Users/you/jaffle-shop"]
+
 trust_level = "trusted"
 ```
 
@@ -93,6 +96,7 @@ Set `trust_level` per-project to allow dbt Wizard to use project-local config:
 
 ```toml
 [projects."/absolute/path/to/your-repo"]
+
 trust_level = "trusted"
 ```
 
@@ -100,6 +104,7 @@ trust_level = "trusted"
 
 ```toml
 [mcp_servers.dbt]
+
 command = "DBT_MCP_ENDPOINT"
 ```
 
@@ -119,8 +124,11 @@ Any key can be set as an environment variable using the `DBT_WIZARD_` prefix in 
 
 ```bash
 export DBT_WIZARD_MODEL=gpt-4o
+
 export DBT_WIZARD_APPROVAL_POLICY=never
+
 export OPENAI_API_KEY=sk-...        # OpenAI (no prefix needed)
+
 export ANTHROPIC_API_KEY=sk-ant-... # Anthropic (no prefix needed)
 ```
 
@@ -135,14 +143,20 @@ export ANTHROPIC_API_KEY=sk-ant-... # Anthropic (no prefix needed)
 ```toml
 model = "gpt-4o"
 
+
+
 [projects."/Users/you/jaffle-shop"]
+
 trust_level = "trusted"
 
+
+
 [mcp_servers.dbt]
+
 command = "DBT_MCP_ENDPOINT"
 ```
 
-## wizard\_config.toml
+## wizard_config.toml
 
 Per-project settings Wizard writes during onboarding, including dbt path and deferral settings.
 
@@ -174,24 +188,39 @@ Per-project settings Wizard writes during onboarding, including dbt path and def
 
 Settings are stored per-project under `[projects."/absolute/path/to/repo"]` blocks:
 
-\~/.dbt/wizard/wizard\_config.toml
+\~/.dbt/wizard/wizard_config.toml
 
 ```toml
 version = 1
 
+
+
 [global]
+
 terms_of_use_accepted_at = "2026-05-28T15:06:54Z"
+
 dbt_compile_on_startup = true
+
 prod_parse_on_startup = true
+
 prod_state_ttl_hours = 24
 
+
+
 [projects."/Users/you/jaffle-shop"]
+
 onboarded_at = "2026-05-20T11:09:01.410346"
+
 path = "/Users/you/jaffle-shop/.venv/bin/dbt"
 
+
+
 [projects."/Users/you/jaffle-shop".deferral]
+
 mode = "wizard"
+
 target = "prod"
+
 favor_state = true
 ```
 
@@ -216,8 +245,11 @@ Set `state` to a directory containing a compatible `manifest.json` when `mode = 
 
 ```toml
 [projects."/Users/you/jaffle-shop".deferral]
+
 mode = "manual"
+
 state = "/Users/you/dbt-state/production"
+
 favor_state = true
 ```
 

@@ -60,9 +60,13 @@ The GraphQL API has an easy way to fetch this with the following query:
 
 ```graphql
 {
+
   environmentInfo(environmentId: BigInt!) {
+
     dialect
+
   }
+
 }
 ```
 
@@ -70,17 +74,29 @@ The GraphQL API has an easy way to fetch this with the following query:
 
 ```graphql
 metricsPaginated(
+
   environmentId: BigInt!
+
   search: String = null
+
   groupBy: [GroupByInput!] = null
+
   pageNum: Int! = 1
+
   pageSize: Int = null
+
 ): MetricResultPage! {
+
   items: [Metric!]!
+
   pageNum: Int!
+
   pageSize: Int
+
   totalItems: Int!
+
   totalPages: Int!
+
 }
 ```
 
@@ -88,17 +104,29 @@ metricsPaginated(
 
 ```graphql
 dimensionsPaginated(
+
     environmentId: BigInt!
+
     metrics: [MetricInput!]!
+
     search: String = null
+
     pageNum: Int! = 1
+
     pageSize: Int = null
+
 ): DimensionResultPage! {
+
     items: [Dimension!]!
+
     pageNum: Int!
+
     pageSize: Int
+
     totalItems: Int!
+
     totalPages: Int!
+
 }
 ```
 
@@ -108,8 +136,11 @@ Note: This call for `queryableGranularities` returns only queryable granularitie
 
 ```graphql
 queryableGranularities(
+
   environmentId: BigInt!
+
   metrics: [MetricInput!]!
+
 ): [TimeGranularity!]!
 ```
 
@@ -117,12 +148,19 @@ You can also get queryable granularities for all other dimensions using the `dim
 
 ```graphql
 {
+
   dimensionsPaginated(environmentId: BigInt!, metrics:[{name:"order_total"}]) {
+
     items {
+
       name
+
       queryableGranularities # --> ["DAY", "WEEK", "MONTH", "QUARTER", "YEAR"]
+
     }
+
   }
+
 }
 ```
 
@@ -130,15 +168,25 @@ You can also optionally access it from the metrics endpoint:
 
 ```graphql
 {
+
   metricsPaginated(environmentId: BigInt!) {
+
     items {
+
       name
+
       dimensions {
+
         name
+
         queryableGranularities
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -146,17 +194,29 @@ You can also optionally access it from the metrics endpoint:
 
 ```graphql
 entitiesPaginated(
+
     environmentId: BigInt!
+
     metrics: [MetricInput!] = null
+
     search: String = null
+
     pageNum: Int! = 1
+
     pageSize: Int = null
+
 ): EntityResultPage! {
+
     items: [Entity!]!
+
     pageNum: Int!
+
     pageSize: Int
+
     totalItems: Int!
+
     totalPages: Int!
+
 }
 ```
 
@@ -164,17 +224,29 @@ entitiesPaginated(
 
 ```graphql
 groupBysPaginated(
+
     environmentId: BigInt!
+
     metrics: [MetricInput!] = null
+
     search: String = null
+
     pageNum: Int! = 1
+
     pageSize: Int = null
+
 ): EntityDimensionResultPage! {
+
     items: [EntityDimension!]!
+
     pageNum: Int!
+
     pageSize: Int
+
     totalItems: Int!
+
     totalPages: Int!
+
 }
 ```
 
@@ -182,13 +254,21 @@ groupBysPaginated(
 
 ```graphql
 Metric {
+
   name: String!
+
   description: String
+
   type: MetricType!
+
   typeParams: MetricTypeParams!
+
   filter: WhereFilter
+
   dimensions: [Dimension!]!
+
   queryableGranularities: [TimeGranularity!]!
+
 }
 ```
 
@@ -202,12 +282,19 @@ MetricType = [SIMPLE, RATIO, CUMULATIVE, DERIVED]
 
 ```graphql
 MetricTypeParams {
+
   numerator: MetricInput
+
   denominator: MetricInput
+
   expr: String
+
   window: MetricTimeWindow
+
   grainToDate: TimeGranularity
+
   metrics: [MetricInput!]
+
 }
 ```
 
@@ -215,13 +302,21 @@ MetricTypeParams {
 
 ```graphql
 Dimension {
+
   name: String!
+
   description: String
+
   type: DimensionType!
+
   typeParams: DimensionTypeParams
+
   isPartition: Boolean!
+
   expr: String
+
   queryableGranularities: [TimeGranularity!]!
+
 }
 ```
 
@@ -235,16 +330,27 @@ List all saved queries for the specified environment:
 
 ```graphql
 savedQueriesPaginated(
+
     environmentId: BigInt!
+
     search: String = null
+
     pageNum: Int! = 1
+
     pageSize: Int = null
+
 ): SavedQueryResultPage! {
+
     items: [SavedQuery!]!
+
     pageNum: Int!
+
     pageSize: Int
+
     totalItems: Int!
+
     totalPages: Int!
+
 }
 ```
 
@@ -254,25 +360,45 @@ List a single saved query using environment ID and query name:
 
 ```graphql
 
+
 {
+
 savedQuery(environmentId: "123", savedQueryName: "query_name") {
+
   name
+
   description
+
   label
+
   queryParams {
+
     metrics {
+
       name
+
     }
+
     groupBy {
+
       name
+
       grain
+
       datePart
+
     }
+
     where {
+
       whereSqlTemplate
+
     }
+
   }
+
 }
+
 }
 ```
 
@@ -287,34 +413,59 @@ When querying for data, *either* a `groupBy` *or* a `metrics` selection is requi
 
 ```graphql
 createQuery(
+
   environmentId: BigInt!
+
   metrics: [MetricInput!]!
+
   groupBy: [GroupByInput!] = null
+
   limit: Int = null
+
   where: [WhereInput!] = null
+
   order: [OrderByInput!] = null
+
 ): CreateQueryResult
 ```
 
 ```graphql
 MetricInput {
+
   name: String!
+
   alias: String!
+
 }
+
+
 
 GroupByInput {
+
   name: String!
+
   grain: TimeGranularity = null
+
 }
+
+
 
 WhereInput {
+
   sql: String!
+
 }
 
+
+
 OrderByinput { # -- pass one and only one of metric or groupBy
+
   metric: MetricInput = null
+
   groupBy: GroupByInput = null
+
   descending: Boolean! = false
+
 }
 ```
 
@@ -322,8 +473,11 @@ OrderByinput { # -- pass one and only one of metric or groupBy
 
 ```graphql
 query(
+
   environmentId: BigInt!
+
   queryId: String!
+
 ): QueryResult!
 ```
 
@@ -333,13 +487,21 @@ The GraphQL API uses a polling process for querying since queries can be long-ru
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: 123456
+
     metrics: [{name: "order_total"}]
+
     groupBy: [{name: "metric_time"}]
+
   ) {
+
     queryId  # => Returns 'QueryID_12345678'
+
   }
+
 }
 ```
 
@@ -347,14 +509,23 @@ mutation {
 
 ```graphql
 {
+
   query(environmentId: 123456, queryId: "QueryID_12345678") {
+
     sql
+
     status
+
     error
+
     totalPages
+
     jsonResult
+
     arrowResult
+
   }
+
 }
 ```
 
@@ -368,14 +539,23 @@ By default, the output is in Arrow format. You can switch to JSON format using t
 
 ```graphql
 {
+
   query(environmentId: BigInt!, queryId: Int!, pageNum: Int! = 1) {
+
     sql
+
     status
+
     error
+
     totalPages
+
     arrowResult
+
     jsonResult(orient: PandasJsonOrient! = TABLE, encoded: Boolean! = true)
+
   }
+
 }
 ```
 
@@ -391,62 +571,119 @@ The `arrowResult` in the GraphQL query response is a byte dump, which isn't visu
 
 ```python
 import base64
+
 import pyarrow as pa
+
 import time
 
+
+
 headers = {"Authorization":"Bearer <token>"}
+
 query_result_request = """
+
 {
+
   query(environmentId: 70, queryId: "12345678") {
+
     sql
+
     status
+
     error
+
     arrowResult
+
   }
+
 }
+
 """
+
+
 
 while True:
+
   gql_response = requests.post(
+
     "https://semantic-layer.cloud.getdbt.com/api/graphql",
+
     json={"query": query_result_request},
+
     headers=headers,
+
   )
+
   if gql_response.json()["data"]["status"] in ["FAILED", "SUCCESSFUL"]:
+
     break
+
   # Set an appropriate interval between polling requests
+
   time.sleep(1)
 
-"""
-gql_response.json() => 
-{
-  "data": {
-    "query": {
-      "sql": "SELECT\n  ordered_at AS metric_time__day\n  , SUM(order_total) AS order_total\nFROM semantic_layer.orders orders_src_1\nGROUP BY\n  ordered_at",
-      "status": "SUCCESSFUL",
-      "error": null,
-      "arrowResult": "arrow-byte-data"
-    }
-  }
-}
+
+
 """
 
+gql_response.json() => 
+
+{
+
+  "data": {
+
+    "query": {
+
+      "sql": "SELECT\n  ordered_at AS metric_time__day\n  , SUM(order_total) AS order_total\nFROM semantic_layer.orders orders_src_1\nGROUP BY\n  ordered_at",
+
+      "status": "SUCCESSFUL",
+
+      "error": null,
+
+      "arrowResult": "arrow-byte-data"
+
+    }
+
+  }
+
+}
+
+"""
+
+
+
 def to_arrow_table(byte_string: str) -> pa.Table:
+
   """Get a raw base64 string and convert to an Arrow Table."""
+
   with pa.ipc.open_stream(base64.b64decode(byte_string)) as reader:
+
     return pa.Table.from_batches(reader, reader.schema)
+
+
+
 
 
 arrow_table = to_arrow_table(gql_response.json()["data"]["query"]["arrowResult"])
 
+
+
 # Perform whatever functionality is available, like convert to a pandas table.
+
 print(arrow_table.to_pandas())
+
 """
+
 order_total  ordered_at
+
           3  2023-08-07
+
         112  2023-08-08
+
          12  2023-08-09
+
        5123  2023-08-10
+
 """
 ```
 
@@ -469,12 +706,19 @@ The following section provides query examples for the GraphQL API, such as how t
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     metrics: [{name: "metric_name", alias: "metric_alias"}]
+
   ) {
+
     ...
+
   }
+
 }
 ```
 
@@ -482,13 +726,21 @@ mutation {
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     metrics: [{name: "order_total"}]
+
     groupBy: [{name: "metric_time", grain: MONTH}] 
+
   ) {
+
     queryId
+
   }
+
 }
 ```
 
@@ -498,13 +750,21 @@ Note that when using granularity in the query, the output of a time dimension wi
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     metrics: [{name: "food_order_amount"}, {name: "order_gross_profit"}]
+
     groupBy: [{name: "metric_time", grain: MONTH}, {name: "customer__customer_type"}]
+
   ) {
+
     queryId
+
   }
+
 }
 ```
 
@@ -512,12 +772,19 @@ mutation {
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     groupBy: [{name: "customer__customer_type"}]
+
   ) {
+
     queryId
+
   }
+
 }
 ```
 
@@ -533,14 +800,23 @@ Note: If you prefer a `where` clause with a more explicit path, you can optional
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     metrics:[{name: "order_total"}]
+
     groupBy:[{name: "customer__customer_type"}, {name: "metric_time", grain: month}]
+
     where:[{sql: "{{ Dimension('customer__customer_type') }} = 'new'"}, {sql:"{{ Dimension('metric_time').grain('month') }} > '2022-10-01'"}]
+
     ) {
+
      queryId
+
     }
+
 }
 ```
 
@@ -549,13 +825,10 @@ mutation {
 In cases where you need to query across multiple related tables (multi-hop joins), use the `entity_path` argument to specify the path between related entities. The following are examples of how you can define these joins:
 
 * In this example, you're querying the `location_name` dimension but specifying that it should be joined using the `order_id` field.
-
   ```sql
   {{Dimension('location__location_name', entity_path=['order_id'])}}
   ```
-
 * In this example, the `salesforce_account_owner` dimension is joined to the `region` field, with the path going through `salesforce_account`.
-
   ```sql
   {{ Dimension('salesforce_account_owner__region',['salesforce_account']) }}
   ```
@@ -564,14 +837,23 @@ In cases where you need to query across multiple related tables (multi-hop joins
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     metrics: [{name: "order_total"}]
+
     groupBy: [{name: "metric_time", grain: MONTH}] 
+
     orderBy: [{metric: {name: "order_total"}}, {groupBy: {name: "metric_time", grain: MONTH}, descending:true}]
+
   ) {
+
     queryId
+
   }
+
 }
 ```
 
@@ -579,14 +861,23 @@ mutation {
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     metrics: [{name:"food_order_amount"}, {name: "order_gross_profit"}]
+
     groupBy: [{name:"metric_time", grain: MONTH}, {name: "customer__customer_type"}]
+
     limit: 10 
+
   ) {
+
     queryId
+
   }
+
 }
 ```
 
@@ -596,12 +887,19 @@ This takes the same inputs as the `createQuery` mutation, but includes the field
 
 ```graphql
 mutation {
+
   createQuery(
+
     environmentId: "123"
+
     savedQuery: "new_customer_orders"
+
   ) {
+
     queryId
+
   }
+
 }
 ```
 
@@ -615,13 +913,21 @@ This takes the same inputs as the `createQuery` mutation.
 
 ```graphql
 mutation {
+
   compileSql(
+
     environmentId: "123"
+
     metrics: [{name:"food_order_amount"} {name:"order_gross_profit"}]
+
     groupBy: [{name:"metric_time", grain: MONTH}, {name:"customer__customer_type"}]
+
   ) {
+
     sql
+
   }
+
 }
 ```
 
@@ -631,58 +937,112 @@ Use this endpoint to view all Semantic Layer queries made in your project.
 
 ```graphql
 {
+
   queryRecords(
+
     environmentId:123
+
   ) {
+
     items {
+
       queryId
+
       status
+
       startTime
+
       endTime
+
       connectionDetails
+
       sqlDialect
+
       connectionSchema
+
       error
+
       queryDetails {
+
         ... on SemanticLayerQueryDetails {
+
           params {
+
             type
+
             metrics {
+
               name
+
             }
+
             groupBy {
+
               name
+
               grain
+
             }
+
             limit
+
             where {
+
               sql
+
             }
+
             orderBy {
+
               groupBy {
+
                 name
+
                 grain
+
               }
+
               metric {
+
                 name
+
               }
+
               descending
+
             }
+
             savedQuery
+
           }
+
         }
+
         ... on RawSqlQueryDetails {
+
           queryStr
+
           compiledSql
+
           numCols
+
           queryDescription
+
           queryTitle
+
         }
+
       }
+
     }
+
     totalItems
+
     pageNum
+
     pageSize
+
   }
+
 }
 ```

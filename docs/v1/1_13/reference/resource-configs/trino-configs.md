@@ -22,9 +22,13 @@ However, to temporarily adjust these session properties for a specific dbt model
 
 ```sql
 {{
+
   config(
+
     pre_hook="set session query_max_run_time='10m'"
+
   )
+
 }}
 ```
 
@@ -40,6 +44,7 @@ At target catalog that uses the Hive connector and a metastore service (HMS) is 
 
 ```java
 hive.metastore-cache-ttl=0s
+
 hive.metastore-refresh-interval=5s
 ```
 
@@ -51,13 +56,21 @@ The below configures the table to be materializes as a set of partitioned [Parqu
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     properties= {
+
       "format": "'PARQUET'",
+
       "partitioning": "ARRAY['bucket(id, 2)']",
+
     }
+
   )
+
 }}
 ```
 
@@ -81,11 +94,13 @@ There's a drawback to grouping your table rows. When there are many columns (par
 
 For the `dbt-trino` adapter, the macro for batch size is `trino__get_batch_size()` and its default value is `1000`. To change this default behavior, you can add this macro to your dbt project:
 
-macros/YOUR\_MACRO\_NAME.sql
+macros/YOUR_MACRO_NAME.sql
 
 ```sql
 {% macro trino__get_batch_size() %}
+
   {{ return(10000) }} -- Adjust this number as you see fit
+
 {% endmacro %}
 ```
 
@@ -109,23 +124,31 @@ If CREATE OR REPLACE is supported in underlying connector, `replace` is recommen
 
 The following examples configure `table` materialization to be `drop`:
 
-models/YOUR\_MODEL\_NAME.sql
+models/YOUR_MODEL_NAME.sql
 
 ```sql
 {{
+
   config(
+
     materialized = 'table',
+
     on_table_exists = 'drop`
+
   )
+
 }}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   path:
+
     materialized: table
+
     +on_table_exists: drop
 ```
 
@@ -151,23 +174,31 @@ By default, `view` materialization uses `view_security = 'definer'`. You can cha
 
 For example, these configure the security mode to `invoker`:
 
-models/YOUR\_MODEL\_NAME.sql
+models/YOUR_MODEL_NAME.sql
 
 ```sql
 {{
+
   config(
+
     materialized = 'view',
+
     view_security = 'invoker'
+
   )
+
 }}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   path:
+
     materialized: view
+
     +view_security: invoker
 ```
 
@@ -177,14 +208,23 @@ Using an incremental model limits the amount of data that needs to be transforme
 
 ```sql
 {{
+
     config(
+
       materialized = 'incremental', 
+
       unique_key='<optional>',
+
       incremental_strategy='<optional>',)
+
 }}
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
   where event_ts > (select max(event_ts) from {{ this }})
+
 {% endif %}
 ```
 
@@ -200,12 +240,19 @@ The default incremental strategy is `append`. `append` only adds new records bas
 
 ```sql
 {{
+
     config(
+
       materialized = 'incremental')
+
 }}
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
   where event_ts > (select max(event_ts) from {{ this }})
+
 {% endif %}
 ```
 
@@ -215,15 +262,25 @@ With the `delete+insert` incremental strategy, you can instruct dbt to use a two
 
 ```sql
 {{
+
     config(
+
       materialized = 'incremental',
+
       unique_key='user_id',
+
       incremental_strategy='delete+insert',
+
       )
+
 }}
+
 select * from {{ ref('users') }}
+
 {% if is_incremental() %}
+
   where updated_ts > (select max(updated_ts) from {{ this }})
+
 {% endif %}
 ```
 
@@ -235,15 +292,25 @@ If `unique_key` is not unique, you can use the `delete+insert` strategy instead.
 
 ```sql
 {{
+
     config(
+
       materialized = 'incremental',
+
       unique_key='user_id',
+
       incremental_strategy='merge',
+
       )
+
 }}
+
 select * from {{ ref('users') }}
+
 {% if is_incremental() %}
+
   where updated_ts > (select max(updated_ts) from {{ this }})
+
 {% endif %}
 ```
 
@@ -261,20 +328,35 @@ Below is an example Hive configuration that sets the `OVERWRITE` functionality f
 
 ```yaml
 trino-incremental-hive:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       method: none
+
       user: admin
+
       password:
+
       catalog: minio
+
       schema: tiny
+
       host: localhost
+
       port: 8080
+
       http_scheme: http
+
       session_properties:
+
         minio.insert_existing_partitions_behavior: OVERWRITE
+
       threads: 1
 ```
 
@@ -282,13 +364,21 @@ trino-incremental-hive:
 
 ```sql
 {{
+
     config(
+
         materialized = 'incremental',
+
         properties={
+
           "format": "'PARQUET'",
+
           "partitioned_by": "ARRAY['day']",
+
         }
+
     )
+
 }}
 ```
 
@@ -298,7 +388,7 @@ The `dbt-trino` adapter supports [materialized views](https://trino.io/docs/curr
 
 You can also define custom properties for the materialized view through the `properties` config.
 
-This materialization supports the [full\_refresh](./full_refresh.md) config and flag. Whenever you want to rebuild your materialized view (for example, when changing underlying SQL query) run `dbt run --full-refresh`.
+This materialization supports the [full_refresh](./full_refresh.md) config and flag. Whenever you want to rebuild your materialized view (for example, when changing underlying SQL query) run `dbt run --full-refresh`.
 
 You can create a materialized view by editing *one* of these files:
 
@@ -307,26 +397,37 @@ You can create a materialized view by editing *one* of these files:
 
 The following examples create a materialized view in Parquet format:
 
-models/YOUR\_MODEL\_NAME.sql
+models/YOUR_MODEL_NAME.sql
 
 ```sql
 {{
+
   config(
+
     materialized = 'materialized_view',
+
     properties = {
+
       'format': "'PARQUET'"
+
     },
+
   )
+
 }}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   path:
+
     materialized: materialized_view
+
     properties:
+
       format: "'PARQUET'"
 ```
 
@@ -336,11 +437,13 @@ models:
 
 To change timestamp precision, you can define your own [macro](../../docs/build/jinja-macros.md). For example, this defines a new `trino__current_timestamp()` macro with microsecond precision (6 digits):
 
-macros/YOUR\_MACRO\_NAME.sql
+macros/YOUR_MACRO_NAME.sql
 
 ```sql
 {% macro trino__current_timestamp() %}
+
     current_timestamp(6)
+
 {% endmacro %}
 ```
 
@@ -350,17 +453,21 @@ Use [grants](./grants.md) to manage access to the datasets you're producing with
 
 To implement access permissions, define grants as resource configs on each model, seed, and snapshot. Define the default grants that apply to the entire project in your `dbt_project.yml` and define model-specific grants within each model's SQL or YAML file.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   - name: NAME_OF_YOUR_MODEL
+
     config:
+
       grants:
+
         select: ['reporter', 'bi']
 ```
 
-## persist\_docs
+## persist_docs
 
 *Available in `dbt-trino` v1.10.3 and later*
 
@@ -424,17 +531,29 @@ Set `client_tags` and `http_headers` in your connection profile to apply them to
 
 ```yaml
 my_project:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: trino
+
       host: mycluster.mydomain.com
+
       database: my_catalog
+
       schema: my_schema
+
       port: 443
+
       client_tags:
+
         - analytics
+
       http_headers:
+
         X-Trino-Client-Info: dbt-trino
 ```
 
@@ -444,23 +563,31 @@ my_project:
 
 Set `client_tags` and `http_headers` on a model to override the profile's values for the statements that model runs.
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 {{
+
   config(
+
     materialized = 'table',
+
     client_tags = ['fault-tolerant']
+
   )
+
 }}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     heavy_models:
+
       +client_tags: ['fault-tolerant']
 ```
 

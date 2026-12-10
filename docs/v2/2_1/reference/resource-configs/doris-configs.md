@@ -20,17 +20,19 @@ A dbt model can be created as a Doris view and configured using the following sy
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: view
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(materialized = "view") }}
@@ -42,37 +44,57 @@ A dbt model can be created as a [Doris table](https://doris.apache.org/docs/sql-
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: table
+
     +duplicate_key: [ <column-name>, ... ],
+
     +partition_by: [ <column-name>, ... ],
+
     +partition_type: <engine-type>,
+
     +partition_by_init: [<pertition-init>, ... ]
+
     +distributed_by: [ <column-name>, ... ],
+
     +buckets: int,
+
     +properties: {<key>:<value>,...}
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized = "table",
+
     duplicate_key = [ "<column-name>", ... ],
+
     partition_by = [ "<column-name>", ... ],
+
     partition_type = "<engine-type>",
+
     partition_by_init = ["<pertition-init>", ... ]
+
     distributed_by = [ "<column-name>", ... ],
+
     buckets = "int",
+
     properties = {"<key>":"<value>",...}
+
       ...
+
     ]
+
 ) }}
 ```
 
@@ -95,37 +117,57 @@ An incremental Doris table, item table model must be 'unique' and is configured 
 
 #### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: incremental
+
     +unique_key: [ <column-name>, ... ],
+
     +partition_by: [ <column-name>, ... ],
+
     +partition_type: <engine-type>,
+
     +partition_by_init: [<pertition-init>, ... ]
+
     +distributed_by: [ <column-name>, ... ],
+
     +buckets: int,
+
     +properties: {<key>:<value>,...}
 ```
 
 #### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized = "incremental",
+
     unique_key = [ "<column-name>", ... ],
+
     partition_by = [ "<column-name>", ... ],
+
     partition_type = "<engine-type>",
+
     partition_by_init = ["<pertition-init>", ... ]
+
     distributed_by = [ "<column-name>", ... ],
+
     buckets = "int",
+
     properties = {"<key>":"<value>",...}
+
       ...
+
     ]
+
 ) }}
 ```
 

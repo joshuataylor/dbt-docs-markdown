@@ -12,13 +12,21 @@ You can use the `environmentId` to return the name of all the tags in your envir
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       tags {
+
         name
+
       }
+
     }
+
   }
+
 }
 ```
 

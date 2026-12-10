@@ -24,6 +24,7 @@ For now, let’s keep things simple and [create two catalogs](https://docs.datab
 
 ```sql
 create catalog if not exists dev;
+
 create catalog if not exists prod;
 ```
 
@@ -37,7 +38,7 @@ Service principals are used to remove humans from deploying to production for co
 
 [Let’s create a service principal](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#add-a-service-principal-to-your-databricks-account) in Databricks:
 
-1. Have your Databricks Account admin [add a service principal](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals#-add-service-principals-to-your-account) to your account. The service principal’s name should differentiate itself from a user ID and make its purpose clear (eg dbt\_prod\_sp).
+1. Have your Databricks Account admin [add a service principal](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals#-add-service-principals-to-your-account) to your account. The service principal’s name should differentiate itself from a user ID and make its purpose clear (eg dbt_prod_sp).
 2. Add the service principal added to any groups it needs to be a member of at this time. There are more details on permissions in our ["Unity Catalog best practices" guide](../best-practices/dbt-unity-catalog-best-practices.md).
 3. [Add the service principal to your workspace](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals#assign-a-service-principal-to-a-workspace) and apply any [necessary entitlements](https://docs.databricks.com/aws/en/security/auth/entitlements), such as Databricks SQL access and Workspace access.
 
@@ -83,7 +84,7 @@ Let’s generate a [Databricks personal access token (PAT)](https://docs.databri
 For your user credentials/profiles.yml:
 
 1. Set your default catalog to dev.
-2. Your developer schema should be named after yourself. We recommend dbt\_\<first\_name\_initial>\<last\_name>.
+2. Your developer schema should be named after yourself. We recommend dbt\_\<first_name_initial>\<last_name>.
 
 During your first invocation of `dbt run`, dbt will create the developer schema if it doesn't already exist in the dev catalog.
 

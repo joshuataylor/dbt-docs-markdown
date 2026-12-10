@@ -38,18 +38,31 @@ Example:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: sqlite
+
       threads: 1
+
       database: 'database'
+
       schema: 'main'
+
       schemas_and_paths:
+
         main: 'file_path/database_name.db'
+
       schema_directory: 'file_path'
+
       #optional fields
+
       extensions:
+
         - "/path/to/sqlean/crypto.so"
 ```
 
@@ -60,9 +73,9 @@ your_profile_name:
 | `type`              | Required. Must be set to `sqlite`.                                                                                                                                                                                                                        |
 | `threads`           | Required. Must be set to `1`. SQLite locks the whole db on writes so anything > 1 won't help.                                                                                                                                                             |
 | `database`          | Required but the value is arbitrary because there is no 'database' portion of relation names in SQLite so it gets stripped from the output of ref() and from SQL everywhere. It still needs to be set in the configuration and is used by dbt internally. |
-| `schema`            | Value of 'schema' must be defined in schema\_paths below. in most cases, this should be main.                                                                                                                                                             |
+| `schema`            | Value of 'schema' must be defined in schema_paths below. in most cases, this should be main.                                                                                                                                                              |
 | `schemas_and_paths` | Connect schemas to paths: at least one of these must be 'main'                                                                                                                                                                                            |
-| `schema_directory`  | Directory where all \*.db files are attached as schema, using base filename as schema name, and where new schemas are created. This can overlap with the dirs of files in schemas\_and\_paths as long as there's no conflicts.                            |
+| `schema_directory`  | Directory where all \*.db files are attached as schema, using base filename as schema name, and where new schemas are created. This can overlap with the dirs of files in schemas_and_paths as long as there's no conflicts.                              |
 | `extensions`        | Optional. List of file paths of SQLite extensions to load. crypto.so is needed for snapshots to work; see SQLite Extensions below.                                                                                                                        |
 
 ## Caveats
@@ -77,7 +90,7 @@ your_profile_name:
 
   * SQLite does not allow views in one schema (i.e. database file) to reference objects in another schema. You'll get this error from SQLite: "view \[someview] cannot reference objects in database \[somedatabase]". You must set `materialized='table'` in models that reference other schemas.
 
-* Materializations are simplified: they drop and re-create the model, instead of doing the backup-and-swap-in new model that the other dbt database adapters support. This choice was made because SQLite doesn't support `DROP ... CASCADE` or `ALTER VIEW` or provide information about relation dependencies in something information\_schema-like. These limitations make it really difficult to make the backup-and-swap-in functionality work properly. Given how SQLite aggressively [locks](https://sqlite.org/lockingv3.html) the database anyway, it's probably not worth the effort.
+* Materializations are simplified: they drop and re-create the model, instead of doing the backup-and-swap-in new model that the other dbt database adapters support. This choice was made because SQLite doesn't support `DROP ... CASCADE` or `ALTER VIEW` or provide information about relation dependencies in something information_schema-like. These limitations make it really difficult to make the backup-and-swap-in functionality work properly. Given how SQLite aggressively [locks](https://sqlite.org/lockingv3.html) the database anyway, it's probably not worth the effort.
 
 ## SQLite Extensions
 

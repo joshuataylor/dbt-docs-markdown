@@ -4,11 +4,11 @@ Removed in v2
 
 This flag was removed in v2. The new behavior is always enabled. If you're upgrading, remove this flag from your `dbt_project.yml`.
 
-| require\_resource\_names\_without\_spaces | dbt **v1 Latest** | dbt v1 |
-| ----------------------------------------- | ----------------- | ------ |
-| Introduced                                | 2024.05           | 1.8.0  |
-| Matured (default → `true`)                | 2025.05           | 1.10.0 |
-| Removed                                   | —                 | v2.0   |
+| require_resource_names_without_spaces | dbt **v1 Latest** | dbt v1 |
+| ------------------------------------- | ----------------- | ------ |
+| Introduced                            | 2024.05           | 1.8.0  |
+| Matured (default → `true`)            | 2025.05           | 1.10.0 |
+| Removed                               | —                 | v2.0   |
 
 dbt raises an error if it detects a space in a resource name. Resource names should contain letters, numbers, and underscores only.
 

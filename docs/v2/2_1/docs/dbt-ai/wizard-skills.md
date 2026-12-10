@@ -16,8 +16,11 @@ At the start of every session, dbt Wizard scans for project-level skills in `.ag
 
 ```text
 .agents/
+
   skills/
+
     your-skill-name/
+
       SKILL.md
 ```
 
@@ -25,8 +28,11 @@ The CLI also discovers user-level skills in `~/.agents/skills/`, user-level Clau
 
 ```text
 .claude/
+
   skills/
+
     your-skill-name/
+
       SKILL.md
 ```
 
@@ -71,10 +77,11 @@ On dbt v2, a dbt package can ship skills, and `dbt deps` installs them into the 
 
 To opt in, set `ai_provider` to one of the [supported providers list](./package-skills.md?version=2#set-the-ai_provider-flag). If you use Wizard, set `ai_provider` to `wizard` in your root project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 flags:
+
   ai_provider: wizard
 ```
 
@@ -88,6 +95,7 @@ From your terminal, use the following commands to create a skill folder and file
 
 ```bash
 mkdir -p .agents/skills/my-team-style
+
 touch .agents/skills/my-team-style/SKILL.md
 ```
 
@@ -107,23 +115,42 @@ If you're new to skills, start with a small `SKILL.md` like the following exampl
 
 ```markdown
 ---
+
 name: my-team-style
+
 description: Apply Santi Corp's modeling conventions when editing or creating dbt models. Use when the user asks for refactors, new models, or YAML in this project.
+
 ---
+
+
 
 # My team style
 
+
+
 ## When to use
+
+
 
 Use this skill whenever you are changing SQL or YAML under `models/` and the user did not override these rules.
 
+
+
 ## Conventions
 
+
+
 - Staging models use prefix `stg_` and live in `models/staging/`.
+
 - Facts and dimensions use `fct_` and `dim_` prefixes respectively.
+
 - Document new columns in the same PR as the model change.
 
+
+
 ## Optional detail
+
+
 
 For edge cases, read `references/naming-conventions.md` in this skill folder before proposing renames.
 ```
@@ -134,11 +161,17 @@ For a full production-style example, refer to dbt's [`adding-dbt-unit-test` skil
 
 ```text
 .agents/
+
   skills/
+
     my-team-style/
+
       SKILL.md                      ← required
+
       references/                   ← optional: extra detail Wizard loads when needed
+
         naming-conventions.md
+
         sql-patterns.md
 ```
 
@@ -168,6 +201,7 @@ If you use the CLI, you can store skills in `~/.agents/skills/` to make them ava
 
 ```text
 personal-defaults/
+
 SKILL.md
 ```
 

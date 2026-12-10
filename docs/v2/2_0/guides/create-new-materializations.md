@@ -28,22 +28,31 @@ Materialization blocks make it possible for dbt to load custom materializations 
 
 ```sql
 {% materialization [materialization name], ["specified adapter" | default] %}
+
 ...
+
 {% endmaterialization %}
 ```
 
 Materializations can be given a name, and they can be tied to a specific adapter. dbt will pick the materialization tied to the currently-in-use adapter if one exists, or it will fall back to the `default` adapter. In practice, this looks like:
 
-macros/my\_materialization.sql
+macros/my_materialization.sql
 
 ```sql
 {% materialization my_materialization_name, default %}
+
  -- cross-adapter materialization... assume Redshift is not supported
+
 {% endmaterialization %}
 
 
+
+
+
 {% materialization my_materialization_name, adapter='redshift' %}
+
 -- override the materialization for Redshift
+
 {% endmaterialization %}
 ```
 
@@ -70,10 +79,15 @@ Materializations are responsible for creating new tables or views in the databas
 
 ```sql
 -- Refer to the table materialization (linked above) for an example of real syntax
+
 -- This code will not work and is only intended for demonstration purposes
+
 {% set existing = adapter.get_relation(this) %}
+
 {% if existing and existing.is_view  %}
+
   {% do adapter.drop_relation(existing) %}
+
 {% endif %}
 ```
 
@@ -87,7 +101,9 @@ Pre- and post-hooks can be specified for any model -- be sure that your material
 
 ```sql
 ...
+
 {{ run_hooks(pre_hooks) }}
+
 ....
 ```
 
@@ -113,35 +129,55 @@ Be sure to `commit` the transaction in the `cleanup` phase of the materializatio
 
 Materializations should [return](../reference/dbt-jinja-functions/return.md) the list of Relations that they have created at the end of execution. dbt will use this list of Relations to update the relation cache in order to reduce the number of queries executed against the database's `information_schema`. If a list of Relations is not returned, then dbt will raise a Deprecation Warning and infer the created relation from the model's configured database, schema, and alias.
 
-macros/my\_view\_materialization.sql
+macros/my_view_materialization.sql
 
 ```sql
 {%- materialization my_view, default -%}
 
+
+
   {%- set target_relation = api.Relation.create(
+
         identifier=this.identifier, schema=this.schema, database=this.database,
+
         type='view') -%}
 
+
+
   -- ... setup database ...
+
   -- ... run pre-hooks...
 
+
+
   -- build model
+
   {% call statement('main') -%}
+
     {{ create_view_as(target_relation, sql) }}
+
   {%- endcall %}
+
   
+
   -- ... run post-hooks ...
+
   -- ... clean up the database...
 
+
+
   -- Return the relations created in this materialization
+
   {{ return({'relations': [target_relation]}) }}
+
+
 
 {%- endmaterialization -%}
 ```
 
 If a materialization solely creates a single relation, then returning that relation at the end of the materialization is sufficient to synchronize the dbt Relation cache. If the materialization *renames* or *drops* Relations other than the relation returned by the materialization, then additional work is required to keep the cache in sync with the database.
 
-To explicitly remove a relation from the cache, use [adapter.drop\_relation](../reference/dbt-jinja-functions/adapter.md). To explicitly rename a relation in the cache, use [adapter.rename\_relation](../reference/dbt-jinja-functions/adapter.md). Calling these methods is preferable to executing the corresponding SQL directly, as they will mutate the cache as required. If you do need to execute the SQL to drop or rename relations directly, use the `adapter.cache_dropped` and `adapter.cache_renamed` methods to synchronize the cache.
+To explicitly remove a relation from the cache, use [adapter.drop_relation](../reference/dbt-jinja-functions/adapter.md). To explicitly rename a relation in the cache, use [adapter.rename_relation](../reference/dbt-jinja-functions/adapter.md). Calling these methods is preferable to executing the corresponding SQL directly, as they will mutate the cache as required. If you do need to execute the SQL to drop or rename relations directly, use the `adapter.cache_dropped` and `adapter.cache_renamed` methods to synchronize the cache.
 
 ## Materialization Configuration
 
@@ -153,8 +189,11 @@ Materialization configurations can either be "optional" or "required". If a user
 
 ```text
 # optional
+
 config.get('optional_config_name', default="the default") 
+
 # required
+
 config.require('required_config_name')
 ```
 
@@ -175,4 +214,4 @@ In each of the stated search spaces, a materialization can only be defined once.
 
 Specific materializations can be selected by using the dot-notation when selecting a materialization from the context.
 
-We recommend *not* overriding materialization names directly, and instead using a prefix or suffix to denote that the materialization changes the behavior of the default implementation (eg. my\_project\_incremental).
+We recommend *not* overriding materialization names directly, and instead using a prefix or suffix to denote that the materialization changes the behavior of the default implementation (eg. my_project_incremental).

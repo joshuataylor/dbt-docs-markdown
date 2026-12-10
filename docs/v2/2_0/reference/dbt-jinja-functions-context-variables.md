@@ -10,15 +10,15 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [Wrap the internal database adapter with the Jinja object \`adapter\`.](./dbt-jinja-functions/adapter.md)
 
-## [as\_bool](./dbt-jinja-functions/as_bool.md)
+## [as_bool](./dbt-jinja-functions/as_bool.md)
 
 [Use this filter to coerce a Jinja output into boolean value.](./dbt-jinja-functions/as_bool.md)
 
-## [as\_native](./dbt-jinja-functions/as_native.md)
+## [as_native](./dbt-jinja-functions/as_native.md)
 
 [Use this filter to coerce Jinja-compiled output into its native python.](./dbt-jinja-functions/as_native.md)
 
-## [as\_number](./dbt-jinja-functions/as_number.md)
+## [as_number](./dbt-jinja-functions/as_number.md)
 
 [Use this filter to convert Jinja-compiled output to a numeric value..](./dbt-jinja-functions/as_number.md)
 
@@ -34,13 +34,13 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [Read this guide to understand cross-database macros in dbt.](./dbt-jinja-functions/cross-database-macros.md)
 
-## [dbt\_project.yml context](./dbt-jinja-functions/dbt-project-yml-context.md)
+## [dbt_project.yml context](./dbt-jinja-functions/dbt-project-yml-context.md)
 
-[The context methods and variables available when configuring resources in the dbt\_project.yml file.](./dbt-jinja-functions/dbt-project-yml-context.md)
+[The context methods and variables available when configuring resources in the dbt_project.yml file.](./dbt-jinja-functions/dbt-project-yml-context.md)
 
-## [dbt\_version](./dbt-jinja-functions/dbt_version.md)
+## [dbt_version](./dbt-jinja-functions/dbt_version.md)
 
-[Read this guide to understand the dbt\_version Jinja function in dbt.](./dbt-jinja-functions/dbt_version.md)
+[Read this guide to understand the dbt_version Jinja function in dbt.](./dbt-jinja-functions/dbt_version.md)
 
 ## [debug](./dbt-jinja-functions/debug-method.md)
 
@@ -54,9 +54,9 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [Use \`doc()\` in description fields to reference docs blocks.](./dbt-jinja-functions/doc.md)
 
-## [env\_var](./dbt-jinja-functions/env_var.md)
+## [env_var](./dbt-jinja-functions/env_var.md)
 
-[Incorporate environment variables using \`env\_var\` function.](./dbt-jinja-functions/env_var.md)
+[Incorporate environment variables using \`env_var\` function.](./dbt-jinja-functions/env_var.md)
 
 ## [exceptions](./dbt-jinja-functions/exceptions.md)
 
@@ -82,17 +82,17 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [The \`graph\` context variable contains info about nodes in your project.](./dbt-jinja-functions/graph.md)
 
-## [info\_schema](./dbt-jinja-functions/info-schema-macro.md)
+## [info_schema](./dbt-jinja-functions/info-schema-macro.md)
 
-[Use the \`info\_schema()\` macro to reference dbt Information Schema tables in checks or with dbt show --inline.](./dbt-jinja-functions/info-schema-macro.md)
+[Use the \`info_schema()\` macro to reference dbt Information Schema tables in checks or with dbt show --inline.](./dbt-jinja-functions/info-schema-macro.md)
 
-## [invocation\_id](./dbt-jinja-functions/invocation_id.md)
+## [invocation_id](./dbt-jinja-functions/invocation_id.md)
 
-[The \`invocation\_id\` outputs a UUID generated for this dbt command.](./dbt-jinja-functions/invocation_id.md)
+[The \`invocation_id\` outputs a UUID generated for this dbt command.](./dbt-jinja-functions/invocation_id.md)
 
-## [local\_md5](./dbt-jinja-functions/local_md5.md)
+## [local_md5](./dbt-jinja-functions/local_md5.md)
 
-[Calculate an MD5 hash of a string with \`local\_md5\` context variable.](./dbt-jinja-functions/local_md5.md)
+[Calculate an MD5 hash of a string with \`local_md5\` context variable.](./dbt-jinja-functions/local_md5.md)
 
 ## [log](./dbt-jinja-functions/log.md)
 
@@ -122,9 +122,9 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [Use these context methods to configure resources in \`profiles.yml\` file.](./dbt-jinja-functions/profiles-yml-context.md)
 
-## [project\_name](./dbt-jinja-functions/project_name.md)
+## [project_name](./dbt-jinja-functions/project_name.md)
 
-[Read this guide to understand the project\_name Jinja function in dbt.](./dbt-jinja-functions/project_name.md)
+[Read this guide to understand the project_name Jinja function in dbt.](./dbt-jinja-functions/project_name.md)
 
 ## [properties.yml context](./dbt-jinja-functions/dbt-properties-yml-context.md)
 
@@ -138,13 +138,13 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [Read this guide to understand the return Jinja function in dbt.](./dbt-jinja-functions/return.md)
 
-## [run\_query](./dbt-jinja-functions/run_query.md)
+## [run_query](./dbt-jinja-functions/run_query.md)
 
-[Use the \`run\_query\` macro to run queries and fetch results; learn when it runs against the warehouse during compilation and \`dbt docs generate\`, and how to scope side-effecting SQL with \`flags.WHICH\`.](./dbt-jinja-functions/run_query.md)
+[Use the \`run_query\` macro to run queries and fetch results; learn when it runs against the warehouse during compilation and \`dbt docs generate\`, and how to scope side-effecting SQL with \`flags.WHICH\`.](./dbt-jinja-functions/run_query.md)
 
-## [run\_started\_at](./dbt-jinja-functions/run_started_at.md)
+## [run_started_at](./dbt-jinja-functions/run_started_at.md)
 
-[Use \`run\_started\_at\` to output the timestamp the run started.](./dbt-jinja-functions/run_started_at.md)
+[Use \`run_started_at\` to output the timestamp the run started.](./dbt-jinja-functions/run_started_at.md)
 
 ## [schema](./dbt-jinja-functions/schema.md)
 
@@ -154,7 +154,7 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [A list of schemas where dbt built objects during the current run.](./dbt-jinja-functions/schemas.md)
 
-## [selected\_resources](./dbt-jinja-functions/selected_resources.md)
+## [selected_resources](./dbt-jinja-functions/selected_resources.md)
 
 [Contains a list of all the nodes selected by current dbt command.](./dbt-jinja-functions/selected_resources.md)
 
@@ -178,9 +178,9 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 [Represents the current model in the database.](./dbt-jinja-functions/this.md)
 
-## [thread\_id](./dbt-jinja-functions/thread_id.md)
+## [thread_id](./dbt-jinja-functions/thread_id.md)
 
-[The \`thread\_id\` outputs an identifier for the current Python thread.](./dbt-jinja-functions/thread_id.md)
+[The \`thread_id\` outputs an identifier for the current Python thread.](./dbt-jinja-functions/thread_id.md)
 
 ## [tojson](./dbt-jinja-functions/tojson.md)
 
@@ -192,7 +192,7 @@ In addition to the standard Jinja library, we've added additional functions and 
 
 ## [var](./dbt-jinja-functions/var.md)
 
-[Pass variables from \`dbt\_project.yml\` file into models.](./dbt-jinja-functions/var.md)
+[Pass variables from \`dbt_project.yml\` file into models.](./dbt-jinja-functions/var.md)
 
 ## [zip](./dbt-jinja-functions/zip.md)
 

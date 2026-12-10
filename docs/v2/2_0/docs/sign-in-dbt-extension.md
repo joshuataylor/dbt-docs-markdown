@@ -168,7 +168,7 @@ When you register in the dbt VS Code extension, you might be prompted to authori
 
 For more details on when re-authorization is triggered, refer to [Session expiry and re-authorization](./sign-in-dbt-extension.md#session-expiry-and-re-authorization).
 
-### dbt\_cloud.yml
+### dbt_cloud.yml
 
 ### Register with `dbt_cloud.yml`
 
@@ -182,7 +182,7 @@ Use this path if your workflow requires a credential file or if you want to remo
 
 3. In the **Set up your credentials** section, click **Download credentials** to get your [`dbt_cloud.yml`](../reference/dbt_cloud.yml.md) file.
 
-   ![Download the dbt\_cloud.yml file from your dbt platform account.](/img/docs/extension/download-registration-2.png?v=2 "Download the dbt_cloud.yml file from your dbt platform account.")Download the dbt\_cloud.yml file from your dbt platform account.
+   ![Download the dbt_cloud.yml file from your dbt platform account.](/img/docs/extension/download-registration-2.png?v=2 "Download the dbt_cloud.yml file from your dbt platform account.")Download the dbt_cloud.yml file from your dbt platform account.
 
 4. Move the file into your `.dbt` directory:
 
@@ -204,7 +204,7 @@ If your dbt project uses environment variables, configure them locally so the ex
 
 If you run into any issues, check out the troubleshooting section below.
 
- How to create a .dbt directory in root and move dbt\_cloud.yml file
+ How to create a .dbt directory in root and move dbt_cloud.yml file
 
 If you've never had a `.dbt` directory, you should perform the following recommended steps to create one. If you already have a `.dbt` directory, move the `dbt_cloud.yml` file into it. Some information about the `.dbt` directory:
 
@@ -221,7 +221,7 @@ If you've never had a `.dbt` directory, you should perform the following recomme
   * macOS: `mkdir ~/.dbt`
   * Windows: `mkdir %USERPROFILE%\.dbt`
 
-### Move the dbt\_cloud.yml file
+### Move the dbt_cloud.yml file
 
 You can move the `dbt_cloud.yml` file into the `.dbt` directory using the `mv` command or by dragging and dropping the file into the `.dbt` directory by opening the Downloads folder using the "Go to Folder" dialog and then using drag-and-drop in the UI.
 
@@ -266,6 +266,7 @@ If you're a cloud-based dbt platform user who has the `dbt-cloud:` config in the
 
 ```yaml
 dbt-cloud:
+
 project-id: 12345 # Required
 ```
 

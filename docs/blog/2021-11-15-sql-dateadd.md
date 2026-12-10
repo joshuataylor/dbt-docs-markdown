@@ -76,7 +76,7 @@ I am sorry - that’s just a blank 2x2 matrix. I've surrendered to just searchin
 
 But couldn’t we be doing something better with those keystrokes, like typing out and then deleting a tweet?
 
-dbt (and the [dbt\_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#dateadd-source-macros-cross_db_utils-dateadd-sql-) macro package) helps us smooth out these wrinkles of writing SQL across data warehouses.
+dbt (and the [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#dateadd-source-macros-cross_db_utils-dateadd-sql-) macro package) helps us smooth out these wrinkles of writing SQL across data warehouses.
 
 Instead of looking up the syntax each time you use it, you can just write it the same way each time, and the macro compiles it to run on your chosen warehouse:
 
@@ -102,34 +102,64 @@ And it’s actually quite a simple 31-line macro ([source here](https://github.c
 
 ```sql
 {% macro dateadd(datepart, interval, from_date_or_timestamp) %}
+
   {{ adapter_macro('dbt_utils.dateadd', datepart, interval, from_date_or_timestamp) }}
+
 {% endmacro %}
+
+
+
 
 
 {% macro default__dateadd(datepart, interval, from_date_or_timestamp) %}
 
+
+
     dateadd(
+
         {{ datepart }},
+
         {{ interval }},
+
         {{ from_date_or_timestamp }}
+
         )
 
+
+
 {% endmacro %}
+
+
+
 
 
 {% macro bigquery__dateadd(datepart, interval, from_date_or_timestamp) %}
 
+
+
         datetime_add(
+
             cast( {{ from_date_or_timestamp }} as datetime),
+
         interval {{ interval }} {{ datepart }}
+
         )
+
+
 
 {% endmacro %}
 
 
+
+
+
 {% macro postgres__dateadd(datepart, interval, from_date_or_timestamp) %}
 
+
+
     {{ from_date_or_timestamp }} + ((interval '1 {{ datepart }}') * ({{ interval }}))
+
+
 
 {% endmacro %}
 ```
@@ -138,7 +168,7 @@ Enjoy! FYI I've used dateadd macro in dbt-utils on BigQuery, Postgres, Redshift 
 
 *Note: While `dbt_utils` doesn't support Databricks by default, you can use other packages that [implement overrides](../reference/dbt-jinja-functions/dispatch.md#overriding-package-macros) as a workaround.*
 
-*This [spark\_utils package](https://github.com/dbt-labs/spark-utils/blob/0.3.0/macros/dbt_utils/cross_db_utils/dateadd.sql) can help you implement the override needed to add support for Databricks dateadd*
+*This [spark_utils package](https://github.com/dbt-labs/spark-utils/blob/0.3.0/macros/dbt_utils/cross_db_utils/dateadd.sql) can help you implement the override needed to add support for Databricks dateadd*
 
 **Tags:**
 

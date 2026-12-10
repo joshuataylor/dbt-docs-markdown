@@ -10,14 +10,14 @@ Topics include: file format, partitions, incremental strategies, and persisting 
 
 When materializing a model as `table`, you may include several optional configs that are specific to the dbt-spark plugin, in addition to the standard [model configs](../model-configs.md).
 
-| Option                                 | Description                                                                                                                                                                                                                                                                       | Required?                               | Example                                                                                                                                                                                                                                                                            |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| file\_format                           | The file format to use when creating tables (`parquet`, `delta`, `csv`).                                                                                                                                                                                                          | Optional                                | `delta`                                                                                                                                                                                                                                                                            |
-| location\_root [1](#user-content-fn-1) | The specified directory used to store table data. The table alias is appended to it.                                                                                                                                                                                              | Optional                                | `Files/<folder>` or `Tables/<tableName>`                                                                                                                                                                                                                                           |
-| partition\_by                          | Partition the table by the specified columns. A directory is created for each partition.                                                                                                                                                                                          | Optional                                | `date_day`                                                                                                                                                                                                                                                                         |
-| clustered\_by                          | Each partition in the table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                | Optional                                | `country_code`                                                                                                                                                                                                                                                                     |
-| buckets                                | The number of buckets to create while clustering                                                                                                                                                                                                                                  | Required if `clustered_by` is specified | `8`                                                                                                                                                                                                                                                                                |
-| tblproperties                          | The table properties configure table behavior. Properties differ depending on the file format, see reference docs ([Parquet](https://spark.apache.org/docs/3.5.4/sql-data-sources-parquet.html#data-source-option), [Delta](https://docs.delta.io/latest/table-properties.html)). | Optional                                | `Provider=delta Location=abfss://.../Files/tables/sales_data TableProperty.created.by=data_engineering_team TableProperty.purpose=sales analytics CreatedBy=Delta Lake CreatedAt=2024-12-01 14:21:00 Format=Parquet PartitionColumns=region MinReaderVersion=1 MinWriterVersion=2` |
+| Option                                | Description                                                                                                                                                                                                                                                                       | Required?                               | Example                                                                                                                                                                                                                                                                            |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| file_format                           | The file format to use when creating tables (`parquet`, `delta`, `csv`).                                                                                                                                                                                                          | Optional                                | `delta`                                                                                                                                                                                                                                                                            |
+| location_root [1](#user-content-fn-1) | The specified directory used to store table data. The table alias is appended to it.                                                                                                                                                                                              | Optional                                | `Files/<folder>` or `Tables/<tableName>`                                                                                                                                                                                                                                           |
+| partition_by                          | Partition the table by the specified columns. A directory is created for each partition.                                                                                                                                                                                          | Optional                                | `date_day`                                                                                                                                                                                                                                                                         |
+| clustered_by                          | Each partition in the table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                | Optional                                | `country_code`                                                                                                                                                                                                                                                                     |
+| buckets                               | The number of buckets to create while clustering                                                                                                                                                                                                                                  | Required if `clustered_by` is specified | `8`                                                                                                                                                                                                                                                                                |
+| tblproperties                         | The table properties configure table behavior. Properties differ depending on the file format, see reference docs ([Parquet](https://spark.apache.org/docs/3.5.4/sql-data-sources-parquet.html#data-source-option), [Delta](https://docs.delta.io/latest/table-properties.html)). | Optional                                | `Provider=delta Location=abfss://.../Files/tables/sales_data TableProperty.created.by=data_engineering_team TableProperty.purpose=sales analytics CreatedBy=Delta Lake CreatedAt=2024-12-01 14:21:00 Format=Parquet PartitionColumns=region MinReaderVersion=1 MinWriterVersion=2` |
 
 ## Incremental models
 
@@ -40,36 +40,55 @@ Specifying `append` as the incremental strategy is optional, since it's the defa
 
 #### Source code
 
-fabricspark\_incremental.sql
+fabricspark_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='append',
+
 ) }}
+
+
 
 --  All rows returned by this query will be appended to the existing table
 
+
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
   where event_ts > (select max(event_ts) from {{ this }})
+
 {% endif %}
 ```
 
 #### Run code
 
-fabricspark\_incremental.sql
+fabricspark_incremental.sql
 
 ```sql
 create temporary view fabricspark_incremental__dbt_tmp as
 
+
+
     select * from analytics.events
+
+
 
     where event_ts >= (select max(event_ts) from {{ this }})
 
+
+
 ;
 
+
+
 insert into table analytics.fabricspark_incremental
+
     select `date_day`, `users` from spark_incremental__dbt_tmp
 ```
 
@@ -85,66 +104,115 @@ If no `partition_by` is specified, then the `insert_overwrite` strategy will ato
 
 #### Source code
 
-fabricspark\_incremental.sql
+fabricspark_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     partition_by=['date_day'],
+
     file_format='parquet'
+
 ) }}
 
+
+
 /*
+
   Every partition returned by this query will be overwritten
+
   when this model runs
+
 */
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     date_day,
+
     count(*) as users
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-fabricspark\_incremental.sql
+fabricspark_incremental.sql
 
 ```sql
 create temporary view fabricspark_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         date_day,
+
         count(*) as users
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 insert overwrite table analytics.fabricspark_incremental
+
     partition (date_day)
+
     select `date_day`, `users` from spark_incremental__dbt_tmp
 ```
 
@@ -159,64 +227,111 @@ dbt will run an atomic `merge` statement which looks nearly identical to the def
 
 #### Source code
 
-merge\_incremental.sql
+merge_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     file_format='delta',
+
     unique_key='user_id',
+
     incremental_strategy='merge'
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     max(date_day) as last_seen
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-target/run/merge\_incremental.sql
+target/run/merge_incremental.sql
 
 ```sql
 create temporary view merge_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         user_id,
+
         max(date_day) as last_seen
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 merge into analytics.merge_incremental as DBT_INTERNAL_DEST
+
     using merge_incremental__dbt_tmp as DBT_INTERNAL_SOURCE
+
     on DBT_INTERNAL_SOURCE.user_id = DBT_INTERNAL_DEST.user_id
+
     when matched then update set *
+
     when not matched then insert *
 ```
 
@@ -236,16 +351,23 @@ To access advanced incremental strategies features, such as [snapshots](../../do
 
 It's quite convenient to do this by setting a top-level configuration in your project file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +file_format: delta
+
   
+
 seeds:
+
   +file_format: delta
+
   
+
 snapshots:
+
   +file_format: delta
 ```
 

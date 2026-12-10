@@ -35,7 +35,7 @@ This is an experimental plugin:
   * MySQL 8.0
   * MariaDB 10.5
 
-* Compatibility with other [dbt packages](https://hub.getdbt.com/) (like [dbt\_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)) are also untested.
+* Compatibility with other [dbt packages](https://hub.getdbt.com/) (like [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)) are also untested.
 
 Please read these docs carefully and use at your own risk. [Issues](https://github.com/dbeatty10/dbt-mysql/issues/new) and [PRs](https://github.com/dbeatty10/dbt-mysql/blob/main/CONTRIBUTING.rst#contributing) welcome!
 
@@ -49,29 +49,39 @@ Example:
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: mysql
+
       server: localhost
+
       port: 3306
+
       schema: analytics
+
       username: your_mysql_username
+
       password: your_mysql_password
+
       ssl_disabled: True
 ```
 
 #### Description of MySQL Profile Fields
 
-| Option        | Description                                           | Required? | Example                        |
-| ------------- | ----------------------------------------------------- | --------- | ------------------------------ |
-| type          | The specific adapter to use                           | Required  | `mysql`, `mysql5` or `mariadb` |
-| server        | The server (hostname) to connect to                   | Required  | `yourorg.mysqlhost.com`        |
-| port          | The port to use                                       | Optional  | `3306`                         |
-| schema        | Specify the schema (database) to build models into    | Required  | `analytics`                    |
-| username      | The username to use to connect to the server          | Required  | `dbt_admin`                    |
-| password      | The password to use for authenticating to the server  | Required  | `correct-horse-battery-staple` |
-| ssl\_disabled | Set to enable or disable TLS connectivity to mysql5.x | Optional  | `True` or `False`              |
+| Option       | Description                                           | Required? | Example                        |
+| ------------ | ----------------------------------------------------- | --------- | ------------------------------ |
+| type         | The specific adapter to use                           | Required  | `mysql`, `mysql5` or `mariadb` |
+| server       | The server (hostname) to connect to                   | Required  | `yourorg.mysqlhost.com`        |
+| port         | The port to use                                       | Optional  | `3306`                         |
+| schema       | Specify the schema (database) to build models into    | Required  | `analytics`                    |
+| username     | The username to use to connect to the server          | Required  | `dbt_admin`                    |
+| password     | The password to use for authenticating to the server  | Required  | `correct-horse-battery-staple` |
+| ssl_disabled | Set to enable or disable TLS connectivity to mysql5.x | Optional  | `True` or `False`              |
 
 ## Supported features
 
@@ -97,7 +107,9 @@ your_profile_name:
 
   ```text
   [mysqld]
+
   explicit_defaults_for_timestamp = true
+
   sql_mode = "ALLOW_INVALID_DATES,{other_sql_modes}"
   ```
 

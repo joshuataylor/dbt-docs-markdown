@@ -2,7 +2,7 @@ On this page
 
 # The devil is in the docs
 
-May 15, 2026 · 12 min read
+May 15, 2026 · 13 min read
 
 [![Mirna Wong](/img/blog/authors/mwong.png)](./authors/mirna-wong.md)
 

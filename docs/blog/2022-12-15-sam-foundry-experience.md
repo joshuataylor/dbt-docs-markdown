@@ -64,4 +64,4 @@ The best part is: I’m not alone. I was lucky to have [Wasila Quader](https://d
 
 [Older post](./2022-11-30-align-with-dbt-project-evaluator.md)
 
-[Introducing the dbt\_project\_evaluator: Automatically evaluate your dbt project for alignment with best practices](./2022-11-30-align-with-dbt-project-evaluator.md)
+[Introducing the dbt_project_evaluator: Automatically evaluate your dbt project for alignment with best practices](./2022-11-30-align-with-dbt-project-evaluator.md)

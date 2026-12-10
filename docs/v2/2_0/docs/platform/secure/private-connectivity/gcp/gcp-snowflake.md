@@ -25,7 +25,7 @@ The dbt Labs GCP project has been pre-authorized for connections to Snowflake ac
 
 To configure Snowflake instances hosted on GCP for [Private Service Connect](https://cloud.google.com/vpc/docs/private-service-connect):
 
-1. Run the Snowflake system function [SYSTEM$GET\_PRIVATELINK\_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) and copy the output.
+1. Run the Snowflake system function [SYSTEM$GET_PRIVATELINK_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) and copy the output.
 
 2. Add the required information to the following template and submit your request to [dbt Support](mailto:support@getdbt.com):
 
@@ -34,14 +34,20 @@ To configure Snowflake instances hosted on GCP for [Private Service Connect](htt
 ```text
 Subject: New Multi-Tenant GCP PSC Request
 
+
+
 - Type: Snowflake
+
 - dbt platform account URL:
+
 - SYSTEM$GET_PRIVATELINK_CONFIG output:
+
 - *Use privatelink-account-url or regionless-privatelink-account-url?:
+
 - dbt GCP multi-tenant environment:
 ```
 
-*\*By default, dbt will be configured to use `privatelink-account-url` from the provided [SYSTEM$GET\_PRIVATELINK\_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) as the PrivateLink endpoint. Upon request, `regionless-privatelink-account-url` can be used instead.*
+*\*By default, dbt will be configured to use `privatelink-account-url` from the provided [SYSTEM$GET_PRIVATELINK_CONFIG](https://docs.snowflake.com/en/sql-reference/functions/system_get_privatelink_config.html) as the PrivateLink endpoint. Upon request, `regionless-privatelink-account-url` can be used instead.*
 
 dbt Labs will work on your behalf to complete the private connection setup. Please allow 3-5 business days for this process to complete. Support will contact you when the endpoint is available.
 
@@ -86,9 +92,13 @@ For quick and automated setup of network rules via SQL in Snowflake, the followi
 
 ```sql
 
+
 CREATE NETWORK RULE allow_dbt_cloud_access
+
   MODE = INGRESS
+
   TYPE = GCPPSCID
+
   VALUE_LIST = ('<PSC_CONNECTION_ID>'); -- Replace with the PSC connection ID from dbt Support
 ```
 
@@ -96,6 +106,8 @@ CREATE NETWORK RULE allow_dbt_cloud_access
 
 ```sql
 
+
 ALTER NETWORK POLICY <network_policy_name>
+
   ADD ALLOWED_NETWORK_RULE_LIST =('allow_dbt_cloud_access');
 ```

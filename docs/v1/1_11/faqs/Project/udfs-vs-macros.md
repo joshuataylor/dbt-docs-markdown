@@ -77,7 +77,9 @@ Yes! You can use a macro to call a UDF or call a macro from within a UDF, combin
 
 ```sql
 {% macro cents_to_dollars(column_name, scale=2) %}
+
   {{ function('cents_to_dollars') }}({{ column_name }}, {{scale}})
+
 {% endmacro %}
 ```
 

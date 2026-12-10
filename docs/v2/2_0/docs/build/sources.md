@@ -26,16 +26,27 @@ models/\<filename>.yml
 
 ```yaml
 
+
 sources:
+
   - name: jaffle_shop
+
     database: raw  
+
     schema: jaffle_shop  
+
     tables:
+
       - name: orders
+
       - name: customers
 
+
+
   - name: stripe
+
     tables:
+
       - name: payments
 ```
 
@@ -51,23 +62,34 @@ models/orders.sql
 
 ```sql
 select
+
   ...
 
+
+
 from {{ source('jaffle_shop', 'orders') }}
+
+
 
 left join {{ source('jaffle_shop', 'customers') }} using (customer_id)
 ```
 
 dbt will compile this to the full table name:
 
-target/compiled/jaffle\_shop/models/my\_model.sql
+target/compiled/jaffle_shop/models/my_model.sql
 
 ```sql
 
+
 select
+
   ...
 
+
+
 from raw.jaffle_shop.orders
+
+
 
 left join raw.jaffle_shop.customers using (customer_id)
 ```
@@ -89,24 +111,44 @@ models/\<filename>.yml
 
 ```yaml
 
+
 sources:
+
   - name: jaffle_shop
+
     description: This is a replica of the Postgres database used by our app
+
     tables:
+
       - name: orders
+
         database: raw
+
         description: >
+
           One record per order. Includes cancelled and deleted orders.
+
         columns:
+
           - name: id
+
             description: Primary key of the orders table
+
             data_tests:
+
               - unique
+
               - not_null
+
           - name: status
+
             description: Note that the status can change over time
 
+
+
       - name: ...
+
+
 
   - name: ...
 ```
@@ -125,11 +167,17 @@ models/\<filename>.yml
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: postgres_backend_public_schema
+
     tables:
+
       - name: orders
+
         identifier: api_orders
 ```
 
@@ -153,11 +201,17 @@ models/\<filename>.yml
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     tables:
+
       - name: orders
+
       - name: customers
 ```
 
@@ -173,19 +227,33 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     quoting:
+
       database: true
+
       schema: true
+
       identifier: true
 
+
+
     tables:
+
       - name: order_items
+
       - name: orders
+
         # This overrides the `jaffle_shop` quoting config
+
         quoting:
+
           identifier: false
 ```
 
@@ -259,28 +327,51 @@ models/\<filename>.yml
 
 ```yaml
 
+
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     config: 
+
       freshness: # default freshness
+
         # changed to config in v1.9
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
       loaded_at_field: _etl_loaded_at # changed to config in v1.10
 
+
+
     tables:
+
       - name: orders
+
         config:
+
           freshness: # make this a little more strict
+
             warn_after: {count: 6, period: hour}
+
             error_after: {count: 12, period: hour}
+
+
 
       - name: customers # this inherits the default freshness defined in the jaffle_shop source block at the beginning
 
 
+
+
+
       - name: product_skus
+
         config:
+
           freshness: null # do not check freshness for this table
 ```
 
@@ -306,8 +397,11 @@ Behind the scenes, dbt uses the freshness properties to construct a `select` que
 
 ```sql
 select
+
   max(_etl_loaded_at) as max_loaded_at,
+
   convert_timezone('UTC', current_timestamp()) as calculated_at
+
 from raw.jaffle_shop.orders
 ```
 
@@ -318,10 +412,16 @@ The results of this query are used to determine whether the source is fresh or n
 ```text
 $ dbt freshness --resource-type source
 
+
+
     Passed source jaffle_shop.orders (last updated 32m 14s ago) [0.42s]
+
      Stale source jaffle_shop.customers (last updated 2days 6h 18m ago) [0.39s]
 
+
+
 [error] [StaleSource (dbt1063)]: Stale source source.jaffle_shop.jaffle_shop.customers
+
   --> models/<filename>.yml
 ```
 
@@ -348,9 +448,13 @@ Some databases can have tables where a filter over certain columns are required,
 
 ```sql
 select
+
   max(_etl_loaded_at) as max_loaded_at,
+
   convert_timezone('UTC', current_timestamp()) as calculated_at
+
 from raw.jaffle_shop.orders
+
 where _etl_loaded_at >= date_sub(current_date(), interval 1 day)
 ```
 
@@ -366,19 +470,33 @@ models/\<filename>.yml
 
 ```yaml
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     schema: jaffle_shop
+
     config: 
+
       freshness:
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
       loaded_at_field: _etl_loaded_at
 
+
+
     tables:
+
       - name: orders
+
       - name: product_skus
+
         config:
+
           freshness: null # do not check freshness for this table
 ```
 
@@ -388,12 +506,19 @@ Use the `--select` flag to snapshot freshness for specific sources. Eg:
 
 ```shell
 # Snapshot freshness for all Jaffle Shop tables:
+
 $ dbt source freshness --select source:jaffle_shop
 
+
+
 # Snapshot freshness for a particular source table:
+
 $ dbt source freshness --select source:jaffle_shop.orders
 
+
+
 # Snapshot freshness for multiple particular source tables:
+
 $ dbt source freshness --select source:jaffle_shop.orders source:jaffle_shop.customers
 ```
 

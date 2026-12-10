@@ -97,12 +97,20 @@ Log into Snowsight (the Snowflake web UI) with your admin user. Open a new SQL w
 ```sql
 USE ROLE ACCOUNTADMIN;
 
+
+
 CREATE WAREHOUSE IF NOT EXISTS COMPUTE_WH
+
   WAREHOUSE_SIZE = 'XSMALL'
+
   AUTO_SUSPEND = 60
+
   AUTO_RESUME = TRUE;
 
+
+
 CREATE DATABASE IF NOT EXISTS DBT_ICEBERG;
+
 CREATE SCHEMA IF NOT EXISTS DBT_ICEBERG.RAW;
 ```
 
@@ -113,20 +121,36 @@ You'll use one role, `TRANSFORMER`, for everything. Both the Snowflake-side buil
 ```sql
 USE ROLE ACCOUNTADMIN;
 
+
+
 CREATE ROLE IF NOT EXISTS TRANSFORMER;
 
+
+
 -- Let TRANSFORMER use compute and the database objects
+
 GRANT USAGE ON WAREHOUSE COMPUTE_WH TO ROLE TRANSFORMER;
+
 GRANT USAGE ON DATABASE DBT_ICEBERG TO ROLE TRANSFORMER;
+
 GRANT USAGE ON SCHEMA DBT_ICEBERG.RAW TO ROLE TRANSFORMER;
 
+
+
 -- Let TRANSFORMER create the tables dbt will build (seeds + Iceberg models)
+
 GRANT CREATE TABLE ON SCHEMA DBT_ICEBERG.RAW TO ROLE TRANSFORMER;
+
 GRANT CREATE ICEBERG TABLE ON SCHEMA DBT_ICEBERG.RAW TO ROLE TRANSFORMER;
+
 GRANT CREATE VIEW ON SCHEMA DBT_ICEBERG.RAW TO ROLE TRANSFORMER;
 
+
+
 -- Give the role to yourself so you can use it, and make it your default
+
 GRANT ROLE TRANSFORMER TO USER <YOUR_USER>;
+
 ALTER USER <YOUR_USER> SET DEFAULT_ROLE = TRANSFORMER;
 ```
 
@@ -155,20 +179,35 @@ In your AWS console:
 
 ```json
 {
+
   "Version": "2012-10-17",
+
   "Statement": [
+
     {
+
       "Effect": "Allow",
+
       "Action": ["s3:PutObject", "s3:GetObject", "s3:GetObjectVersion", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+
       "Resource": "arn:aws:s3:::iceberg-<AWS_ACCOUNT_ID>-<REGION>/jaffle-iceberg/*"
+
     },
+
     {
+
       "Effect": "Allow",
+
       "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+
       "Resource": "arn:aws:s3:::iceberg-<AWS_ACCOUNT_ID>-<REGION>",
+
       "Condition": { "StringLike": { "s3:prefix": ["jaffle-iceberg/*"] } }
+
     }
+
   ]
+
 }
 ```
 
@@ -198,13 +237,22 @@ Back in Snowsight (as `ACCOUNTADMIN`), copy and paste the following (replace `<P
 ```sql
 USE ROLE ACCOUNTADMIN;
 
+
+
 CREATE OR REPLACE EXTERNAL VOLUME ICEBERG_EXT_VOL
+
   STORAGE_LOCATIONS = ((
+
     NAME = 'iceberg-s3-<REGION>'
+
     STORAGE_PROVIDER = 'S3'
+
     STORAGE_BASE_URL = 's3://iceberg-<AWS_ACCOUNT_ID>-<REGION>/jaffle-iceberg/'
+
     STORAGE_AWS_ROLE_ARN = 'arn:aws:iam::<AWS_ACCOUNT_ID>:role/snowflake-iceberg-role'
+
   ))
+
   ALLOW_WRITES = TRUE;
 ```
 
@@ -223,13 +271,21 @@ Now, go back to the AWS console **IAM → Roles → `snowflake-iceberg-role` →
 
 ```json
 {
+
   "Version": "2012-10-17",
+
   "Statement": [{
+
     "Effect": "Allow",
+
     "Principal": { "AWS": "<STORAGE_AWS_IAM_USER_ARN>" },
+
     "Action": "sts:AssumeRole",
+
     "Condition": { "StringEquals": { "sts:ExternalId": "<STORAGE_AWS_EXTERNAL_ID>" } }
+
   }]
+
 }
 ```
 
@@ -240,13 +296,22 @@ Click **Update policy**. Copy the external ID *exactly*, including any trailing 
 ```sql
 USE ROLE ACCOUNTADMIN;
 
+
+
 -- TRANSFORMER needs USAGE on the volume (required for credential vending)
+
 GRANT USAGE ON EXTERNAL VOLUME ICEBERG_EXT_VOL TO ROLE TRANSFORMER;
 
+
+
 -- Make this volume the default for Iceberg tables in the database.
+
 -- REQUIRED: when DuckDB creates a table through the REST catalog it can't
+
 -- name a volume, so Snowflake falls back to this default.
+
 ALTER DATABASE DBT_ICEBERG SET EXTERNAL_VOLUME = ICEBERG_EXT_VOL;
+
 ALTER DATABASE DBT_ICEBERG SET CATALOG = 'SNOWFLAKE';
 ```
 
@@ -257,8 +322,12 @@ DuckDB authenticates to Horizon's REST catalog over OAuth2, using a Programmatic
 ```sql
 USE ROLE ACCOUNTADMIN;
 
+
+
 ALTER USER <YOUR_USER> ADD PROGRAMMATIC ACCESS TOKEN duckdb_pat
+
   ROLE_RESTRICTION = 'TRANSFORMER'
+
   DAYS_TO_EXPIRY = 90;
 ```
 
@@ -268,8 +337,11 @@ The result grid has two columns. Copy the long `token_secret` value (not `token_
 
 ```bash
 curl -s "https://<ACCOUNT_IDENTIFIER>.snowflakecomputing.com/polaris/api/catalog/v1/oauth/tokens" \
+
 -u ":<TOKEN_SECRET>" \
+
 --data-urlencode 'grant_type=client_credentials' \
+
 --data-urlencode 'scope=session:role:TRANSFORMER'
 ```
 
@@ -297,6 +369,7 @@ The project's `on-run-start` hook (`insert_freshness_heartbeat()`) queries a raw
 
 ```yaml
 # on-run-start:
+
 #   - "{{ insert_freshness_heartbeat() }}"
 ```
 
@@ -330,43 +403,81 @@ If you already have a `~/.dbt/profiles.yml`, add the `jaffle_shop` profile below
 
 ```yaml
 jaffle_shop:
+
   target: prod
+
   outputs:
+
     # Everyday Snowflake target. NOTE: stg_orders is limited to the last year here.
+
     dev:
+
       type: snowflake 
+
       account: "<ACCOUNT_IDENTIFIER>"
+
       user: "<YOUR_USER>"
+
       authenticator: externalbrowser # or your preferred auth
+
       role: TRANSFORMER
+
       database: DBT_ICEBERG
+
       schema: RAW
+
       warehouse: COMPUTE_WH
+
       threads: 8
+
+
 
     # Full-data Snowflake target used to build the Iceberg parents.
+
     prod:
+
       type: snowflake
+
       account: "<ACCOUNT_IDENTIFIER>"
+
       user: "<YOUR_USER>"
+
       authenticator: externalbrowser
+
       role: TRANSFORMER
+
       database: DBT_ICEBERG
+
       schema: RAW
+
       warehouse: COMPUTE_WH
+
       threads: 8
 
+
+
     # DuckDB target reads/writes Iceberg via Horizon with ZERO Snowflake compute.
+
     duckdb:
+
       type: duckdb
+
       path: ':memory:'
+
       schema: RAW
+
       secrets:
+
         - type: iceberg
+
           name: horizon_secret
+
           client_id: ""  # MUST be empty (see FAQ)
+
           client_secret: "<TOKEN_SECRET>" # your PAT from Part 4
+
           oauth2_server_uri: "https://<ACCOUNT_IDENTIFIER>.snowflakecomputing.com/polaris/api/catalog/v1/oauth/tokens"
+
           oauth2_scope: "session:role:TRANSFORMER"
 ```
 
@@ -378,6 +489,7 @@ For example `390190 (08004) ... SAML Identity Provider account parameter`, swap 
 
 ```yaml
 # authenticator: externalbrowser
+
 password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
 ```
 
@@ -387,17 +499,29 @@ Create `catalogs.yml` in the project root. This one entry describes the *same* H
 
 ```yaml
 catalogs:
+
   - name: horizon_catalog
+
     type: horizon
+
     table_format: iceberg
+
     config:
+
       snowflake:
+
         external_volume: ICEBERG_EXT_VOL
+
       duckdb:
+
         warehouse: DBT_ICEBERG  # Horizon REST "warehouse" = the Snowflake database name
+
         endpoint: "https://<ACCOUNT_IDENTIFIER>.snowflakecomputing.com/polaris/api/catalog"
+
         secret: horizon_secret # references the profiles.yml secret above
+
         default_schema: RAW
+
         access_delegation_mode: VENDED_CREDENTIALS # Horizon vends temp S3 creds; no AWS keys needed
 ```
 
@@ -407,6 +531,7 @@ Add the behavior flag that enables `catalogs.yml`, and remove the project-level 
 
 ```yaml
 flags:
+
   use_catalogs_v2: true
 ```
 
@@ -414,7 +539,9 @@ Then, under `models: jaffle_shop: marts:`, **delete** the `+grants` block:
 
 ```yaml
 # DELETE these two lines from the marts config:
+
    +grants:
+
      select: ["ACCOUNTADMIN"]
 ```
 
@@ -444,11 +571,17 @@ These edits make the three models materialize as Iceberg and behave on both engi
 
   ```sql
   {{ config(
+
       materialized='table',
+
       catalog_name='horizon_catalog',
+
       alias='ORDERS',
+
       grants={} if target.name == 'duckdb' else {'select': ['ACCOUNTADMIN']},
+
       persist_docs={'relation': false, 'columns': false} if target.name == 'duckdb' else {'relation': true, 'columns': true}
+
   ) }}
   ```
 
@@ -456,6 +589,7 @@ These edits make the three models materialize as Iceberg and behave on both engi
 
   ```yaml
         contract:
+
           enforced: false
   ```
 
@@ -503,9 +637,9 @@ You've just built a single set of Apache Iceberg tables and transformed them wit
 
 ## FAQ
 
- OAuth token exchange returns \`invalid\_scope\` for every role, even \`PUBLIC\`.
+ OAuth token exchange returns \`invalid_scope\` for every role, even \`PUBLIC\`.
 
-The PAT must be sent with an **empty `client_id`** — as the HTTP Basic *password* with no username (`curl -u ":<PAT>"`), which is what `client_id: ""` produces in the DuckDB secret. If you pass a real username as `client_id`, Snowflake tries to resolve it as a registered OAuth client and rejects the scope. Empty client\_id is the fix.
+The PAT must be sent with an **empty `client_id`** — as the HTTP Basic *password* with no username (`curl -u ":<PAT>"`), which is what `client_id: ""` produces in the DuckDB secret. If you pass a real username as `client_id`, Snowflake tries to resolve it as a registered OAuth client and rejects the scope. Empty client_id is the fix.
 
  The exchange returns \`Programmatic access token is invalid\`.
 
@@ -527,11 +661,11 @@ The `warehouse` value in `catalogs.yml` is wrong. For Horizon it's the **Snowfla
 
 Two common causes: (1) a role lacks visibility — but if you built as `TRANSFORMER` (this guide) it owns the tables and sees them. If you built as a *different* role, note that `GRANT SELECT ON ALL TABLES` does **not** cover Iceberg tables; you must `GRANT SELECT ON ALL ICEBERG TABLES IN SCHEMA DBT_ICEBERG.RAW TO ROLE TRANSFORMER` (and `FUTURE ICEBERG TABLES`). (2) Case mismatch — see the uppercase-alias note below.
 
- \`Catalog Error: Table with name raw\.stg\_orders does not exist\`.
+ \`Catalog Error: Table with name raw\.stg_orders does not exist\`.
 
 Case sensitivity. Snowflake stores `STG_ORDERS`; DuckDB quotes `"stg_orders"`. Give the Iceberg models an uppercase `alias` (`alias='STG_ORDERS'`). For a whole project you'd standardize identifier casing rather than aliasing each model.
 
- \`SQL compilation error: Invalid time type scale ... TIMESTAMP\_NTZ(9)\`.
+ \`SQL compilation error: Invalid time type scale ... TIMESTAMP_NTZ(9)\`.
 
 Iceberg only supports microsecond timestamps. Cast to `timestamp_ntz(6)`.
 
@@ -547,7 +681,7 @@ The database has no default external volume, so a REST `createTable` can't resol
 
 A regular (non-Iceberg) table of the same name already occupies that namespace (e.g. from an earlier full `dbt build`). Drop it: `DROP TABLE IF EXISTS DBT_ICEBERG.RAW.ORDERS;` and re-run so DuckDB can create the Iceberg version.
 
- \`unknown method: map has no method named warn\_once\` during grants.
+ \`unknown method: map has no method named warn_once\` during grants.
 
 The dbt-duckdb `apply_grants` macro hits a v2 incompatibility. Grants are meaningless on DuckDB anyway — make `grant_config` empty on the DuckDB target (`grants={} if target.name == 'duckdb' else {...}`) and remove the project-level `marts` `+grants` so nothing gets merged back in.
 

@@ -1,4 +1,4 @@
-# dbt\_valid\_to\_current
+# dbt_valid_to_current
 
 Did you know\...
 
@@ -8,8 +8,11 @@ snapshots/schema.yml
 
 ```yaml
 snapshots:
+
   - name: my_snapshot
+
     config:
+
       dbt_valid_to_current: "string"
 ```
 
@@ -17,20 +20,29 @@ snapshots/\<filename>.sql
 
 ```sql
 {{
+
     config(
+
         unique_key='id',
+
         strategy='timestamp',
+
         updated_at='updated_at',
+
         dbt_valid_to_current='string'
+
     )
+
 }}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +dbt_valid_to_current: "string"
 ```
 
@@ -78,24 +90,37 @@ snapshots/schema.yml
 
 ```yaml
 snapshots:
+
   - name: my_snapshot
+
     config:
+
       strategy: timestamp
+
       updated_at: updated_at
+
       dbt_valid_to_current: "to_date('9999-12-31')"
+
     columns:
+
       - name: dbt_valid_from
+
         description: The timestamp when the record became valid.
+
       - name: dbt_valid_to
+
         description: >
+
           The timestamp when the record ceased to be valid. For current records,
+
           this is either `NULL` or the value specified in `dbt_valid_to_current`
+
           (like `'9999-12-31'`).
 ```
 
-The resulting snapshot table contains the configured dbt\_valid\_to column value:
+The resulting snapshot table contains the configured dbt_valid_to column value:
 
-| id | dbt\_scd\_id         | dbt\_updated\_at | dbt\_valid\_from | dbt\_valid\_to |
-| -- | -------------------- | ---------------- | ---------------- | -------------- |
-| 1  | 60a1f1dbdf899a4dd... | 2024-10-02 ...   | 2024-10-02 ...   | 9999-12-31 ... |
-| 2  | b1885d098f8bcff51... | 2024-10-02 ...   | 2024-10-02 ...   | 9999-12-31 ... |
+| id | dbt_scd_id           | dbt_updated_at | dbt_valid_from | dbt_valid_to   |
+| -- | -------------------- | -------------- | -------------- | -------------- |
+| 1  | 60a1f1dbdf899a4dd... | 2024-10-02 ... | 2024-10-02 ... | 9999-12-31 ... |
+| 2  | b1885d098f8bcff51... | 2024-10-02 ... | 2024-10-02 ... | 9999-12-31 ... |

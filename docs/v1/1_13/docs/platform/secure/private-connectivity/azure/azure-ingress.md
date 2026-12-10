@@ -141,7 +141,9 @@ From a machine inside a linked virtual network, confirm that:
 
    ```shell
    openssl s_client -connect <account_prefix>.<instance_label>.dbt.com:443 \
+
      -servername <account_prefix>.<instance_label>.dbt.com \
+
      -verify_hostname <account_prefix>.<instance_label>.dbt.com </dev/null | grep "Verify return code"
    ```
 

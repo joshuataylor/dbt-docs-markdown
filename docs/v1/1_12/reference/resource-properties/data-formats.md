@@ -16,14 +16,23 @@ models/schema.yml
 
 ```yml
 
+
 unit_tests:
+
   - name: test_my_model
+
     model: my_model
+
     given:
+
       - input: ref('my_model_a')
+
         format: dict
+
         rows:
+
           - {id: 1, name: gerda}
+
           - {id: 2, name: michelle}    
 ```
 
@@ -35,15 +44,25 @@ models/schema.yml
 
 ```yml
 
+
 unit_tests:
+
   - name: test_my_model
+
     model: my_model
+
     given:
+
       - input: ref('my_model_a')
+
         format: csv
+
         rows: |
+
           id,name
+
           1,gerda
+
           2,michelle
 ```
 
@@ -53,12 +72,19 @@ models/schema.yml
 
 ```yml
 
+
 unit_tests:
+
   - name: test_my_model
+
     model: my_model
+
     given:
+
       - input: ref('my_model_a')
+
         format: csv
+
         fixture: my_model_a_fixture
 ```
 
@@ -77,14 +103,23 @@ models/schema.yml
 
 ```yml
 
+
 unit_tests:
+
   - name: test_my_model
+
     model: my_model
+
     given:
+
       - input: ref('my_model_a')
+
         format: sql
+
         rows: |
+
           select 1 as id, 'gerda' as name, null as loaded_at union all
+
           select 2 as id, 'michelle', null as loaded_at as name
 ```
 
@@ -94,12 +129,19 @@ models/schema.yml
 
 ```yml
 
+
 unit_tests:
+
   - name: test_my_model
+
     model: my_model
+
     given:
+
       - input: ref('my_model_a')
+
         format: sql
+
         fixture: my_model_a_fixture
 ```
 

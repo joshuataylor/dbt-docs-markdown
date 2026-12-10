@@ -39,31 +39,44 @@ Choosing between parallel batch execution and sequential processing depends on t
 
 By default, dbt auto-detects whether batches can run in parallel for microbatch models, and this works correctly in most cases. However, you can override dbt's detection by setting the [`concurrent_batches` config](../../reference/resource-properties/concurrent_batches.md) in your `dbt_project.yml` or model `.sql` file to specify parallel or sequential execution, given you meet all the [conditions](#prerequisites):
 
-### dbt\_project.yml
+### dbt_project.yml
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +concurrent_batches: true # value set to true to run batches in parallel
 ```
 
-### my\_model.sql
+### my_model.sql
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     incremental_strategy='microbatch',
+
     event_time='session_start',
+
     begin='2020-01-01',
+
     batch_size='day',
+
     concurrent_batches=true, # value set to true to run batches in parallel
+
     ...
+
   )
+
 }}
+
+
 
 select ...
 ```

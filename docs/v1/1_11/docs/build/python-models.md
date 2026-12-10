@@ -14,16 +14,24 @@ We encourage you to:
 
 dbt Python (`dbt-py`) models can help you solve use cases that can't be solved with SQL. You can perform analyses using tools available in the open-source Python ecosystem, including state-of-the-art packages for data science and statistics. Before, you would have needed separate infrastructure and orchestration to run Python transformations in production. Python transformations defined in dbt are models in your project with all the same capabilities around testing, documentation, and lineage.
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import ...
 
+
+
 def model(dbt, session):
+
+
 
     my_sql_model_df = dbt.ref("my_sql_model")
 
+
+
     final_df = ...  # stuff you can't write in SQL!
+
+
 
     return final_df
 ```
@@ -32,26 +40,47 @@ models/config.yml
 
 ```yml
 
+
 models:
+
   - name: my_python_model
 
+
+
     # Document within the same codebase
+
     description: My transformation written in Python
 
+
+
     # Configure in ways that feel intuitive and familiar
+
     config:
+
       materialized: table
+
       tags: ['python']
 
+
+
     # Test the results of my Python transformation
+
     columns:
+
       - name: id
+
         # Standard validation for 'grain' of Python results
+
         data_tests:
+
           - unique
+
           - not_null
+
     data_tests:
+
       # Write your own validation logic (in SQL) for Python results
+
       - custom_generic_test
 ```
 
@@ -82,12 +111,16 @@ The `model()` function must return a single DataFrame. On Snowpark (Snowflake), 
 
 When you `dbt run --select python_model`, dbt will prepare and pass in both arguments (`dbt` and `session`). All you have to do is define the function. This is how every single Python model should look:
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
 
+
+
     ...
+
+
 
     return final_df
 ```
@@ -96,30 +129,44 @@ def model(dbt, session):
 
 Python models participate fully in dbt's directed acyclic graph (DAG) of transformations. Use the `dbt.ref()` method within a Python model to read data from other models (SQL or Python). If you want to read directly from a raw source table, use `dbt.source()`. These methods return DataFrames pointing to the upstream source, model, seed, or snapshot.
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
 
+
+
     # DataFrame representing an upstream model
+
     upstream_model = dbt.ref("upstream_model_name")
 
+
+
     # DataFrame representing an upstream source
+
     upstream_source = dbt.source("upstream_source_name", "table_name")
+
+
 
     ...
 ```
 
 Of course, you can `ref()` your Python model in downstream SQL models, too:
 
-models/downstream\_model.sql
+models/downstream_model.sql
 
 ```sql
 with upstream_python_model as (
 
+
+
     select * from {{ ref('my_python_model') }}
 
+
+
 ),
+
+
 
 ...
 ```
@@ -130,14 +177,19 @@ Referencing [ephemeral](./materializations.md#ephemeral) models is currently not
 
 From dbt version 1.8, Python models also support dynamic configurations within Python f-strings. This allows for more nuanced and dynamic model configurations directly within your Python code. For example:
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 # Previously, attempting to access a configuration value like this would result in None
+
 print(f"{dbt.config.get('my_var')}")  # Output before change: None
 
+
+
 # Now you can access the actual configuration value
+
 # Assuming 'my_var' is configured to 5 for the current model
+
 print(f"{dbt.config.get('my_var')}")  # Output after change: 5
 ```
 
@@ -153,12 +205,15 @@ Just like SQL models, there are three ways to configure Python models:
 
 Calling the `dbt.config()` method will set configurations for your model within your `.py` file, similar to the `{{ config() }}` macro in `.sql` model files:
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
 
+
+
     # setting configuration
+
     dbt.config(materialized="table")
 ```
 
@@ -187,29 +242,45 @@ models/config.yml
 
 ```yml
 
+
 models:
+
   - name: my_python_model
+
     config:
+
       materialized: table
+
       target_name: "{{ target.name }}"
+
       specific_var: "{{ var('SPECIFIC_VAR') }}"
+
       specific_env_var: "{{ env_var('SPECIFIC_ENV_VAR') }}"
 ```
 
 Then, within the model's Python code, use the `dbt.config.get()` function to *access* values of configurations that have been set:
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
+
     target_name = dbt.config.get("target_name")
+
     specific_var = dbt.config.get("specific_var")
+
     specific_env_var = dbt.config.get("specific_env_var")
+
+
 
     orders_df = dbt.ref("fct_orders")
 
+
+
     # limit data in dev
+
     if target_name == "dev":
+
         orders_df = orders_df.limit(500)
 ```
 
@@ -221,26 +292,39 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: my_python_model
+
     config:
+
       meta:
+
         custom_value: "111"
+
         another_value: "abc"
 ```
 
 Then access them in your Python model using the `dbt.config.meta_get()` method:
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
+
     # Access custom values stored in meta directly
+
     custom_value = dbt.config.meta_get("custom_value")
+
     another_value = dbt.config.meta_get("another_value")
+
     
+
     # Use your custom values in your model logic
+
     orders_df = dbt.ref("fct_orders")
+
     ...
 ```
 
@@ -256,15 +340,21 @@ custom_value = dbt.config.get("meta", {}).get("custom_value")
 
 In addition to the existing methods of configuring Python models, you also have dynamic access to configuration values set with `dbt.config()` within Python models using f-strings. This increases the possibilities for custom logic and configuration management.
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
+
     dbt.config(materialized="table")
+
     
+
     # Dynamic configuration access within Python f-strings, 
+
     # which allows for real-time retrieval and use of configuration values.
+
     # Assuming 'my_var' is set to 5, this will print: Dynamic config value: 5
+
     print(f"Dynamic config value: {dbt.config.get('my_var')}")
 ```
 
@@ -283,75 +373,126 @@ For incremental models, like SQL models, you need to filter incoming tables to o
 
 #### Snowpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import snowflake.snowpark.functions as F
 
+
+
 def model(dbt, session):
+
     dbt.config(materialized = "incremental")
+
     df = dbt.ref("upstream_table")
+
+
 
     if dbt.is_incremental:
 
+
+
         # only new rows compared to max in current table
+
         max_from_this = f"select max(updated_at) from {dbt.this}"
+
         df = df.filter(df.updated_at >= session.sql(max_from_this).collect()[0][0])
 
+
+
         # or only rows from the past 3 days
+
         df = df.filter(df.updated_at >= F.dateadd("day", F.lit(-3), F.current_timestamp()))
 
+
+
     ...
+
+
 
     return df
 ```
 
 #### BigQuery DataFrames
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import datetime
 
+
+
 def model(dbt, session):
+
   dbt.config(materialized = "incremental")
+
   bdf = dbt.ref("upstream_table")
+
+
 
   if dbt.is_incremental:
 
+
+
     # only new rows compared to max in current table
+
     max_from_this = f"select max(updated_at) from {dbt.this}"
 
+
+
     bdf = bdf[bdf['updated_at'] >= bpd.read_gbq(max_from_this).values[0][0]]
+
     # or only rows from the past 3 days
+
     bdf = bdf[bdf['updated_at'] >= datetime.date.today() - datetime.timedelta(days=3)]
 
+
+
     ...
+
+
 
   return bdf
 ```
 
 #### PySpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import pyspark.sql.functions as F
 
+
+
 def model(dbt, session):
+
     dbt.config(materialized = "incremental")
+
     df = dbt.ref("upstream_table")
+
+
 
     if dbt.is_incremental:
 
+
+
         # only new rows compared to max in current table
+
         max_from_this = f"select max(updated_at) from {dbt.this}"
+
         df = df.filter(df.updated_at >= session.sql(max_from_this).collect()[0][0])
 
+
+
         # or only rows from the past 3 days
+
         df = df.filter(df.updated_at >= F.date_add(F.current_timestamp(), F.lit(-3)))
 
+
+
     ...
+
+
 
     return df
 ```
@@ -362,18 +503,27 @@ def model(dbt, session):
 
 In addition to defining a `model` function, the Python model can import other functions or define its own. Here's an example on Snowpark, defining a custom `add_one` function:
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def add_one(x):
+
     return x + 1
 
+
+
 def model(dbt, session):
+
     dbt.config(materialized="table")
+
     temps_df = dbt.ref("temperatures")
 
+
+
     # warm things up just a little
+
     df = temps_df.withColumn("degree_plus_one", add_one(temps_df["degree"]))
+
     return df
 ```
 
@@ -387,92 +537,159 @@ In this example, we use the `holidays` package to determine if a given date is a
 
 #### Snowpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import holidays
 
+
+
 def is_holiday(date_col):
+
     # Chez Jaffle
+
     french_holidays = holidays.France()
+
     is_holiday = (date_col in french_holidays)
+
     return is_holiday
 
+
+
 def model(dbt, session):
+
     dbt.config(
+
         materialized = "table",
+
         packages = ["holidays"]
+
     )
+
+
 
     orders_df = dbt.ref("stg_orders")
 
+
+
     df = orders_df.to_pandas()
 
+
+
     # apply our function
+
     # (columns need to be in uppercase on Snowpark)
+
     df["IS_HOLIDAY"] = df["ORDER_DATE"].apply(is_holiday)
+
     df["ORDER_DATE"].dt.tz_localize('UTC') # convert from Number/Long to tz-aware Datetime
 
+
+
     # return final dataset (Pandas DataFrame)
+
     return df
 ```
 
 #### BigQuery DataFrames
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import holidays
 
+
+
 def model(dbt, session):
+
     dbt.config(submission_method="bigframes")
 
+
+
     data = {
+
     'id': [0, 1, 2],
+
     'name': ['Brian Davis', 'Isaac Smith', 'Marie White'],
+
     'birthday': ['2024-03-14', '2024-01-01', '2024-11-07']
+
     }
+
     bdf = bpd.DataFrame(data)
+
     bdf['birthday'] = bpd.to_datetime(bdf['birthday'])
+
     bdf['birthday'] = bdf['birthday'].dt.date
 
+
+
     us_holidays = holidays.US(years=2024)
+
+
 
     return bdf[bdf['birthday'].isin(us_holidays)]
 ```
 
 #### PySpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import holidays
 
+
+
 def is_holiday(date_col):
+
     # Chez Jaffle
+
     french_holidays = holidays.France()
+
     is_holiday = (date_col in french_holidays)
+
     return is_holiday
 
+
+
 def model(dbt, session):
+
     dbt.config(
+
         materialized = "table",
+
         packages = ["holidays"]
+
     )
+
+
 
     orders_df = dbt.ref("stg_orders")
 
+
+
     df = orders_df.to_pandas_on_spark()  # Spark 3.2+
+
     # df = orders_df.toPandas() in earlier versions
 
+
+
     # apply our function
+
     df["is_holiday"] = df["order_date"].apply(is_holiday)
 
+
+
     # convert back to PySpark
+
     df = df.to_spark()               # Spark 3.2+
+
     # df = session.createDataFrame(df) in earlier versions
 
+
+
     # return final dataset (PySpark DataFrame)
+
     return df
 ```
 
@@ -480,12 +697,15 @@ def model(dbt, session):
 
 We encourage you to configure required packages and versions so dbt can track them in project metadata. This configuration is required for the implementation on some platforms. If you need specific versions of packages, specify them.
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
+
     dbt.config(
+
         packages = ["numpy==1.23.1", "scikit-learn"]
+
     )
 ```
 
@@ -493,11 +713,17 @@ models/config.yml
 
 ```yml
 
+
 models:
+
   - name: my_python_model
+
     config:
+
       packages:
+
         - "numpy==1.23.1"
+
         - scikit-learn
 ```
 
@@ -515,35 +741,61 @@ You can also define [SQL or Python UDFs](./udfs.md) as first-class resources und
 
 ##### Snowpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import snowflake.snowpark.types as T
+
 import snowflake.snowpark.functions as F
+
 import numpy
 
+
+
 def register_udf_add_random():
+
     add_random = F.udf(
+
         # use 'lambda' syntax, for simple functional behavior
+
         lambda x: x + numpy.random.normal(),
+
         return_type=T.FloatType(),
+
         input_types=[T.FloatType()]
+
     )
+
     return add_random
+
+
 
 def model(dbt, session):
 
+
+
     dbt.config(
+
         materialized = "table",
+
         packages = ["numpy"]
+
     )
+
+
 
     temps_df = dbt.ref("temperatures")
 
+
+
     add_random = register_udf_add_random()
 
+
+
     # warm things up, who knows by how much
+
     df = temps_df.withColumn("degree_plus_random", add_random("degree"))
+
     return df
 ```
 
@@ -554,49 +806,81 @@ def model(dbt, session):
 
 ##### BigQuery DataFrames
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
+
     dbt.config(submission_method="bigframes")
 
+
+
     # You can also use @bpd.udf
+
     @bpd.remote_function(dataset='jialuo_test_us')
+
     def my_func(x: int) -> int:
+
         return x * 1100
 
+
+
     data = {"int": [1, 2], "str": ['a', 'b']}
+
     bdf = bpd.DataFrame(data=data)
+
     bdf['int'] = bdf['int'].apply(my_func)
+
+
 
     return bdf
 ```
 
 ##### PySpark
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 import pyspark.sql.types as T
+
 import pyspark.sql.functions as F
+
 import numpy
 
+
+
 # use a 'decorator' for more readable code
+
 @F.udf(returnType=T.DoubleType())
+
 def add_random(x):
+
     random_number = numpy.random.normal()
+
     return x + random_number
 
+
+
 def model(dbt, session):
+
     dbt.config(
+
         materialized = "table",
+
         packages = ["numpy"]
+
     )
+
+
 
     temps_df = dbt.ref("temperatures")
 
+
+
     # warm things up, who knows by how much
+
     df = temps_df.withColumn("degree_plus_random", add_random("degree"))
+
     return df
 ```
 
@@ -659,17 +943,30 @@ Python models have capabilities that SQL models do not. They also have some draw
 
   ```python
   def model(dbt, session):
+
       dbt.config(
+
           materialized = "table"
+
       )
+
+
 
       df = dbt.ref("my_source_table").df()
 
+
+
       # One option for debugging: write messages to temporary table column
+
       # Pros: visibility
+
       # Cons: won't work if table isn't building for some reason
+
       msg = "something"
+
       df["debugging"] = f"My debug message here: {msg}"
+
+
 
       return df
   ```

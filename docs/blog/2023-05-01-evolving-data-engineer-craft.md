@@ -2,7 +2,7 @@ On this page
 
 # Data engineers + dbt v1.5: Evolving the craft for scale
 
-May 1, 2023 · 12 min read
+May 1, 2023 · 11 min read
 
 [![Sung Won Chung](/img/blog/authors/sung.jpeg)](./authors/sung-chung.md)
 
@@ -63,42 +63,75 @@ Below, we’ll breakdown where dbt v1.5 is evolving scale and control in your wo
 
 ```yaml
 # snowflake contract example
+
 models:
+
   - name: dim_customers
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: integer
+
         description: hello
+
         constraints:
+
           - type: not_null
+
           - type: primary_key # not enforced  -- will warn & include in DDL
+
           - type: check       # not supported -- will warn & exclude from DDL
+
             expression: "id > 0"
+
         tests:
+
           - unique            # primary_key constraint is not enforced
+
       - name: customer_name
+
         data_type: text
+
       - name: first_transaction_date
+
         data_type: date
 ```
 
 ```sql
 --SQL run against database
+
 create or replace transient table <database>.<schema>.dim_customers        
+
 (
+
     id integer not null primary key,
+
     customer_name text,
+
     first_transaction_date date  
+
 )
+
 as
+
 (
+
 select 
+
   1 as id, 
+
   'My Favorite Customer' as customer_name, 
+
   cast('2019-01-01' as date) as first_transaction_date
+
 );
 ```
 
@@ -110,34 +143,63 @@ select
 
 ```yaml
 models:
+
   - name: dim_customers
+
     latest_version: 2
+
     config:
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: id
+
         data_type: integer
+
         description: hello
+
         constraints:
+
           - type: not_null
+
           - type: primary_key # not enforced  -- will warn & include in DDL
+
           - type: check       # not supported -- will warn & exclude from DDL
+
             expression: "id > 0"
+
         tests:
+
           - unique            # primary_key constraint is not enforced, so also verify with a dbt test
+
       - name: customer_name
+
         data_type: text
+
       - name: first_transaction_date
+
         data_type: date
+
     versions:
+
       - v: 2
+
         columns: 
+
           - include: '*'
+
             exclude: ['first_transaction_date']
+
       - v: 1
+
         columns:
+
           - include: '*'
+
         defined_in: dim_customers
 ```
 
@@ -153,24 +215,35 @@ select * from {{ ref('dim_customers', v=2) }}
 
 ```yaml
 models:
+
   - name: finance_model
+
     access: private
+
     group: finance
+
   - name: marketing_model
+
     group: marketing
 ```
 
 ```sql
 --models/marketing/marketing_model.sql
 
+
+
 select * from {{ ref('finance_model') }}
 ```
 
 ```bash
 $ dbt run -s marketing_model
+
 ...
+
 dbt.exceptions.DbtReferenceError: Parsing Error
+
   Node model.jaffle_shop.marketing_model attempted to reference node model.jaffle_shop.finance_model, 
+
   which is not allowed because the referenced node is private to the finance group.
 ```
 
@@ -200,4 +273,4 @@ If it’s anything like the imagined future we have for you below, then we all w
 
 [Older post](./2023-04-26-deprecating-dbt-metrics.md)
 
-[Why we're deprecating the dbt\_metrics package](./2023-04-26-deprecating-dbt-metrics.md)
+[Why we're deprecating the dbt_metrics package](./2023-04-26-deprecating-dbt-metrics.md)

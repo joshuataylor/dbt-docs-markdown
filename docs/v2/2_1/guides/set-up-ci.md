@@ -86,18 +86,21 @@ In your `dbt_project.yml` file, override the severity configuration:
 
 ```yaml
 data_tests:
+
 dbt_project_evaluator:
+
     +severity: "{{ env_var('DBT_PROJECT_EVALUATOR_SEVERITY', 'warn') }}"
 ```
 
 ### 3. Update your CI commands
 
-Because these tests should only run after the rest of your project has been built, your existing CI command will need to be updated to exclude the dbt\_project\_evaluator package. You will then add a second step which builds *only* the package's models and tests.
+Because these tests should only run after the rest of your project has been built, your existing CI command will need to be updated to exclude the dbt_project_evaluator package. You will then add a second step which builds *only* the package's models and tests.
 
 Update your steps to:
 
 ```bash
 dbt build --select state:modified+ --exclude package:dbt_project_evaluator
+
 dbt build --select package:dbt_project_evaluator
 ```
 
@@ -133,8 +136,11 @@ GitHub Actions are defined in the `.github/workflows` directory. To define the j
 
 ```sql
 my_awesome_project
+
 ├── .github
+
 │   ├── workflows
+
 │   │   └── lint_on_push.yml
 ```
 
@@ -150,27 +156,50 @@ For a full breakdown of the properties in a workflow file, see [Understanding th
 ```yaml
 name: lint dbt project on push
 
+
+
 on:
+
   push:
+
     branches-ignore:
+
       - 'main'
 
+
+
 jobs:
+
   # this job runs SQLFluff with a specific set of rules
+
   # note the dialect is set to Snowflake, so make that specific to your setup
+
   # details on linter rules: https://docs.sqlfluff.com/en/stable/rules.html
+
   lint_project:
+
     name: Run SQLFluff linter
+
     runs-on: ubuntu-latest
+
   
+
     steps:
+
       - uses: "actions/checkout@v3"
+
       - uses: "actions/setup-python@v4"
+
         with:
+
           python-version: "3.9"
+
       - name: Install SQLFluff
+
         run: "python -m pip install sqlfluff"
+
       - name: Lint project
+
         run: "sqlfluff lint models --dialect snowflake"
 ```
 
@@ -180,7 +209,9 @@ Create a `.gitlab-ci.yml` file in your **root directory** to define the triggers
 
 ```sql
 my_awesome_project
+
 ├── dbt_project.yml
+
 ├── .gitlab-ci.yml
 ```
 
@@ -193,18 +224,32 @@ my_awesome_project
 ```yaml
 image: python:3.9
 
+
+
 stages:
+
   - pre-build
 
+
+
 # this job runs SQLFluff with a specific set of rules
+
 # note the dialect is set to Snowflake, so make that specific to your setup
+
 # details on linter rules: https://docs.sqlfluff.com/en/stable/rules.html
+
 lint-project:
+
   stage: pre-build
+
   rules:
+
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != 'main'
+
   script:
+
     - python -m pip install sqlfluff
+
     - sqlfluff lint models --dialect snowflake
 ```
 
@@ -214,7 +259,9 @@ Create a `bitbucket-pipelines.yml` file in your **root directory** to define the
 
 ```sql
 my_awesome_project
+
 ├── bitbucket-pipelines.yml
+
 ├── dbt_project.yml
 ```
 
@@ -228,18 +275,33 @@ my_awesome_project
 image: python:3.11.1
 
 
+
+
+
 pipelines:
+
   branches:
+
     '**': # this sets a wildcard to run on every branch
+
       - step:
+
           name: Lint dbt project
+
           script:
+
             - python -m pip install sqlfluff==0.13.1
+
             - sqlfluff lint models --dialect snowflake --rules L019,L020,L021,L022
 
+
+
     'main': # override if your default branch doesn't run on a branch named "main"
+
       - step:
+
           script:
+
             - python --version
 ```
 

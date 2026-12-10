@@ -69,15 +69,25 @@ To open the configuration file and add or replace the dbt MCP server entry:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "YOUR-ACCESS-URL"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -91,17 +101,29 @@ To open the configuration file and add or replace the dbt MCP server entry:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "YOUR-ACCESS-URL",
+
            "DBT_PROJECT_DIR": "/path/to/project",
+
            "DBT_PATH": "/path/to/dbt/executable"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -113,23 +135,34 @@ To open the configuration file and add or replace the dbt MCP server entry:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
            "DBT_PATH": "/path/to/your/dbt/executable"
+
          }
+
        }
+
      }
+
    }
    ```
 
    Finding your paths:
 
-   * **DBT\_PROJECT\_DIR**: Full path to the folder containing your `dbt_project.yml` file
-   * **DBT\_PATH**: Find by running `which dbt` in Terminal (macOS/Linux) or `where dbt` (Windows) in Powershell
+   * **DBT_PROJECT_DIR**: Full path to the folder containing your `dbt_project.yml` file
+   * **DBT_PATH**: Find by running `which dbt` in Terminal (macOS/Linux) or `where dbt` (Windows) in Powershell
 
     Self-hosted MCP with .env
 
@@ -145,19 +178,33 @@ To open the configuration file and add or replace the dbt MCP server entry:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "cloud.getdbt.com",
+
            "DBT_TOKEN": "your-token-here",
+
            "DBT_PROD_ENV_ID": "12345",
+
            "DBT_PROJECT_DIR": "/path/to/project",
+
            "DBT_PATH": "/path/to/dbt"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -165,16 +212,27 @@ To open the configuration file and add or replace the dbt MCP server entry:
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": [
+
            "--env-file",
+
            "/absolute/path/to/your-dbt-project/.env",
+
            "dbt-mcp"
+
          ]
+
        }
+
      }
+
    }
    ```
 
@@ -248,19 +306,33 @@ Token-based remote MCP on Claude Desktop requires [Node.js](https://nodejs.org/)
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt-remote": {
+
          "command": "npx",
+
          "args": [
+
            "mcp-remote",
+
            "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
            "--header",
+
            "Authorization: Token YOUR_DBT_ACCESS_TOKEN",
+
            "--header",
+
            "x-dbt-prod-environment-id: DBT_PROD_ENV_ID"
+
          ]
+
        }
+
      }
+
    }
    ```
 
@@ -317,15 +389,25 @@ You don't need to clone the dbt-mcp repository — for self-hosted setups, insta
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "YOUR-ACCESS-URL"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -339,17 +421,29 @@ You don't need to clone the dbt-mcp repository — for self-hosted setups, insta
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "YOUR-ACCESS-URL",
+
            "DBT_PROJECT_DIR": "/path/to/project",
+
            "DBT_PATH": "/path/to/dbt/executable"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -361,23 +455,34 @@ You don't need to clone the dbt-mcp repository — for self-hosted setups, insta
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
            "DBT_PATH": "/path/to/your/dbt/executable"
+
          }
+
        }
+
      }
+
    }
    ```
 
    Finding your paths:
 
-   * **DBT\_PROJECT\_DIR**: Full path to the folder containing your `dbt_project.yml` file
-   * **DBT\_PATH**: Find by running `which dbt` in Terminal (macOS/Linux) or `where dbt` (Windows) in Powershell
+   * **DBT_PROJECT_DIR**: Full path to the folder containing your `dbt_project.yml` file
+   * **DBT_PATH**: Find by running `which dbt` in Terminal (macOS/Linux) or `where dbt` (Windows) in Powershell
 
     Self-hosted MCP with .env
 
@@ -393,19 +498,33 @@ You don't need to clone the dbt-mcp repository — for self-hosted setups, insta
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": ["dbt-mcp"],
+
          "env": {
+
            "DBT_HOST": "cloud.getdbt.com",
+
            "DBT_TOKEN": "your-token-here",
+
            "DBT_PROD_ENV_ID": "12345",
+
            "DBT_PROJECT_DIR": "/path/to/project",
+
            "DBT_PATH": "/path/to/dbt"
+
          }
+
        }
+
      }
+
    }
    ```
 
@@ -413,16 +532,27 @@ You don't need to clone the dbt-mcp repository — for self-hosted setups, insta
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "command": "uvx",
+
          "args": [
+
            "--env-file",
+
            "/absolute/path/to/your-dbt-project/.env",
+
            "dbt-mcp"
+
          ]
+
        }
+
      }
+
    }
    ```
 
@@ -468,12 +598,19 @@ Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "type": "http",
+
          "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/"
+
        }
+
      }
+
    }
    ```
 
@@ -489,18 +626,31 @@ Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
 
    ```json
    {
+
      "mcpServers": {
+
        "dbt": {
+
          "type": "http",
+
          "url": "https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/",
+
          "headers": {
+
            "Authorization": "Token YOUR_DBT_ACCESS_TOKEN",
+
            "x-dbt-prod-environment-id": "DBT_PROD_ENV_ID",
+
            "x-dbt-user-id": "DBT_USER_ID",
+
            "x-dbt-dev-environment-id": "DBT_DEV_ENV_ID"
+
          }
+
        }
+
      }
+
    }
    ```
 

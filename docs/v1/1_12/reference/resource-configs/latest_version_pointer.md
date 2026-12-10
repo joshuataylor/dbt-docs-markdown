@@ -2,17 +2,21 @@ Did you know\...
 
 Available from dbt v1.12 or with the [dbt "v1 Latest" release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-# latest\_version\_pointer
+# latest_version_pointer
 
 ## Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +latest_version_pointer:
+
       enabled: true | false
+
       alias: <string>
 ```
 
@@ -22,23 +26,33 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: [<model-name>]
+
     config:
+
       latest_version_pointer:
+
         enabled: true | false
+
         alias: <string>
 ```
 
 ## SQL config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 {{ config(
+
     latest_version_pointer={
+
         "enabled": true | false,
+
         "alias": "<string>"
+
     }
+
 ) }}
 ```
 
@@ -52,10 +66,11 @@ The `latest_version_pointer` config creates a view named after a [versioned mode
 
 You can also enable this feature globally for all versioned models by setting the [`latest_version_pointer_enabled_by_default`](../global-configs/behavior-flags/latest_version_pointer_enabled_by_default.md) flag to `true` in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   latest_version_pointer_enabled_by_default: true
 ```
 
@@ -85,14 +100,23 @@ dbt1005 (Cannot create latest version pointer: the latest version of 'dim_custom
 
 ```yaml
 models:
+
   - name: dim_customers
+
     versions:
+
       - v: 1
+
       - v: 2
+
         config:
+
           alias: dim_customers  # collides with the pointer view name
+
     config:
+
       latest_version_pointer:
+
         enabled: true
 ```
 
@@ -109,6 +133,7 @@ Remove the `alias` from the latest version and let the automatic pointer handle 
 
 ```yaml
 config:
+
   alias: dim_customers
 ```
 
@@ -118,9 +143,13 @@ This approach is immediately backward-compatible for pre-existing `alias` config
 
 ```yaml
         config:
+
           alias: dim_customers
+
     config:
+
       latest_version_pointer:
+
         enabled: false
 ```
 
@@ -128,6 +157,7 @@ This approach is immediately backward-compatible for pre-existing `alias` config
 
 ```yaml
         config:
+
           alias: dim_customers_latest
 ```
 
@@ -135,11 +165,13 @@ This approach is immediately backward-compatible for pre-existing `alias` config
 
 Override the [`generate_latest_version_pointer_alias`](../../docs/build/custom-aliases.md#generate_latest_version_pointer_alias) macro to use a different naming convention globally:
 
-macros/generate\_latest\_version\_pointer\_alias.sql
+macros/generate_latest_version_pointer_alias.sql
 
 ```sql
 {% macro generate_latest_version_pointer_alias(custom_alias_name=none, node=none) -%}
+
     {{ node.name ~ "_latest" }}
+
 {%- endmacro %}
 ```
 

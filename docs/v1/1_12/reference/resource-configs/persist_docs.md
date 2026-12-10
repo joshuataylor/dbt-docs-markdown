@@ -1,14 +1,18 @@
-# persist\_docs
+# persist_docs
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +persist_docs:
+
       relation: true
+
       columns: true
 ```
 
@@ -16,9 +20,14 @@ models/\<modelname>.sql
 
 ```sql
 
+
 {{ config(
+
   persist_docs={"relation": true, "columns": true}
+
 ) }}
+
+
 
 select ...
 ```
@@ -29,39 +38,53 @@ This config is not implemented for sources.
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   <resource-path>:
+
     +persist_docs:
+
       relation: true
+
       columns: true
 ```
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +persist_docs:
+
       relation: true
+
       columns: true
 ```
 
 (Applies to dbt v1.9 and later)
 
-snapshots/snapshot\_name.yml
+snapshots/snapshot_name.yml
 
 ```yaml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       persist_docs:
+
         relation: true
+
         columns: true
 ```
 
@@ -70,11 +93,19 @@ snapshots/\<filename>.sql
 ```sql
 {% snapshot snapshot_name %}
 
+
+
 {{ config(
+
   persist_docs={"relation": true, "columns": true}
+
 ) }}
 
+
+
 select ...
+
+
 
 {% endsnapshot %}
 ```
@@ -119,6 +150,8 @@ Some known issues and limitations:
      ```sql
      {{ config(materialized='table') }}
 
+
+
      select 1 as "ca_net_ht_N" # note the use of double quotes for the column name
      ```
 
@@ -126,12 +159,19 @@ Some known issues and limitations:
 
      ```yml
      models:
+
        - name: <modelname>
+
          description: This is the table description
 
+
+
      columns:
+
        - name: "ca_net_ht_N"
+
          description: This should be the description of the column
+
          quote: true
      ```
 
@@ -141,6 +181,7 @@ Some known issues and limitations:
 
      ```log
      alter table analytics.<schema>.<modelname> alter
+
          "ca_net_ht_N" COMMENT $$This should be the description of the column$$;
      ```
 
@@ -158,22 +199,31 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: dim_customers
+
     description: One record per customer
+
     columns:
+
       - name: customer_id
+
         description: Primary key
 ```
 
 Enable `persist_docs` for columns and relations in your project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +persist_docs:
+
     relation: true
+
     columns: true
 ```
 

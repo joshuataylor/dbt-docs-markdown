@@ -27,33 +27,52 @@ Tables in Amazon Redshift have two powerful optimizations to improve query perfo
 
 * `dist` can have a setting of `all`, `even`, `auto`, or the name of a key.
 * `sort` accepts a list of sort keys, for example: `['reporting_day', 'category']`. dbt will build the sort key in the same order the fields are supplied.
-* `sort_type` can have a setting of `interleaved` or `compound`. if no setting is specified, sort\_type defaults to `compound`.
+* `sort_type` can have a setting of `interleaved` or `compound`. if no setting is specified, sort_type defaults to `compound`.
 
 When working with sort keys, it's highly recommended you follow [Redshift's best practices](https://docs.aws.amazon.com/prescriptive-guidance/latest/query-best-practices-redshift/best-practices-tables.html#sort-keys) on sort key effectiveness and cardinality.
 
 Sort and dist keys should be added to the `{{ config(...) }}` block in model `.sql` files, eg:
 
-my\_model.sql
+my_model.sql
 
 ```sql
 -- Example with one sort key
+
 {{ config(materialized='table', sort='reporting_day', dist='unique_id') }}
 
+
+
 select ...
+
+
+
 
 
 -- Example with multiple sort keys
+
 {{ config(materialized='table', sort=['category', 'region', 'reporting_day'], dist='received_at') }}
+
+
 
 select ...
 
 
+
+
+
 -- Example with interleaved sort keys
+
 {{ config(materialized='table',
+
           sort_type='interleaved'
+
           sort=['category', 'region', 'reporting_day'],
+
           dist='unique_id')
+
 }}
+
+
 
 select ...
 ```
@@ -77,21 +96,33 @@ The Redshift adapter supports the `query_group` session parameter, enabling dbt 
 
   ```yml
   outputs:
+
     dev:
+
       type: redshift
+
       host: CLUSTER_ENDPOINT
+
       user: REDSHIFT_USER
+
       password: REDSHIFT_PASSWORD
+
       dbname: REDSHIFT_DBNAME
+
       port: 5439
+
       schema: analytics
+
       threads: 4
+
       query_group: QUERY_GROUP_NAME
   ```
 
   ```sql
   -- models/a_default_group.sql
+
   -- Runs under query_group = 'QUERY_GROUP_NAME' (from the profile)
+
   select 1 as id
   ```
 
@@ -101,8 +132,12 @@ The Redshift adapter supports the `query_group` session parameter, enabling dbt 
 
   ```sql
   -- models/b_override_group.sql
+
   -- dbt temporarily sets query_group = 'dbt_finance' for this model, then restores the default value
+
   {{ config(query_group='dbt_finance') }}
+
+
 
   select 1 as id
   ```
@@ -119,12 +154,19 @@ profiles.yml
 
 ```yml
 company-name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: redshift
+
       host: hostname.region.redshift.amazonaws.com
+
       ...
+
       datasharing: true  # default: false
 ```
 
@@ -132,6 +174,8 @@ Once enabled, you can materialize a model into a different database by setting `
 
 ```sql
 {{ config(database='other_db') }}
+
+
 
 select * from {{ ref('my_model') }}
 ```
@@ -172,23 +216,29 @@ Using late-binding views in a production deployment of dbt can vastly improve th
 
 To materialize a dbt model as a late binding view, use the `bind: false` configuration option:
 
-my\_view\.sql
+my_view\.sql
 
 ```sql
 {{ config(materialized='view', bind=False) }}
 
+
+
 select *
+
 from source.data
 ```
 
 To make all views late-binding, configure your `dbt_project.yml` file like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +bind: false # Materialize all views as late-binding
+
   project_name:
+
     ....
 ```
 
@@ -207,17 +257,25 @@ The Redshift adapter supports [materialized views](https://docs.aws.amazon.com/r
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: materialized_view
+
     +on_configuration_change: apply | continue | fail
+
     +dist: all | auto | even | <field-name>
+
     +sort: <field-name> | [<field-name>]
+
     +sort_type: auto | compound | interleaved
+
     +auto_refresh: true | false
+
     +backup: true | false
 ```
 
@@ -227,31 +285,49 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: materialized_view
+
       on_configuration_change: apply | continue | fail
+
       dist: all | auto | even | <field-name>
+
       sort: <field-name> | [<field-name>]
+
       sort_type: auto | compound | interleaved
+
       auto_refresh: true | false
+
       backup: true | false
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized="materialized_view",
+
     on_configuration_change="apply" | "continue" | "fail",
+
     dist="all" | "auto" | "even" | "<field-name>",
+
     sort=["<field-name>"],
+
     sort_type="auto" | "compound" | "interleaved",
+
     auto_refresh=true | false,
+
     backup=true | false,
+
 ) }}
 ```
 

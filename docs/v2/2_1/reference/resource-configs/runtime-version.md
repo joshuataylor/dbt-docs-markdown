@@ -1,4 +1,4 @@
-# runtime\_version
+# runtime_version
 
 Did you know\...
 
@@ -8,8 +8,11 @@ functions/\<filename>.yml
 
 ```yml
 functions:
+
   - name: <function name>
+
     config:
+
       runtime_version: <string> # required for Snowflake and BigQuery; optional and ignored on Databricks
 ```
 
@@ -31,8 +34,11 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: is_positive_int
+
     config:
+
       runtime_version: "3.11"
 ```
 
@@ -43,7 +49,7 @@ functions:
 * [Function configurations](../function-configs.md)
 * [type](./type.md)
 * [volatility](./volatility.md)
-* [entry\_point](./entry-point.md)
+* [entry_point](./entry-point.md)
 * [packages](./packages.md)
 * [arguments](../resource-properties/function-arguments.md)
 * [returns](../resource-properties/returns.md)

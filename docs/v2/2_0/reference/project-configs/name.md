@@ -1,6 +1,6 @@
 # name
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: string
@@ -26,15 +26,19 @@ Often an organization has one dbt project, so it is sensible to name a project w
 
 ```text
 Encountered an error while reading the project:
+
   ERROR: Runtime Error
+
   at path ['name']: 'jaffle-shop' does not match '^[^\\d\\W]\\w*$'
+
 Runtime Error
+
   Could not run dbt
 ```
 
 This project has:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle-shop
@@ -42,7 +46,7 @@ name: jaffle-shop
 
 In this case, change your project name to be `snake_case` instead:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop

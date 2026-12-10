@@ -14,7 +14,9 @@ Usage
 
 ```shell
 dbt run --static-analysis strict
+
 dbt run --static-analysis baseline
+
 dbt run --static-analysis off
 ```
 

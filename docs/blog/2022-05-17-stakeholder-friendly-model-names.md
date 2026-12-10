@@ -2,7 +2,7 @@ On this page
 
 # Stakeholder-friendly model names: Model naming conventions that give context
 
-May 17, 2022 · 13 min read
+May 17, 2022 · 14 min read
 
 [![Pat Kearns](/img/blog/authors/pkearns.png)](./authors/pat-kearns.md)
 
@@ -64,7 +64,9 @@ If they have access to Worksheets, SQL runner, or another way to write ad hoc SQ
 
 ```sql
 -- select * from analytics.order  limit 10
+
 -- select * from analytics.orders  limit 10
+
 select * from analytics.orders_new  limit 10
 ```
 

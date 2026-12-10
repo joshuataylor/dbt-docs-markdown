@@ -18,15 +18,25 @@ The example query below pulls relevant information about all seeds in a given jo
 
 ```graphql
 {
+
   job(id: 123) {
+
     seeds(first: 10, after: "{somePaginationCursorValue}") {
+
       uniqueId
+
       name
+
       executionTime
+
       status
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 

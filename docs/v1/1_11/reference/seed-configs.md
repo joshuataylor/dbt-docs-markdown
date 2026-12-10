@@ -10,13 +10,17 @@ The following resource-specific configurations are only available to Seeds:
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   <resource-path>:
+
     +quote_columns: true | false
+
     +column_types: {column_name: datatype}
+
     +delimiter: <string>
 ```
 
@@ -26,11 +30,17 @@ seeds/properties.yml
 
 ```yaml
 
+
 seeds:
+
   - name: [<seed-name>]
+
     config:
+
       quote_columns: true | false
+
       column_types: {column_name: datatype}
+
       delimiter: <string>
 ```
 
@@ -40,24 +50,37 @@ General configurations provide broader operational settings applicable across mu
 
 #### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 (Applies to dbt v1.9 and later)
 
 ```yaml
 seeds:
+
   <resource-path>:
+
     +enabled: true | false
+
     +tags: <string> | [<string>]
+
     +pre-hook: <sql-statement> | [<sql-statement>]
+
     +post-hook: <sql-statement> | [<sql-statement>]
+
     +database: <string>
+
     +schema: <string>
+
     +alias: <string>
+
     +persist_docs: <dict>
+
     +full_refresh: <boolean>
+
     +meta: {<dictionary>}
+
     +grants: {<dictionary>}
+
     +event_time: my_time_field
 ```
 
@@ -69,20 +92,35 @@ seeds/properties.yml
 
 ```yaml
 
+
 seeds:
+
   - name: [<seed-name>]
+
     config:
+
       enabled: true | false
+
       tags: <string> | [<string>]
+
       pre_hook: <sql-statement> | [<sql-statement>]
+
       post_hook: <sql-statement> | [<sql-statement>]
+
       database: <string>
+
       schema: <string>
+
       alias: <string>
+
       persist_docs: <dict>
+
       full_refresh: <boolean>
+
       meta: {<dictionary>}
+
       grants: {<dictionary>}
+
       event_time: my_time_field
 ```
 
@@ -98,11 +136,13 @@ Seed configurations, like model configurations, are applied hierarchically — c
 
 To apply a configuration to all seeds, including those in any installed [packages](../docs/build/packages.md), nest the configuration directly under the `seeds` key:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 seeds:
+
   +schema: seed_data
 ```
 
@@ -112,12 +152,15 @@ To apply a configuration to all seeds in your project only (i.e. *excluding* any
 
 For a project named `jaffle_shop`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 
+
 seeds:
+
   jaffle_shop:
+
     +schema: seed_data
 ```
 
@@ -131,21 +174,29 @@ seeds/marketing/properties.yml
 
 ```yml
 
+
 seeds:
+
   - name: utm_parameters
+
     config:
+
       schema: seed_data
 ```
 
 In older versions of dbt, you must define configurations in `dbt_project.yml` and include the full resource path (including the project name, and subdirectories). For a project named `jaffle_shop`, with a seed file at `seeds/marketing/utm_parameters.csv`, this would look like:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     marketing:
+
       utm_parameters:
+
         +schema: seed_data
 ```
 
@@ -157,21 +208,34 @@ The following is a valid seed configuration for a project with:
 * A seed file at `seeds/country_codes.csv`, and
 * A seed file at `seeds/marketing/utm_parameters.csv`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
+
 ...
+
 seeds:
+
   jaffle_shop:
+
     +enabled: true
+
     +schema: seed_data
+
     # This configures seeds/country_codes.csv
+
     country_codes:
+
       # Override column types
+
       +column_types:
+
         country_code: varchar(2)
+
         country_name: varchar(32)
+
     marketing:
+
       +schema: marketing # this will take precedence
 ```

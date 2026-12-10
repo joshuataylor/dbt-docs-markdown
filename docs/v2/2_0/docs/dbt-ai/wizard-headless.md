@@ -30,6 +30,7 @@ Use `exec` in CI to gate on quality checks:
 
 ```bash
 # Check test coverage before merging
+
 wizard exec "are there any models in models/marts/ with no tests?"
 ```
 
@@ -45,8 +46,11 @@ With a JSON Schema to constrain the response shape:
 
 ```bash
 wizard exec \
+
   --json \
+
   --output-schema ./schemas/coverage-response.json \
+
   "summarize test coverage by schema"
 ```
 
@@ -54,7 +58,9 @@ Write the final message to a file:
 
 ```bash
 wizard exec \
+
   --output-last-message ./review-output.md \
+
   "review the changes in this branch for correctness"
 ```
 
@@ -82,10 +88,15 @@ wizard review --commit abc1234
 
 ```yaml
 - name: dbt Wizard review
+
   run: |
+
     wizard review \
+
       --base ${{ github.base_ref }} > review.md
+
   env:
+
     OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 ```
 
@@ -95,12 +106,19 @@ In headless `exec` mode, Wizard runs without interactive approval prompts. Pre-g
 
 ```bash
 # Read-only analysis (default — safe for CI)
+
 wizard exec "list models with no documentation"
 
+
+
 # Allow file writes inside the workspace
+
 wizard exec -s workspace-write "add not_null tests to all primary keys in staging"
 
+
+
 # Allow shell commands like dbt compile
+
 wizard exec -s workspace-write "compile and validate fct_orders"
 ```
 

@@ -99,12 +99,19 @@ This command lists the metrics with their available dimensions:
 
 ```bash
 dbt sl list metrics <metric_name>  # For dbt platform users (dbt v1 or v2)
+
 mf list metrics <metric_name> # For self-hosted users (dbt v1 or v2)
 
 
+
+
+
 Options:
+
   --search TEXT          Filter available metrics by this search term
+
   --show-all-dimensions  Show all dimensions associated with a metric.
+
   --help                 Show this message and exit.
 ```
 
@@ -115,11 +122,18 @@ This command lists all unique dimensions for a metric or multiple metrics. It di
 ```bash
 dbt sl list dimensions --metrics <metric_name>  # For dbt platform users (dbt v1 or v2) 
 
+
+
 mf list dimensions --metrics <metric_name> # For self-hosted users (dbt v1 or v2)
 
 
+
+
+
 Options:
+
   --metrics SEQUENCE  List dimensions by given metrics (intersection). Ex. --metrics bookings,messages
+
   --help              Show this message and exit.
 ```
 
@@ -130,19 +144,34 @@ This command lists all dimension values with the corresponding metric:
 ```bash
 dbt sl list dimension-values --metrics <metric_name> --dimension <dimension_name>  # For dbt platform users (dbt v1 or v2) 
 
+
+
 mf list dimension-values --metrics <metric_name> --dimension <dimension_name> # For self-hosted users (dbt v1 or v2)
 
 
+
+
+
 Options:
+
   --dimension TEXT    Dimension to query values from  [required]
+
   --metrics SEQUENCE  Metrics that are associated with the dimension
+
                       [required]
+
   --end-time TEXT     Optional iso8601 timestamp to constraint the end time of
+
                       the data (inclusive)
+
                       *Not available in the dbt platform/dbt v2 yet
+
   --start-time TEXT   Optional iso8601 timestamp to constraint the start time
+
                       of the data (inclusive)
+
                       *Not available in the dbt platform/dbt v2 yet
+
   --help              Show this message and exit.
 ```
 
@@ -153,11 +182,18 @@ This command lists all unique entities:
 ```bash
 dbt sl list entities --metrics <metric_name>  # For dbt platform users (dbt v1 or v2) 
 
+
+
 mf list entities --metrics <metric_name> # For self-hosted users (dbt v1 or v2)
 
 
+
+
+
 Options:
+
   --metrics SEQUENCE  List entities by given metrics (intersection). Ex. --metrics bookings,messages
+
   --help              Show this message and exit.
 ```
 
@@ -180,11 +216,18 @@ dbt sl list saved-queries --show-exports # For dbt platform users (dbt v1 or v2)
 ```bash
 dbt sl list saved-queries --show-exports 
 
+
+
 The list of available saved queries:
+
 - new_customer_orders
+
   exports:
+
        - Export(new_customer_orders_table, exportAs=TABLE)
+
        - Export(new_customer_orders_view, exportAs=VIEW)
+
        - Export(new_customer_orders, alias=orders, schemas=customer_schema, exportAs=TABLE)
 ```
 
@@ -207,19 +250,34 @@ The following command performs validations against the defined semantic model co
 ```bash
 Options:
 
+
+
   --timeout                       # dbt platform only
+
                                   Optional timeout for data warehouse validation in dbt platform.
+
   --dw-timeout INTEGER            # dbt v1 only
+
                                   Optional timeout for data warehouse
+
                                   validation steps. Default None.
+
   --skip-dw                       # dbt v1 only
+
                                   Skips the data warehouse validations.
+
   --show-all                      # dbt v1 only
+
                                   Prints warnings and future errors.
+
   --verbose-issues                # dbt v1 only
+
                                   Prints extra details about issues.
+
   --semantic-validation-workers INTEGER  # dbt v1 only
+
                                   Uses specified number of workers for large configs.
+
   --help                          Show this message and exit.
 ```
 
@@ -247,62 +305,120 @@ Create a new query with MetricFlow and execute it against your data platform. Th
 
 ```bash
 dbt sl query --metrics <metric_name> --group-by <dimension_name>  # For dbt platform users (dbt v1 or v2) 
+
 dbt sl query --saved-query <name> # For dbt platform users (dbt v1 or v2) 
+
+
 
 mf query --metrics <metric_name> --group-by <dimension_name> # For self-hosted users (dbt v1 or v2)
 
 
+
+
+
 Options:
 
+
+
   --metrics SEQUENCE       Syntax to query single metrics: --metrics metric_name
+
                            For example, --metrics bookings
+
                            To query multiple metrics, use --metrics followed by the metric names, separated by commas without spaces.
+
                            For example,  --metrics bookings,messages
 
+
+
   --group-by SEQUENCE      Syntax to group by single dimension/entity: --group-by dimension_name
+
                            For example, --group-by ds
+
                            For multiple dimensions/entities, use --group-by followed by the dimension/entity names, separated by commas without spaces.
+
                            For example, --group-by ds,org
+
                            
 
+
+
   --end-time TEXT          Optional iso8601 timestamp to constraint the end
+
                            time of the data (inclusive).
+
                            *Not available in the dbt platform/dbt v2 yet 
 
+
+
   --start-time TEXT        Optional iso8601 timestamp to constraint the start
+
                            time of the data (inclusive)
+
                            *Not available in the dbt platform/dbt v2 yet
 
+
+
   --where TEXT             SQL-like where statement provided as a string and wrapped in quotes.
+
                            All filter items must explicitly reference fields or dimensions that are part of your model.
+
                            To query a single statement: ---where "{{ Dimension('order_id__revenue') }} > 100"
+
                            To query multiple statements: --where "{{ Dimension('order_id__revenue') }} > 100" --where "{{ Dimension('user_count') }} < 1000" # make sure to wrap each statement in quotes
+
                            To add a dimension filter, use the `Dimension()` template wrapper to indicate that the filter item is part of your model. 
+
                            Refer to the FAQ for more info on how to do this using a template wrapper.
 
+
+
   --limit TEXT             Limit the number of rows out using an int or leave
+
                            blank for no limit. For example: --limit 100
 
+
+
   --order-by SEQUENCE     Specify metrics, dimension, or group bys to order by.
+
                           Add the `-` prefix to sort query in descending (DESC) order. 
+
                           Leave blank for ascending (ASC) order.
+
                           For example, to sort metric_time in DESC order: --order-by -metric_time 
+
                           To sort metric_time in ASC order and revenue in DESC order:  --order-by metric_time,-revenue
+
+
 
   --csv FILENAME           Provide filepath for data frame output to csv
 
+
+
  --compile (dbt platform/dbt v2)          In the query output, show the query that was
+
  --explain (dbt v1)     executed against the data warehouse         
+
                            
+
+
 
   --show-dataflow-plan     Display dataflow plan in explain output
 
+
+
   --display-plans          Display plans (such as metric dataflow) in the browser
 
+
+
   --decimals INTEGER       Choose the number of decimal places to round for
+
                            the numerical values
 
+
+
   --show-sql-descriptions  Shows inline descriptions of nodes in displayed SQL
+
+
 
   --help                   Show this message and exit.
 ```
@@ -327,6 +443,8 @@ Use the example to query multiple metrics by dimension and return the `order_tot
 ```bash
 dbt sl query --metrics order_total,users_active --group-by metric_time # For dbt platform users (dbt v1 or v2) 
 
+
+
 mf query --metrics order_total,users_active --group-by metric_time # For self-hosted users (dbt v1 or v2)
 ```
 
@@ -334,13 +452,21 @@ mf query --metrics order_total,users_active --group-by metric_time # For self-ho
 
 ```bash
 ✔ Success 🦄 - query completed after 1.24 seconds
+
 | METRIC_TIME   |   ORDER_TOTAL |
+
 |:--------------|---------------:|
+
 | 2017-06-16    |         792.17 |
+
 | 2017-06-17    |         458.35 |
+
 | 2017-06-18    |         490.69 |
+
 | 2017-06-19    |         749.09 |
+
 | 2017-06-20    |         712.51 |
+
 | 2017-06-21    |         541.65 |
 ```
 
@@ -353,6 +479,8 @@ You can include multiple dimensions in a query. For example, you can group by th
 ```bash
 dbt sl query --metrics order_total --group-by order_id__is_food_order # For dbt platform users (dbt v1 or v2) 
 
+
+
 mf query --metrics order_total --group-by order_id__is_food_order # For self-hosted users (dbt v1 or v2)
 ```
 
@@ -360,15 +488,25 @@ mf query --metrics order_total --group-by order_id__is_food_order # For self-hos
 
 ```bash
  Success 🦄 - query completed after 1.70 seconds
+
 | METRIC_TIME   | IS_FOOD_ORDER   |   ORDER_TOTAL |
+
 |:--------------|:----------------|---------------:|
+
 | 2017-06-16    | True            |         499.27 |
+
 | 2017-06-16    | False           |         292.90 |
+
 | 2017-06-17    | True            |         431.24 |
+
 | 2017-06-17    | False           |          27.11 |
+
 | 2017-06-18    | True            |         466.45 |
+
 | 2017-06-18    | False           |          24.24 |
+
 | 2017-06-19    | False           |         300.98 |
+
 | 2017-06-19    | True            |         448.11 |
 ```
 
@@ -382,9 +520,14 @@ Note that when you query a dimension, you need to specify the primary entity for
 
 ```bash
 # For dbt platform users (dbt v1 or v2) 
+
 dbt sl query --metrics order_total --group-by order_id__is_food_order --limit 10 --order-by -metric_time 
 
+
+
 # For self-hosted users (dbt v1 or v2)
+
+
 
 mf query --metrics order_total --group-by order_id__is_food_order --limit 10 --order-by -metric_time 
 ```
@@ -393,14 +536,23 @@ mf query --metrics order_total --group-by order_id__is_food_order --limit 10 --o
 
 ```bash
 ✔ Success 🦄 - query completed after 1.41 seconds
+
 | METRIC_TIME   | IS_FOOD_ORDER   |   ORDER_TOTAL |
+
 |:--------------|:----------------|---------------:|
+
 | 2017-08-31    | True            |         459.90 |
+
 | 2017-08-31    | False           |         327.08 |
+
 | 2017-08-30    | False           |         348.90 |
+
 | 2017-08-30    | True            |         448.18 |
+
 | 2017-08-29    | True            |         479.94 |
+
 | 2017-08-29    | False           |         333.65 |
+
 | 2017-08-28    | False           |         334.73 |
 ```
 
@@ -412,9 +564,14 @@ You can further filter the data set by adding a `where` clause to your query. Th
 
 ```bash
 # For dbt platform users (dbt v1 or v2) 
+
 dbt sl query --metrics order_total --group-by order_id__is_food_order --where "{{ Dimension('order_id__is_food_order') }} = True" --where "{{ TimeDimension('metric_time', 'week') }} >= '2024-02-01'"
 
+
+
 # For self-hosted users (dbt v1 or v2)
+
+
 
 mf query --metrics order_total --group-by order_id__is_food_order --where "{{ Dimension('order_id__is_food_order') }} = True" --where "{{ TimeDimension('metric_time', 'week') }} >= '2024-02-01'"
 ```
@@ -428,17 +585,29 @@ Notes:
 
 ```bash
  ✔ Success 🦄 - query completed after 1.06 seconds
+
 | METRIC_TIME   | IS_FOOD_ORDER   |   ORDER_TOTAL |
+
 |:--------------|:----------------|---------------:|
+
 | 2017-08-31    | True            |         459.90 |
+
 | 2017-08-30    | True            |         448.18 |
+
 | 2017-08-29    | True            |         479.94 |
+
 | 2017-08-28    | True            |         513.48 |
+
 | 2017-08-27    | True            |         568.92 |
+
 | 2017-08-26    | True            |         471.95 |
+
 | 2017-08-25    | True            |         452.93 |
+
 | 2017-08-24    | True            |         384.40 |
+
 | 2017-08-23    | True            |         423.61 |
+
 | 2017-08-22    | True            |         401.91 |
 ```
 
@@ -453,6 +622,8 @@ Note that when you query a dimension, you need to specify the primary entity for
 ```bash
 # For self-hosted users (dbt v1 or v2)
 
+
+
 mf query --metrics order_total --group-by order_id__is_food_order --limit 10 --order-by -metric_time --where "is_food_order = True" --start-time '2017-08-22' --end-time '2017-08-27' 
 ```
 
@@ -460,13 +631,21 @@ mf query --metrics order_total --group-by order_id__is_food_order --limit 10 --o
 
 ```bash
 ✔ Success 🦄 - query completed after 1.53 seconds
+
 | METRIC_TIME   | IS_FOOD_ORDER   |   ORDER_TOTAL |
+
 |:--------------|:----------------|---------------:|
+
 | 2017-08-27    | True            |         568.92 |
+
 | 2017-08-26    | True            |         471.95 |
+
 | 2017-08-25    | True            |         452.93 |
+
 | 2017-08-24    | True            |         384.40 |
+
 | 2017-08-23    | True            |         423.61 |
+
 | 2017-08-22    | True            |         401.91 |
 ```
 
@@ -478,6 +657,8 @@ You can use this for frequently used queries. Replace `<name>` with the name of 
 
 ```bash
 dbt sl query --saved-query <name> # For dbt platform users (dbt v1 or v2) 
+
+
 
 mf query --saved-query <name> # For self-hosted users (dbt v1 or v2)
 ```
@@ -500,9 +681,14 @@ Add `--compile` (or `--explain` for v1 users) to your query to view the SQL gene
 
 ```bash
 # For dbt platform users (dbt v1 or v2) 
+
 dbt sl query --metrics order_total --group-by metric_time,is_food_order --limit 10 --order-by -metric_time --where "is_food_order = True" --start-time '2017-08-22' --end-time '2017-08-27' --compile
 
+
+
 # For self-hosted users (dbt v1 or v2)
+
+
 
 mf query --metrics order_total --group-by metric_time,is_food_order --limit 10 --order-by -metric_time --where "is_food_order = True" --start-time '2017-08-22' --end-time '2017-08-27' --explain
 ```
@@ -511,24 +697,43 @@ mf query --metrics order_total --group-by metric_time,is_food_order --limit 10 -
 
 ```bash
 ✔ Success 🦄 - query completed after 0.28 seconds
+
 🔎 SQL (remove --compile to see data or add --show-dataflow-plan to see the generated dataflow plan):
+
 select
+
  metric_time
+
  , is_food_order
+
  , sum(order_cost) as order_total
+
 from (
+
  select
+
    cast(ordered_at as date) as metric_time
+
    , is_food_order
+
    , order_cost
+
  from analytics.js_dbt_sl_demo.orders orders_src_1
+
  where cast(ordered_at as date) between cast('2017-08-22' as timestamp) and cast('2017-08-27' as timestamp)
+
 ) subq_3
+
 where is_food_order = True
+
 group by
+
  metric_time
+
  , is_food_order
+
 order by metric_time desc
+
 limit 10
 ```
 
@@ -540,7 +745,10 @@ Add the `--csv file_name.csv` flag to export the results of your query to a CSV.
 
 ```bash
 
+
 # For self-hosted users (dbt v1 or v2)
+
+
 
 mf query --metrics order_total --group-by metric_time,is_food_order --limit 10 --order-by -metric_time --where "is_food_order = True" --start-time '2017-08-22' --end-time '2017-08-27' --csv query_example.csv
 ```
@@ -549,6 +757,7 @@ mf query --metrics order_total --group-by metric_time,is_food_order --limit 10 -
 
 ```bash
 ✔ Success 🦄 - query completed after 0.83 seconds
+
 🖨 Successfully written query output to query_example.csv
 ```
 
@@ -560,6 +769,8 @@ Below is an example for querying metric data at a monthly grain:
 
 ```bash
 dbt sl query --metrics revenue --group-by metric_time__month # For dbt platform users (dbt v1 or v2) 
+
+
 
 mf query --metrics revenue --group-by metric_time__month # For self-hosted users (dbt v1 or v2)
 ```

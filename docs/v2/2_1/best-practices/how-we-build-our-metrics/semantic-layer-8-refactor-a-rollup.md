@@ -49,28 +49,51 @@ models/marts/locations.yml
 
 ```yaml
 semantic_models:
+
   - name: locations
+
     description: |
+
       Location dimension table. The grain of the table is one row per location.
+
     model: ref('locations')
+
     defaults:
+
       agg_time_dimension: opened_date
+
     entities:
+
       - name: location
+
         type: primary
+
         expr: location_id
+
     dimensions:
+
       - name: location_name
+
         type: categorical
+
       - name: opened_date
+
         expr: opened_date
+
         type: time
+
         type_params:
+
           time_granularity: day
+
     measures:
+
       - name: average_tax_rate
+
         description: Average tax rate.
+
         expr: tax_rate
+
         agg: average
 ```
 
@@ -88,135 +111,245 @@ tip
 
 1. 🎯 Let's aim at, to start, building a table at the `order_items` grain. We can aggregate supply costs up, map over the fields we want from products, such as price, and bring the `ordered_at` timestamp we need over from the orders table. You can see example code, copied below, in `models/marts/order_items.sql`.
 
-models/marts/order\_items.sql
+models/marts/order_items.sql
 
 ```sql
 with
 
+
+
 order_items as (
+
+
 
    select * from {{ ref('stg_order_items') }}
 
+
+
 ),
+
+
 
 orders as (
 
+
+
    select * from {{ ref('stg_orders')}}
 
+
+
 ),
+
+
 
 products as (
 
+
+
    select * from {{ ref('stg_products') }}
 
+
+
 ),
+
+
 
 supplies as (
 
+
+
    select * from {{ ref('stg_supplies') }}
 
+
+
 ),
+
+
 
 order_supplies_summary as (
 
+
+
    select
+
       product_id,
+
       sum(supply_cost) as supply_cost
+
+
 
    from supplies
 
+
+
    group by 1
+
 ),
+
+
 
 joined as (
 
+
+
    select
+
       order_items.*,
+
+
 
       orders.ordered_at,
 
+
+
       products.product_name,
+
       products.product_price,
+
       products.is_food_item,
+
       products.is_drink_item,
+
+
 
       order_supplies_summary.supply_cost
 
+
+
    from order_items
+
+
 
    left join orders on order_items.order_id  = orders.order_id
 
+
+
    left join products on order_items.product_id = products.product_id
+
+
 
    left join order_supplies_summary on order_items.product_id = order_supplies_summary.product_id
 
+
+
 )
+
+
 
 select * from joined
 ```
 
 2. 🏗️ Now we've got a table that looks more like what we want to feed into the Semantic Layer. Next, we'll **build a semantic model on top of this new mart** in `models/marts/order_items.yml`. Again, we'll identify our **entities, then dimensions, then measures**.
 
-models/marts/order\_items.yml
+models/marts/order_items.yml
 
 ```yml
 semantic_models:
+
    - name: order_item
+
       defaults:
+
          agg_time_dimension: ordered_at
+
       description: |
+
          Items contained in each order. The grain of the table is one row per order item.
+
       model: ref('order_items')
+
       entities:
+
          - name: order_item
+
            type: primary
+
            expr: order_item_id
+
          - name: order_id
+
            type: foreign
+
            expr: order_id
+
          - name: product
+
            type: foreign
+
            expr: product_id
+
       dimensions:
+
          - name: ordered_at
+
            expr: ordered_at
+
            type: time
+
            type_params:
+
              time_granularity: day
+
          - name: is_food_item
+
            type: categorical
+
          - name: is_drink_item
+
            type: categorical
+
       measures:
+
          - name: revenue
+
            description: The revenue generated for each order item. Revenue is calculated as a sum of revenue associated with each product in an order.
+
            agg: sum
+
            expr: product_price
+
          - name: food_revenue
+
            description: The revenue generated for each order item. Revenue is calculated as a sum of revenue associated with each product in an order.
+
            agg: sum
+
            expr: case when is_food_item then product_price else 0 end
+
          - name: drink_revenue
+
            description: The revenue generated for each order item. Revenue is calculated as a sum of revenue associated with each product in an order.
+
            agg: sum
+
            expr: case when is_drink_item then product_price else 0 end
+
          - name: median_revenue
+
            description: The median revenue generated for each order item.
+
            agg: median
+
            expr: product_price
 ```
 
 3. 📏 Finally, Let's **build a simple revenue metric** on top of our semantic model now.
 
-models/marts/order\_items.yml
+models/marts/order_items.yml
 
 ```yaml
 metrics:
+
   - name: revenue
+
     description: Sum of the product revenue for each order item. Excludes tax.
+
     type: simple
+
     label: Revenue
+
     type_params:
+
       measure: revenue
 ```
 
@@ -236,11 +369,17 @@ dbt sl query --metrics revenue --group-by metric_time__month
 
 ```shell
 ✔ Success 🦄 - query completed after 1.02 seconds
+
 | METRIC_TIME__MONTH   |   REVENUE |
+
 |:---------------------|----------:|
+
 | 2016-09-01 00:00:00  |  17032.00 |
+
 | 2016-10-01 00:00:00  |  20684.00 |
+
 | 2016-11-01 00:00:00  |  26338.00 |
+
 | 2016-12-01 00:00:00  |  10685.00 |
 ```
 

@@ -46,9 +46,13 @@ You can run queries by sending a `POST` request to the Discovery API, making sur
 
   ```shell
   curl 'YOUR_API_URL' \
+
     -H 'authorization: Bearer YOUR_TOKEN' \
+
     -H 'content-type: application/json'
+
     -X POST
+
     --data QUERY_BODY
   ```
 
@@ -56,10 +60,16 @@ Python example:
 
 ```python
 response = requests.post(
+
     'YOUR_API_URL',
+
     headers={"authorization": "Bearer "+YOUR_TOKEN, "content-type": "application/json"},
+
     json={"query": QUERY_BODY, "variables": VARIABLES}
+
 )
+
+
 
 metadata = response.json()['data'][ENDPOINT]
 ```
@@ -120,49 +130,93 @@ Use the [`... on`](https://www.apollographql.com/docs/react/data/fragments/) not
 
 ```graphql
 query ($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first, filter: { uniqueIds: "MODEL.PROJECT.MODEL_NAME" }) {
+
         edges {
+
           node {
+
             name
+
             ancestors(types: [Model, Source, Seed, Snapshot]) {
+
               ... on ModelAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
                 materializedType
+
                 executionInfo {
+
                   executeCompletedAt
+
                 }
+
               }
+
               ... on SourceAppliedStateNestedNode {
+
                 sourceName
+
                 name
+
                 resourceType
+
                 freshness {
+
                   maxLoadedAt
+
                 }
+
               }
+
               ... on SnapshotAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
                 executionInfo {
+
                   executeCompletedAt
+
                 }
+
               }
+
               ... on SeedAppliedStateNestedNode {
+
                 name
+
                 resourceType
+
                 executionInfo {
+
                   executeCompletedAt
+
                 }
+
               }
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -189,10 +243,15 @@ Below is a code example of the `PageInfo` object:
 
 ```graphql
 pageInfo {
+
   startCursor
+
   endCursor
+
   hasNextPage
+
 }
+
 totalCount # Total number of records across all pages
 ```
 
@@ -229,12 +288,19 @@ The example below uses a job's `models` list. The same `first` and `after` argum
 
 ```graphql
 query JobModelsPage($jobId: BigInt!, $runId: BigInt, $first: Int!, $after: String) {
+
   job(id: $jobId, runId: $runId) {
+
     models(first: $first, after: $after) {
+
       uniqueId
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 
@@ -242,10 +308,15 @@ First page variables:
 
 ```json
 {
+
   "jobId": 12345,
+
   "runId": 67890,
+
   "first": 10,
+
   "after": null
+
 }
 ```
 
@@ -253,10 +324,15 @@ For the next page, set `after` to the `paginationCursor` from the *last* row of 
 
 ```json
 {
+
   "jobId": 12345,
+
   "runId": 67890,
+
   "first": 10,
+
   "after": "Y3Vyc29yOm1vZGVsLm15X3Byb2plY3QuZGltX2N1c3RvbWVycw=="
+
 }
 ```
 
@@ -272,30 +348,55 @@ Below is an example that filters for models that have an error on their last run
 
 ```graphql
 query ModelsAndTests($environmentId: BigInt!, $first: Int!) {
+
   environment(id: $environmentId) {
+
     applied {
+
       models(first: $first, filter: { lastRunStatus: error }) {
+
         edges {
+
           node {
+
             name
+
             executionInfo {
+
               lastRunId
+
             }
+
           }
+
         }
+
       }
+
       tests(first: $first, filter: { status: "fail" }) {
+
         edges {
+
           node {
+
             name
+
             executionInfo {
+
               lastRunId
+
             }
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

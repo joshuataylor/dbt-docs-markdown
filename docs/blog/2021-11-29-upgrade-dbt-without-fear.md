@@ -2,7 +2,7 @@ On this page
 
 # How to Upgrade dbt Versions (Mostly) Without Fear
 
-November 29, 2021 · 9 min read
+November 29, 2021 · 10 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 
@@ -84,11 +84,19 @@ Your `dbt_project.yml` file lets you prevent users from running your dbt project
 ```yml
 #/dbt_project.yml
 
+
+
 name: 'your_company_project'
+
+
 
 version: '0.1.0'
 
+
+
 require-dbt-version: ">=0.17.2"
+
+
 
 ...
 ```

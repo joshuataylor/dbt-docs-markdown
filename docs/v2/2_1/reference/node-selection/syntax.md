@@ -63,12 +63,19 @@ Examples:
 
 ```bash
 dbt run --select "my_dbt_project_name"   # runs all models in your project
+
 dbt run --select "my_dbt_model"          # runs a specific model
+
 dbt run --select "path/to/my/models"     # runs all models in a specific directory
+
 dbt run --select "my_package.some_model" # run a specific model in a specific package
+
 dbt run --select "tag:nightly"           # run models with the "nightly" tag
+
 dbt run --select "path/to/models"        # run models contained in path/to/models
+
 dbt run --select "path/to/my_model.sql"  # run a specific model by its path
+
 dbt run --select "selector:my_selector"  # run the node set defined by the named selector in selectors.yml; available starting v1.12
 ```
 
@@ -85,21 +92,37 @@ Examples:
 
 ```bash
 # multiple arguments can be provided to --select
+
 dbt run --select "my_first_model my_second_model"
 
+
+
 # select my_model and all of its children
+
 dbt run --select "my_model+"     
 
+
+
 # select my_model, its children, and the parents of its children
+
 dbt run --select @my_model          
 
+
+
 # these arguments can be projects, models, directory paths, tags, or sources
+
 dbt run --select "tag:nightly my_model finance.base.*"
 
+
+
 # use methods and intersections for more complex selectors
+
 dbt run --select "path:marts/finance,tag:nightly,config.materialized:table"
 
+
+
 # combine a named selector with another method
+
 dbt run --select "selector:staging,tag:nightly"
 ```
 
@@ -115,7 +138,10 @@ Constructing and debugging your selection syntax can be challenging. To get a "p
 
 ```bash
 dbt ls --select "path/to/my/models" # Lists all models in a specific directory.
+
 dbt ls --select "source_status:fresher+" # Shows sources updated since the last dbt source freshness run.
+
 dbt ls --select state:modified+ # Displays nodes modified in comparison to a previous state.
+
 dbt ls --select "result:<status>+" state:modified+ --state ./<dbt-artifact-path> # Lists nodes that match certain result statuses and are modified.
 ```

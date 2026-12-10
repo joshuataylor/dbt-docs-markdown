@@ -1,4 +1,4 @@
-# About thread\_id
+# About thread_id
 
 The `thread_id` outputs an identifier for the current Python thread that is executing a node, like `Thread-1`.
 

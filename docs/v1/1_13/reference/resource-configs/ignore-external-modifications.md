@@ -1,13 +1,16 @@
-# ignore\_external\_modifications
+# ignore_external_modifications
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       ignore_external_modifications: true | false
 ```
 
@@ -17,9 +20,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         ignore_external_modifications: true | false
 ```
 
@@ -29,9 +36,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "ignore_external_modifications": true | false
+
     }
+
 ) }}
 ```
 
@@ -74,9 +85,13 @@ models/schema.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     config:
+
       state:
+
         ignore_external_modifications: false
 ```
 

@@ -20,35 +20,65 @@ You can use your production job's `id`.
 
 ```graphql
 query JobQueryExample {
+
   # Provide runId for looking at specific run, otherwise it defaults to latest run
+
   job(id: 940) {
+
     # Get all models from this job's latest run
+
     models(schema: "analytics", first: 10, after: "{somePaginationCursorValue}") {
+
       uniqueId
+
       executionTime
+
       paginationCursor
+
     }
 
+
+
     # Or query a single node
+
     source(uniqueId: "source.jaffle_shop.snowplow.event") {
+
       uniqueId
+
       sourceName
+
       name
+
       state
+
       maxLoadedAt
+
       criteria {
+
         warnAfter {
+
           period
+
           count
+
         }
+
         errorAfter {
+
           period
+
           count
+
         }
+
       }
+
       maxLoadedAtTimeAgoInS
+
     }
+
   }
+
 }
 ```
 

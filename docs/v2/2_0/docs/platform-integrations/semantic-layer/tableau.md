@@ -46,7 +46,7 @@ Alternatively, you can follow these steps to install the connector. Note that th
 ## Using the integration
 
 1. **Authentication** — Once you authenticate, the system will direct you to the data source page.
-2. **Access all Semantic Layer Objects** — Use the "ALL" data source to access all the metrics, dimensions, and entities configured in your Semantic Layer. Note that the "METRICS\_AND\_DIMENSIONS" data source has been deprecated and replaced by "ALL". Be sure to use a live connection since extracts are not supported at this time.
+2. **Access all Semantic Layer Objects** — Use the "ALL" data source to access all the metrics, dimensions, and entities configured in your Semantic Layer. Note that the "METRICS_AND_DIMENSIONS" data source has been deprecated and replaced by "ALL". Be sure to use a live connection since extracts are not supported at this time.
 3. **Access saved queries** — You can optionally access individual [saved queries](../../build/saved-queries.md) that you've defined. These will also show up as unique data sources when you log in.
 4. **Access worksheet** — From your data source selection, go directly to a worksheet in the bottom left-hand corner.
 5. **Query metrics and dimensions** — Then, you'll find all the metrics, dimensions, and entities that are available to query on the left side of your window based on your selection.

@@ -74,7 +74,7 @@ While it’s not currently possible to share sources across projects, it would b
 
  What if a model I've already built on from another project later becomes protected?
 
-This would be a breaking change for downstream consumers of that model. If the maintainers of the upstream project wish to remove the model (or “downgrade” its access modifier, effectively the same thing), they should mark that model for deprecation (using [deprecation\_date](../../reference/resource-properties/deprecation_date.md)), which will deliver a warning to all downstream consumers of that model.
+This would be a breaking change for downstream consumers of that model. If the maintainers of the upstream project wish to remove the model (or “downgrade” its access modifier, effectively the same thing), they should mark that model for deprecation (using [deprecation_date](../../reference/resource-properties/deprecation_date.md)), which will deliver a warning to all downstream consumers of that model.
 
 In the future, we plan for dbt to also be able to proactively flag this scenario in [continuous integration](../../docs/deploy/continuous-integration.md) for the maintainers of the upstream public model.
 
@@ -218,21 +218,33 @@ When using the dbt Semantic Layer in a [dbt Mesh](./mesh-1-intro.md) setting, we
 
 For example, let's say you have a public model (`fct_orders`) that lives in the `jaffle_finance` project. As you build your semantic model, use the following syntax to ref the model:
 
-models/metrics/semantic\_model\_name.yml
+models/metrics/semantic_model_name.yml
 
 ```yaml
 semantic_models:
+
   - name: customer_orders
+
     defaults:
+
       agg_time_dimension: first_ordered_at
+
     description: |
+
       Customer grain mart that aggregates customer orders.
+
     model: ref('jaffle_finance', 'fct_orders') # ref('project_name', 'model_name')
+
     entities:
+
       ...rest of configuration...
+
     dimensions:
+
       ...rest of configuration...
+
     measures:
+
       ...rest of configuration...
 ```
 

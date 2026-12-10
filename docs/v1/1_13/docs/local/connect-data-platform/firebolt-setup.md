@@ -31,18 +31,31 @@ profiles.yml
 
 ```yml
 <profile-name>:
+
   target: <target-name>
+
   outputs:
+
     <target-name>:
+
       type: firebolt
+
       client_id: "<id>"
+
       client_secret: "<secret>"
+
       database: "<database-name>"
+
       engine_name: "<engine-name>"
+
       account_name: "<account-name>"
+
       schema: <tablename-prefix>
+
       threads: 1
+
       #optional fields
+
       host: "<hostname>"
 ```
 
@@ -76,12 +89,19 @@ In dbt, database schemas are used to compartmentalize developer environments so 
 
 ```sql
 -- macros/generate_alias_name.sql
+
 {% macro generate_alias_name(custom_alias_name=none, node=none) -%}
+
     {%- if custom_alias_name is none -%}
+
         {{ node.schema }}__{{ node.name }}
+
     {%- else -%}
+
         {{ node.schema }}__{{ custom_alias_name | trim }}
+
     {%- endif -%}
+
 {%- endmacro %}
 ```
 

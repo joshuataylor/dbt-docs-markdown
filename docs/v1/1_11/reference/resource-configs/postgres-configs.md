@@ -21,18 +21,21 @@ In dbt-postgres, the following incremental materialization strategies are suppor
 
 "Unlogged" tables can be considerably faster than ordinary tables, as they are not written to the write-ahead log nor replicated to read replicas. They are also considerably less safe than ordinary tables. See [Postgres docs](https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-UNLOGGED) for details.
 
-my\_table.sql
+my_table.sql
 
 ```sql
 {{ config(materialized='table', unlogged=True) }}
 
+
+
 select ...
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +unlogged: true
 ```
 
@@ -46,16 +49,24 @@ Table models, incremental models, seeds, snapshots, and materialized views may h
 * `unique` (boolean, optional): whether the index should be [declared unique](https://www.postgresql.org/docs/9.4/indexes-unique.html)
 * `type` (string, optional): a supported [index type](https://www.postgresql.org/docs/current/indexes-types.html) (B-tree, Hash, GIN, etc)
 
-my\_table.sql
+my_table.sql
 
 ```sql
 {{ config(
+
     materialized = 'table',
+
     indexes=[
+
       {'columns': ['column_a'], 'type': 'hash'},
+
       {'columns': ['column_a', 'column_b'], 'unique': True},
+
     ]
+
 )}}
+
+
 
 select ...
 ```
@@ -64,27 +75,41 @@ If one or more indexes are configured on a resource, dbt will run `create index`
 
 ```sql
 create index if not exists
+
 "3695050e025a7173586579da5b27d275"
+
 on "my_target_database"."my_target_schema"."indexed_model" 
+
 using hash
+
 (column_a);
 
+
+
 create unique index if not exists
+
 "1bf5f4a6b48d2fd1a9b0470f754c1b0d"
+
 on "my_target_database"."my_target_schema"."indexed_model" 
+
 (column_a, column_b);
 ```
 
 You can also configure indexes for a number of resources at once:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   project_name:
+
     subdirectory:
+
       +indexes:
+
         - columns: ['column_a']
+
           type: hash
 ```
 
@@ -99,16 +124,23 @@ The Postgres adapter supports [materialized views](https://www.postgresql.org/do
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: materialized_view
+
     +on_configuration_change: apply | continue | fail
+
     +indexes:
+
       - columns: [<column-name>]
+
         unique: true | false
+
         type: hash | btree
 ```
 
@@ -118,32 +150,51 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: materialized_view
+
       on_configuration_change: apply | continue | fail
+
       indexes:
+
         - columns: [<column-name>]
+
           unique: true | false
+
           type: hash | btree
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized="materialized_view",
+
     on_configuration_change="apply" | "continue" | "fail",
+
     indexes=[
+
         {
+
             "columns": ["<column-name>"],
+
             "unique": true | false,
+
             "type": "hash" | "btree",
+
         }
+
     ]
+
 ) }}
 ```
 

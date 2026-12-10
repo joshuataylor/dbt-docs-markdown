@@ -18,32 +18,59 @@ You can specify the `environmentId`, filter by the database, and limit to the fi
 
 ```graphql
 query {
+
   environment(id: 834) {
+
     applied {
+
       snapshots(
+
         filter: {
+
           database: "analytics"
+
         }, 
+
         first: 100
+
       ) {
+
         edges {
+
           node {
+
             executionInfo {
+
               compileCompletedAt
+
               compileStartedAt
+
               executeCompletedAt
+
               executeStartedAt
+
               executionTime
+
               lastRunStatus
+
               lastRunId
+
             }
+
             fqn
+
             name
+
           }
+
         }
+
       }
+
     }
+
   }
+
 }
 ```
 

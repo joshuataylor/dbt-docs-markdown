@@ -28,28 +28,51 @@ Here is an example of dbt-extrica profiles. At a minimum, you need to specify `t
 
 ```yaml
 <profile-name>:
+
   outputs:
+
     dev:
+
       type: extrica
+
       method: jwt 
+
       username: [username for jwt auth]
+
       password: [password for jwt auth]  
+
       host: [extrica hostname]
+
       port: [port number]
+
       schema: [dev_schema]
+
       catalog: [catalog_name]
+
       threads: [1 or more]
 
+
+
     prod:
+
       type: extrica
+
       method: jwt 
+
       username: [username for jwt auth]
+
       password: [password for jwt auth]  
+
       host: [extrica hostname]
+
       port: [port number]
+
       schema: [dev_schema]
+
       catalog: [catalog_name]
+
       threads: [1 or more]
+
   target: dev
 ```
 

@@ -12,23 +12,39 @@
 ```jinja
 {% macro make_cool(uncool_id) %}
 
+
+
     do_cool_thing({{ uncool_id }})
+
+
 
 {% endmacro %}
 ```
 
 ```sql
 select
+
     entity_id,
+
     entity_type,
+
     {% if this %}
+
+
 
         {{ that }},
 
+
+
     {% else %}
+
+
 
         {{ the_other_thing }},
 
+
+
     {% endif %}
+
     {{ make_cool('uncool_id') }} as cool_id
 ```

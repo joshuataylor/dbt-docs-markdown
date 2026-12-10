@@ -22,9 +22,13 @@ dbt v2 resolves relative `--state` paths against the directory you ran dbt from,
 
 ```shell
 # Looks for ./tmp/state/manifest.json, relative to where you ran the command
+
 dbt ls --project-dir projects/data_warehouse --select "state:modified" --state tmp/state
 
+
+
 # Looks for /full/path/to/tmp/state/manifest.json
+
 dbt ls --project-dir projects/data_warehouse --select "state:modified" --state /full/path/to/tmp/state
 ```
 
@@ -62,6 +66,7 @@ After issuing one of the above commands, you can reference the results by adding
 
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
+
 dbt run --select "result:<status>" --defer --state path/to/prod/artifacts
 ```
 
@@ -84,7 +89,7 @@ The state and result selectors can also be combined in a single invocation of db
 dbt run --select "result:<status>+" state:modified+ --defer --state ./<dbt-artifact-path>
 ```
 
-### The "source\_status" status
+### The "source_status" status
 
 Another element of job state is the `source_status` of a prior dbt invocation. After executing `dbt source freshness`, for example, dbt creates the `sources.json` artifact which contains execution times and `max_loaded_at` dates for dbt sources. You can read more about `sources.json` on the ['sources'](../artifacts/sources-json.md) page.
 
@@ -98,7 +103,9 @@ After issuing the `dbt source freshness` command, you can reference the source f
 
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
+
 dbt source freshness # must be run again to compare current to previous state
+
 dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
 ```
 

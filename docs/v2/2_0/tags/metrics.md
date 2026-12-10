@@ -52,7 +52,7 @@ Query metrics and metadata in your dbt project with the MetricFlow commands.
 
 ## [MetricFlow time spine](../docs/build/metricflow-time-spine.md)
 
-MetricFlow expects a default time spine table called metricflow\_time\_spine
+MetricFlow expects a default time spine table called metricflow_time_spine
 
 ## [Migrate to the latest YAML spec](../docs/build/latest-metrics-spec.md)
 

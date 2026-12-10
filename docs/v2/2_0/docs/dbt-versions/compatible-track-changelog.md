@@ -34,25 +34,46 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.12.6
 
+
+
 # shared interfaces
+
 dbt-adapters==1.24.5
+
 dbt-common==1.38.0
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.4
+
 dbt-state==2.62.10
 
+
+
 # adapters
+
 dbt-athena==1.11.1
+
 dbt-bigquery==1.12.3
+
 dbt-databricks==1.13.0
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.11.0
+
 dbt-redshift==1.11.2
+
 dbt-snowflake==1.12.5
+
 dbt-spark==1.10.3
+
 dbt-synapse==1.8.5
+
 dbt-teradata==1.12.1
+
 dbt-trino==1.11.0
 ```
 
@@ -115,25 +136,46 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.12.5
 
+
+
 # shared interfaces
+
 dbt-adapters==1.24.5
+
 dbt-common==1.38.0
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.4
+
 dbt-state==2.61.0
 
+
+
 # adapters
+
 dbt-athena==1.11.1
+
 dbt-bigquery==1.12.1
+
 dbt-databricks==1.12.7
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.11.0
+
 dbt-redshift==1.11.1
+
 dbt-snowflake==1.12.3
+
 dbt-spark==1.10.3
+
 dbt-synapse==1.8.5
+
 dbt-teradata==1.11.0
+
 dbt-trino==1.10.6
 ```
 
@@ -164,25 +206,46 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.12.0
 
+
+
 # shared interfaces
+
 dbt-adapters==1.24.5
+
 dbt-common==1.38.0
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.4
+
 dbt-state==2.42.0
 
+
+
 # adapters
+
 dbt-athena==1.11.0
+
 dbt-bigquery==1.12.0
+
 dbt-databricks==1.12.4
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.11.0
+
 dbt-redshift==1.11.0
+
 dbt-snowflake==1.12.0
+
 dbt-spark==1.10.3
+
 dbt-synapse==1.8.5
+
 dbt-teradata==1.11.0
+
 dbt-trino==1.10.3
 ```
 
@@ -223,24 +286,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.11.12
 
+
+
 # shared interfaces
+
 dbt-adapters==1.22.10
+
 dbt-common==1.37.5
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.4
 
+
+
 # adapters
+
 dbt-athena==1.10.2
+
 dbt-bigquery==1.11.1
+
 dbt-databricks==1.12.2
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.10.2
+
 dbt-redshift==1.10.2
+
 dbt-snowflake==1.11.6
+
 dbt-spark==1.10.3
+
 dbt-synapse==1.8.5
+
 dbt-teradata==1.10.3
+
 dbt-trino==1.10.2
 ```
 
@@ -272,24 +355,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.11.11
 
+
+
 # shared interfaces
+
 dbt-adapters==1.22.10
+
 dbt-common==1.37.5
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.4
 
+
+
 # adapters
+
 dbt-athena==1.10.1
+
 dbt-bigquery==1.11.1
+
 dbt-databricks==1.12.1
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.10.0
+
 dbt-redshift==1.10.1
+
 dbt-snowflake==1.11.5
+
 dbt-spark==1.10.1
+
 dbt-synapse==1.8.5
+
 dbt-teradata==1.10.2
+
 dbt-trino==1.10.2
 ```
 
@@ -327,24 +430,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.11.8
 
+
+
 # shared interfaces
+
 dbt-adapters==1.22.10
+
 dbt-common==1.37.3
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.2
 
+
+
 # adapters
+
 dbt-athena==1.10.0
+
 dbt-bigquery==1.11.1
+
 dbt-databricks==1.11.7
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.10.0
+
 dbt-redshift==1.10.1
+
 dbt-snowflake==1.11.4
+
 dbt-spark==1.10.1
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.2
+
 dbt-trino==1.10.1
 ```
 
@@ -390,24 +513,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.11.6
 
+
+
 # shared interfaces
+
 dbt-adapters==1.22.6
+
 dbt-common==1.37.2
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.1
 
+
+
 # adapters
+
 dbt-athena==1.10.0
+
 dbt-bigquery==1.11.0
+
 dbt-databricks==1.11.5
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.10.0
+
 dbt-redshift==1.10.1
+
 dbt-snowflake==1.11.2
+
 dbt-spark==1.10.1
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.1
+
 dbt-trino==1.10.1
 ```
 
@@ -444,24 +587,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.10.19
 
+
+
 # shared interfaces
+
 dbt-adapters==1.22.5
+
 dbt-common==1.37.2
+
 dbt-extractor==0.6.0
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-sl-sdk[sync]==0.13.1
 
+
+
 # adapters
+
 dbt-athena==1.10.0
+
 dbt-bigquery==1.11.0
+
 dbt-databricks==1.10.19
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.10.0
+
 dbt-redshift==1.10.0
+
 dbt-snowflake==1.11.1
+
 dbt-spark==1.9.3
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.1
+
 dbt-trino==1.10.1
 ```
 
@@ -493,24 +656,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.10.15
 
+
+
 # shared interfaces
+
 dbt-adapters==1.16.7
+
 dbt-common==1.33.0
+
 dbt-semantic-interfaces==0.9.0
 
+
+
 # adapters
+
 dbt-athena==1.9.5
+
 dbt-bigquery==1.10.3
+
 dbt-databricks==1.10.15
+
 dbt-extractor==0.6.0
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.1
+
 dbt-redshift==1.9.5
+
 dbt-sl-sdk[sync]==0.13.0
+
 dbt-snowflake==1.10.3
+
 dbt-spark==1.9.3
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.0
+
 dbt-trino==1.9.3
 ```
 
@@ -549,24 +732,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.10.15
 
+
+
 # shared interfaces
+
 dbt-adapters==1.16.7
+
 dbt-common==1.33.0
+
 dbt-semantic-interfaces==0.9.0
 
+
+
 # adapters
+
 dbt-athena==1.9.5
+
 dbt-bigquery==1.10.3
+
 dbt-databricks==1.10.15
+
 dbt-extractor==0.6.0
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.1
+
 dbt-redshift==1.9.5
+
 dbt-sl-sdk[sync]==0.13.0
+
 dbt-snowflake==1.10.3
+
 dbt-spark==1.9.3
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.0
+
 dbt-trino==1.9.3
 ```
 
@@ -602,24 +805,44 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.10.13
 
+
+
 # shared interfaces
+
 dbt-adapters==1.16.7
+
 dbt-common==1.33.0
+
 dbt-semantic-interfaces==0.9.0
 
+
+
 # adapters
+
 dbt-athena==1.9.5
+
 dbt-bigquery==1.10.2
+
 dbt-databricks==1.10.14
+
 dbt-extractor==0.6.0
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.1
+
 dbt-redshift==1.9.5
+
 dbt-sl-sdk[sync]==0.13.0
+
 dbt-snowflake==1.10.2
+
 dbt-spark==1.9.3
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.0
+
 dbt-trino==1.9.3
 ```
 
@@ -649,25 +872,46 @@ This compatible release includes functionality from the following versions of db
 ```text
 dbt-core==1.10.11
 
+
+
 # shared interfaces
+
 dbt-adapters==1.16.6
+
 dbt-common==1.29.0
+
 dbt-semantic-interfaces==0.9.0
 
+
+
 # adapters
+
 dbt-athena==1.9.5
+
 dbt-bigquery==1.10.2
+
 dbt-databricks==1.10.12
+
 dbt-extractor==0.6.0
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.1
+
 dbt-protos==1.0.348
+
 dbt-redshift==1.9.5
+
 dbt-sl-sdk[sync]==0.13.0
+
 dbt-snowflake==1.10.2
+
 dbt-spark==1.9.3
+
 dbt-synapse==1.8.4
+
 dbt-teradata==1.10.0
+
 dbt-trino==1.9.3
 ```
 
@@ -720,24 +964,44 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.10.8
 
+
+
 # shared interfaces
+
 dbt-adapters==1.16.3
+
 dbt-common==1.27.1
+
 dbt-semantic-interfaces==0.9.0
+
 dbt-extractor==0.6.0
+
 dbt-protos==1.0.348
 
+
+
 # dbt-adapters
+
 dbt-athena==1.9.4
+
 dbt-bigquery==1.10.1
+
 dbt-databricks==1.10.10
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.5
+
 dbt-snowflake==1.10.0
+
 dbt-spark==1.9.3
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.3
+
 dbt-trino==1.9.3
 ```
 
@@ -773,26 +1037,48 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.8
 
+
+
 # shared interfaces
+
 dbt-adapters==1.15.3
+
 dbt-common==1.25.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.4
+
 dbt-bigquery==1.9.1
+
 dbt-databricks==1.9.7
+
 dbt-extractor==0.6.0
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.0
+
 dbt-protos==1.0.317
+
 dbt-redshift==1.9.5
+
 dbt-sl-sdk-internal[sync]==0.7.0
+
 dbt-sl-sdk[sync]==0.7.0
+
 dbt-snowflake==1.9.4
+
 dbt-spark==1.9.2
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.2
+
 dbt-trino==1.9.2
 ```
 
@@ -834,22 +1120,40 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.4
 
+
+
 # shared interfaces
+
 dbt-adapters==1.14.8
+
 dbt-common==1.24.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.4
+
 dbt-bigquery==1.9.1
+
 dbt-databricks==1.9.7
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.5
+
 dbt-snowflake==1.9.4
+
 dbt-spark==1.9.2
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.2
+
 dbt-trino==1.9.1
 ```
 
@@ -887,22 +1191,40 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.4
 
+
+
 # shared interfaces
+
 dbt-adapters==1.14.5
+
 dbt-common==1.17.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.3
+
 dbt-bigquery==1.9.1
+
 dbt-databricks==1.9.7
+
 dbt-fabric==1.9.4
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.3
+
 dbt-snowflake==1.9.2
+
 dbt-spark==1.9.2
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.2
+
 dbt-trino==1.9.1
 ```
 
@@ -932,22 +1254,40 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.3
 
+
+
 # shared interfaces
+
 dbt-adapters==1.14.1
+
 dbt-common==1.15.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.2
+
 dbt-bigquery==1.9.1
+
 dbt-databricks==1.9.7
+
 dbt-fabric==1.9.2
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.1
+
 dbt-snowflake==1.9.2
+
 dbt-spark==1.9.2
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.1
+
 dbt-trino==1.9.0
 ```
 
@@ -991,22 +1331,40 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.2
 
+
+
 # shared interfaces
+
 dbt-adapters==1.14.0
+
 dbt-common==1.14.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.1
+
 dbt-bigquery==1.9.1
+
 dbt-databricks==1.9.4
+
 dbt-fabric==1.9.0
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.0
+
 dbt-snowflake==1.9.1
+
 dbt-spark==1.9.1
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.1
+
 dbt-trino==1.9.0
 ```
 
@@ -1047,22 +1405,40 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.1
 
+
+
 # shared interfaces
+
 dbt-adapters==1.13.1
+
 dbt-common==1.14.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.0
+
 dbt-bigquery==1.9.1
+
 dbt-databricks==1.9.1
+
 dbt-fabric==1.9.0
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.0
+
 dbt-snowflake==1.9.0
+
 dbt-spark==1.9.0
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.9.0
+
 dbt-trino==1.9.0
 ```
 
@@ -1091,22 +1467,40 @@ This release includes functionality from the following versions of dbt v1 OSS:
 ```text
 dbt-core==1.9.0
 
+
+
 # shared interfaces
+
 dbt-adapters==1.10.4
+
 dbt-common==1.14.0
+
 dbt-semantic-interfaces==0.7.4
 
+
+
 # adapters
+
 dbt-athena==1.9.0
+
 dbt-bigquery==1.9.0
+
 dbt-databricks==1.9.0
+
 dbt-fabric==1.8.8
+
 dbt-postgres==1.9.0
+
 dbt-redshift==1.9.0
+
 dbt-snowflake==1.9.0
+
 dbt-spark==1.9.0
+
 dbt-synapse==1.8.2
+
 dbt-teradata==1.8.2
+
 dbt-trino==1.8.5
 ```
 

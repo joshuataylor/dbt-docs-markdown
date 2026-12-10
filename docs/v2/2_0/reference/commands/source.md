@@ -23,29 +23,54 @@ models/\<filename>.yml
 ```yaml
 
 
+
+
 sources:
+
   - name: jaffle_shop
+
     database: raw
+
     config:
+
       freshness: # changed to config in v1.9
+
         warn_after: {count: 12, period: hour}
+
         error_after: {count: 24, period: hour}
+
+
 
       loaded_at_field: _etl_loaded_at # changed to config in v1.10
 
+
+
     tables:
+
       - name: customers
 
+
+
       - name: orders
+
         config:
+
           freshness: 
+
             warn_after: {count: 6, period: hour}
+
             error_after: {count: 12, period: hour}
+
             filter: datediff('day', _etl_loaded_at, current_timestamp) < 2
 
+
+
       - name: product_skus
+
         config:
+
           freshness: null 
+
           
 ```
 
@@ -61,9 +86,13 @@ By default, `dbt freshness` evaluates every source and model in your project tha
 
 ```bash
 # Evaluate freshness for all Snowplow tables:
+
 $ dbt freshness --select "source:snowplow"
 
+
+
 # Evaluate freshness for a particular source table:
+
 $ dbt freshness --select "source:snowplow.event"
 ```
 

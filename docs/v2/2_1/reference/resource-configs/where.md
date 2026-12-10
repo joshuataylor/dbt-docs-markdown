@@ -8,7 +8,9 @@ The `where` condition is templated into the test query by replacing the resource
 
 ```sql
 select *
+
 from my_model
+
 where my_column is null
 ```
 
@@ -16,7 +18,9 @@ If the `where` config is set to `where date_column = current_date`, then the tes
 
 ```sql
 select *
+
 from (select * from my_model where date_column = current_date) dbt_subquery
+
 where my_column is null
 ```
 
@@ -30,20 +34,35 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
   - name: large_table
+
     columns:
+
       - name: my_column
+
         data_tests:
+
           - accepted_values:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 values: ["a", "b", "c"]
+
               config:
+
                 where: "date_column = current_date"
+
       - name: other_column
+
         data_tests:
+
           - not_null:
+
               config: 
+
                 where: "date_column < current_date"
 ```
 
@@ -60,9 +79,15 @@ macros/\<filename>.sql
 ```sql
 {% test <testname>(model, column_name) %}
 
+
+
 {{ config(where = "date_column = current_date") }}
 
+
+
 select ...
+
+
 
 {% endtest %}
 ```
@@ -71,15 +96,21 @@ select ...
 
 Set the default for all tests in a package or project:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   +where: "date_column = current_date"
+
   
+
   <package_name>:
+
     +where: >
+
         date_column = current_date
+
         and another_column is not null
 ```
 
@@ -109,46 +140,82 @@ models/config.yml
 
 ```yml
 models:
+
   - name: my_model
+
     columns:
+
       - name: id
+
         data_tests:
+
           - unique:
+
               config:
+
                 where: "date_column > __3_days_ago__"  # placeholder string for static config
 ```
 
-macros/custom\_get\_where\_subquery.sql
+macros/custom_get_where_subquery.sql
 
 ```sql
 {% macro get_where_subquery(relation) -%}
+
     {% set where = config.get('where') %}
+
     {% if where %}
+
         {% if "_days_ago__" in where %}
+
             {# replace placeholder string with result of custom macro #}
+
             {% set where = replace_days_ago(where) %}
+
         {% endif %}
+
         {%- set filtered -%}
+
             (select * from {{ relation }} where {{ where }}) dbt_subquery
+
         {%- endset -%}
+
         {% do return(filtered) %}
+
     {%- else -%}
+
         {% do return(relation) %}
+
     {%- endif -%}
+
 {%- endmacro %}
 
+
+
 {% macro replace_days_ago(where_string) %}
+
     {# Use regex to search the pattern for the number days #}
+
     {# Default to 3 days when no number found #}
+
     {% set re = modules.re %}
+
     {% set days = 3 %}
+
     {% set pattern = '__(\d+)_days_ago__' %}
+
     {% set match = re.search(pattern, where_string) %}
+
     {% if match %}
+
         {% set days = match.group(1) | int %}        
+
     {% endif %}
+
     {% set n_days_ago = dbt.dateadd('day', -days, current_timestamp()) %}
+
     {% set result = re.sub(pattern, n_days_ago, where_string) %}
+
     {{ return(result) }}
+
 {% endmacro %}
 ```

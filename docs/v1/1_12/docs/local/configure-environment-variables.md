@@ -10,7 +10,9 @@ dbt v2 automatically loads environment variables from a `.env` file in your curr
 
    ```env
    DBT_MY_DATABASE=my_database
+
    DBT_MY_SCHEMA=my_schema
+
    DBT_SECRET_KEY=my_secret_value
    ```
 
@@ -18,12 +20,19 @@ dbt v2 automatically loads environment variables from a `.env` file in your curr
 
    ```yaml
    my_profile:
+
      target: dev
+
      outputs:
+
        dev:
+
          type: snowflake
+
          account: my_account
+
          database: "{{ env_var('DBT_MY_DATABASE') }}"
+
          schema: "{{ env_var('DBT_MY_SCHEMA') }}"
    ```
 
@@ -31,12 +40,19 @@ dbt v2 automatically loads environment variables from a `.env` file in your curr
 
    ```shell
    dbtf debug
+
    ...
+
    Debugging connection:
+
    "authenticator": "my_authenticator",
+
    "account": "my_account",
+
    "user": "my_user",
+
    "database": "my_database",        # Loaded from DBT_MY_DATABASE in .env
+
    "schema": "my_schema",            # Loaded from DBT_MY_SCHEMA in .env
    ```
 

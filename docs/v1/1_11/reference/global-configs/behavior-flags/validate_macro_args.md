@@ -1,6 +1,6 @@
 # Macro argument validation
 
-| validate\_macro\_args      | dbt **v1 Latest** | dbt v1 |
+| validate_macro_args        | dbt **v1 Latest** | dbt v1 |
 | -------------------------- | ----------------- | ------ |
 | Introduced                 | 2025.03           | 1.10.0 |
 | Matured (default → `true`) | 2026.09           | 1.12.0 |
@@ -19,9 +19,13 @@ macros/filename.yml
 
 ```yaml
 macros:
+
   - name: <macro name>
+
     arguments:
+
       - name: <arg name>
+
         type: <string>
 ```
 
@@ -56,20 +60,24 @@ If `InvalidMacroAnnotation` warnings are appearing at parse time (or causing par
 
 To silence the warnings without fixing the YAML, use `warn_error_options`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   warn_error_options:
+
     silence:
+
       - InvalidMacroAnnotation
 ```
 
 To opt out of this behavior, set the flag to `false`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   validate_macro_args: false
 ```

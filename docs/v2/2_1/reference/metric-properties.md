@@ -34,14 +34,14 @@ In the latest YAML spec, you can define metrics on a model that has semantic mod
 
 ### Properties by metric type (latest spec)
 
-| Metric type                                                    | Key properties                                                                                                                  |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| All                                                            | name, type, description, label, hidden, filter, config                                                                          |
-| [Simple](../docs/build/simple.md)         | agg, expr, time\_granularity, agg\_time\_dimension, join\_to\_timespine, fill\_nulls\_with; optionally non\_additive\_dimension |
-| [Derived](../docs/build/derived.md)       | expr, input\_metrics (each with optional alias, filter, offset\_window)                                                         |
-| [Ratio](../docs/build/ratio.md)           | numerator, denominator (each a metric name or a dict with name, filter, alias)                                                  |
-| [Conversion](../docs/build/conversion.md) | entity, calculation, base\_metric, conversion\_metric, window; optional constant\_properties                                    |
-| [Cumulative](../docs/build/cumulative.md) | input\_metric, window, grain\_to\_date, period\_agg                                                                             |
+| Metric type                                                    | Key properties                                                                                                         |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| All                                                            | name, type, description, label, hidden, filter, config                                                                 |
+| [Simple](../docs/build/simple.md)         | agg, expr, time_granularity, agg_time_dimension, join_to_timespine, fill_nulls_with; optionally non_additive_dimension |
+| [Derived](../docs/build/derived.md)       | expr, input_metrics (each with optional alias, filter, offset_window)                                                  |
+| [Ratio](../docs/build/ratio.md)           | numerator, denominator (each a metric name or a dict with name, filter, alias)                                         |
+| [Conversion](../docs/build/conversion.md) | entity, calculation, base_metric, conversion_metric, window; optional constant_properties                              |
+| [Cumulative](../docs/build/cumulative.md) | input_metric, window, grain_to_date, period_agg                                                                        |
 
 **Cross-model metrics:** Metrics under a model's `metrics:` list can only reference that semantic model. Metrics that depend on other semantic models (for example, cross-model cumulative, ratio, derived, or conversion) go in a top-level `metrics:` block (outside `models:`). This can live in the same YAML file or a separate file.
 

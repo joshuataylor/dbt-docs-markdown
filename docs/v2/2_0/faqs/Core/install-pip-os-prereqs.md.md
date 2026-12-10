@@ -10,7 +10,9 @@ To install Python and other dependencies:
 
 ```shell
 
+
 sudo yum install redhat-rpm-config gcc libffi-devel \
+
   python-devel openssl-devel
 ```
 
@@ -21,6 +23,7 @@ The MacOS requires Python 3.8 or higher to successfully install and run dbt v1.
 To check the Python version:
 
 ```shell
+
 
 python --version
 ```
@@ -37,9 +40,13 @@ To install Python and other dependencies:
 
 ```shell
 
+
 sudo apt-get install git libpq-dev python-dev python3-pip
+
 sudo apt-get remove python-cffi
+
 sudo pip install --upgrade cffi
+
 pip install cryptography~=3.4
 ```
 

@@ -42,6 +42,7 @@ The dbt v2 [installation script](../docs/local/install-dbt.md) already provides 
 
 ```shell
 dbtf build --select my_model      # Runs locally, on your installed v2 binary
+
 dbt-cli build --select my_model   # Runs on dbt platform, on your environment's release track
 ```
 
@@ -64,6 +65,7 @@ Follow these steps to set up an alias:
 
    ```shell
    # ~/.zshrc or ~/.bashrc
+
    alias dbt-cli="/opt/homebrew/bin/dbt"
    ```
 
@@ -77,6 +79,7 @@ Follow these steps to set up an alias:
 
    ```shell
    dbtf --version
+
    dbt-cli --version
    ```
 
@@ -126,14 +129,24 @@ Agents run shell commands the same way a script does, so they inherit `$PATH` bu
 ```markdown
 ## dbt command routing
 
+
+
 Replace the paths below with the output of `which -a dbt` on this machine.
 
+
+
 - Use `$HOME/.local/bin/dbt` for local dbt v2 commands. It runs on this machine
+
   against `profiles.yml`.
+
 - Use `/opt/homebrew/bin/dbt` for dbt platform CLI commands. It runs on
+
   dbt platform against the environment's release track.
+
 - Never substitute one for the other.
+
 - Run dbt commands from the repository root.
+
 - Ask before running any command that creates or modifies warehouse objects.
 ```
 
@@ -194,8 +207,11 @@ The dbt VS Code extension runs dbt v2 as a local process, so environment variabl
 
 ```shell
 # .env
+
 DBT_MY_DATABASE=my_database
+
 DBT_MY_SCHEMA=my_dev_schema
+
 DBT_TARGET_SCHEMA=analytics_dev
 ```
 
@@ -205,13 +221,21 @@ Reference these variables in your `profiles.yml` or elsewhere in your dbt projec
 
 ```yaml
 # profiles.yml
+
 my_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake
+
       account: my_account
+
       database: "{{ env_var('DBT_MY_DATABASE') }}"
+
       schema: "{{ env_var('DBT_MY_SCHEMA') }}"
 ```
 
@@ -225,13 +249,17 @@ Commit a `.env.example` file with the list of required variables to your repo. E
 
 ```shell
 # .env.example (committed to version control)
+
 DBT_MY_DATABASE=            # Your development database name
+
 DBT_MY_SCHEMA=              # Your personal dev schema, for example dbt_yourname
+
 DBT_TARGET_SCHEMA=          # Target schema for dbt output
 ```
 
 ```shell
 # Developer setup: copy the example and fill in your values
+
 cp .env.example .env
 ```
 
@@ -271,6 +299,7 @@ By default, the dbt v2 [installation instructions](../docs/local/install-dbt.md)
 
 ```shell
 # macOS / Linux
+
 pip install dbt
 ```
 
@@ -299,6 +328,7 @@ To get started with their template:
 
 ```shell
 # Clone the devcontainer template into your project
+
 curl -fsSL https://raw.githubusercontent.com/brooklyn-data/dbt-fusion-devcontainer/main/setup.sh | sh
 ```
 
@@ -322,9 +352,13 @@ To make this easy to remember, add a `dev` target to your project's `Makefile`:
 
 ```makefile
 # Makefile
+
 .PHONY: dev
+
 dev:
+
 	dbt system update
+
 	dbt debug
 ```
 
@@ -350,6 +384,7 @@ Your logs include lines such as the following while dbt v2 resolves cross-projec
 
 ```text
 Downloading publication artifact for <upstream_project> (resolving cross-project refs)
+
 Downloaded publication artifact for <upstream_project> to <path> (resolving cross-project refs)
 ```
 
@@ -367,6 +402,7 @@ Auto-deferral is also on by default. When a [`dbt_cloud.yml`](../reference/dbt_c
 
   ```shell
   dbt run --no-defer
+
   dbt compile --no-defer
   ```
 

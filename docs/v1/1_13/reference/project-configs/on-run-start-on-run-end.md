@@ -1,9 +1,10 @@
 # on-run-start & on-run-end
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 on-run-start: sql-statement | [sql-statement]
+
 on-run-end: sql-statement | [sql-statement]
 ```
 
@@ -25,16 +26,17 @@ A SQL statement (or list of SQL statements) to be run at the start or end of the
 
 This leverages the [schemas](../dbt-jinja-functions/schemas.md) variable that is only available in an `on-run-end` hook.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 on-run-end:
+
   - "{% for schema in schemas %}grant usage on schema {{ schema }} to group reporter; {% endfor %}"
 ```
 
 ### Call a macro to grant privileges
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 on-run-end: "{{ grant_select(schemas) }}"

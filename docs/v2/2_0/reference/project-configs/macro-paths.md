@@ -1,6 +1,6 @@
 # macro-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 macro-paths: [directorypath]
@@ -19,7 +19,6 @@ Paths specified in `macro-paths` must be relative to the location of your `dbt_p
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     macro-paths: ["macros"]
     ```
@@ -27,7 +26,6 @@ Paths specified in `macro-paths` must be relative to the location of your `dbt_p
 * ❌ **Don't:**
 
   * Avoid absolute paths:
-
     ```yml
     macro-paths: ["/Users/username/project/macros"]
     ```
@@ -36,7 +34,7 @@ Paths specified in `macro-paths` must be relative to the location of your `dbt_p
 
 ### Use a subdirectory named `custom_macros` instead of `macros`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 macro-paths: ["custom_macros"]

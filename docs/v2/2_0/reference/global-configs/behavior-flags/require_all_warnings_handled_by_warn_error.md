@@ -1,10 +1,10 @@
 # Warn-error handler for all warnings
 
-| require\_all\_warnings\_handled\_by\_warn\_error | dbt **v1 Latest** | dbt v1 |
-| ------------------------------------------------ | ----------------- | ------ |
-| Introduced                                       | 2025.06           | 1.10.0 |
-| Matured (default → `true`)                       | 2026.09           | 1.12.0 |
-| Removed                                          | —                 | —      |
+| require_all_warnings_handled_by_warn_error | dbt **v1 Latest** | dbt v1 |
+| ------------------------------------------ | ----------------- | ------ |
+| Introduced                                 | 2025.06           | 1.10.0 |
+| Matured (default → `true`)                 | 2026.09           | 1.12.0 |
+| Removed                                    | —                 | —      |
 
 Starting in dbt v1.12, the `require_all_warnings_handled_by_warn_error` flag defaults to `true`.
 
@@ -28,15 +28,21 @@ Example warnings that switch from "log only" to "error" for `warn_error: true` u
 
 If a job using `warn_error: true` or `--warn-error` fails with `EventCompilationError` at parse or run time for an event class that previously only appeared as a log line, you can silence specific warnings with `warn_error_options`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   warn_error_options:
+
     silence:
+
       - JinjaLogWarning
+
       - WarnStateTargetEqual
+
       - RunResultWarningMessage
+
       - SelectExcludeIgnoredWithSelectorWarning
 ```
 
@@ -44,9 +50,10 @@ You can also use the `warn` list to keep specific events as warnings even when `
 
 To opt out of this behavior, set the flag to `false`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   require_all_warnings_handled_by_warn_error: false
 ```

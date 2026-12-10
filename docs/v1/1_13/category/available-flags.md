@@ -29,7 +29,7 @@ The list of flags available in dbt.
 
 ## [Failing fast](../reference/global-configs/failing-fast.md)
 
-[Supply the -x or --fail-fast flag to dbt run, dbt build, or dbt test to make dbt exit immediately on the first failure. fail\_fast is a global flag, so it stops on both run errors and test errors —\&mdash; not just run errors. If other models are in-progress when the first failure happens, then dbt will terminate the connections for these still-running models.](../reference/global-configs/failing-fast.md)
+[Supply the -x or --fail-fast flag to dbt run, dbt build, or dbt test to make dbt exit immediately on the first failure. fail_fast is a global flag, so it stops on both run errors and test errors —\&mdash; not just run errors. If other models are in-progress when the first failure happens, then dbt will terminate the connections for these still-running models.](../reference/global-configs/failing-fast.md)
 
 ## [Indirect selection](../reference/global-configs/indirect-selection.md)
 
@@ -61,7 +61,7 @@ The list of flags available in dbt.
 
 ## [Static analysis](../reference/global-configs/static-analysis-flag.md)
 
-[Use the --static-analysis flag to override model-level static\_analysis behavior for a single run.](../reference/global-configs/static-analysis-flag.md)
+[Use the --static-analysis flag to override model-level static_analysis behavior for a single run.](../reference/global-configs/static-analysis-flag.md)
 
 ## [Warnings](../reference/global-configs/warnings.md)
 

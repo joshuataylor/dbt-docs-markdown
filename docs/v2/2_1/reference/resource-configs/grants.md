@@ -38,9 +38,13 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: specific_model
+
     config:
+
       grants:
+
         select: ['reporter', 'bi']
 ```
 
@@ -57,9 +61,13 @@ seeds/schema.yml
 
 ```yml
 seeds:
+
   - name: seed_name
+
     config:
+
       grants:
+
         select: ['reporter', 'bi']
 ```
 
@@ -71,9 +79,13 @@ snapshots/schema.yml
 
 ```yml
 snapshots:
+
   - name: snapshot_name
+
     config:  
+
       grants:
+
         select: ['reporter', 'bi']
 ```
 
@@ -91,15 +103,17 @@ When you set `grants` for the same model in multiple places, such as in `dbt_pro
 
 For example:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +grants:  # In this case the + is not optional, you must include it for your project to parse.
+
     select: ['user_a', 'user_b']
 ```
 
-models/specific\_model.sql
+models/specific_model.sql
 
 ```sql
 {{ config(grants = {'select': ['user_c']}) }}
@@ -109,7 +123,7 @@ As a result of this configuration, `specific_model` will be configured to grant 
 
 Let's say we wanted to *add* `user_c` to the existing list of grantees receiving the `select` privilege on `specific_model`, rather than *replacing* that list entirely. To accomplish that, we can use the `+` ("addition") symbol, prefixing the name of the privilege:
 
-models/specific\_model.sql
+models/specific_model.sql
 
 ```sql
 {{ config(grants = {'+select': ['user_c']}) }}
@@ -127,11 +141,13 @@ Now, the model will grant select to `user_a`, `user_b`, AND `user_c`!
 
 Like any other config, you can use Jinja to vary the grants in different contexts. For example, you might grant different permissions in prod than dev:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +grants:
+
     select: "{{ ['user_a', 'user_b'] if target.name == 'prod' else ['user_c'] }}"
 ```
 
@@ -139,11 +155,13 @@ models:
 
 dbt only modifies grants on a node (including revocation) when a `grants` configuration is attached to that node. For example, imagine you had originally specified the following grants in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +grants:
+
     select: ['user_a', 'user_b']
 ```
 
@@ -151,30 +169,36 @@ If you delete the entire `+grants` section, dbt assumes you no longer want it to
 
 ### Revoke from one user
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +grants:
+
     select: ['user_b']
 ```
 
 ### Revoke from all users
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +grants:
+
     select: []
 ```
 
 ### Stop dbt from managing grants
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
+
 
   # this section intentionally left blank
 ```
@@ -183,11 +207,13 @@ models:
 
 You can grant each permission to a single grantee, or a set of multiple grantees. In this example, we're granting `select` on this model to just `bi_user`, so that it can be queried in our Business Intelligence (BI) tool.
 
-models/table\_model.sql
+models/table_model.sql
 
 ```sql
 {{ config(materialized = 'table', grants = {
+
     'select': 'bi_user'
+
 }) }}
 ```
 
@@ -199,11 +225,13 @@ grant select on schema_name.table_model to bi_user;
 
 In this case, we're creating an incremental model, and granting the `select` privilege to two recipients: `bi_user` and `reporter`.
 
-models/incremental\_model.sql
+models/incremental_model.sql
 
 ```sql
 {{ config(materialized = 'incremental', grants = {
+
     'select': ['bi_user', 'reporter']
+
 }) }}
 ```
 
@@ -255,9 +283,13 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: specific_model
+
     config:
+
       grants:
+
         roles/bigquery.dataViewer: ['user:someone@yourcompany.com']
 ```
 
@@ -278,7 +310,9 @@ models:
 
 ```yaml
 models:
+
   +grants:
+
     select: ["user1", "user:user2", "group:analysts", "role:reporter"]
 ```
 

@@ -20,10 +20,12 @@ The `delete+insert` incremental strategy directs dbt to follow a two-step increm
 
 SingleStore supports two storage types: **In-Memory Rowstore** and **Disk-based Columnstore** (the latter is default). See [the docs](https://docs.singlestore.com/managed-service/en/create-a-database/physical-database-schema-design/concepts-of-physical-database-schema-design/choosing-a-table-storage-type.html) for details. The dbt-singlestore adapter allows you to specify which storage type your table materialization would rely on using `storage_type` config parameter.
 
-rowstore\_model.sql
+rowstore_model.sql
 
 ```sql
 {{ config(materialized='table', storage_type='rowstore') }}
+
+
 
 select ...
 ```
@@ -36,11 +38,18 @@ To create a **REFERENCE** table from a dbt model, set `reference=true` on a `tab
 
 ```sql
 {{
+
     config(
+
         materialized='table',
+
         reference=true,
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -53,12 +62,20 @@ If you want a rowstore reference table, set `storage_type='rowstore'`:
 
 ```sql
 {{
+
     config(
+
         materialized='table',
+
         reference=true,
+
         storage_type='rowstore',
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -82,29 +99,44 @@ SingleStore tables are [sharded](https://docs.singlestore.com/managed-service/en
 * `shard_key` (translated to `SHARD KEY (column_list)`)
 * `unique_table_key` (translated to `UNIQUE KEY (column_list)`)
 
-primary\_and\_shard\_model.sql
+primary_and_shard_model.sql
 
 ```sql
 {{
+
     config(
+
         primary_key=['id', 'user_id'],
+
         shard_key=['id']
+
     )
+
 }}
+
+
 
 select ...
 ```
 
-unique\_and\_sort\_model.sql
+unique_and_sort_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized='table',
+
         unique_table_key=['id'],
+
         sort_key=['status'],
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -119,16 +151,24 @@ Similarly to the Postgres adapter, table models, incremental models, seeds, and 
 
 As SingleStore tables are sharded, there are certain limitations to indexes creation, see the [docs](https://docs.singlestore.com/managed-service/en/create-a-database/physical-database-schema-design/concepts-of-physical-database-schema-design/understanding-keys-and-indexes-in-singlestore.html) for more details.
 
-indexes\_model.sql
+indexes_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized='table',
+
         shard_key=['id'],
+
         indexes=[{'columns': ['order_date', 'id']}, {'columns': ['status'], 'type': 'hash'}]
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -137,15 +177,22 @@ select ...
 
 You can specify the character set and collation for the table using `charset` and/or `collation` options. Supported values for `charset` are `binary`, `utf8`, and `utf8mb4`. Supported values for `collation` can be viewed as the output of `SHOW COLLATION` SQL query. Default collations for the corresponding character sets are `binary`, `utf8_general_ci`, and `utf8mb4_general_ci`.
 
-utf8mb4\_model.sql
+utf8mb4_model.sql
 
 ```sql
 {{
+
     config(
+
         charset='utf8mb4',
+
         collation='utf8mb4_general_ci'
+
     )
+
 }}
+
+
 
 select ...
 ```
@@ -156,9 +203,9 @@ Starting from 1.5, the `dbt-singlestore` adapter supports model contracts.
 
 | Constraint type | Support          | Platform enforcement |
 | --------------- | ---------------- | -------------------- |
-| not\_null       | ✅ Supported     | ✅ Enforced          |
-| primary\_key    | ✅ Supported     | ❌ Not enforced      |
-| foreign\_key    | ❌ Not supported | ❌ Not enforced      |
+| not_null        | ✅ Supported     | ✅ Enforced          |
+| primary_key     | ✅ Supported     | ❌ Not enforced      |
+| foreign_key     | ❌ Not supported | ❌ Not enforced      |
 | unique          | ✅ Supported     | ❌ Not enforced      |
 | check           | ❌ Not supported | ❌ Not enforced      |
 
@@ -175,41 +222,57 @@ The contract setting overrides the configuration setting. For example, if you de
 
 ### Working with constants:
 
-dim\_customers.yml
+dim_customers.yml
 
 ```sql
 models:
+
   - name: dim_customers
+
     config:
+
       materialized: table
+
       contract:
+
         enforced: true
+
     columns:
+
       - name: customer_id
+
         data_type: int
+
         constraints:
+
           - type: not_null
+
       - name: customer_name
+
         data_type: text
 ```
 
 Let's say your model is defined as:
 
-dim\_customers.sql
+dim_customers.sql
 
 ```sql
 select
+
   'abc123' as customer_id,
+
   'My Best Customer' as customer_name
 ```
 
 When using constants, you must specify the data types directly. If not, SingleStoreDB will automatically choose what it thinks is the most appropriate data type.
 
-dim\_customers.sql
+dim_customers.sql
 
 ```sql
 select
+
   ('abc123' :> int) as customer_id,
+
   ('My Best Customer' :> text) as customer_name
 ```
 
@@ -219,11 +282,13 @@ Using `model contracts` ensures that you don't accidentally add the wrong type o
 
 The error message may occasionally show a different data type name than expected, because of how the `singlestoredb-python` connector works. For instance,
 
-dim\_customers.sql
+dim_customers.sql
 
 ```sql
 select
+
   'abc123' as customer_id,
+
   ('My Best Customer' :> text) as customer_name
 ```
 
@@ -231,7 +296,9 @@ will result in
 
 ```sql
 Please ensure the name, data_type, and number of columns in your contract match the columns in your model's definition.
+
 | column_name | definition_type | contract_type | mismatch_reason       |
+
 | customer_id | LONGBLOB        | LONG          | data type mismatch    |
 ```
 

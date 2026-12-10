@@ -32,7 +32,7 @@ Bring your own API key to use Wizard Desktop. Set up Amazon Bedrock, Anthropic, 
 
 ## [Configure dbt evals](../docs/dbt-ai/dbt-evals/config.md)
 
-Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt\_rt.eval\_trials results table.
+Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt_rt.eval_trials results table.
 
 ## [Connect dbt MCP to dbt platform](../guides/qs-mcp-oauth.md)
 

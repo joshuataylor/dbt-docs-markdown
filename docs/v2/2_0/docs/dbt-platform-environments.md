@@ -99,9 +99,13 @@ The following code is an example of the types of attributes you can add in the *
 
 ```yaml
 dbname: jaffle_shop      
+
 schema: dbt_alice      
+
 threads: 4
+
 username: alice
+
 password: '{{ env_var(''DBT_ENV_SECRET_PASSWORD'') }}'
 ```
 
@@ -109,7 +113,9 @@ You can also use arrays as values for keys. For example, to pass a list of datab
 
 ```yaml
 db_groups:
+
   - db_editor
+
   - db_viewer
 ```
 
@@ -131,7 +137,7 @@ If you're developing in the [Studio IDE](./platform/studio-ide/develop-in-studio
 
 #### Only the **top-level keys** are accepted in extended attributes
 
-This means that if you want to change a specific sub-key value, you must provide the entire top-level key as a JSON block in your resulting YAML. For example, if you want to customize a particular field within a [service account JSON](./local/connect-data-platform/bigquery-setup.md#service-account-json) for your BigQuery connection (like 'project\_id' or 'client\_email'), you need to provide an override for the entire top-level `keyfile_json` main key/attribute using extended attributes. Include the sub-fields as a nested JSON block.
+This means that if you want to change a specific sub-key value, you must provide the entire top-level key as a JSON block in your resulting YAML. For example, if you want to customize a particular field within a [service account JSON](./local/connect-data-platform/bigquery-setup.md#service-account-json) for your BigQuery connection (like 'project_id' or 'client_email'), you need to provide an override for the entire top-level `keyfile_json` main key/attribute using extended attributes. Include the sub-fields as a nested JSON block.
 
 ## Create a development environment
 

@@ -1,4 +1,4 @@
-# selection\_filter\_on
+# selection_filter_on
 
 Available in v2
 
@@ -18,13 +18,17 @@ Use `selection_filter_on` when your check returns rows with ID columns other tha
 
 The following check queries the `edges` table and returns `child_unique_id` instead of `unique_id`, so you must set `selection_filter_on`:
 
-checks/multiple\_sources\_joined.sql
+checks/multiple_sources_joined.sql
 
 ```sql
 select child_unique_id, count(*) as source_parents
+
 from {{ info_schema('edges') }}
+
 where parent_unique_id like 'source.%'
+
 group by child_unique_id
+
 having count(*) > 1
 ```
 
@@ -32,10 +36,11 @@ Configure `selection_filter_on` for this check using one of the following method
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 checks:
+
   +selection_filter_on: child_unique_id
 ```
 
@@ -45,20 +50,27 @@ checks/\_checks.yml
 
 ```yaml
 version: 2
+
 checks:
+
   - name: multiple_sources_joined
+
     description: "Fails if any model reads directly from more than one source."
+
     config:
+
       selection_filter_on: child_unique_id
 ```
 
 ### SQL file config
 
-checks/multiple\_sources\_joined.sql
+checks/multiple_sources_joined.sql
 
 ```sql
 {{ config(
+
     selection_filter_on = "child_unique_id"
+
 ) }}
 ```
 

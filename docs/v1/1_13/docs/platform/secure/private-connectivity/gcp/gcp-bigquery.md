@@ -24,9 +24,14 @@ To enable dbt to privately connect to your BigQuery project via PSC, the regiona
 ```text
 Subject: New Multi-Tenant GCP PSC Request
 
+
+
 - Type: BigQuery
+
 - dbt platform account URL:
+
 - BigQuery project region:
+
 - dbt GCP multi-tenant environment:
 ```
 

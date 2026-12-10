@@ -84,7 +84,7 @@ The following are required for fundamental dbt features:
 | Get table stats  | Query `INFORMATION_SCHEMA`  | `bigquery.tables.get`                            |
 | Create dataset   | `CREATE SCHEMA`             | `bigquery.datasets.create`                       |
 
-### INFORMATION\_SCHEMA and metadata views
+### INFORMATION_SCHEMA and metadata views
 
 dbt v2 queries these BigQuery system views:
 
@@ -124,16 +124,27 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       threads: 16
+
       database: ABC123
+
       schema: JAFFLE_SHOP
+
       method: service-account
+
       keyfile: /Users/youruser/Downloads/CustomRoleDefinition.json
+
       location: us-east1
+
       dataproc_batch: null
 ```
 
@@ -148,10 +159,16 @@ Prior to selecting this authentication method, you must first configure local OA
 
 ```shell
 gcloud auth application-default login \           
+
   --scopes=https://www.googleapis.com/auth/bigquery,\
+
 https://www.googleapis.com/auth/drive.readonly,\
+
 https://www.googleapis.com/auth/iam.test,\
+
 https://www.googleapis.com/auth/cloud-platform
+
+
 
 # This command uses the `--scopes` flag to request access to Google Sheets. This makes it possible to transform data in Google Sheets using dbt. If your dbt project does not transform data in Google Sheets, then you may omit the `--scopes` flag.
 ```
@@ -164,15 +181,25 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       threads: 16
+
       database: ABC123
+
       schema: JAFFLE_SHOP
+
       method: oauth
+
       location: us-east1
+
       dataproc_batch: null
 ```
 
@@ -205,22 +232,39 @@ profiles.yml
 
 ```yaml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       threads: 16
+
       database: ABC123
+
       schema: JAFFLE_SHOP
+
       method: external-oauth-wif
+
       location: us-east1
+
       workload_pool_provider_path: //iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/my-pool/providers/my-provider
+
       token_endpoint:
+
         type: entra
+
         request_url: https://login.microsoftonline.com/TENANT_ID/oauth2/v2.0/token
+
         request_data: "grant_type=client_credentials&client_id={{ env_var('ENTRA_CLIENT_ID') }}&client_secret={{ env_var('ENTRA_CLIENT_SECRET') }}&scope=SCOPE/.default"
+
         
+
       # Optional: include only if your workload identity pool doesn't have direct resource access and needs to impersonate a service account.
+
       # service_account_impersonation_url: https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com:generateAccessToken
 ```
 

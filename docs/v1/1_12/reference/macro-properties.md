@@ -10,18 +10,32 @@ macros/\<filename>.yml
 
 ```yml
 
+
 macros:
+
   - name: <macro name>
+
     description: <markdown_string>
+
     config:
+
       docs:
+
         show: true | false
+
       meta: {<dictionary>}
+
     arguments:
+
       - name: <arg name>
+
         type: <string>
+
         description: <markdown_string>
+
       - ... # declare properties of additional arguments
+
+
 
   - name: ... # declare properties of additional macros
 ```
@@ -32,18 +46,32 @@ macros/schema.yml
 
 ```yaml
 macros:
+
   - name: cents_to_dollars
+
     description: Converts a numeric column from cents to dollars.
+
     config:
+
       docs:
+
         show: true
+
       meta:
+
         owner: analytics
+
     arguments:
+
       - name: column_name
+
         type: column
+
         description: The column to convert
+
       - name: precision
+
         type: integer
+
         description: Number of decimal places. Defaults to 2.
 ```

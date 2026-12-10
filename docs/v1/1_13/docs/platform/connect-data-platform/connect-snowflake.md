@@ -72,12 +72,12 @@ The following are required permissions for fundamental dbt operations:
 
 The following are required permissions for dbt metadata operations:
 
-| Permission            | Object              | Purpose                         |
-| --------------------- | ------------------- | ------------------------------- |
-| `USAGE`               | INFORMATION\_SCHEMA | Query table and column metadata |
-| `DESCRIBE TABLE`      | Tables              | Get schema information          |
-| `SHOW OBJECTS`        | Schema              | List relations in schema        |
-| `SHOW USER FUNCTIONS` | Schema              | Discover UDFs (if used)         |
+| Permission            | Object             | Purpose                         |
+| --------------------- | ------------------ | ------------------------------- |
+| `USAGE`               | INFORMATION_SCHEMA | Query table and column metadata |
+| `DESCRIBE TABLE`      | Tables             | Get schema information          |
+| `SHOW OBJECTS`        | Schema             | List relations in schema        |
+| `SHOW USER FUNCTIONS` | Schema             | Discover UDFs (if used)         |
 
 ### Schema and database management
 
@@ -143,9 +143,13 @@ If you are creating Snowflake credentials for the first time in dbt platform, ke
 
 ```sql
 -----BEGIN ENCRYPTED PRIVATE KEY-----
+
 < encrypted private key contents here - line 1 >
+
 < encrypted private key contents here - line 2 >
+
 < ... >
+
 -----END ENCRYPTED PRIVATE KEY-----
 ```
 
@@ -161,6 +165,7 @@ If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8
 
   ```bash
   # Convert to PKCS#8 with AES-256 encryption
+
   openssl genrsa 2048 | openssl pkcs8 -topk8 -v2 aes-256-cbc -inform PEM -out rsa_key.p8
   ```
 
@@ -168,7 +173,9 @@ If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8
 
   ```text
   -----BEGIN ENCRYPTED PRIVATE KEY-----
+
   < Your existing encrypted private key contents >
+
   -----END ENCRYPTED PRIVATE KEY-----
   ```
 
@@ -208,7 +215,7 @@ If you are still on username and password while you plan your migration, [MFA](h
   connect_retries: 0
   ```
 
-![Configure the MFA username and password, and connect\_retries in the development environment settings.](/img/docs/dbt-platform/platform-configuring-dbt-platform/extended-attributes-mfa.png?v=2 "Configure the MFA username and password, and connect_retries in the development environment settings.")Configure the MFA username and password, and connect\_retries in the development environment settings.
+![Configure the MFA username and password, and connect_retries in the development environment settings.](/img/docs/dbt-platform/platform-configuring-dbt-platform/extended-attributes-mfa.png?v=2 "Configure the MFA username and password, and connect_retries in the development environment settings.")Configure the MFA username and password, and connect_retries in the development environment settings.
 
 ## Configuration
 

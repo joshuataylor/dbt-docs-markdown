@@ -2,11 +2,13 @@
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -14,14 +16,23 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
+
     config:
+
       meta: {<dictionary>}
 
+
+
     columns:
+
       - name: column_name
+
         config:
+
           meta: {<dictionary>} # changed to config in v1.10 and backported to 1.9
 ```
 
@@ -35,11 +46,13 @@ See [configs and properties](../configs-and-properties.md) for details.
 
 ## Sources
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 sources:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -47,29 +60,45 @@ models/schema.yml
 
 ```yml
 
+
 sources:
+
   - name: model_name
+
     config:
+
       meta: {<dictionary>}
 
+
+
     tables:
+
       - name: table_name
+
         config:
+
           meta: {<dictionary>}
 
+
+
         columns:
+
           - name: column_name
+
             config:
+
               meta: {<dictionary>} # changed to config in v1.10 and backported to 1.9
 ```
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -77,14 +106,23 @@ seeds/schema.yml
 
 ```yml
 
+
 seeds:
+
   - name: seed_name
+
     config:
+
       meta: {<dictionary>}
 
+
+
     columns:
+
       - name: column_name
+
         config:
+
           meta: {<dictionary>} # changed to config in v1.10 and backported to 1.9
 ```
 
@@ -95,11 +133,13 @@ The `meta` config can be defined:
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -107,14 +147,23 @@ snapshots/schema.yml
 
 ```yml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       meta: {<dictionary>}
 
+
+
     columns:
+
       - name: column_name
+
         config:
+
           meta: {<dictionary>} # changed to config in v1.10 and backported to 1.9
 ```
 
@@ -138,24 +187,35 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     columns:
+
       - name: my_column
+
         data_tests:
+
           - unique:
+
               config:
+
                 meta:
+
                   owner: "docs team"
 ```
 
 Or set defaults in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   my_project:
+
     +meta:
+
       owner: "docs team"
 ```
 
@@ -163,12 +223,15 @@ data_tests:
 
 Add `meta` in the SQL test file using `config()`:
 
-tests/my\_singular\_test.sql
+tests/my_singular_test.sql
 
 ```sql
 {{ config(meta={'owner': 'docs team'}) }}
 
+
+
 select * from {{ ref('my_model') }}
+
 where my_column is null
 ```
 
@@ -178,9 +241,13 @@ tests/properties.yml
 
 ```yaml
 data_tests:
+
   - name: my_singular_test
+
     config:
+
       meta:
+
         owner: "analytics_team"
 ```
 
@@ -190,11 +257,13 @@ Did you know\...
 
 Available from dbt v1.8 or with the [dbt "v1 Latest" release track](../../docs/dbt-versions/dbt-release-tracks.md).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 unit_tests:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -202,8 +271,11 @@ models/\<filename>.yml
 
 ```yml
 unit_tests:
+
   - name: <test-name>
+
     config:
+
       meta: {<dictionary>}
 ```
 
@@ -213,11 +285,13 @@ The `meta` config is not currently supported for analyses.
 
 ## Macros
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 macros:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -225,20 +299,27 @@ macros/schema.yml
 
 ```yml
 macros:
+
   - name: macro_name
+
     config: 
+
       meta: {<dictionary>} # changed to config in v1.11
+
     arguments:
+
       - name: argument_name
 ```
 
 ## Exposures
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 exposures:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -246,9 +327,13 @@ models/exposures.yml
 
 ```yml
 
+
 exposures:
+
   - name: exposure_name
+
     config:
+
       meta: {<dictionary>} # changed to config in v1.10
 ```
 
@@ -258,22 +343,29 @@ exposures:
 
 Configure `meta` in the [semantic models](../../docs/build/semantic-models.md) embedded within your model YAML file or under the `semantic-models` config block in the `dbt_project.yml` file.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 semantic-models:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yml
 models:
+
   - name: model_name
+
     semantic_model:
+
       enabled: true
+
       config:
+
         meta: {<dictionary>}
 ```
 
@@ -281,40 +373,71 @@ models:
 
 [Dimensions](../../docs/build/dimensions.md), [entities](../../docs/build/entities.md), and metrics can also have their own `meta` configurations.
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yml
 models:
+
   - name: model_name
+
     semantic_model:
+
       enabled: true
+
       config:
+
         meta: {<dictionary>}
+
+
 
     agg_time_dimension: your_time_dimension_name
 
+
+
     columns:
+
       - name: entity_column_name
+
         entity:
+
           type: primary
+
           name: entity_name
+
           config:
+
             meta: {<dictionary>}
+
+
 
       - name: dimension_column_name
+
         dimension:
+
           type: categorical
+
           name: dimension_name
+
           config:
+
             meta: {<dictionary>}
 
+
+
     metrics:
+
       - name: simple_metric_name
+
         description: "Description of the metric"
+
         type: simple
+
         agg: sum  
+
         expr: column_name 
+
         config:
+
           meta: {<dictionary>}
 ```
 
@@ -325,66 +448,93 @@ The `meta` config can be defined:
 
 ## Metrics
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 metrics:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
 (Applies to dbt v1.12 and later)
 
-models/file\_name.yml
+models/file_name.yml
 
 ```yml
 models:
+
   - name: model_name 
+
     semantic_model:
+
       enabled: true
+
     agg_time_dimension: your_time_dimension
+
     columns:
+
       - name: column_name
+
         dimension:
+
           type: time
+
         granularity: day
+
     metrics:
+
       - name: number_of_people
+
         type: simple
+
         description: Total count of people
+
         agg: count
+
         expr: people
+
         config:
+
           meta:
+
             my_meta_config: 'config_value'
 ```
 
 ## Saved queries
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 saved-queries:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
-models/semantic\_models.yml
+models/semantic_models.yml
 
 ```yml
 saved_queries:
+
   - name: saved_query_name
+
     config:
+
       meta: {<dictionary>}
 ```
 
 ## Functions
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 functions:
+
   <resource-path>:
+
     +meta: {<dictionary>}
 ```
 
@@ -392,8 +542,11 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: function_name
+
     config:
+
       meta: {<dictionary>}
 ```
 
@@ -415,7 +568,7 @@ To demonstrate how to use the `meta` config, here are some examples:
 * [Designate a source column as containing PII](#designate-a-source-column-as-containing-pii)
 * [Configure one meta attribute for all seeds](#configure-one-meta-attribute-for-all-seeds)
 * [Override one meta attribute for a single model](#override-one-meta-attribute-for-a-single-model)
-* [Assign owner and favorite\_color in the dbt\_project.yml as a config property](#assign-owner-and-favorite_color-in-the-dbt_projectyml-as-a-config-property)
+* [Assign owner and favorite_color in the dbt_project.yml as a config property](#assign-owner-and-favorite_color-in-the-dbt_projectyml-as-a-config-property)
 * [Assign meta to semantic model](#assign-meta-to-semantic-model)
 * [Assign meta to dimensions, measures, entities](#assign-meta-to-dimensions-measures-entities)
 * [Add meta to generic and singular data tests](#add-meta-to-generic-and-singular-data-tests)
@@ -429,11 +582,17 @@ models/schema.yml
 
 ```yml
 
+
 models:
+
   - name: users
+
     config:
+
       meta:
+
         owner: "@alice"
+
         model_maturity: in dev
 ```
 
@@ -443,51 +602,73 @@ models/schema.yml
 
 ```yml
 
+
 sources:
+
   - name: salesforce
+
     tables:
+
       - name: account
+
         config:
+
           meta:
+
             contains_pii: true
+
         columns:
+
           - name: email
+
             config:
+
               meta: # changed to config in v1.10 and backported to 1.9
+
                 contains_pii: true
 ```
 
 ### Configure one meta attribute for all seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   +meta:
+
     favorite_color: red
 ```
 
 ### Override one meta attribute for a single model
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(meta = {
+
     'single_key': 'override'
+
 }) }}
+
+
 
 select 1 as id
 ```
 
-### Assign owner and favorite\_color in the dbt\_project.yml as a config property
+### Assign owner and favorite_color in the dbt_project.yml as a config property
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   jaffle_shop:
+
     +meta:
+
       owner: "@alice"
+
       favorite_color: red
 ```
 
@@ -501,25 +682,39 @@ The following example shows how to assign a `meta` value to a [semantic model](.
 
 ```yaml
 models:
+
   - name: fact_transactions
+
     description: "Transaction fact table at the transaction level. This table contains one row per transaction and includes the transaction timestamp."
+
     semantic_model:
+
       enabled: true
+
       name: transaction
+
       config:
+
         meta:
+
           data_owner: "Finance team"
+
           used_in_reporting: true
+
+
 
     agg_time_dimension: transaction_date
 ```
 
-#### dbt\_project.yml
+#### dbt_project.yml
 
 ```yaml
 semantic-models:
+
   jaffle_shop:
+
     +meta:
+
       used_in_reporting: true
 ```
 
@@ -531,60 +726,101 @@ semantic-models:
 
 The following example shows how to assign a `meta` value to a [dimension](../../docs/build/dimensions.md), [entity](../../docs/build/entities.md), and [simple metrics](../../docs/build/simple.md) in a semantic model:
 
-model\_name.yml
+model_name.yml
 
 ```yml
 models:
+
   - name: model_name
+
     semantic_model:
+
       enabled: true
+
       name: semantic_model
+
+
 
     agg_time_dimension: order_date
 
+
+
     columns:
+
       - name: order_date
+
         dimension:
+
           type: time
+
           config:
+
             meta:
+
               data_owner: "Finance team"
+
               used_in_reporting: true
 
+
+
       - name: customer_id
+
         entity:
+
           type: primary
+
           config:
+
             meta:
+
               description: "Unique identifier for customers"
+
               data_owner: "Sales team"
+
               used_in_reporting: false
 
+
+
     metrics:
+
       - name: count_of_users
+
         type: simple
+
         agg: count_distinct
+
         expr: user_id
+
         config:
+
           meta:
+
             used_in_reporting: true
 ```
 
-#### dbt\_project.yml
+#### dbt_project.yml
 
 This second example shows how to assign a `data_owner` and additional metadata value to a dimension in the `dbt_project.yml` file using the `+meta` syntax. The similar syntax can be used for entities and simple metrics.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 semantic-models:
+
   jaffle_shop:
+
     ...
+
     dimensions:
+
       - name: order_date
+
         config:
+
           meta:
+
             data_owner: "Finance team"
+
             used_in_reporting: true
 ```
 
@@ -598,25 +834,37 @@ models/properties.yml
 
 ```yaml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - not_null:
+
               config:
+
                 meta:
+
                   owner: "@data_team"
 ```
 
 #### Singular data test
 
-tests/assert\_order\_ids.sql
+tests/assert_order_ids.sql
 
 ```sql
 {{ config(meta={'owner': '@data_team'}) }}
 
+
+
 select *
+
 from {{ ref('orders') }}
+
 where order_id is null
 ```
 
@@ -630,26 +878,42 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: my_python_model
+
     config:
+
       meta:
+
         batch_size: 1000
+
         processing_mode: "incremental"
 ```
 
-models/my\_python\_model.py
+models/my_python_model.py
 
 ```python
 def model(dbt, session):
+
     # Access custom values stored in meta directly
+
     batch_size = dbt.config.meta_get("batch_size")
+
     processing_mode = dbt.config.meta_get("processing_mode")
+
     
+
     # Use the meta values in your model logic
+
     df = dbt.ref("upstream_model")
+
     
+
     if processing_mode == "incremental":
+
         df = df.limit(batch_size)
+
     
+
     return df
 ```

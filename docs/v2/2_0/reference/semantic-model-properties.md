@@ -42,36 +42,67 @@ Dimensions and entities are defined with a column.
 
 ```yaml
 models:
+
   - name: my_model
+
     semantic_model:
+
       enabled: true    # explicit; defaults to true if omitted in mapping form
+
       name: optional_override   # optional; defaults to model name
+
       group: optional_group
+
       config:
+
         meta: {}
+
     agg_time_dimension: my_time_dimension   # top-level; references dimension name
+
     primary_entity: my_primary_entity       # optional; use when no column has type: primary
+
     columns:
+
       - name: my_entity_column
+
         entity:
+
           type: primary | foreign | unique | natural
+
           name: optional_entity_name
+
       - name: my_time_dimension_column
+
         granularity: day    # required for time dimensions
+
         dimension:
+
           type: time
+
           name: my_time_dimension
+
       - name: my_categorical_dimension_column
+
         dimension:
+
           type: categorical
+
           name: my_categorical_dimension
+
     derived_semantics:    # optional
+
       dimensions: []
+
       entities: []
+
     metrics:
+
       - name: my_simple_metric
+
         type: simple
+
         agg: count
+
         expr: optional_expr
 ```
 
@@ -81,22 +112,39 @@ Same layout as previous example, but with a boolean instead of a `semantic_model
 
 ```yaml
 models:
+
   - name: my_model
+
     semantic_model: true
+
     agg_time_dimension: my_time_dimension
+
     primary_entity: my_primary_entity       # optional
+
     columns:
+
       - name: my_entity_column
+
         entity:
+
           type: primary | foreign | unique | natural
+
       - name: my_time_dimension_column
+
         granularity: day
+
         dimension:
+
           type: time
+
           name: my_time_dimension
+
     metrics:
+
       - name: my_simple_metric
+
         type: simple
+
         agg: count
 ```
 

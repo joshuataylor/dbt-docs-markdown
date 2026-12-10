@@ -8,16 +8,23 @@ ID variables expect integers, not URLs. A common mistake is copying the URL from
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=cloud.getdbt.com            # https://cloud.getdbt.com also works
+
 DBT_PROD_ENV_ID=54321
+
 DBT_USER_ID=123
 
+
+
 # ❌ Wrong — IDs must be numeric, not full URLs
+
 DBT_PROD_ENV_ID=https://cloud.getdbt.com/deploy/12345/projects/67890/environments/54321
+
 DBT_USER_ID=https://cloud.getdbt.com/settings/profile
 ```
 
-## DBT\_HOST (account hostname)
+## DBT_HOST (account hostname)
 
 Your hostname is the domain you use to access dbt platform. Both `cloud.getdbt.com` and `https://cloud.getdbt.com` are accepted.
 
@@ -25,7 +32,7 @@ Your hostname is the domain you use to access dbt platform. Both `cloud.getdbt.c
 2. Go to **Account settings**.
 3. Copy the **Access URL** value.
 
-| Account type                     | Example Access URL        | DBT\_HOST value           |
+| Account type                     | Example Access URL        | DBT_HOST value            |
 | -------------------------------- | ------------------------- | ------------------------- |
 | US multi-tenant                  | `cloud.getdbt.com`        | `cloud.getdbt.com`        |
 | Accounts with a subdomain prefix | `abc123.us1.dbt.com`      | `abc123.us1.dbt.com`      |
@@ -33,7 +40,7 @@ Your hostname is the domain you use to access dbt platform. Both `cloud.getdbt.c
 
 For more information on regions and hosting, refer to [Access, Regions, & IP addresses](../platform/about-platform/access-regions-ip-addresses.md).
 
-## DBT\_ACCOUNT\_ID (account ID)
+## DBT_ACCOUNT_ID (account ID)
 
 1. Log in to your dbt platform account.
 2. Go to **Account settings**.
@@ -41,7 +48,7 @@ For more information on regions and hosting, refer to [Access, Regions, & IP add
 
 Alternatively, see [Finding your user and account IDs](../../faqs/Accounts/find-user-id.md) for additional methods.
 
-## DBT\_PROD\_ENV\_ID (production environment ID)
+## DBT_PROD_ENV_ID (production environment ID)
 
 1. Log in to your dbt platform account.
 2. Go to **Orchestration** → **Environments**.
@@ -50,13 +57,13 @@ Alternatively, see [Finding your user and account IDs](../../faqs/Accounts/find-
 
 Copy only the number at the end — for example, `54321`.
 
-## DBT\_DEV\_ENV\_ID (development environment ID)
+## DBT_DEV_ENV_ID (development environment ID)
 
 Follow the same steps as for `DBT_PROD_ENV_ID`, but click on your development environment instead of production.
 
 This variable is required for `execute_sql`. If you don't have a dedicated development environment, you can use your production environment ID here, though a separate development environment is recommended.
 
-## DBT\_USER\_ID (user ID)
+## DBT_USER_ID (user ID)
 
 1. Log in to your dbt platform account.
 2. Go to **Account settings** → **Profile** (or click your profile/avatar).
@@ -66,7 +73,7 @@ Copy only the number.
 
 Alternatively, see [Finding your user and account IDs](../../faqs/Accounts/find-user-id.md).
 
-## DBT\_TOKEN (access token)
+## DBT_TOKEN (access token)
 
 The following sections explain how to find your Personal Access Token (PAT) and Service token.
 

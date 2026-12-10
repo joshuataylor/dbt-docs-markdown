@@ -106,15 +106,25 @@ Using the following query creates a situation where multiple analysts working on
 
 ```sql
 select
+
     date_trunc('day',orders.ordered_at) as day, 
+
     case when customers.first_ordered_at is not null then true else false end as is_new_customer,
+
     sum(orders.order_total) as order_total
+
 from
+
   orders
+
 left join
+
   customers
+
 on
+
   orders.customer_id = customers.customer_id
+
 group by 1, 2
 ```
 
@@ -126,51 +136,91 @@ In the following three example tabs, use MetricFlow to define a semantic model t
 
 (Applies to dbt v1.11 and earlier)
 
-In this example, a measure named `order_total` is defined based on the order\_total column in the `orders` table.
+In this example, a measure named `order_total` is defined based on the order_total column in the `orders` table.
 
 The time dimension `metric_time` provides daily granularity and can be aggregated into weekly or monthly time periods. Additionally, a categorical dimension called `is_new_customer` is specified in the `customers` semantic model.
 
 ```yaml
 semantic_models:
+
   - name: orders    # The name of the semantic model
+
     description: |
+
       A model containing order data. The grain of the table is the order id.
+
     model: ref('orders') #The name of the dbt model and schema
+
     defaults:
+
       agg_time_dimension: metric_time
+
     entities: # Entities, which usually correspond to keys in the table. 
+
       - name: order_id
+
         type: primary
+
       - name: customer
+
         type: foreign
+
         expr: customer_id
+
     measures:   # Measures, which are the aggregations on the columns in the table.
+
       - name: order_total
+
         agg: sum
+
     dimensions: # Dimensions are either categorical or time. They add additional context to metrics and the typical querying pattern is Metric by Dimension.
+
       - name: metric_time
+
         expr: cast(ordered_at as date)
+
         type: time
+
         type_params:
+
           time_granularity: day
+
   - name: customers    # The name of the second semantic model
+
     description: >
+
       Customer dimension table. The grain of the table is one row per
+
         customer.
+
     model: ref('customers') #The name of the dbt model and schema
+
     defaults:
+
       agg_time_dimension: first_ordered_at
+
     entities: # Entities, which  usually correspond to keys in the table.
+
       - name: customer 
+
         type: primary
+
         expr: customer_id
+
     dimensions: # Dimensions are either categorical or time. They add additional context to metrics and the typical querying pattern is Metric by Dimension.
+
       - name: is_new_customer
+
         type: categorical
+
         expr: case when first_ordered_at is not null then true else false end
+
       - name: first_ordered_at
+
         type: time
+
         type_params:
+
           time_granularity: day
 ```
 
@@ -182,28 +232,51 @@ Similarly, you can add additional dimensions like `is_food_order` to your semant
 
 ```yaml
 semantic_models:
+
   - name: orders
+
     description: |
+
       A model containing order data. The grain of the table is the order id.
+
     model: ref('orders')  #The name of the dbt model and schema
+
     defaults:
+
       agg_time_dimension: metric_time
+
     entities: # Entities, which usually correspond to keys in the table
+
       - name: order_id
+
         type: primary
+
       - name: customer
+
         type: foreign
+
         expr: customer_id
+
     measures: # Measures, which are the aggregations on the columns in the table.
+
       - name: order_total
+
         agg: sum
+
     dimensions: # Dimensions are either categorical or time. They add additional context to metrics and the typical querying pattern is Metric by Dimension.
+
       - name: metric_time
+
         expr: cast(ordered_at as date)
+
         type: time
+
         type_params:
+
           time_granularity: day
+
       - name: is_food_order
+
         type: categorical
 ```
 
@@ -213,18 +286,31 @@ Imagine an even more complex metric is needed, such as the amount of money earne
 
 ```sql
 select
+
     date_trunc('day',orders.ordered_at) as day, 
+
     sum(case when is_food_order = true then order_total else null end) as food_order,
+
     sum(orders.order_total) as sum_order_total,
+
     food_order/sum_order_total
+
 from
+
   orders
+
 left join
+
   customers
+
 on
+
   orders.customer_id = customers.customer_id
+
 where
+
   case when customers.first_ordered_at is not null then true else false end = true
+
 group by 1
 ```
 
@@ -234,14 +320,23 @@ MetricFlow simplifies the SQL process through metric YAML configurations as show
 
 ```yaml
 metrics:
+
   - name: food_order_pct_of_order_total_returning
+
     description: Revenue from food orders from returning customers
+
     label: "Food % of Order Total"
+
     type: ratio
+
     type_params:
+
       numerator: food_order
+
       denominator: order_total
+
     filter: |
+
       {{ Dimension('customer__is_new_customer') }} = false
 ```
 

@@ -2,7 +2,7 @@ On this page
 
 # Power up your data quality with grouped checks
 
-January 17, 2023 · 7 min read
+January 17, 2023 · 8 min read
 
 [![Emily Riederer](/img/blog/authors/emily-riederer.jpeg)](./authors/emily-riederer.md)
 
@@ -64,27 +64,37 @@ Even when grouped checks have merit, their need might be a "code smell" that sug
 
 If you're intrigued by the prospect of grouped checks, it's now possible to [run these tests from dbt-utils](https://github.com/dbt-labs/dbt-utils#grouping-in-tests). The 1.0.0 release [brings grouping in tests to all relevant tests](https://www.emilyriederer.com/post/grouping-data-quality-update/), specifically:
 
-* equal\_rowcount()
-* fewer\_rows\_than()
+* equal_rowcount()
+* fewer_rows_than()
 * recency()
-* at\_least\_one()
-* not\_constant()
-* sequential\_values()
-* non\_null\_proportion()
+* at_least_one()
+* not_constant()
+* sequential_values()
+* non_null_proportion()
 
 Each check now has a `group_by_columns` argument which accepts one or more column names. For example, to check for a valid daily record for each turnstile in each station, we could add to our `schema.yml` file:
 
 ```yaml
 models:
+
   - name: turnstile_entries
+
     tests:
+
       - dbt_utils.recency:
+
           datepart: day
+
           field: recorded_at
+
           interval: 1
+
           # Check for recency for each turnstile_id at each station_id
+
           group_by_columns:
+
             - station_id
+
             - turnstile_id
 ```
 

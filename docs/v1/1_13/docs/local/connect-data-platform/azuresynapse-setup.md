@@ -55,16 +55,27 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: synapse
+
       driver: 'ODBC Driver 17 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: workspacename.sql.azuresynapse.net # (Dedicated SQL endpoint of your workspace here)
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       user: username
+
       password: password
 ```
 

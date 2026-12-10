@@ -2,7 +2,7 @@ On this page
 
 # Parser, Better, Faster, Stronger: A peek at the new dbt engine
 
-February 19, 2025 · 5 min read
+February 19, 2025 · 6 min read
 
 [![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
 

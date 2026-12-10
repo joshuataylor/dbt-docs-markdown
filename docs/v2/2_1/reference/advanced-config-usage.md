@@ -6,9 +6,14 @@ Some configurations may contain characters (e.g. dashes) that cannot be parsed a
 
 ```sql
 {{ config(
+
     post-hook="grant select on {{ this }} to role reporter",
+
     materialized='table'
+
 ) }}
+
+
 
 select ...
 ```
@@ -17,15 +22,23 @@ While dbt provides an alias for any core configurations (for example, you should
 
 If you want to specify these configurations inside of a model, use the alternative config block syntax:
 
-models/events/base/base\_events.sql
+models/events/base/base_events.sql
 
 ```sql
 {{
+
   config({
+
     "post-hook": "grant select on {{ this }} to role reporter",
+
     "materialized": "table"
+
   })
+
 }}
+
+
+
 
 
 select ...

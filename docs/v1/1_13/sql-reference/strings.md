@@ -28,21 +28,26 @@ This is not an exhaustive list of string functionality or use cases, but contain
 
 ```sql
 select
+
 	date_trunc('month', order_date)::string as order_month,
+
 	round(avg(amount)) as avg_order_amount
+
 from {{ ref('orders') }}
+
 where status not in ('returned', 'return_pending')
+
 group by 1
 ```
 
 This query using the [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return the order month as a string and rounded order amount for only orders with statuses not equal to `returned` or `pending` string values:
 
-| order\_month | avg\_order\_amount |
-| ------------ | ------------------ |
-| 2018-01-01   | 18                 |
-| 2018-02-01   | 15                 |
-| 2018-03-01   | 18                 |
-| 2018-04-01   | 17                 |
+| order_month | avg_order_amount |
+| ----------- | ---------------- |
+| 2018-01-01  | 18               |
+| 2018-02-01  | 15               |
+| 2018-03-01  | 18               |
+| 2018-04-01  | 17               |
 
 ## String support in Snowflake, Databricks, BigQuery, and Redshift
 

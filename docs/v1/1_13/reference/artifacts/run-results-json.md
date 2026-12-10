@@ -31,7 +31,7 @@ Each entry in `results` is a [`Result` object](../dbt-classes.md#result-objects)
 - `adapter_response`: Dictionary of metadata returned from the database, which varies by adapter. For example, success `code`, number of `rows_affected`, total `bytes_processed`, and so on. Not applicable for [data tests](../../docs/build/data-tests.md).
   * `rows_affected` returns the number of rows modified by the last statement executed. In cases where the query's row count can't be determined or isn't applicable (such as when creating a view), a [standard value](https://peps.python.org/pep-0249/#rowcount) of `-1` is returned for `rowcount`.
 
-The run\_results.json includes three attributes related to the `applied` state that complement `unique_id`:
+The run_results.json includes three attributes related to the `applied` state that complement `unique_id`:
 
 * `compiled`: Boolean entry of the node compilation status (`False` after parsing, but `True` after compiling).
 * `compiled_code`: Rendered string of the code that was compiled (empty after parsing, but full string after compiling).
@@ -47,7 +47,7 @@ Here are a few examples and the resulting output to the `run_results.json` file.
 
 Let's say that you have a model that looks like this:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 select {{ dbt.current_timestamp() }} as created_at
@@ -63,28 +63,51 @@ Here's a printed snippet from the `run_results.json`:
 
 ```json
     {
+
       "status": "success",
+
       "timing": [
+
         {
+
           "name": "compile",
+
           "started_at": "2023-10-12T16:35:28.510434Z",
+
           "completed_at": "2023-10-12T16:35:28.519086Z"
+
         },
+
         {
+
           "name": "execute",
+
           "started_at": "2023-10-12T16:35:28.521633Z",
+
           "completed_at": "2023-10-12T16:35:28.521641Z"
+
         }
+
       ],
+
       "thread_id": "Thread-2",
+
       "execution_time": 0.0408780574798584,
+
       "adapter_response": {},
+
       "message": null,
+
       "failures": null,
+
       "unique_id": "model.my_project.my_model",
+
       "compiled": true,
+
       "compiled_code": "select now() as created_at",
+
       "relation_name": "\"postgres\".\"dbt_dbeatty\".\"my_model\""
+
     }
 ```
 
@@ -96,15 +119,25 @@ models/\_models.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     columns:
+
       - name: created_at
+
         data_tests:
+
           - not_null:
+
               config:
+
                 store_failures_as: view
+
           - unique:
+
               config:
+
                 store_failures_as: ephemeral
 ```
 
@@ -118,61 +151,118 @@ Here's a printed snippet from the `run_results.json`:
 
 ```json
   "results": [
+
     {
+
       "status": "pass",
+
       "timing": [
+
         {
+
           "name": "compile",
+
           "started_at": "2023-10-12T17:20:51.279437Z",
+
           "completed_at": "2023-10-12T17:20:51.317312Z"
+
         },
+
         {
+
           "name": "execute",
+
           "started_at": "2023-10-12T17:20:51.319812Z",
+
           "completed_at": "2023-10-12T17:20:51.441967Z"
+
         }
+
       ],
+
       "thread_id": "Thread-2",
+
       "execution_time": 0.1807551383972168,
+
       "adapter_response": {
+
         "_message": "SELECT 1",
+
         "code": "SELECT",
+
         "rows_affected": 1
+
       },
+
       "message": null,
+
       "failures": 0,
+
       "unique_id": "test.my_project.unique_my_model_created_at.a9276afbbb",
+
       "compiled": true,
+
       "compiled_code": "\n    \n    \n\nselect\n    created_at as unique_field,\n    count(*) as n_records\n\nfrom \"postgres\".\"dbt_dbeatty\".\"my_model\"\nwhere created_at is not null\ngroup by created_at\nhaving count(*) > 1\n\n\n",
+
       "relation_name": null
+
     },
+
     {
+
       "status": "pass",
+
       "timing": [
+
         {
+
           "name": "compile",
+
           "started_at": "2023-10-12T17:20:51.274049Z",
+
           "completed_at": "2023-10-12T17:20:51.295237Z"
+
         },
+
         {
+
           "name": "execute",
+
           "started_at": "2023-10-12T17:20:51.296361Z",
+
           "completed_at": "2023-10-12T17:20:51.491327Z"
+
         }
+
       ],
+
       "thread_id": "Thread-1",
+
       "execution_time": 0.22345590591430664,
+
       "adapter_response": {
+
         "_message": "SELECT 1",
+
         "code": "SELECT",
+
         "rows_affected": 1
+
       },
+
       "message": null,
+
       "failures": 0,
+
       "unique_id": "test.my_project.not_null_my_model_created_at.9b412fbcc7",
+
       "compiled": true,
+
       "compiled_code": "\n    \n    \n\n\n\nselect *\nfrom \"postgres\".\"dbt_dbeatty\".\"my_model\"\nwhere created_at is null\n\n\n",
+
       "relation_name": "\"postgres\".\"dbt_dbeatty_dbt_test__audit\".\"not_null_my_model_created_at\""
+
     }
+
   ],
 ```

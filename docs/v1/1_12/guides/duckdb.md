@@ -51,12 +51,19 @@ Below is an example of the `requirements.txt` file alongside other key files lik
 
 ```shell
 
+
 /my_dbt_project/
+
 ├── dbt_project.yml
+
 ├── models/
+
 │   ├── my_model.sql
+
 ├── tests/
+
 │   ├── my_test.sql
+
 └── requirements.txt
 ```
 
@@ -74,6 +81,7 @@ For more information, refer to the [DuckDB setup](../docs/local/connect-data-pla
 
    ```shell
 
+
    cd jaffle_shop_duckdb
    ```
 
@@ -83,10 +91,15 @@ For more information, refer to the [DuckDB setup](../docs/local/connect-data-pla
 
    ```shell
 
+
    python3 -m venv venv
+
    source venv/bin/activate
+
    python3 -m pip install --upgrade pip
+
    python3 -m pip install -r requirements.txt
+
    source venv/bin/activate
    ```
 
@@ -94,10 +107,15 @@ For more information, refer to the [DuckDB setup](../docs/local/connect-data-pla
 
    ```shell
 
+
    python -m venv venv
+
    venv\Scripts\activate.bat
+
    python -m pip install --upgrade pip
+
    python -m pip install -r requirements.txt
+
    venv\Scripts\activate.bat
    ```
 
@@ -105,10 +123,15 @@ For more information, refer to the [DuckDB setup](../docs/local/connect-data-pla
 
    ```shell
 
+
    python -m venv venv
+
    venv\Scripts\Activate.ps1
+
    python -m pip install --upgrade pip
+
    python -m pip install -r requirements.txt
+
    venv\Scripts\Activate.ps1
    ```
 
@@ -128,24 +151,43 @@ Here's what a successful output will look like:
 
 ```jinja
 
+
 (venv) ➜  jaffle_shop_duckdb git:(duckdb) dbt build
+
 15:10:12  Running with dbt=x.y.z
+
 15:10:13  Registered adapter: duckdb=x.y.z
+
 15:10:13  Found 5 models, 3 seeds, 20 data tests, 416 macros
+
 15:10:13  
+
 15:10:14  Concurrency: 24 threads (target='dev')
+
 15:10:14  
+
 15:10:14  1 of 28 START seed file main.raw_customers ..................................... [RUN]
+
 15:10:14  2 of 28 START seed file main.raw_orders ........................................ [RUN]
+
 15:10:14  3 of 28 START seed file main.raw_payments ...................................... [RUN]
+
 ....
 
+
+
 15:10:15  27 of 28 PASS relationships_orders_customer_id__customer_id__ref_customers_ .... [PASS in 0.32s]
+
 15:10:15  
+
 15:10:15  Finished running 3 seeds, 3 view models, 20 data tests, 2 table models in 0 hours 0 minutes and 1.52 seconds (1.52s).
+
 15:10:15  
+
 15:10:15  Completed successfully
+
 15:10:15  
+
 15:10:15  Done. PASS=28 WARN=0 ERROR=0 SKIP=0 TOTAL=28
 ```
 
@@ -164,6 +206,7 @@ The steps will fail if you decide to run this project in your data warehouse (ou
  Could not set lock on file error
 
 ```jinja
+
 
 IO Error: Could not set lock on file "jaffle_shop.duckdb": Resource temporarily unavailable
 ```
@@ -275,7 +318,9 @@ Commit your changes to ensure the repository is up to date with the latest code.
 
 ```shell
 git add .
+
 git commit -m "Your commit message"
+
 git push
 ```
 

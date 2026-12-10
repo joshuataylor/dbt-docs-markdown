@@ -14,15 +14,25 @@ models/marts/finance/finance.yml
 
 ```yaml
 groups:
+
   - name: finance
+
     description: "All finance-related models owned by the Finance team." # optional
+
     owner:
+
       # 'name' or 'email' is required; additional properties will no longer be allowed in a future release
+
       email: finance@jaffleshop.com
+
     config:
+
       meta: # optional
+
         data_owner: Finance team
+
         cost_center: finance
+
         data_classification: sensitive
 ```
 
@@ -53,14 +63,23 @@ models/marts/finance/finance.yml
 
 ```yaml
 groups:
+
   - name: finance
+
     description: "All models owned by the Finance team."
+
     owner:
+
       email: finance@jaffleshop.com
+
     config:
+
       meta:
+
         data_owner: Finance team
+
         cost_center: finance
+
         data_classification: sensitive
 ```
 
@@ -70,12 +89,15 @@ Use the `group` configuration to add one or more models to a group.
 
 #### Project-level
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   marts:
+
     finance:
+
       +group: finance
 ```
 
@@ -85,17 +107,22 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: model_name
+
     config:
+
       group: finance
 ```
 
 #### In-file
 
-models/model\_name.sql
+models/model_name.sql
 
 ```sql
 {{ config(group = 'finance') }}
+
+
 
 select ...
 ```
@@ -108,18 +135,27 @@ models/schema.yml
 
 ```yml
 models:
+
   - name: finance_private_model
+
     config:
+
       access: private # changed to config in v1.10
+
       group: finance
 
+
+
   # in a different group!
+
   - name: marketing_model
+
     config:
+
       group: marketing
 ```
 
-models/marketing\_model.sql
+models/marketing_model.sql
 
 ```sql
 select * from {{ ref('finance_private_model') }}
@@ -127,9 +163,13 @@ select * from {{ ref('finance_private_model') }}
 
 ```shell
 $ dbt run -s marketing_model
+
 ...
+
 dbt.exceptions.DbtReferenceError: Parsing Error
+
   Node model.jaffle_shop.marketing_model attempted to reference node model.jaffle_shop.finance_private_model, 
+
   which is not allowed because the referenced node is private to the finance group.
 ```
 

@@ -60,6 +60,7 @@ Open your terminal and clone the [airflow-dbt-cloud repository](https://github.c
 
 ```bash
 git clone https://github.com/dbt-labs/airflow-dbt-cloud.git
+
 cd airflow-dbt-cloud
 ```
 
@@ -78,11 +79,18 @@ For more information about cloning GitHub repositories, refer to "[Cloning a rep
    ```bash
    Airflow is starting up! This might take a few minutes…
 
+
+
    Project is running! All components are now available.
 
+
+
    Airflow Webserver: http://localhost:8080
+
    Postgres Database: localhost:5432/postgres
+
    The default Airflow UI credentials are: admin:admin
+
    The default Postgres DB credentials are: postgres:postgres
    ```
 
@@ -137,15 +145,19 @@ Now you have all the working pieces to get up and running with Airflow + dbt. It
 
 ## Update the placeholders in the sample code
 
-Add your `account_id` and `job_id` to the python file [run\_dbt\_cloud\_job.py](https://github.com/dbt-labs/airflow-dbt-cloud/blob/main/dags/run_dbt_cloud_job.py).
+Add your `account_id` and `job_id` to the python file [run_dbt_cloud_job.py](https://github.com/dbt-labs/airflow-dbt-cloud/blob/main/dags/run_dbt_cloud_job.py).
 
 Both IDs are included inside of the dbt job URL as shown in the following snippets:
 
 ```python
 # For the dbt Job URL https://YOUR_ACCESS_URL/#/accounts/16173/projects/36467/jobs/65767/
+
 # The account_id is 16173 and the job_id is 65767
+
 # Update lines 34 and 35
+
 ACCOUNT_ID = "16173"
+
 JOB_ID = "65767"
 ```
 
@@ -168,9 +180,14 @@ At the end of this guide, make sure you shut down your docker container. When yo
 ```bash
 $ astrocloud dev stop
 
+
+
 [+] Running 3/3
+
  ⠿ Container airflow-dbt-cloud_e3fe3c-webserver-1  Stopped    7.5s
+
  ⠿ Container airflow-dbt-cloud_e3fe3c-scheduler-1  Stopped    3.3s
+
  ⠿ Container airflow-dbt-cloud_e3fe3c-postgres-1   Stopped    0.3s
 ```
 
@@ -184,8 +201,11 @@ This should give you an output like this:
 
 ```bash
 Name                                    State   Ports
+
 airflow-dbt-cloud_e3fe3c-webserver-1    exited
+
 airflow-dbt-cloud_e3fe3c-scheduler-1    exited
+
 airflow-dbt-cloud_e3fe3c-postgres-1     exited
 ```
 

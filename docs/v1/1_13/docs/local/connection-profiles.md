@@ -4,12 +4,15 @@ Local development
 
 When you invoke dbt from the command line, dbt parses your `dbt_project.yml` and obtains the `profile` name, which dbt needs to connect to your data warehouse.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 # Example dbt_project.yml file
+
 name: 'jaffle_shop'
+
 profile: 'jaffle_shop'
+
 ...
 ```
 
@@ -23,27 +26,49 @@ This file generally lives outside of your dbt project to avoid sensitive credent
 
 ```yaml
 # example profiles.yml file
+
 jaffle_shop:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: postgres
+
       host: localhost
+
       user: alice
+
       password: <password>
+
       port: 5432
+
       dbname: jaffle_shop
+
       schema: dbt_alice
+
       threads: 4
 
+
+
     prod:  # additional prod target
+
       type: postgres
+
       host: prod.db.example.com
+
       user: alice
+
       password: <prod_password>
+
       port: 5432
+
       dbname: jaffle_shop
+
       schema: analytics
+
       threads: 8
 ```
 
@@ -59,14 +84,23 @@ profiles.yml
 
 ```yaml
 profile:
+
   target: prod
+
   outputs:
+
     prod:
+
       type: postgres
+
       host: 127.0.0.1
+
       # IMPORTANT: Make sure to quote the entire Jinja string here
+
       user: "{{ env_var('DBT_USER') }}"
+
       password: "{{ env_var('DBT_PASSWORD') }}"
+
       ....
 ```
 
@@ -123,7 +157,9 @@ You can use the `--target` flag with any dbt command, such as:
 
 ```bash
 dbt build --target prod
+
 dbt test --target dev
+
 dbt compile --target qa
 ```
 
@@ -205,7 +241,10 @@ To check the expected location of your `profiles.yml` file for your installation
 
 ```bash
 $ dbt debug --config-dir
+
 To view your profiles.yml file, run:
+
+
 
 open /Users/alice/.dbt
 ```

@@ -1,4 +1,4 @@
-# on\_configuration\_change
+# on_configuration_change
 
 info
 
@@ -14,12 +14,15 @@ The `on_configuration_change` config has three settings:
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: <materialization_name>
+
     +on_configuration_change: apply | continue | fail
 ```
 
@@ -29,21 +32,29 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: <materialization_name>
+
       on_configuration_change: apply | continue | fail
 ```
 
 ## SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized="<materialization_name>",
+
     on_configuration_change="apply" | "continue" | "fail"
+
 ) }}
 ```
 

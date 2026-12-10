@@ -57,24 +57,43 @@ The following example uses two semantic models with a common entity and shows a 
 
 ```yaml
 semantic_models:
+
   - name: transactions
+
     entities:
+
       - name: id
+
         type: primary
+
       - name: user
+
         type: foreign
+
         expr: user_id
+
     measures:
+
       - name: average_purchase_price
+
         agg: avg
+
         expr: purchase_price
+
   - name: user_signup
+
     entities:
+
       - name: user
+
         type: primary
+
         expr: user_id
+
     dimensions:
+
       - name: type
+
         type: categorical
 ```
 
@@ -101,15 +120,25 @@ Using the previous example for `transactions` and `user_signup` semantic models,
 
 ```sql
 select
+
   transactions.user_id,
+
   transactions.purchase_price,
+
   user_signup.type
+
 from transactions
+
 left outer join user_signup
+
   on transactions.user_id = user_signup.user_id
+
 where transactions.purchase_price is not null
+
 group by
+
   transactions.user_id,
+
   user_signup.type;
 ```
 
@@ -121,12 +150,19 @@ This example shows a full outer join between the `sales` and `returns` semantic 
 
 ```sql
 select
+
   sales.user_id,
+
   sales.total_sales,
+
   returns.total_returns
+
 from sales
+
 full outer join returns
+
   on sales.user_id = returns.user_id
+
 where sales.user_id is not null or returns.user_id is not null;
 ```
 
@@ -151,39 +187,73 @@ Notice how the schema can be translated into the following three MetricFlow sema
 
 ```yaml
 semantic_models:
+
   - name: sales
+
     defaults:
+
       agg_time_dimension: first_ordered_at
+
     entities:
+
       - name: id
+
         type: primary
+
       - name: user_id
+
         type: foreign
+
     measures:
+
       - name: average_purchase_price
+
         agg: avg
+
         expr: purchase_price
+
     dimensions:
+
       - name: metric_time
+
         type: time
+
         type_params:
+
   - name: user_signup
+
     entities:
+
       - name: user_id
+
         type: primary
+
       - name: country_id
+
         type: unique
+
     dimensions:
+
       - name: signup_date
+
         type: time
+
       - name: country_dim
 
+
+
   - name: country
+
     entities:
+
       - name: country_id
+
         type: primary
+
     dimensions:
+
       - name: country_name
+
         type: categorical
 ```
 

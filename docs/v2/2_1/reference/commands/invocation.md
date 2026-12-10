@@ -32,22 +32,40 @@ The command returns the following information:
 
 ```bash
 dbt invocation help
+
 Manage invocations
 
+
+
 Usage:
+
   dbt invocation [command]
 
+
+
 Available Commands:
+
   list        List active invocations
 
+
+
 Flags:
+
   -h, --help   help for invocation
 
+
+
 Global Flags:
+
       --log-format LogFormat   The log format, either json or plain. (default plain)
+
       --log-level LogLevel     The log level, one of debug, info, warning, error or fatal. (default info)
+
       --no-color               Disables colorization of the output.
+
   -q, --quiet                  Suppress all non-error logging to stdout.
+
+
 
 Use "dbt invocation [command] --help" for more information about a command.
 ```
@@ -65,12 +83,21 @@ The command returns the following information, including the `ID`, `status`, `ty
 ```bash
 dbt invocation list
 
+
+
 Active Invocations:
+
   ID                             6dcf4723-e057-48b5-946f-a4d87e1d117a
+
   Status                         running
+
   Type                           cli
+
   Args                           [run --select test.sql]
+
   Started At                     2025-01-24 11:03:19
+
+
 
 ➜  jaffle-shop git:(test-cli) ✗ 
 ```

@@ -26,15 +26,25 @@ models/orders.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='merge',
+
     unique_key='order_id'
+
 ) }}
 
+
+
 select *
+
 from {{ ref('stg_orders') }}
+
 {% if is_incremental() %}
+
 where updated_at >= (select max(updated_at) from {{ this }})
+
 {% endif %}
 ```
 
@@ -50,13 +60,17 @@ Small integer literals have the `integer` type. In a contract, declare a column 
 
 Enable `persist_docs` to store relation and column descriptions through SQL comments:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   PROJECT_NAME:
+
     +persist_docs:
+
       relation: true
+
       columns: true
 ```
 

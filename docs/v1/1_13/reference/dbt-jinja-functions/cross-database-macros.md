@@ -18,14 +18,14 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 
   * [Data type functions](#data-type-functions)
 
-    * [type\_bigint](#type_bigint)
-    * [type\_boolean](#type_boolean)
-    * [type\_float](#type_float)
-    * [type\_int](#type_int)
-    * [type\_numeric](#type_numeric)
-    * [type\_string](#type_string)
-    * [type\_timestamp](#type_timestamp)
-    * [current\_timestamp](#current_timestamp)
+    * [type_bigint](#type_bigint)
+    * [type_boolean](#type_boolean)
+    * [type_float](#type_float)
+    * [type_int](#type_int)
+    * [type_numeric](#type_numeric)
+    * [type_string](#type_string)
+    * [type_timestamp](#type_timestamp)
+    * [current_timestamp](#current_timestamp)
 
   * [Set functions](#set-functions)
 
@@ -34,9 +34,9 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 
   * [Array functions](#array-functions)
 
-    * [array\_append](#array_append)
-    * [array\_concat](#array_concat)
-    * [array\_construct](#array_construct)
+    * [array_append](#array_append)
+    * [array_concat](#array_concat)
+    * [array_construct](#array_construct)
 
   * [String functions](#string-functions)
 
@@ -46,24 +46,24 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
     * [position](#position)
     * [replace](#replace)
     * [right](#right)
-    * [split\_part](#split_part)
+    * [split_part](#split_part)
 
   * [String literal functions](#string-literal-functions)
 
-    * [escape\_single\_quotes](#escape_single_quotes)
-    * [string\_literal](#string_literal)
+    * [escape_single_quotes](#escape_single_quotes)
+    * [string_literal](#string_literal)
 
   * [Aggregate and window functions](#aggregate-and-window-functions)
 
-    * [any\_value](#any_value)
-    * [bool\_or](#bool_or)
+    * [any_value](#any_value)
+    * [bool_or](#bool_or)
     * [listagg](#listagg)
 
   * [Cast functions](#cast-functions)
 
     * [cast](#cast)
-    * [cast\_bool\_to\_text](#cast_bool_to_text)
-    * [safe\_cast](#safe_cast)
+    * [cast_bool_to_text](#cast_bool_to_text)
+    * [safe_cast](#safe_cast)
 
   * [Comparison functions](#comparison-functions)
     * [equals](#equals)
@@ -73,8 +73,8 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
     * [date](#date)
     * [dateadd](#dateadd)
     * [datediff](#datediff)
-    * [date\_trunc](#date_trunc)
-    * [last\_day](#last_day)
+    * [date_trunc](#date_trunc)
+    * [last_day](#last_day)
 
   * [Date and time parts](#date-and-time-parts)
 
@@ -82,13 +82,13 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 
 [**Data type functions**](#data-type-functions)
 
-* [type\_bigint](#type_bigint)
-* [type\_boolean](#type_boolean)
-* [type\_float](#type_float)
-* [type\_int](#type_int)
-* [type\_numeric](#type_numeric)
-* [type\_string](#type_string)
-* [type\_timestamp](#type_timestamp)
+* [type_bigint](#type_bigint)
+* [type_boolean](#type_boolean)
+* [type_float](#type_float)
+* [type_int](#type_int)
+* [type_numeric](#type_numeric)
+* [type_string](#type_string)
+* [type_timestamp](#type_timestamp)
 
 [**Set functions**](#set-functions)
 
@@ -97,9 +97,9 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 
 [**Array functions**](#array-functions)
 
-* [array\_append](#array_append)
-* [array\_concat](#array_concat)
-* [array\_construct](#array_construct)
+* [array_append](#array_append)
+* [array_concat](#array_concat)
+* [array_construct](#array_construct)
 
 [**String functions**](#string-functions)
 
@@ -109,24 +109,24 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 * [position](#position)
 * [replace](#replace)
 * [right](#right)
-* [split\_part](#split_part)
+* [split_part](#split_part)
 
 [**String literal functions**](#string-literal-functions)
 
-* [escape\_single\_quotes](#escape_single_quotes)
-* [string\_literal](#string_literal)
+* [escape_single_quotes](#escape_single_quotes)
+* [string_literal](#string_literal)
 
 [**Aggregate and window functions**](#aggregate-and-window-functions)
 
-* [any\_value](#any_value)
-* [bool\_or](#bool_or)
+* [any_value](#any_value)
+* [bool_or](#bool_or)
 * [listagg](#listagg)
 
 [**Cast functions**](#cast-functions)
 
 * [cast](#cast)
-* [cast\_bool\_to\_text](#cast_bool_to_text)
-* [safe\_cast](#safe_cast)
+* [cast_bool_to_text](#cast_bool_to_text)
+* [safe_cast](#safe_cast)
 
 [**Comparison functions**](#comparison-functions)
 
@@ -137,12 +137,12 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 * [date](#date)
 * [dateadd](#dateadd)
 * [datediff](#datediff)
-* [date\_trunc](#date_trunc)
-* [last\_day](#last_day)
+* [date_trunc](#date_trunc)
+* [last_day](#last_day)
 
 ## Data type functions
 
-### type\_bigint
+### type_bigint
 
 **Args**:
 
@@ -162,7 +162,7 @@ This macro yields the database-specific data type for a `BIGINT`.
 bigint
 ```
 
-### type\_boolean
+### type_boolean
 
 **Args**:
 
@@ -182,7 +182,7 @@ This macro yields the database-specific data type for a `BOOLEAN`.
 BOOLEAN
 ```
 
-### type\_float
+### type_float
 
 **Args**:
 
@@ -202,7 +202,7 @@ This macro yields the database-specific data type for a `FLOAT`.
 FLOAT
 ```
 
-### type\_int
+### type_int
 
 **Args**:
 
@@ -222,7 +222,7 @@ This macro yields the database-specific data type for an `INT`.
 INT
 ```
 
-### type\_numeric
+### type_numeric
 
 **Args**:
 
@@ -242,7 +242,7 @@ This macro yields the database-specific data type for a `NUMERIC`.
 numeric(28,6)
 ```
 
-### type\_string
+### type_string
 
 **Args**:
 
@@ -262,7 +262,7 @@ This macro yields the database-specific data type for `TEXT`.
 TEXT
 ```
 
-### type\_timestamp
+### type_timestamp
 
 **Args**:
 
@@ -282,7 +282,7 @@ This macro yields the database-specific data type for a `TIMESTAMP` (which may o
 TIMESTAMP
 ```
 
-### current\_timestamp
+### current_timestamp
 
 This macro returns the current date and time for the system. Depending on the adapter:
 
@@ -351,7 +351,7 @@ intersect
 
 ## Array functions
 
-### array\_append
+### array_append
 
 **Args**:
 
@@ -364,7 +364,9 @@ This macro appends an element to the end of an array and returns the appended ar
 
 ```sql
 {{ dbt.array_append("array_column", "element_column") }}
+
 {{ dbt.array_append("array_column", "5") }}
+
 {{ dbt.array_append("array_column", "'blue'") }}
 ```
 
@@ -372,11 +374,13 @@ This macro appends an element to the end of an array and returns the appended ar
 
 ```sql
 array_append(array_column, element_column)
+
 array_append(array_column, 5)
+
 array_append(array_column, 'blue')
 ```
 
-### array\_concat
+### array_concat
 
 **Args**:
 
@@ -397,7 +401,7 @@ This macro returns the concatenation of two arrays.
 array_cat(array_column_1, array_column_2)
 ```
 
-### array\_construct
+### array_construct
 
 **Args**:
 
@@ -410,8 +414,11 @@ This macro returns an array constructed from a set of inputs.
 
 ```sql
 {{ dbt.array_construct(["column_1", "column_2", "column_3"]) }}
+
 {{ dbt.array_construct([], "integer") }}
+
 {{ dbt.array_construct([1, 2, 3, 4]) }}
+
 {{ dbt.array_construct(["'blue'", "'green'"]) }}
 ```
 
@@ -419,8 +426,11 @@ This macro returns an array constructed from a set of inputs.
 
 ```sql
 array[ column_1 , column_2 , column_3 ]
+
 array[]::integer[]
+
 array[ 1 , 2 , 3 , 4 ]
+
 array[ 'blue' , 'green' ]
 ```
 
@@ -438,8 +448,11 @@ This macro combines a list of strings together.
 
 ```sql
 {{ dbt.concat(["column_1", "column_2"]) }}
+
 {{ dbt.concat(["year_column", "'-'" , "month_column", "'-'" , "day_column"]) }}
+
 {{ dbt.concat(["first_part_column", "'.'" , "second_part_column"]) }}
+
 {{ dbt.concat(["first_part_column", "','" , "second_part_column"]) }}
 ```
 
@@ -447,8 +460,11 @@ This macro combines a list of strings together.
 
 ```sql
 column_1 || column_2
+
 year_column || '-' || month_column || '-' || day_column
+
 first_part_column || '.' || second_part_column
+
 first_part_column || ',' || second_part_column
 ```
 
@@ -464,6 +480,7 @@ This macro provides a hash (such as [MD5](https://en.wikipedia.org/wiki/MD5)) of
 
 ```sql
 {{ dbt.hash("column") }}
+
 {{ dbt.hash("'Pennsylvania'") }}
 ```
 
@@ -471,10 +488,15 @@ This macro provides a hash (such as [MD5](https://en.wikipedia.org/wiki/MD5)) of
 
 ```sql
 md5(cast(column as 
+
     varchar
+
 ))
+
 md5(cast('Pennsylvania' as 
+
     varchar
+
 ))
 ```
 
@@ -496,7 +518,9 @@ This macro calculates the number of characters in a string.
 
 ```sql
     length(
+
         column
+
     )
 ```
 
@@ -513,6 +537,7 @@ This macro searches for the first occurrence of `substring_text` within `string_
 
 ```sql
 {{ dbt.position("substring_column", "text_column") }}
+
 {{ dbt.position("'-'", "text_column") }}
 ```
 
@@ -520,11 +545,17 @@ This macro searches for the first occurrence of `substring_text` within `string_
 
 ```sql
     position(
+
         substring_column in text_column
+
     )
 
+
+
     position(
+
         '-' in text_column
+
     )
 ```
 
@@ -542,6 +573,7 @@ This macro updates a string and replaces all occurrences of one substring with a
 
 ```sql
 {{ dbt.replace("string_text_column", "old_chars_column", "new_chars_column") }}
+
 {{ dbt.replace("string_text_column", "'-'", "'_'") }}
 ```
 
@@ -549,15 +581,25 @@ This macro updates a string and replaces all occurrences of one substring with a
 
 ```sql
     replace(
+
         string_text_column,
+
         old_chars_column,
+
         new_chars_column
+
     )
 
+
+
     replace(
+
         string_text_column,
+
         '-',
+
         '_'
+
     )
 ```
 
@@ -574,6 +616,7 @@ This macro returns the N rightmost characters from a string.
 
 ```sql
 {{ dbt.right("string_text_column", "length_column") }}
+
 {{ dbt.right("string_text_column", "3") }}
 ```
 
@@ -581,17 +624,25 @@ This macro returns the N rightmost characters from a string.
 
 ```sql
     right(
+
         string_text_column,
+
         length_column
+
     )
 
+
+
     right(
+
         string_text_column,
+
         3
+
     )
 ```
 
-### split\_part
+### split_part
 
 **Args**:
 
@@ -607,6 +658,7 @@ When referencing a column, use one pair of quotes. When referencing a string, us
 
 ```sql
 {{ dbt.split_part(string_text='column_to_split', delimiter_text='delimiter_column', part_number=1) }}
+
 {{ dbt.split_part(string_text="'1|2|3'", delimiter_text="'|'", part_number=1) }}
 ```
 
@@ -614,21 +666,31 @@ When referencing a column, use one pair of quotes. When referencing a string, us
 
 ```sql
     split_part(
+
         column_to_split,
+
         delimiter_column,
+
         1
+
         )
 
+
+
     split_part(
+
         '1|2|3',
+
         '|',
+
         1
+
         )
 ```
 
 ## String literal functions
 
-### escape\_single\_quotes
+### escape_single_quotes
 
 **Args**:
 
@@ -642,6 +704,7 @@ To escape quotes for column values, consider a macro like [replace](#replace) or
 
 ```sql
 {{ dbt.escape_single_quotes("they're") }}
+
 {{ dbt.escape_single_quotes("ain't ain't a word") }}
 ```
 
@@ -649,10 +712,11 @@ To escape quotes for column values, consider a macro like [replace](#replace) or
 
 ```sql
 they''re
+
 ain''t ain''t a word
 ```
 
-### string\_literal
+### string_literal
 
 **Args**:
 
@@ -660,7 +724,7 @@ ain''t ain''t a word
 
 This macro converts a Jinja string into a SQL string literal.
 
-To cast column values to a string, consider a macro like [safe\_cast](#safe_cast) or an ordinary cast.
+To cast column values to a string, consider a macro like [safe_cast](#safe_cast) or an ordinary cast.
 
 **Usage**:
 
@@ -676,7 +740,7 @@ select 'Pennsylvania'
 
 ## Aggregate and window functions
 
-### any\_value
+### any_value
 
 **Args**:
 
@@ -696,7 +760,7 @@ This macro returns some value of the expression from the group. The selected val
 any(column_name)
 ```
 
-### bool\_or
+### bool_or
 
 **Args**:
 
@@ -708,8 +772,11 @@ This macro returns the logical `OR` of all non-`NULL` expressions -- `true` if a
 
 ```sql
 {{ dbt.bool_or("boolean_column") }}
+
 {{ dbt.bool_or("integer_column = 3") }}
+
 {{ dbt.bool_or("string_column = 'Pennsylvania'") }}
+
 {{ dbt.bool_or("column1 = column2") }}
 ```
 
@@ -717,8 +784,11 @@ This macro returns the logical `OR` of all non-`NULL` expressions -- `true` if a
 
 ```sql
 bool_or(boolean_column)
+
 bool_or(integer_column = 3)
+
 bool_or(string_column = 'Pennsylvania')
+
 bool_or(column1 = column2)
 ```
 
@@ -726,7 +796,7 @@ bool_or(column1 = column2)
 
 **Args**:
 
-* `measure` (required): The [attribute name or expression](#sql-expressions) that determines the values to be concatenated. To only include distinct values add keyword `DISTINCT` to beginning of expression (example: 'DISTINCT column\_to\_agg').
+* `measure` (required): The [attribute name or expression](#sql-expressions) that determines the values to be concatenated. To only include distinct values add keyword `DISTINCT` to beginning of expression (example: 'DISTINCT column_to_agg').
 * `delimiter_text` (required): Text representing the delimiter to separate concatenated values by.
 * `order_by_clause` (optional): An expression (typically one or more column names separated by commas) that determines the order of the concatenated values.
 * `limit_num` (optional): Specifies the maximum number of values to be concatenated.
@@ -745,11 +815,17 @@ Note: If there are instances of `delimiter_text` within your `measure`, you cann
 
 ```sql
 array_to_string(
+
         (array_agg(
+
             column_to_agg
+
             order by order_by_column
+
         ))[1:10],
+
         ','
+
         )
 ```
 
@@ -764,13 +840,15 @@ array_to_string(
 * `field`: [attribute name or expression](#sql-expressions).
 * `type`: data type to convert to
 
-This macro casts a value to the specified data type. Unlike [safe\_cast](#safe_cast), this macro will raise an error when the cast fails.
+This macro casts a value to the specified data type. Unlike [safe_cast](#safe_cast), this macro will raise an error when the cast fails.
 
 **Usage**:
 
 ```sql
 {{ dbt.cast("column_1", api.Column.translate_type("string")) }}
+
 {{ dbt.cast("column_2", api.Column.translate_type("integer")) }}
+
 {{ dbt.cast("'2016-03-09'", api.Column.translate_type("date")) }}
 ```
 
@@ -778,11 +856,13 @@ This macro casts a value to the specified data type. Unlike [safe\_cast](#safe_c
 
 ```sql
     cast(column_1 as TEXT)
+
     cast(column_2 as INT)
+
     cast('2016-03-09' as date)
 ```
 
-### cast\_bool\_to\_text
+### cast_bool_to_text
 
 **Args**:
 
@@ -794,10 +874,15 @@ This macro casts a boolean value to a string.
 
 ```sql
 {{ dbt.cast_bool_to_text("boolean_column_name") }}
+
 {{ dbt.cast_bool_to_text("false") }}
+
 {{ dbt.cast_bool_to_text("true") }}
+
 {{ dbt.cast_bool_to_text("0 = 1") }}
+
 {{ dbt.cast_bool_to_text("1 = 1") }}
+
 {{ dbt.cast_bool_to_text("null") }}
 ```
 
@@ -805,31 +890,53 @@ This macro casts a boolean value to a string.
 
 ```sql
     cast(boolean_column_name as 
+
     varchar
+
 )
+
+
 
     cast(false as 
+
     varchar
+
 )
+
+
 
     cast(true as 
+
     varchar
+
 )
+
+
 
     cast(0 = 1 as 
+
     varchar
+
 )
+
+
 
     cast(1 = 1 as 
+
     varchar
+
 )
 
+
+
     cast(null as 
+
     varchar
+
 )
 ```
 
-### safe\_cast
+### safe_cast
 
 **Args**:
 
@@ -842,7 +949,9 @@ For databases that support it, this macro will return `NULL` when the cast fails
 
 ```sql
 {{ dbt.safe_cast("column_1", api.Column.translate_type("string")) }}
+
 {{ dbt.safe_cast("column_2", api.Column.translate_type("integer")) }}
+
 {{ dbt.safe_cast("'2016-03-09'", api.Column.translate_type("date")) }}
 ```
 
@@ -850,7 +959,9 @@ For databases that support it, this macro will return `NULL` when the cast fails
 
 ```sql
     cast(column_1 as TEXT)
+
     cast(column_2 as INT)
+
     cast('2016-03-09' as date)
 ```
 
@@ -875,6 +986,7 @@ When the [`enable_truthy_nulls_equals_macro`](../global-configs/behavior-flags/e
 
 ```sql
 {{ dbt.equals("column_a", "column_b") }}
+
 {{ dbt.equals("id", "previous_id") }}
 ```
 
@@ -882,6 +994,7 @@ When the [`enable_truthy_nulls_equals_macro`](../global-configs/behavior-flags/e
 
 ```sql
 (column_a IS NOT DISTINCT FROM column_b)
+
 (id IS NOT DISTINCT FROM previous_id)
 ```
 
@@ -925,6 +1038,7 @@ This macro adds a time/day interval to the supplied date/timestamp. Note: The `d
 
 ```sql
 {{ dbt.dateadd(datepart="day", interval=1, from_date_or_timestamp="'2016-03-09'") }}
+
 {{ dbt.dateadd(datepart="month", interval=-2, from_date_or_timestamp="'2016-03-09'") }}
 ```
 
@@ -932,6 +1046,7 @@ This macro adds a time/day interval to the supplied date/timestamp. Note: The `d
 
 ```sql
     '2016-03-09' + ((interval '10 day') * (1))
+
     '2016-03-09' + ((interval '10 month') * (-2))
 ```
 
@@ -949,7 +1064,9 @@ This macro calculates the difference between two dates.
 
 ```sql
 {{ dbt.datediff("column_1", "column_2", "day") }}
+
 {{ dbt.datediff("column", "'2016-03-09'", "month") }}
+
 {{ dbt.datediff("'2016-03-09'", "column", "year") }}
 ```
 
@@ -958,13 +1075,18 @@ This macro calculates the difference between two dates.
 ```sql
         ((column_2)::date - (column_1)::date)
 
+
+
         ((date_part('year', ('2016-03-09')::date) - date_part('year', (column)::date))
+
      * 12 + date_part('month', ('2016-03-09')::date) - date_part('month', (column)::date))
+
+
 
         (date_part('year', (column)::date) - date_part('year', ('2016-03-09')::date))
 ```
 
-### date\_trunc
+### date_trunc
 
 **Args**:
 
@@ -977,7 +1099,9 @@ This macro truncates / rounds a timestamp to the first instant for the given [da
 
 ```sql
 {{ dbt.date_trunc("day", "updated_at") }}
+
 {{ dbt.date_trunc("month", "updated_at") }}
+
 {{ dbt.date_trunc("year", "'2016-03-09'") }}
 ```
 
@@ -985,11 +1109,13 @@ This macro truncates / rounds a timestamp to the first instant for the given [da
 
 ```sql
 date_trunc('day', updated_at)
+
 date_trunc('month', updated_at)
+
 date_trunc('year', '2016-03-09')
 ```
 
-### last\_day
+### last_day
 
 **Args**:
 
@@ -1005,6 +1131,7 @@ This macro gets the last day for a given date and datepart.
 
 ```sql
 {{ dbt.last_day("created_at", "month") }}
+
 {{ dbt.last_day("'2016-03-09'", "year") }}
 ```
 
@@ -1012,13 +1139,21 @@ This macro gets the last day for a given date and datepart.
 
 ```sql
 cast(
+
     date_trunc('month', created_at) + ((interval '10 month') * (1))
+
  + ((interval '10 day') * (-1))
+
         as date)
 
+
+
 cast(
+
     date_trunc('year', '2016-03-09') + ((interval '10 year') * (1))
+
  + ((interval '10 day') * (-1))
+
         as date)
 ```
 
@@ -1055,12 +1190,19 @@ Example: Suppose there is an `orders` table with a column named `order_date`. Th
 
 ```sql
 select
+
     date_trunc(month, order_date) as expression_function,
+
     order_date as expression_column_name,
+
     '2016-03-09' as expression_date_literal,
+
     'Pennsylvania' as expression_string_literal,
+
     3 as expression_number_literal,
+
     NULL as expression_null,
+
 from orders
 ```
 

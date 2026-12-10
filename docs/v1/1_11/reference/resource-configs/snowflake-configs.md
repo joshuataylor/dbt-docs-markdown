@@ -59,20 +59,31 @@ The Snowflake adapter supports [dynamic tables](https://docs.snowflake.com/en/us
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: dynamic_table
+
     +on_configuration_change: apply | continue | fail
+
     +target_lag: downstream | <time-delta>
+
     +snowflake_warehouse: <warehouse-name>
+
     +refresh_warehouse: <warehouse-name>
+
     +refresh_mode: AUTO | FULL | INCREMENTAL
+
     +initialize: ON_CREATE | ON_SCHEDULE 
+
     +cluster_by: <column-name> | [<column-name>, <column-name>, ...]
+
     +immutable_where: <condition>
+
     +copy_grants: true | false
 ```
 
@@ -82,38 +93,64 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: dynamic_table
+
       on_configuration_change: apply | continue | fail
+
       target_lag: downstream | <time-delta>
+
       snowflake_warehouse: <warehouse-name>
+
       refresh_warehouse: <warehouse-name>
+
       refresh_mode: AUTO | FULL | INCREMENTAL
+
       initialize: ON_CREATE | ON_SCHEDULE 
+
       cluster_by: <column-name> | [<column-name>, <column-name>, ...]
+
       immutable_where: <condition>
+
       copy_grants: true | false
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 
+
 {{ config(
+
     materialized="dynamic_table",
+
     on_configuration_change="apply" | "continue" | "fail",
+
     target_lag="downstream" | "<integer> seconds | minutes | hours | days",
+
     snowflake_warehouse="<warehouse-name>",
+
     refresh_warehouse="<warehouse-name>",
+
     refresh_mode="AUTO" | "FULL" | "INCREMENTAL",
+
     initialize="ON_CREATE" | "ON_SCHEDULE", 
+
     cluster_by="<column-name>" | ["<column-name>", "<column-name>", ...],
+
     immutable_where="<condition>",
+
     copy_grants=true | false,
+
+
 
 ) }}
 ```
@@ -137,15 +174,22 @@ Starting `dbt-snowflake` v1.11, you can use the `refresh_warehouse` parameter in
 
 To configure the `refresh_warehouse` parameter in your model, refer to the following example:
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```sql
 {{ config(
+
     materialized='dynamic_table',
+
     snowflake_warehouse='LARGE_EXECUTION_WH',
+
     refresh_warehouse='SMALL_REFRESH_WH',
+
     target_lag='1 hour'
+
 ) }}
+
+
 
 select * from {{ source('raw', 'events') }}
 ```
@@ -174,8 +218,8 @@ Learn more about `refresh_mode` in [Snowflake's docs](https://docs.snowflake.com
 
 Snowflake allows two options for initialize:
 
-* **ON\_CREATE** — Refreshes the dynamic table synchronously at creation. If this refresh fails, dynamic table creation fails and displays an error message.
-* **ON\_SCHEDULE** — Refreshes the dynamic table at the next scheduled refresh.
+* **ON_CREATE** — Refreshes the dynamic table synchronously at creation. If this refresh fails, dynamic table creation fails and displays an error message.
+* **ON_SCHEDULE** — Refreshes the dynamic table at the next scheduled refresh.
 
 Learn more about `initialize` in [Snowflake's docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-refresh).
 
@@ -191,16 +235,27 @@ For example, to mark data older than 1 day as immutable since historical data ty
 
 ```sql
 {{ config(
+
     materialized='dynamic_table',
+
     snowflake_warehouse='MY_WH',
+
     target_lag='1 hour',
+
     immutable_where='ts < CURRENT_TIMESTAMP() - INTERVAL \'1 DAY\''
+
 ) }}
 
+
+
 select
+
     id,
+
     ts,
+
     value
+
 from {{ source('raw', 'events') }}
 ```
 
@@ -222,11 +277,18 @@ To configure the `copy_grants` parameter, refer to the following example:
 
 ```sql
 {{ config(
+
     materialized='dynamic_table',
+
     snowflake_warehouse='MY_WH',
+
     target_lag='1 hour',
+
     copy_grants=true
+
 ) }}
+
+
 
 select * from {{ source('raw', 'events') }}
 ```
@@ -283,17 +345,25 @@ Like dynamic tables, interactive tables have access to the [`on_configuration_ch
 
 ### Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: interactive_table
+
     +on_configuration_change: apply | continue | fail
+
     +cluster_by: <column-name> | [<column-name>, <column-name>, ...]
+
     +target_lag: <time-delta>
+
     +snowflake_warehouse: <warehouse-name>
+
     +refresh_warehouse: <warehouse-name>
+
     +snowflake_initialization_warehouse: <warehouse-name>
 ```
 
@@ -303,32 +373,52 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: interactive_table
+
       on_configuration_change: apply | continue | fail
+
       cluster_by: <column-name> | [<column-name>, <column-name>, ...]
+
       target_lag: <time-delta>
+
       snowflake_warehouse: <warehouse-name>
+
       refresh_warehouse: <warehouse-name>
+
       snowflake_initialization_warehouse: <warehouse-name>
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 
+
 {{ config(
+
     materialized="interactive_table",
+
     on_configuration_change="apply" | "continue" | "fail",
+
     cluster_by="<column-name>" | ["<column-name>", "<column-name>", ...],
+
     target_lag="<integer> seconds | minutes | hours | days",
+
     snowflake_warehouse="<warehouse-name>",
+
     refresh_warehouse="<warehouse-name>",
+
     snowflake_initialization_warehouse="<warehouse-name>",
+
+
 
 ) }}
 ```
@@ -341,9 +431,14 @@ Unlike dynamic tables, where [`cluster_by`](#dynamic-table-clustering) is option
 
 ```sql
 {{ config(
+
     materialized='interactive_table',
+
     cluster_by=['order_id'],
+
 ) }}
+
+
 
 select * from {{ ref('stg_orders') }}
 ```
@@ -361,11 +456,18 @@ Set `target_lag` to make the table dynamic (auto-refreshing). Snowflake also req
 
 ```sql
 {{ config(
+
     materialized='interactive_table',
+
     cluster_by=['order_id'],
+
     target_lag='30 minutes',
+
     snowflake_warehouse='MY_WH',
+
 ) }}
+
+
 
 select * from {{ ref('stg_orders') }}
 ```
@@ -383,12 +485,20 @@ Use `refresh_warehouse` to run a dynamic interactive table's automatic refreshes
 
 ```sql
 {{ config(
+
     materialized='interactive_table',
+
     cluster_by=['order_id'],
+
     target_lag='1 hour',
+
     snowflake_warehouse='LARGE_EXECUTION_WH',
+
     refresh_warehouse='SMALL_REFRESH_WH',
+
 ) }}
+
+
 
 select * from {{ ref('stg_orders') }}
 ```
@@ -407,12 +517,20 @@ Use `snowflake_initialization_warehouse` to specify which virtual warehouse Snow
 
 ```sql
 {{ config(
+
     materialized='interactive_table',
+
     cluster_by=['order_id'],
+
     target_lag='1 hour',
+
     snowflake_warehouse='COMPUTE_WH',
+
     snowflake_initialization_warehouse='LARGE_WH',
+
 ) }}
+
+
 
 select * from {{ ref('stg_orders') }}
 ```
@@ -440,7 +558,7 @@ Interactive tables support [`on_configuration_change`](./on_configuration_change
 The following configurations are not supported on interactive tables. dbt rejects the first two when it parses your project, rather than letting Snowflake fail the run:
 
 * `table_format: iceberg`: Interactive tables have no Iceberg variant.
-* `transient: true`: Snowflake does not accept a transient interactive table (error 001003). If you set `transient: true` at the project level in dbt\_project.yml, your interactive table models inherit it and fail. Set `transient: false` on those models to override it.
+* `transient: true`: Snowflake does not accept a transient interactive table (error 001003). If you set `transient: true` at the project level in dbt_project.yml, your interactive table models inherit it and fail. Set `transient: false` on those models to override it.
 * `change_tracking`: Accepted but inert. `CREATE INTERACTIVE TABLE` does not take a change tracking option.
 
 ### Limitations of interactive tables
@@ -465,8 +583,11 @@ To recover, run the interactive table with `--full-refresh`. To prevent it, add 
 
 ```sql
 {{ config(
+
     materialized='table',
+
     post_hook="alter table {{ this }} set change_tracking = true",
+
 ) }}
 ```
 
@@ -493,7 +614,9 @@ Add `dbt_semantic_view` to your `packages.yml` file:
 
 ```yaml
 packages:
+
   - package: Snowflake-Labs/dbt_semantic_view
+
     version: 1.0.3
 ```
 
@@ -520,60 +643,116 @@ The example below is adapted from [Getting Started with Snowflake Semantic View]
 ```sql
 {{ config(materialized='semantic_view') }}
 
+
+
 tables (
+
     CUSTOMER as {{ SOURCE('<SOURCE_NAME>', 'CUSTOMER') }} primary key (C_CUSTOMER_SK),
+
     DATE as {{ SOURCE('<SOURCE_NAME>', 'DATE_DIM') }} primary key (D_DATE_SK),
+
     DEMO as {{ SOURCE('<SOURCE_NAME>', 'CUSTOMER_DEMOGRAPHICS') }} primary key (CD_DEMO_SK),
+
     ITEM as {{ SOURCE('<SOURCE_NAME>', 'ITEM') }} primary key (I_ITEM_SK),
+
     STORE as {{ SOURCE('<SOURCE_NAME>', 'STORE') }} primary key (S_STORE_SK),
+
     STORESALES as {{ SOURCE('<SOURCE_NAME>', 'STORESALES') }}
+
     primary key (SS_SOLD_DATE_SK,SS_CDEMO_SK,SS_ITEM_SK,SS_STORE_SK,SS_CUSTOMER_SK)
+
 )
+
 relationships (
+
     SALESTOCUSTOMER as STORESALES(SS_CUSTOMER_SK) references CUSTOMER(C_CUSTOMER_SK),
+
     SALESTODATE as STORESALES(SS_SOLD_DATE_SK) references DATE(D_DATE_SK),
+
     SALESTODEMO as STORESALES(SS_CDEMO_SK) references DEMO(CD_DEMO_SK),
+
     SALESTOITEM as STORESALES(SS_ITEM_SK) references ITEM(I_ITEM_SK),
+
     SALETOSTORE as STORESALES(SS_STORE_SK) references STORE(S_STORE_SK)
+
 )
+
 facts (
+
     ITEM.COST as i_wholesale_cost,
+
     ITEM.PRICE as i_current_price,
+
     STORE.TAX_RATE as S_TAX_PERCENTAGE,
+
     STORESALES.SALES_QUANTITY as SS_QUANTITY
+
 )
+
 dimensions (
+
     CUSTOMER.BIRTHYEAR as C_BIRTH_YEAR,
+
     CUSTOMER.COUNTRY as C_BIRTH_COUNTRY,
+
     CUSTOMER.C_CUSTOMER_SK as c_customer_sk,
+
     DATE.DATE as D_DATE,
+
     DATE.D_DATE_SK as d_date_sk,
+
     DATE.MONTH as D_MOY,
+
     DATE.WEEK as D_WEEK_SEQ,
+
     DATE.YEAR as D_YEAR,
+
     DEMO.CD_DEMO_SK as cd_demo_sk,
+
     DEMO.CREDIT_RATING as CD_CREDIT_RATING,
+
     DEMO.MARITAL_STATUS as CD_MARITAL_STATUS,
+
     ITEM.BRAND as I_BRAND,
+
     ITEM.CATEGORY as I_CATEGORY,
+
     ITEM.CLASS as I_CLASS,
+
     ITEM.I_ITEM_SK as i_item_sk,
+
     STORE.MARKET as S_MARKET_ID,
+
     STORE.SQUAREFOOTAGE as S_FLOOR_SPACE,
+
     STORE.STATE as S_STATE,
+
     STORE.STORECOUNTRY as S_COUNTRY,
+
     STORE.S_STORE_SK as s_store_sk,
+
     STORESALES.SS_CDEMO_SK as ss_cdemo_sk,
+
     STORESALES.SS_CUSTOMER_SK as ss_customer_sk,
+
     STORESALES.SS_ITEM_SK as ss_item_sk,
+
     STORESALES.SS_SOLD_DATE_SK as ss_sold_date_sk,
+
     STORESALES.SS_STORE_SK as ss_store_sk
+
 )
+
 metrics (
+
     STORESALES.TOTALCOST as SUM(item.cost),
+
     STORESALES.TOTALSALESPRICE as SUM(SS_SALES_PRICE),
+
     STORESALES.TOTALSALESQUANTITY as SUM(SS_QUANTITY)
+
         WITH SYNONYMS = ('total sales quantity', 'total sales amount')
+
 )
 ```
 
@@ -586,22 +765,36 @@ Use `ref()` for Semantic Views defined in your dbt project, and use `source()` f
 ```sql
 {{ config(materialized='view') }}
 
+
+
 select * from semantic_view(
+
   {{ ref('<semantic_view_model_name>') }}
+
   METRICS ...
+
   DIMENSIONS ...
+
   WHERE ...
+
 )
 ```
 
 ```sql
 {{ config(materialized='table') }}
 
+
+
 select * from semantic_view(
+
   {{ source('<source_name>', '<semantic_view>') }}
+
   METRICS ...
+
   DIMENSIONS ...
+
   WHERE ...
+
 )
 ```
 
@@ -621,28 +814,39 @@ To guarantee accuracy, an incremental model using the `delete+insert` strategy w
 
 Defined in the project YAML:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_project
 
+
+
 ...
 
+
+
 models:
+
   <resource-path>:
+
     +tmp_relation_type: table | view | transient ## If not defined, view is the default.
+
   
 ```
 
 In the configuration format for the model SQL file:
 
-dbt\_model.sql
+dbt_model.sql
 
 ```sql
 
+
 {{ config(
+
     tmp_relation_type="table | view | transient", 
+
     -- If not defined, view is the default.
+
 ) }}
 ```
 
@@ -656,11 +860,13 @@ This risk depends on how you configure schemas and databases for your dbt models
 
 To prevent name collisions across concurrent runs, override the `snowflake__resolve_incremental_tmp_relation` dispatch macro to redirect the tmp relation to a dedicated schema:
 
-macros/snowflake\_incremental.sql
+macros/snowflake_incremental.sql
 
 ```sql
 {% macro snowflake__resolve_incremental_tmp_relation(tmp_relation) %}
+
   {{ return(tmp_relation.incorporate(schema='scratch')) }}
+
 {% endmacro %}
 ```
 
@@ -668,12 +874,15 @@ This macro receives the default tmp relation object and returns a modified versi
 
 To append a target name to the schema:
 
-macros/snowflake\_incremental.sql
+macros/snowflake_incremental.sql
 
 ```sql
 {% macro snowflake__resolve_incremental_tmp_relation(tmp_relation) %}
+
   {%- set scratch_schema = target.schema ~ '_scratch_' ~ env_var('DBT_JOB_ID', target.name) -%}
+
   {{ return(tmp_relation.incorporate(schema=scratch_schema)) }}
+
 {% endmacro %}
 ```
 
@@ -681,20 +890,27 @@ macros/snowflake\_incremental.sql
 
 Snowflake supports the creation of [transient tables](https://docs.snowflake.net/manuals/user-guide/tables-temp-transient.html). Snowflake does not preserve a history for these tables, which can result in a measurable reduction of your Snowflake storage costs. Transient tables participate in time travel to a limited degree with a retention period of 1 day by default with no fail-safe period. Weigh these tradeoffs when deciding whether or not to configure your dbt models as `transient`. **By default, all Snowflake tables created by dbt are `transient`.**
 
-### Configuring transient tables in dbt\_project.yml
+### Configuring transient tables in dbt_project.yml
 
 A whole folder (or package) can be configured to be transient (or not) by adding a line to the `dbt_project.yml` file. This config works just like all of the [model configs](../model-configs.md) defined in `dbt_project.yml`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_project
 
+
+
 ...
 
+
+
 models:
+
   +transient: false
+
   my_project:
+
     ...
 ```
 
@@ -702,25 +918,29 @@ models:
 
 A specific model can be configured to be transient by setting the `transient` model config to `true`.
 
-my\_table.sql
+my_table.sql
 
 ```sql
 {{ config(materialized='table', transient=true) }}
+
+
 
 select * from ...
 ```
 
 ## Query tags
 
-[Query tags](https://docs.snowflake.com/en/sql-reference/parameters.html#query-tag) are a Snowflake parameter that can be quite useful later on when searching in the [QUERY\_HISTORY view](https://docs.snowflake.com/en/sql-reference/account-usage/query_history.html).
+[Query tags](https://docs.snowflake.com/en/sql-reference/parameters.html#query-tag) are a Snowflake parameter that can be quite useful later on when searching in the [QUERY_HISTORY view](https://docs.snowflake.com/en/sql-reference/account-usage/query_history.html).
 
 dbt supports setting a default query tag for the duration of its Snowflake connections in [your profile](../../docs/local/connect-data-platform/snowflake-setup.md). You can set more precise values (and override the default) for subsets of models by setting a `query_tag` model config or by overriding the default `set_query_tag` macro:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +query_tag: dbt_special
 ```
 
@@ -728,8 +948,12 @@ models/\<modelname>.sql
 
 ```sql
 {{ config(
+
     query_tag = 'dbt_special'
+
 ) }}
+
+
 
 select ...
 ```
@@ -738,15 +962,25 @@ In this example, you can set up a query tag to be applied to every query with th
 
 ```sql
 
+
   {% macro set_query_tag() -%}
+
   {% set new_query_tag = model.name %} 
+
   {% if new_query_tag %}
+
     {% set original_query_tag = get_current_query_tag() %}
+
     {{ log("Setting query_tag to '" ~ new_query_tag ~ "'. Will reset to '" ~ original_query_tag ~ "' after materialization.") }}
+
     {% do run_query("alter session set query_tag = '{}'".format(new_query_tag)) %}
+
     {{ return(original_query_tag)}}
+
   {% endif %}
+
   {{ return(none)}}
+
 {% endmacro %}
 ```
 
@@ -771,16 +1005,23 @@ Snowflake's `merge` statement fails with a "nondeterministic merge" error if the
 
 When using `incremental_strategy='insert_overwrite'` on Snowflake, you can set `overwrite_columns` to control how dbt generates the `INSERT OVERWRITE` statement for your incremental model. For example:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='insert_overwrite',
+
     overwrite_columns=['id', 'value', 'event_date']
+
 ) }}
 
+
+
 select id, value, event_date
+
 from {{ ref('my_source') }}
 ```
 
@@ -788,7 +1029,9 @@ from {{ ref('my_source') }}
 
   ```sql
   insert overwrite into my_schema.my_table (id, value, event_date)
+
   select id, value, event_date
+
   from staging_table
   ```
 
@@ -796,7 +1039,9 @@ from {{ ref('my_source') }}
 
   ```sql
   insert overwrite into my_schema.my_table
+
   select *
+
   from staging_table
   ```
 
@@ -809,7 +1054,7 @@ dbt supports [table clustering](https://docs.snowflake.net/manuals/user-guide/ta
 
 By using the specified `cluster_by` fields to order the table, dbt minimizes the amount of work required by Snowflake's automatic clustering functionality. If an incremental model is configured to use table clustering, then dbt will also order the staged dataset before merging it into the destination table. As such, the dbt-managed table should always be in a mostly clustered state.
 
-### Using cluster\_by
+### Using cluster_by
 
 The `cluster_by` config accepts either a string, or a list of strings to use as clustering keys. The following example will create a sessions table that is clustered by the `session_start` column.
 
@@ -817,19 +1062,33 @@ models/events/sessions.sql
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     cluster_by=['session_start']
+
   )
+
 }}
 
+
+
 select
+
   session_id,
+
   min(event_time) as session_start,
+
   max(event_time) as session_end,
+
   count(*) as count_pageviews
 
+
+
 from {{ source('snowplow', 'event') }}
+
 group by 1
 ```
 
@@ -838,22 +1097,41 @@ The code above will be compiled to SQL that looks (approximately) like this:
 ```sql
 create or replace table my_database.my_schema.my_table as (
 
+
+
   select * from (
+
     select
+
       session_id,
+
       min(event_time) as session_start,
+
       max(event_time) as session_end,
+
       count(*) as count_pageviews
 
+
+
     from {{ source('snowplow', 'event') }}
+
     group by 1
+
   )
 
+
+
   -- this order by is added by dbt in order to create the
+
   -- table in an already-clustered manner.
+
   order by session_start
 
+
+
 );
+
+
 
  alter table my_database.my_schema.my_table cluster by (session_start);
 ```
@@ -866,19 +1144,33 @@ For example:
 
 ```sql
 {{ config(
+
     materialized='dynamic_table',
+
     snowflake_warehouse='COMPUTE_WH',
+
     target_lag='1 minute',
+
     cluster_by=['session_start', 'user_id']
+
 ) }}
 
+
+
 select
+
     session_id,
+
     user_id,
+
     min(event_time) as session_start,
+
     max(event_time) as session_end,
+
     count(*) as count_pageviews
+
 from {{ source('snowplow', 'event') }}
+
 group by 1, 2
 ```
 
@@ -886,18 +1178,31 @@ This config generates the following SQL when compiled:
 
 ```sql
 create or replace dynamic table my_database.my_schema.my_table
+
   target_lag = '1 minute'
+
   warehouse = COMPUTE_WH
+
   cluster by (session_start, user_id)
+
 as (
+
   select
+
     session_id,
+
     user_id,
+
     min(event_time) as session_start,
+
     max(event_time) as session_end,
+
     count(*) as count_pageviews
+
   from source_table
+
   group by 1, 2
+
 );
 ```
 
@@ -911,10 +1216,11 @@ If [manual clustering is still enabled for your account](https://docs.snowflake.
 
 The `automatic_clustering` config can be specified in the `dbt_project.yml` file, or in a model `config()` block.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +automatic_clustering: true
 ```
 
@@ -930,9 +1236,13 @@ The Snowflake adapter supports Python models. Snowflake uses its own framework, 
 
 ```python
 def model(dbt, session):
+
     dbt.config(
+
         materialized = "table",
+
         python_version="3.11"
+
     )
 ```
 
@@ -942,19 +1252,33 @@ You can use the `python_version` config to run a Snowpark model with [Python ver
 
 ```python
 import pandas
+
 import snowflake.snowpark as snowpark
 
+
+
 def model(dbt, session: snowpark.Session):
+
     dbt.config(
+
         materialized="table",
+
         secrets={"secret_variable_name": "test_secret"},
+
         external_access_integrations=["test_external_access_integration"],
+
     )
+
     import _snowflake
+
     return session.create_dataframe(
+
         pandas.DataFrame(
+
             [{"secret_value": _snowflake.get_generic_secret_string('secret_variable_name')}]
+
         )
+
     )
 ```
 
@@ -981,25 +1305,45 @@ Here’s a complete example configuration using a zip file, including using `imp
 
 ```python
 
+
 def model(dbt, session):
+
     # Configure the model
+
     dbt.config(
+
         materialized="table",
+
         imports=["@mystage/mycustompackage.zip"],  # Specify the external package location
+
     )
+
     
+
     # Example data transformation using the imported package
+
     # (Assuming `some_external_package` has a function we can call)
+
     data = {
+
         "name": ["Alice", "Bob", "Charlie"],
+
         "score": [85, 90, 88]
+
     }
+
     df = pd.DataFrame(data)
 
+
+
     # Process data with the external package
+
     df["adjusted_score"] = df["score"].apply(lambda x: some_external_package.adjust_score(x))
+
     
+
     # Return the DataFrame as the model output
+
     return df
 ```
 
@@ -1015,22 +1359,35 @@ The default warehouse that dbt uses can be configured in your [Profile](../../do
 
 The following example changes the warehouse for a group of models with a config argument in the YAML.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_project
+
 version: 1.0.0
+
+
 
 ...
 
+
+
 models:
+
   +snowflake_warehouse: "EXTRA_SMALL"    # default Snowflake virtual warehouse for all models in the project.
+
   my_project:
+
     clickstream:
+
       +snowflake_warehouse: "EXTRA_LARGE"    # override the default Snowflake virtual warehouse for all models under the `clickstream` directory.
+
 snapshots:
+
   +snowflake_warehouse: "EXTRA_LARGE"    # all Snapshot models are configured to use the `EXTRA_LARGE` warehouse.
+
 data_tests:
+
   +snowflake_warehouse: "EXTRA_SMALL"    # all data tests are configured to use the `EXTRA_SMALL` warehouse.
 ```
 
@@ -1038,18 +1395,27 @@ data_tests:
 
 The following example overrides the Snowflake warehouse for a single model and a specific test using a config argument in the property file.
 
-models/my\_model.yml
+models/my_model.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       snowflake_warehouse: "EXTRA_LARGE"    # override the Snowflake virtual warehouse just for this model
+
     columns:
+
       - name: id
+
         data_tests:
+
           - unique:
+
               config:
+
                 snowflake_warehouse: "EXTRA_SMALL"    # use a smaller warehouse for this test
 ```
 
@@ -1061,38 +1427,72 @@ models/events/sessions.sql
 
 ```sql
 # override the Snowflake virtual warehouse for just this model
+
 {{
+
   config(
+
     materialized='table',
+
     snowflake_warehouse='EXTRA_LARGE'
+
   )
+
 }}
+
+
 
 with
 
+
+
 aggregated_page_events as (
 
+
+
     select
+
         session_id,
+
         min(event_time) as session_start,
+
         max(event_time) as session_end,
+
         count(*) as count_page_views
+
     from {{ source('snowplow', 'event') }}
+
     group by 1
+
+
 
 ),
 
+
+
 index_sessions as (
 
+
+
     select
+
         *,
+
         row_number() over (
+
             partition by session_id
+
             order by session_start
+
         ) as page_view_in_session_index
+
     from aggregated_page_events
 
+
+
 )
+
+
 
 select * from index_sessions
 ```
@@ -1101,10 +1501,11 @@ select * from index_sessions
 
 When you set `copy_grants: true` in dbt, it tells Snowflake to retain existing privileges when it rebuilds a table, view, or [dynamic table](#copy-grants-dynamic-tables) by adding `COPY GRANTS` to its SQL. Dynamic tables need `dbt-snowflake` v1.11 or later. The default is `false`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +copy_grants: true
 ```
 
@@ -1126,8 +1527,12 @@ models/\<modelname>.sql
 
 ```sql
 {{ config(
+
     row_access_policy = 'my_database.my_schema.my_row_access_policy_name on (id)'
+
 ) }}
+
+
 
 select ...
 ```
@@ -1140,8 +1545,12 @@ models/\<modelname>.sql
 
 ```sql
 {{ config(
+
     table_tag = "my_tag_name = 'my_tag_value'"
+
 ) }}
+
+
 
 select ...
 ```
@@ -1152,16 +1561,23 @@ To create a Snowflake [secure view](https://docs.snowflake.net/manuals/user-guid
 
 The following example configures the models in the `sensitive/` folder to be configured as secure views.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 name: my_project
+
 version: 1.0.0
 
+
+
 models:
+
   my_project:
+
     sensitive:
+
       +materialized: view
+
       +secure: true
 ```
 
@@ -1192,7 +1608,10 @@ For example, if you wanted to include 10,000 objects per page and include up to 
 
 ```yml
 
+
 flags:
+
   list_relations_per_page: 10000
+
   list_relations_page_limit: 100
 ```

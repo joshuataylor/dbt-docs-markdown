@@ -2,7 +2,7 @@ On this page
 
 # DATEDIFF SQL function: Why we love it
 
-July 13, 2022 · 5 min read
+July 13, 2022 · 6 min read
 
 [![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
 
@@ -55,8 +55,8 @@ The syntax for using the DATEDIFF function in [Google BigQuery](https://cloud.go
 Three minor differences in the implementation here:
 
 * Unlike in Snowflake, Amazon Redshift, and Databricks where the `<date part>` is passed as the first argument, the `<date part>` is passed in as the last argument in Google BigQuery.
-* Google BigQuery also calls the function DATETIME\_DIFF with an additional underscore separating the function name. This is on-par with [Google BigQuery’s preference to have underscores in function names](https://cloud.google.com/bigquery/docs/reference/standard-sql/date_functions).
-* The DATETIME\_DIFF arguments are datetimes, not dates; Snowflake, Redshift, and Databricks’ DATEDIFF functions support multiple date types such as dates and timestamps. BigQuery also supports a separate [DATE\_DIFF function](https://cloud.google.com/bigquery/docs/reference/standard-sql/date_functions#date_diff) that will return the difference between two `date` types, unlike the DATETIME\_DIFF that only supports the `datetime` type.
+* Google BigQuery also calls the function DATETIME_DIFF with an additional underscore separating the function name. This is on-par with [Google BigQuery’s preference to have underscores in function names](https://cloud.google.com/bigquery/docs/reference/standard-sql/date_functions).
+* The DATETIME_DIFF arguments are datetimes, not dates; Snowflake, Redshift, and Databricks’ DATEDIFF functions support multiple date types such as dates and timestamps. BigQuery also supports a separate [DATE_DIFF function](https://cloud.google.com/bigquery/docs/reference/standard-sql/date_functions#date_diff) that will return the difference between two `date` types, unlike the DATETIME_DIFF that only supports the `datetime` type.
 
 ## A hero in the shadows: The DATEDIFF dbt macro!
 
@@ -64,9 +64,9 @@ You may be able to memorize the syntax for the DATEDIFF function for the primary
 
 Luckily, [dbt](https://github.com/dbt-labs/dbt) has your back! dbt Core is the open source dbt product that helps data folks write their [data transformations](https://www.getdbt.com/analytics-engineering/transformation/) following software engineering best practices.
 
-With dbt v1.2, [adapters](https://docs.getdbt.com/docs/supported-data-platforms) now support [cross-database macros](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros) to help you write certain functions, like [DATE\_TRUNC](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros#date_trunc) and [DATEDIFF](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros#datediff), without having to memorize sticky function syntax.
+With dbt v1.2, [adapters](https://docs.getdbt.com/docs/supported-data-platforms) now support [cross-database macros](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros) to help you write certain functions, like [DATE_TRUNC](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros#date_trunc) and [DATEDIFF](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros#datediff), without having to memorize sticky function syntax.
 
-> **Note:** Previously, [dbt\_utils](https://github.com/dbt-labs/dbt-utils), a package of macros and tests that data folks can use to help write more DRY code in their dbt project, powered cross-database macros. Now, cross-database macros are available **regardless if dbt utils is installed or not.**
+> **Note:** Previously, [dbt_utils](https://github.com/dbt-labs/dbt-utils), a package of macros and tests that data folks can use to help write more DRY code in their dbt project, powered cross-database macros. Now, cross-database macros are available **regardless if dbt utils is installed or not.**
 
 Using the [DATEDIFF macro](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros#datediff), you can calculate the difference between two dates without having to worry about finicky syntax. Specifically, this means you could successfully run the *same code* across multiple databases without having to worry about the finicky differences in syntax.
 
@@ -74,8 +74,11 @@ Using the [jaffle shop](https://github.com/dbt-labs/jaffle_shop/blob/main/models
 
 ```sql
 select
+
 	*,
+
 	{{ datediff("order_date", "'2022-06-09'", "day") }}
+
 from {{ ref('orders') }}
 ```
 
@@ -91,7 +94,7 @@ Under the hood, this macro is taking your inputs and creating the appropriate SQ
 
 [Newer post](./2022-07-13-date-trunc-sql.md)
 
-[DATE\_TRUNC SQL function: Why we love it](./2022-07-13-date-trunc-sql.md)
+[DATE_TRUNC SQL function: Why we love it](./2022-07-13-date-trunc-sql.md)
 
 [Older post](./2022-05-26-joining-snapshot-complexity.md)
 

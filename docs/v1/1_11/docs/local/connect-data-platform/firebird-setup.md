@@ -41,14 +41,23 @@ Use this profile when Firebird is running on the same computer as dbt. You only 
 
 ```yaml
 # Replace PROFILE_NAME with the profile name in your dbt_project.yml
+
 PROFILE_NAME:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: firebird
+
       path: C:/data/mydb.fdb
+
       user: SYSDBA
+
       password: masterkey
+
       threads: 1
 ```
 
@@ -60,17 +69,29 @@ Use this profile when Firebird is running on another computer. Include `host`, `
 
 ```yaml
 # Replace PROFILE_NAME with the profile name in your dbt_project.yml
+
 PROFILE_NAME:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: firebird
+
       host: 192.168.0.10
+
       port: 3050
+
       path: /data/prod.fdb
+
       user: SYSDBA
+
       password: masterkey
+
       charset: WIN1252
+
       threads: 1
 ```
 
@@ -78,20 +99,20 @@ PROFILE_NAME:
 
 These fields apply to both local and remote profiles:
 
-| Field         | Description                                                                                                                  | Required?                 | Example            |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ------------------ |
-| type          | The specific adapter to use                                                                                                  | Required                  | `firebird`         |
-| path          | Database file path as seen by the server. Use forward slashes                                                                | Required                  | `C:/data/mydb.fdb` |
-| host          | Server hostname or IP. Omit it to connect to a local file directly                                                           | Optional                  | `192.168.0.10`     |
-| port          | Server TCP port                                                                                                              | Optional (default `3050`) | `3050`             |
-| user          | Database user                                                                                                                | Required                  | `SYSDBA`           |
-| password      | Password                                                                                                                     | Required                  | `masterkey`        |
-| charset       | Connection character set. Refer to [Character sets](#character-sets)                                                         | Optional (default `UTF8`) | `WIN1252`          |
-| role          | Firebird role, if you use them                                                                                               | Optional                  | `RDB$ADMIN`        |
-| lock\_timeout | Seconds a statement waits for a lock held by another transaction before failing. `0` = do not wait, `-1` = wait indefinitely | Optional (default `10`)   | `30`               |
-| threads       | Parallel model executions. `1` is recommended                                                                                | Optional (default `1`)    | `1`                |
-| database      | Logical label used internally by dbt. Never rendered in SQL. Defaults to the file base name                                  | Optional                  | `mydb`             |
-| schema        | Logical label used internally by dbt. Firebird has no schemas, so this is never rendered in SQL. Defaults to `main`          | Optional                  | `main`             |
+| Field        | Description                                                                                                                  | Required?                 | Example            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ------------------ |
+| type         | The specific adapter to use                                                                                                  | Required                  | `firebird`         |
+| path         | Database file path as seen by the server. Use forward slashes                                                                | Required                  | `C:/data/mydb.fdb` |
+| host         | Server hostname or IP. Omit it to connect to a local file directly                                                           | Optional                  | `192.168.0.10`     |
+| port         | Server TCP port                                                                                                              | Optional (default `3050`) | `3050`             |
+| user         | Database user                                                                                                                | Required                  | `SYSDBA`           |
+| password     | Password                                                                                                                     | Required                  | `masterkey`        |
+| charset      | Connection character set. Refer to [Character sets](#character-sets)                                                         | Optional (default `UTF8`) | `WIN1252`          |
+| role         | Firebird role, if you use them                                                                                               | Optional                  | `RDB$ADMIN`        |
+| lock_timeout | Seconds a statement waits for a lock held by another transaction before failing. `0` = do not wait, `-1` = wait indefinitely | Optional (default `10`)   | `30`               |
+| threads      | Parallel model executions. `1` is recommended                                                                                | Optional (default `1`)    | `1`                |
+| database     | Logical label used internally by dbt. Never rendered in SQL. Defaults to the file base name                                  | Optional                  | `mydb`             |
+| schema       | Logical label used internally by dbt. Firebird has no schemas, so this is never rendered in SQL. Defaults to `main`          | Optional                  | `main`             |
 
 `dbt init` also works: it lists `firebird`, asks for every field above, writes the profile, and runs `dbt debug` at the end.
 
@@ -112,6 +133,7 @@ Unquoted identifiers in Firebird SQL are stored as UPPERCASE. The dbt adapter cr
 
 ```sql
 select * from "clientes";  -- correct (quoted)
+
 select * from clientes;    -- looks for CLIENTES, which does not exist
 ```
 
@@ -119,8 +141,11 @@ To expose objects in the unquoted/uppercase style, set a model or seed alias in 
 
 ```yaml
 seeds:
+
   my_project:
+
     store:
+
       +alias: STORE
 ```
 

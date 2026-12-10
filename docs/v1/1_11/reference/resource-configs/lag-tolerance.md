@@ -1,13 +1,16 @@
-# lag\_tolerance
+# lag_tolerance
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       lag_tolerance: <duration_string>
 ```
 
@@ -17,9 +20,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         lag_tolerance: <duration_string>
 ```
 
@@ -29,9 +36,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "lag_tolerance": "<duration_string>"
+
     }
+
 ) }}
 ```
 
@@ -92,6 +103,7 @@ To rebuild a node whenever its upstream data changes, set `lag_tolerance` to `0s
 
 ```yaml
 state:
+
   lag_tolerance: 0s
 ```
 
@@ -103,24 +115,33 @@ This often happens with incremental models. The first time an incremental model 
 
 For example, `fct_orders` is an incremental model that `agg_orders_daily` depends on:
 
-models/fct\_orders.sql
+models/fct_orders.sql
 
 ```sql
 {{ config(materialized='incremental', unique_key='id') }}
 
+
+
 select id, amount from {{ ref('raw_orders') }}
+
 {% if is_incremental() %}
+
 where id > (select max(id) from {{ this }})
+
 {% endif %}
 ```
 
-models/agg\_orders\_daily.sql
+models/agg_orders_daily.sql
 
 ```sql
 {{ config(materialized='table', state={'lag_tolerance': '3h'}) }}
 
+
+
 select date_trunc('day', created_at) as day, sum(amount) as total
+
 from {{ ref('fct_orders') }}
+
 group by 1
 ```
 
@@ -140,11 +161,13 @@ If you don't set `lag_tolerance`, dbt State uses `45m` (45 minutes).
 
 Use a Jinja expression to set a shorter tolerance in production and a longer tolerance elsewhere. This keeps production data fresh while reducing unnecessary rebuilds during development:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     lag_tolerance: "{{ '4h' if target.name == 'prod' else '7d' }}"
 ```
 
@@ -154,11 +177,13 @@ In this example, models in the `prod` target rebuild once their last build is mo
 
 Use a Jinja expression to evaluate the day of the week and apply a tighter tolerance on weekdays than on weekends:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     lag_tolerance: "{{ '24h' if modules.datetime.datetime.today().weekday() in (5, 6) else '1h' }}"
 ```
 
@@ -168,16 +193,23 @@ In this example, models rebuild once their last build is more than 1 hour old (M
 
 Set different tolerances for different parts of your project by targeting folders:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <your_project>:
+
     marts:
+
       +state:
+
         lag_tolerance: 1d
+
     staging:
+
       +state:
+
         lag_tolerance: 1h
 ```
 
@@ -185,13 +217,17 @@ models:
 
 Override the project-level default for a single model:
 
-models/my\_model.yml
+models/my_model.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         lag_tolerance: 1h
 ```
 

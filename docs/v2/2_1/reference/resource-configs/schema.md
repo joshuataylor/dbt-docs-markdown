@@ -6,12 +6,15 @@ Specify a [custom schema](../../docs/build/custom-schemas.md#understanding-custo
 
 For example, if you have a group of marketing-related models and want to place them in a separate schema called `marketing`, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   your_project:
+
     marketing: #  Grouping or folder for set of models
+
       +schema: marketing
 ```
 
@@ -21,8 +24,11 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: my_model
+
     config:
+
       schema: marketing
 ```
 
@@ -34,12 +40,15 @@ Configure a [custom schema](../../docs/build/custom-schemas.md#understanding-cus
 
 For example, if you have a seed that should be placed in a separate schema called `mappings`, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   your_project:
+
     product_mappings:
+
       +schema: mappings
 ```
 
@@ -55,24 +64,31 @@ For example, if you have a snapshot that you want to load into a schema other th
 
 In a `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   your_project:
+
     your_snapshot:
+
       +schema: snapshots
 ```
 
 In a `snapshots/snapshot_name.yml` file:
 
-snapshots/snapshot\_name.yml
+snapshots/snapshot_name.yml
 
 ```yaml
 
+
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       schema: snapshots
 ```
 
@@ -82,10 +98,11 @@ This results in the generated relation being located in the `snapshots` schema s
 
 Specify a [custom schema](../../docs/build/custom-schemas.md#understanding-custom-schemas) for a [saved query](../../docs/build/saved-queries.md#parameters) in your `dbt_project.yml` or property file.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 saved-queries:
+
   +schema: metrics
 ```
 
@@ -97,11 +114,13 @@ Customize a [custom schema](../../docs/build/custom-schemas.md#understanding-cus
 
 For example, to save test results in a specific schema, you can configure it like this:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   +store_failures: true
+
   +schema: test_results
 ```
 
@@ -113,12 +132,15 @@ Specify a [custom schema](../../docs/build/custom-schemas.md#understanding-custo
 
 For example, if you want to place a function in a schema called `finance` instead of the target schema, you can configure it in the `dbt_project.yml` or `properties.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 functions:
+
   your_project:
+
     calculate_tax:
+
       +schema: finance
 ```
 
@@ -126,8 +148,11 @@ functions/properties.yml
 
 ```yaml
 functions:
+
   - name: calculate_tax
+
     config:
+
       schema: finance
 ```
 
@@ -156,22 +181,27 @@ To learn more about changing the way that dbt generates a relation's `schema`, r
 
 Configure groups of models from the `dbt_project.yml` file.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   jaffle_shop: # the name of a project
+
     marketing:
+
       +schema: marketing
 ```
 
 Configure individual models using a config block:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     schema='marketing'
+
 ) }}
 ```
 
@@ -181,17 +211,21 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: my_model
+
     config:
+
       schema: marketing
 ```
 
 ### Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   +schema: mappings
 ```
 
@@ -199,11 +233,13 @@ seeds:
 
 Customize the name of the schema in which tests [configured to store failures](./store_failures.md) will save their results. The resulting schema is `{{ profile.schema }}_{{ tests.schema }}`, with a default suffix of `dbt_test__audit`. To use the same profile schema, set `+schema: null`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   +store_failures: true
+
   +schema: _sad_test_failures  # Will write tables to my_database.my_schema__sad_test_failures
 ```
 

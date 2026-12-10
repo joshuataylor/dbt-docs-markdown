@@ -25,15 +25,21 @@ Why define model `groups`? There are two reasons:
 
 If you follow our [best practices for structuring a dbt project](../../../best-practices/how-we-structure/1-guide-overview.md), you're probably already using subdirectories to organize your dbt project. It's easy to apply a `group` label to an entire subdirectory at once:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_project_name:
+
     marts:
+
       customers:
+
         +group: customer_success
+
       finance:
+
         +group: finance
 ```
 
@@ -63,9 +69,13 @@ If you try to reference a model outside of its supported access, you will see an
 
 ```shell
 dbt run -s marketing_model
+
 ...
+
 dbt.exceptions.DbtReferenceError: Parsing Error
+
   Node model.jaffle_shop.marketing_model attempted to reference node model.jaffle_shop.finance_model, 
+
   which is not allowed because the referenced node is private to the finance group.
 ```
 
@@ -81,31 +91,57 @@ models/marts/customers.yml
 
 ```yaml
 # First, define the group and owner
+
 groups:
+
   - name: customer_success
+
     owner:
+
       name: Customer Success Team
+
       email: cx@jaffle.shop
 
+
+
 # Then, add 'group' + 'access' modifier to specific models
+
 models:
+
   # This is a public model -- it's a stable & mature interface for other teams/projects
+
   - name: dim_customers
+
     config:
+
       group: customer_success # changed to config in v1.10
+
       access: public # changed to config in v1.10
+
     
+
   # This is a private model -- it's an intermediate transformation intended for use in this context *only*
+
   - name: int_customer_history_rollup
+
     config:
+
       group: customer_success # changed to config in v1.10
+
       access: private # changed to config in v1.10
+
     
+
   # This is a protected model -- it might be useful elsewhere in *this* project,
+
   # but it shouldn't be exposed elsewhere
+
   - name: stg_customer__survey_results
+
     config:
+
       group: customer_success # changed to config in v1.10
+
       access: protected # changed to config in v1.10
 ```
 
@@ -113,22 +149,27 @@ Models with `materialized` set to `ephemeral` cannot have the access property se
 
 For example, if you have a model config set as:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
+
 
 {{ config(materialized='ephemeral') }}
 ```
 
 And the model access is defined:
 
-models/my\_project.yml
+models/my_project.yml
 
 ```yaml
 
+
 models:
+
   - name: my_model
+
     config:
+
       access: public # changed to config in v1.10
 ```
 
@@ -136,8 +177,11 @@ It will lead to the following error:
 
 ```text
 ❯ dbt parse
+
 02:19:30  Encountered an error:
+
 Parsing Error
+
   Node model.jaffle_shop.my_model with 'ephemeral' materialization has an invalid value (public) for the access field
 ```
 
@@ -181,7 +225,7 @@ When `restrict-access: True`:
 * Any `ref` from outside the package to a protected or private model in that package will fail.
 * Only models with `access: public` can be referenced outside the package.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 restrict-access: True  # default is False

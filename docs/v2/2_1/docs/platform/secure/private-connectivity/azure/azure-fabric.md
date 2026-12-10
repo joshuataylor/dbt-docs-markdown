@@ -80,20 +80,35 @@ Fabric workspace-level Private Link uses a dedicated Azure resource (`Microsoft.
 
    ```json
    {
+
      "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+
      "contentVersion": "1.0.0.0",
+
      "resources": [
+
        {
+
          "type": "Microsoft.Fabric/privateLinkServicesForFabric",
+
          "apiVersion": "2024-06-01",
+
          "name": "WORKSPACE_NAME-pls",
+
          "location": "global",
+
          "properties": {
+
            "tenantId": "TENANT_ID",
+
            "workspaceId": "WORKSPACE_ID"
+
          }
+
        }
+
      ]
+
    }
    ```
 
@@ -112,12 +127,20 @@ Add the required information to the following template and submit your Azure Pri
 ```text
 Subject: New Azure Multi-Tenant Private Link Request
 
+
+
 - Type: Microsoft Fabric
+
 - dbt platform account URL:
+
 - Fabric workspace name:
+
 - Fabric Private Link Service resource ID:
+
   /subscriptions/SUBSCRIPTION_ID/resourceGroups/RESOURCE_GROUP/providers/Microsoft.Fabric/privateLinkServicesForFabric/NAME
+
 - dbt Azure multi-tenant environment (EMEA):
+
 - Azure region of your Fabric workspace (for example, centralus, westeurope):
 ```
 

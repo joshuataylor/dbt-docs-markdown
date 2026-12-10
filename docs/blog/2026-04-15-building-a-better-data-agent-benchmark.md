@@ -2,7 +2,7 @@ On this page
 
 # Building a better data agent benchmark
 
-April 15, 2026 · 15 min read
+April 15, 2026 · 16 min read
 
 [![Benn Stancil](/img/blog/authors/benn-stancil.png)](./authors/benn-stancil.md)
 

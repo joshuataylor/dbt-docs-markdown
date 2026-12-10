@@ -33,11 +33,17 @@ You need two values before configuring your MCP client:
 
 ```bash
 # Find DBT_PATH
+
 which dbt
+
 # Example output: /opt/homebrew/bin/dbt
 
+
+
 # Find DBT_PROJECT_DIR — run from inside your project folder
+
 pwd
+
 # Example output: /Users/yourname/projects/my_dbt_project
 ```
 
@@ -45,11 +51,17 @@ pwd
 
 ```bash
 # Find DBT_PATH
+
 where dbt
+
 # Example output: C:\Python39\Scripts\dbt.exe
 
+
+
 # Find DBT_PROJECT_DIR — run from inside your project folder
+
 cd
+
 # Example output: C:\Users\yourname\projects\my_dbt_project
 ```
 
@@ -66,16 +78,27 @@ Replace the paths below with the values from Step 1:
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
         "DBT_PATH": "/path/to/your/dbt/executable"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -92,8 +115,11 @@ Run this command, replacing the paths with your actual values:
 
 ```shell
 claude mcp add dbt \
+
 -e DBT_PROJECT_DIR=/path/to/your/dbt/project \
+
 -e DBT_PATH=/path/to/your/dbt/executable \
+
 -- uvx dbt-mcp
 ```
 
@@ -119,16 +145,27 @@ VS Code uses `"servers"`, not `"mcpServers"`
 
 ```json
 {
+
   "servers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
         "DBT_PATH": "/path/to/your/dbt/executable"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -175,13 +212,21 @@ Can't find the uvx executable
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "/full/path/to/uvx",
+
       "args": ["dbt-mcp"],
+
       "env": { }
+
     }
+
   }
+
 }
 ```
 

@@ -24,10 +24,11 @@ dbt still maintains its internal `transaction_open` state so transaction trackin
 
 To skip unnecessary transaction statements when `autocommit` is enabled, set the flag to `true` in your `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 flags:
+
   redshift_skip_autocommit_transaction_statements: true
 ```
 

@@ -62,12 +62,12 @@ The following are required permissions for fundamental dbt operations:
 
 The following are required permissions for dbt metadata operations:
 
-| Permission            | Object              | Purpose                         |
-| --------------------- | ------------------- | ------------------------------- |
-| `USAGE`               | INFORMATION\_SCHEMA | Query table and column metadata |
-| `DESCRIBE TABLE`      | Tables              | Get schema information          |
-| `SHOW OBJECTS`        | Schema              | List relations in schema        |
-| `SHOW USER FUNCTIONS` | Schema              | Discover UDFs (if used)         |
+| Permission            | Object             | Purpose                         |
+| --------------------- | ------------------ | ------------------------------- |
+| `USAGE`               | INFORMATION_SCHEMA | Query table and column metadata |
+| `DESCRIBE TABLE`      | Tables             | Get schema information          |
+| `SHOW OBJECTS`        | Schema             | List relations in schema        |
+| `SHOW USER FUNCTIONS` | Schema             | Discover UDFs (if used)         |
 
 ### Schema and database management
 
@@ -131,16 +131,27 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake
+
       threads: 16
+
       account: ABC123
+
       user: JANE.SMITH@YOURCOMPANY.COM
+
       database: JAFFLE_SHOP
+
       warehouse: TRANSFORM
+
       schema: JANE_SMITH
+
       password: THISISMYPASSWORD
 ```
 
@@ -150,16 +161,27 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake
+
       threads: 16
+
       authenticator: username_password_mfa
+
       account: ABC123
+
       user: JANE.SMITH@YOURCOMPANY.COM
+
       database: JAFFLE_SHOP
+
       warehouse: TRANSFORM
+
       schema: JANE_SMITH
 ```
 
@@ -178,6 +200,7 @@ If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8
 
   ```bash
   # Convert to PKCS#8 with AES-256 encryption
+
   openssl genrsa 2048 | openssl pkcs8 -topk8 -v2 aes-256-cbc -inform PEM -out rsa_key.p8
   ```
 
@@ -185,7 +208,9 @@ If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8
 
   ```text
   -----BEGIN ENCRYPTED PRIVATE KEY-----
+
   < Your existing encrypted private key contents >
+
   -----END ENCRYPTED PRIVATE KEY-----
   ```
 
@@ -197,17 +222,29 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake
+
       threads: 16
+
       account: ABC123
+
       user: JANE.SMITH@YOURCOMPANY.COM
+
       database: JAFFLE_SHOP
+
       warehouse: TRANSFORM
+
       schema: JANE_SMITH
+
       private_key: '<Your existing encrypted private key contents>'
+
       private_key_passphrase: YOURPASSPHRASEHERE
 ```
 
@@ -225,16 +262,27 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake
+
       threads: 16
+
       authenticator: externalbrowser
+
       account: ABC123
+
       user: JANE.SMITH@YOURCOMPANY.COM
+
       database: JAFFLE_SHOP
+
       warehouse: TRANSFORM
+
       schema: JANE_SMITH
 ```
 
@@ -263,19 +311,33 @@ profiles.yml
 
 ```yml
 default:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: snowflake
+
       threads: 16
+
       account: ACCOUNT_ID  # Snowflake account identifier
+
       role: USER_ROLE  # Snowflake role to assume
+
       database: DATABASE_NAME  # Snowflake database
+
       warehouse: WAREHOUSE_NAME  # Snowflake warehouse
+
       schema: SCHEMA_NAME  # dbt schema
 
+
+
       method: workload_identity
+
       workload_identity_provider: OIDC  # Or AWS, AZURE, or GCP
+
       token: "{{ env_var('SNOWFLAKE_TOKEN') }}"  # OIDC token
 ```
 

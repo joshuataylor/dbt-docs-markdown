@@ -115,17 +115,29 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: ActiveDirectoryPassword
+
       user: bill.gates@microsoft.com
+
       password: iheartopensource
 ```
 
@@ -137,18 +149,31 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: ServicePrincipal
+
       tenant_id: 00000000-0000-0000-0000-000000001234
+
       client_id: 00000000-0000-0000-0000-000000001234
+
       client_secret: S3cret!
 ```
 
@@ -162,15 +187,25 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: environment
 ```
 
@@ -184,15 +219,25 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: CLI
 ```
 
@@ -213,15 +258,25 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: auto
 ```
 
@@ -241,16 +296,27 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: ActiveDirectoryInteractive
+
       user: bill.gates@microsoft.com
 ```
 
@@ -262,15 +328,25 @@ profiles.yml
 
 ```yaml
 your_profile_name:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: fabric
+
       driver: 'ODBC Driver 18 for SQL Server' # (The ODBC Driver installed on your system)
+
       server: hostname or IP of your server
+
       port: 1433
+
       database: exampledb
+
       schema: schema_name
+
       authentication: ActiveDirectoryIntegrated
 ```
 

@@ -90,14 +90,14 @@ You will need to create an IAM User, generate an [access key](https://docs.aws.a
 * on Serverless, grant permission to the IAM user in Redshift. The `user` field is ignored (but still required)
 * For both, the `password` field will be ignored.
 
-| Profile field       | Example             | Description                                                                                                                      |
-| ------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `method`            | IAM                 | use IAM to authenticate via IAM User authentication                                                                              |
-| `cluster_id`        | CLUSTER\_ID         | Required for IAM authentication only for provisioned cluster, not for Serverless                                                 |
-| `user`              | username            | User querying the database, ignored for Serverless (but still required)                                                          |
-| `region`            | us-east-1           | Region of your Redshift instance                                                                                                 |
-| `access_key_id`     | ACCESS\_KEY\_ID     | IAM user [access key id](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey) |
-| `secret_access_key` | SECRET\_ACCESS\_KEY | IAM user secret access key                                                                                                       |
+| Profile field       | Example           | Description                                                                                                                      |
+| ------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `method`            | IAM               | use IAM to authenticate via IAM User authentication                                                                              |
+| `cluster_id`        | CLUSTER_ID        | Required for IAM authentication only for provisioned cluster, not for Serverless                                                 |
+| `user`              | username          | User querying the database, ignored for Serverless (but still required)                                                          |
+| `region`            | us-east-1         | Region of your Redshift instance                                                                                                 |
+| `access_key_id`     | ACCESS_KEY_ID     | IAM user [access key id](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey) |
+| `secret_access_key` | SECRET_ACCESS_KEY | IAM user secret access key                                                                                                       |
 
 #### Example Extended Attributes for IAM User on Redshift Serverless
 
@@ -107,9 +107,13 @@ To avoid pasting secrets in extended attributes, leverage [environment variables
 
 ```yaml
 host: my-production-instance.myregion.redshift-serverless.amazonaws.com
+
 method: iam
+
 region: us-east-2
+
 access_key_id: '{{ env_var(''DBT_ENV_ACCESS_KEY_ID'') }}'
+
 secret_access_key: '{{ env_var(''DBT_ENV_SECRET_ACCESS_KEY'') }}'
 ```
 
@@ -156,15 +160,21 @@ To configure the SSH tunnel in dbt, you'll need to provide the hostname/IP of yo
 
    ```shell
    sudo groupadd dbtcloud
+
    sudo useradd -m -g dbtcloud dbtcloud
+
    sudo su - dbtcloud
+
    mkdir ~/.ssh
+
    chmod 700 ~/.ssh
+
    touch ~/.ssh/authorized_keys
+
    chmod 600 ~/.ssh/authorized_keys
    ```
 
-3. Copy and paste the dbt generated public key, into the authorized\_keys file.
+3. Copy and paste the dbt generated public key, into the authorized_keys file.
 
 The bastion server should now be ready for dbt to use as a tunnel into the Redshift environment.
 

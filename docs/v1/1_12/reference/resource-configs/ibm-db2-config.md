@@ -32,13 +32,21 @@ In your `dbt_project.yml`:
 
 ```yaml
 seeds:
+
   my_project:
+
     raw_customers:
+
       +column_types:
+
         id: INTEGER
+
         name: VARCHAR(100)
+
         email: VARCHAR(255)
+
         created_at: TIMESTAMP
+
         is_active: BOOLEAN
 ```
 
@@ -76,6 +84,8 @@ Creates a physical table in the database. This is the default materialization if
 ```sql
 {{ config(materialized='table') }}
 
+
+
 SELECT * FROM source_table
 ```
 
@@ -85,6 +95,8 @@ Creates a database view. Views are virtual tables that don't store data physical
 
 ```sql
 {{ config(materialized='view') }}
+
+
 
 SELECT * FROM source_table
 ```
@@ -99,16 +111,27 @@ Uses Db2's MERGE statement for efficient upserts:
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='id',
+
     incremental_strategy='merge'
+
   )
+
 }}
 
+
+
 SELECT * FROM source_table
+
 {% if is_incremental() %}
+
 WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})
+
 {% endif %}
 ```
 
@@ -118,16 +141,27 @@ Deletes matching records then inserts new ones:
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='id',
+
     incremental_strategy='delete+insert'
+
   )
+
 }}
 
+
+
 SELECT * FROM source_table
+
 {% if is_incremental() %}
+
 WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})
+
 {% endif %}
 ```
 
@@ -137,6 +171,8 @@ Creates a Common Table Expression (CTE) that exists only for the duration of a s
 
 ```sql
 {{ config(materialized='ephemeral') }}
+
+
 
 SELECT * FROM source_table
 ```
@@ -150,16 +186,29 @@ Example snapshot:
 ```sql
 {% snapshot customers_snapshot %}
 
+
+
 {{
+
   config(
+
     target_schema='snapshots',
+
     unique_key='id',
+
     strategy='timestamp',
+
     updated_at='updated_at'
+
   )
+
 }}
 
+
+
 SELECT * FROM {{ source('raw', 'customers') }}
+
+
 
 {% endsnapshot %}
 ```
@@ -180,16 +229,27 @@ Example with constraints:
 
 ```sql
 {{
+
   config(
+
     materialized='table'
+
   )
+
 }}
 
+
+
 SELECT
+
   id,
+
   name,
+
   email,
+
   created_at
+
 FROM source_table
 ```
 
@@ -197,14 +257,23 @@ Define constraints in your schema YAML:
 
 ```yaml
 models:
+
   - name: customers
+
     columns:
+
       - name: id
+
         constraints:
+
           - type: not_null
+
           - type: primary_key
+
       - name: email
+
         constraints:
+
           - type: not_null
 ```
 
@@ -216,14 +285,24 @@ While dbt doesn't directly manage indexes, you can create them using post-hooks:
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     post_hook=[
+
       "CREATE INDEX idx_customer_email ON {{ this }} (email)",
+
       "CREATE INDEX idx_customer_created ON {{ this }} (created_at)"
+
     ]
+
   )
+
 }}
+
+
 
 SELECT * FROM source_table
 ```
@@ -234,13 +313,22 @@ Db2 supports different table organization types. You can specify these using pos
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     post_hook=[
+
       "ALTER TABLE {{ this }} ORGANIZE BY ROW"
+
     ]
+
   )
+
 }}
+
+
 
 SELECT * FROM source_table
 ```
@@ -251,15 +339,26 @@ The `ibm-dbt-db2` adapter supports managing grants on database objects:
 
 ```sql
 {{
+
   config(
+
     materialized='table',
+
     grants={
+
       'select': ['reporting_role', 'analyst_user'],
+
       'insert': ['etl_role'],
+
       'update': ['etl_role']
+
     }
+
   )
+
 }}
+
+
 
 SELECT * FROM source_table
 ```

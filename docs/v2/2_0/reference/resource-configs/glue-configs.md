@@ -4,9 +4,9 @@
 
 When materializing a model as `table`, you may include several optional configs that are specific to the dbt-glue plugin, in addition to the [Apache Spark model configuration](./spark-configs.md#configuring-tables).
 
-| Option           | Description                                                                                                                                                                                                                  | Required? | Example                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------------------------------- |
-| custom\_location | By default, the adapter will store your data in the following path: `location path`/`database`/`table`. If you don't want to follow that default behaviour, you can use this parameter to set your own custom location on S3 | No        | `s3://mycustombucket/mycustompath` |
+| Option          | Description                                                                                                                                                                                                                  | Required? | Example                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------------------------------- |
+| custom_location | By default, the adapter will store your data in the following path: `location path`/`database`/`table`. If you don't want to follow that default behaviour, you can use this parameter to set your own custom location on S3 | No        | `s3://mycustombucket/mycustompath` |
 
 ## Incremental models
 
@@ -28,42 +28,61 @@ Following the `append` strategy, dbt will perform an `insert into` statement wit
 
 #### Source code
 
-glue\_incremental.sql
+glue_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='append',
+
 ) }}
+
+
 
 --  All rows returned by this query will be appended to the existing table
 
+
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
   where event_ts > (select max(event_ts) from {{ this }})
+
 {% endif %}
 ```
 
 #### Run code
 
-glue\_incremental.sql
+glue_incremental.sql
 
 ```sql
 create view spark_incremental__dbt_tmp as
 
+
+
     select * from analytics.events
+
+
 
     where event_ts >= (select max(event_ts) from {{ this }})
 
+
+
 ;
 
+
+
 insert into table analytics.spark_incremental
+
     select `date_day`, `users` from spark_incremental__dbt_tmp
 ```
 
 ;
 
-drop view spark\_incremental\_\_dbt\_tmp
+drop view spark_incremental__dbt_tmp
 
 ### The `insert_overwrite` strategy
 
@@ -73,69 +92,122 @@ If no `partition_by` is specified, then the `insert_overwrite` strategy will ato
 
 #### Source code
 
-spark\_incremental.sql
+spark_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     partition_by=['date_day'],
+
     file_format='parquet'
+
 ) }}
 
+
+
 /*
+
   Every partition returned by this query will be overwritten
+
   when this model runs
+
 */
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     date_day,
+
     count(*) as users
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-spark\_incremental.sql
+spark_incremental.sql
 
 ```sql
 create view spark_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         date_day,
+
         count(*) as users
 
+
+
     from events
+
     group by 1
 
+
+
 ;
+
+
 
 insert overwrite table analytics.spark_incremental
+
     partition (date_day)
+
     select `date_day`, `users` from spark_incremental__dbt_tmp
 
+
+
 ;
+
+
 
 drop view spark_incremental__dbt_tmp
 ```
@@ -149,7 +221,7 @@ Specifying `insert_overwrite` as the incremental strategy is optional, since it'
 * `file_format: hudi`
 * AWS Glue runtime 2 with hudi libraries as extra jars
 
-You can add hudi libraries as extra jars in the classpath using extra\_jars options in your profiles.yml. Here is an example:
+You can add hudi libraries as extra jars in the classpath using extra_jars options in your profiles.yml. Here is an example:
 
 ```yml
 extra_jars: "s3://dbt-glue-hudi/Dependencies/hudi-spark.jar,s3://dbt-glue-hudi/Dependencies/spark-avro_2.11-2.4.4.jar"
@@ -159,31 +231,53 @@ dbt will run an [atomic `merge` statement](https://hudi.apache.org/docs/writing_
 
 #### Source code
 
-hudi\_incremental.sql
+hudi_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='merge',
+
     unique_key='user_id',
+
     file_format='hudi'
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     max(date_day) as last_seen
 
+
+
 from events
+
 group by 1
 ```
 

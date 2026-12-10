@@ -20,14 +20,14 @@ Topics include: file format, partitions, incremental strategies, and persisting 
 
 When materializing a model as `table`, you may include several optional configs that are specific to the dbt-spark plugin, in addition to the standard [model configs](../model-configs.md).
 
-| Option                                 | Description                                                                                                                                                                                                                                                                                                                                   | Required?                               | Example                                                                                 |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
-| file\_format                           | The file format to use when creating tables (`parquet`, `delta`, `iceberg`, `hudi`, `csv`, `json`, `text`, `jdbc`, `orc`, `hive` or `libsvm`).                                                                                                                                                                                                | Optional                                | `parquet`                                                                               |
-| location\_root [1](#user-content-fn-1) | The created table uses the specified directory to store its data. The table alias is appended to it.                                                                                                                                                                                                                                          | Optional                                | `/mnt/root`                                                                             |
-| partition\_by                          | Partition the created table by the specified columns. A directory is created for each partition.                                                                                                                                                                                                                                              | Optional                                | `date_day`                                                                              |
-| clustered\_by                          | Each partition in the created table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                                                                    | Optional                                | `country_code`                                                                          |
-| buckets                                | The number of buckets to create while clustering                                                                                                                                                                                                                                                                                              | Required if `clustered_by` is specified | `8`                                                                                     |
-| tblproperties                          | The table properties configure table behavior or store your own metadata. Properties differ by file format. Refer to [Iceberg](https://iceberg.apache.org/docs/latest/configuration/#table-properties), [Delta Lake](https://docs.delta.io/latest/table-properties.html), and [Hudi](https://hudi.apache.org/docs/sql_ddl/#table-properties). | Optional                                | `tblproperties:
+| Option                                | Description                                                                                                                                                                                                                                                                                                                                   | Required?                               | Example                                                                                 |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
+| file_format                           | The file format to use when creating tables (`parquet`, `delta`, `iceberg`, `hudi`, `csv`, `json`, `text`, `jdbc`, `orc`, `hive` or `libsvm`).                                                                                                                                                                                                | Optional                                | `parquet`                                                                               |
+| location_root [1](#user-content-fn-1) | The created table uses the specified directory to store its data. The table alias is appended to it.                                                                                                                                                                                                                                          | Optional                                | `/mnt/root`                                                                             |
+| partition_by                          | Partition the created table by the specified columns. A directory is created for each partition.                                                                                                                                                                                                                                              | Optional                                | `date_day`                                                                              |
+| clustered_by                          | Each partition in the created table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                                                                    | Optional                                | `country_code`                                                                          |
+| buckets                               | The number of buckets to create while clustering                                                                                                                                                                                                                                                                                              | Required if `clustered_by` is specified | `8`                                                                                     |
+| tblproperties                         | The table properties configure table behavior or store your own metadata. Properties differ by file format. Refer to [Iceberg](https://iceberg.apache.org/docs/latest/configuration/#table-properties), [Delta Lake](https://docs.delta.io/latest/table-properties.html), and [Hudi](https://hudi.apache.org/docs/sql_ddl/#table-properties). | Optional                                | `tblproperties:
 "read.split.target-size": "268435456"
   "commit.retry.num-retries": "10"` |
 
@@ -35,15 +35,21 @@ When materializing a model as `table`, you may include several optional configs 
 
 Set [table properties](https://spark.apache.org/docs/latest/sql-ref-syntax-ddl-create-table-datasource.html) for tables using `tblproperties`:
 
-with\_table\_properties.sql
+with_table_properties.sql
 
 ```sql
 {{ config(
+
     tblproperties={
+
       "write.metadata.metrics.default": "counts",
+
       "write.metadata.metrics.column.amount": "full",
+
       "write.metadata.metrics.column.status": "full"      
+
     }
+
  ) }}
 ```
 
@@ -70,36 +76,55 @@ Specifying `append` as the incremental strategy is optional, since it's the defa
 
 #### Source code
 
-spark\_incremental.sql
+spark_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     incremental_strategy='append',
+
 ) }}
+
+
 
 --  All rows returned by this query will be appended to the existing table
 
+
+
 select * from {{ ref('events') }}
+
 {% if is_incremental() %}
+
   where event_ts > (select max(event_ts) from {{ this }})
+
 {% endif %}
 ```
 
 #### Run code
 
-spark\_incremental.sql
+spark_incremental.sql
 
 ```sql
 create temporary view spark_incremental__dbt_tmp as
 
+
+
     select * from analytics.events
+
+
 
     where event_ts >= (select max(event_ts) from {{ this }})
 
+
+
 ;
 
+
+
 insert into table analytics.spark_incremental
+
     select `date_day`, `users` from spark_incremental__dbt_tmp
 ```
 
@@ -119,67 +144,117 @@ If no `partition_by` is specified, then the `insert_overwrite` strategy will ato
 
 #### Source code
 
-spark\_incremental.sql
+spark_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     partition_by=['date_day'],
+
     file_format='parquet',
+
     incremental_strategy='insert_overwrite'
+
 ) }}
 
+
+
 /*
+
   Every partition returned by this query will be overwritten
+
   when this model runs
+
 */
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     date_day,
+
     count(*) as users
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-spark\_incremental.sql
+spark_incremental.sql
 
 ```sql
 create temporary view spark_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         date_day,
+
         count(*) as users
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 insert overwrite table analytics.spark_incremental
+
     partition (date_day)
+
     select `date_day`, `users` from spark_incremental__dbt_tmp
 ```
 
@@ -195,70 +270,117 @@ dbt will run an [atomic `merge` statement](https://docs.databricks.com/spark/lat
 
 #### Source code
 
-merge\_incremental.sql
+merge_incremental.sql
 
 ```sql
 {{ config(
+
     materialized='incremental',
+
     file_format='delta', # or 'iceberg' or 'hudi'
+
     unique_key='user_id',
+
     incremental_strategy='merge'
+
 ) }}
+
+
 
 with new_events as (
 
+
+
     select * from {{ ref('events') }}
 
+
+
     {% if is_incremental() %}
+
     where date_day >= date_add(current_date, -1)
+
     {% endif %}
+
+
 
 )
 
+
+
 select
+
     user_id,
+
     max(date_day) as last_seen
 
+
+
 from events
+
 group by 1
 ```
 
 #### Run code
 
-target/run/merge\_incremental.sql
+target/run/merge_incremental.sql
 
 ```sql
 create temporary view merge_incremental__dbt_tmp as
 
+
+
     with new_events as (
 
+
+
         select * from analytics.events
+
+
+
 
 
         where date_day >= date_add(current_date, -1)
 
 
+
+
+
     )
 
+
+
     select
+
         user_id,
+
         max(date_day) as last_seen
 
+
+
     from events
+
     group by 1
+
+
 
 ;
 
+
+
 merge into analytics.merge_incremental as DBT_INTERNAL_DEST
+
     using merge_incremental__dbt_tmp as DBT_INTERNAL_SOURCE
+
     on DBT_INTERNAL_SOURCE.user_id = DBT_INTERNAL_DEST.user_id
+
     when matched then update set *
+
     when not matched then insert *
 ```
 
 ## Persisting model descriptions
 
-Relation-level docs persistence is supported in dbt. For more information on configuring docs persistence, refer to [persist\_docs](./persist_docs.md).
+Relation-level docs persistence is supported in dbt. For more information on configuring docs persistence, refer to [persist_docs](./persist_docs.md).
 
 When the `persist_docs` option is configured appropriately, model descriptions appear in the `Comment` field of `describe [table] extended` or `show table extended in [database] like '*'`.
 
@@ -274,16 +396,23 @@ To access advanced incremental strategies features, such as [snapshots](../../do
 
 It's quite convenient to do this by setting a top-level configuration in your project file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +file_format: delta # or iceberg or hudi
+
   
+
 seeds:
+
   +file_format: delta # or iceberg or hudi
+
   
+
 snapshots:
+
   +file_format: delta # or iceberg or hudi
 ```
 

@@ -20,33 +20,58 @@ To define your own generic tests, simply create a `test` block called `<test_nam
 
 Here's an example of an `is_even` schema test that uses both arguments:
 
-tests/generic/test\_is\_even.sql
+tests/generic/test_is_even.sql
 
 ```sql
 {% test is_even(model, column_name) %}
 
+
+
 with validation as (
 
+
+
     select
+
         {{ column_name }} as even_field
+
+
 
     from {{ model }}
 
+
+
 ),
+
+
 
 validation_errors as (
 
+
+
     select
+
         even_field
 
+
+
     from validation
+
     -- if this is true, then even_field is actually odd!
+
     where (even_field % 2) = 1
+
+
 
 )
 
+
+
 select *
+
 from validation_errors
+
+
 
 {% endtest %}
 ```
@@ -61,11 +86,17 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: users
+
     columns:
+
       - name: favorite_number
+
         data_tests:
+
       	  - is_even:
+
             description: "This is a test"
 ```
 
@@ -81,14 +112,23 @@ tests/generic/schema.yml
 
 ```yaml
 macros:
+
   - name: test_not_empty_string
+
     description: Complementary test to default `not_null` test as it checks that there is not an empty string. It only accepts columns of type string.
+
     arguments:
+
       - name: model 
+
         type: string
+
         description: Model Name
+
       - name: column_name
+
         type: string
+
         description: Column name that should not be an empty string
 ```
 
@@ -102,33 +142,58 @@ In this example:
 
 The `is_even` test works without needing to specify any additional arguments. Other tests, like `relationships`, require more than just `model` and `column_name`. If your custom tests requires more than the standard arguments, include those arguments in the test signature, as `field` and `to` are included below:
 
-tests/generic/test\_relationships.sql
+tests/generic/test_relationships.sql
 
 ```sql
 {% test relationships(model, column_name, field, to) %}
 
+
+
 with parent as (
 
+
+
     select
+
         {{ field }} as id
+
+
 
     from {{ to }}
 
+
+
 ),
+
+
 
 child as (
 
+
+
     select
+
         {{ column_name }} as id
+
+
 
     from {{ model }}
 
+
+
 )
 
+
+
 select *
+
 from child
+
 where id is not null
+
   and id not in (select id from parent)
+
+
 
 {% endtest %}
 ```
@@ -142,15 +207,26 @@ models/\<filename>.yml
 ```yaml
 
 
+
+
 models:
+
   - name: people
+
     columns:
+
       - name: account_id
+
         data_tests:
+
           - relationships:
+
             description: "This is a test"
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 to: ref('accounts')
+
                 field: id
 ```
 
@@ -158,16 +234,24 @@ models:
 
 It is possible to include a `config()` block in a generic test definition. Values set there will set defaults for all specific instances of that generic test, unless overridden within the specific instance's `.yml` properties.
 
-tests/generic/warn\_if\_odd.sql
+tests/generic/warn_if_odd.sql
 
 ```sql
 {% test warn_if_odd(model, column_name) %}
 
+
+
     {{ config(severity = 'warn') }}
 
+
+
     select *
+
     from {{ model }}
+
     where ({{ column_name }} % 2) = 1
+
+
 
 {% endtest %}
 ```
@@ -180,17 +264,29 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: users
+
     columns:
+
       - name: favorite_number
+
         description: "Test favorite_number"
+
         data_tests:
+
       	  - warn_if_odd         # default 'warn'
+
       - name: other_number
+
         description: "Test other_number"
+
         data_tests:
+
           - warn_if_odd:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 severity: error   # overrides
 ```
 
@@ -203,7 +299,11 @@ tests/generic/\<filename>.sql
 ```sql
 {% test unique(model, column_name) %}
 
+
+
     -- whatever SQL you'd like!
+
+
 
 {% endtest %}
 ```

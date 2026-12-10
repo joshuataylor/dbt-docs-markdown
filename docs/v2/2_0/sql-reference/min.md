@@ -18,25 +18,31 @@ Let’s take a look at a practical example using MIN below.
 
 ### MIN example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle\_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select
+
 	customer_id,
+
 	min(order_date) as first_order_date,
+
 	max(order_date) as last_order_date
+
 from {{ ref('orders') }}
+
 group by 1
+
 limit 3
 ```
 
 This simple query is returning the first and last order date for a customer in the Jaffle Shop’s `orders` table:
 
-| customer\_id | first\_order\_date | last\_order\_date |
-| ------------ | ------------------ | ----------------- |
-| 1            | 2018-01-01         | 2018-02-10        |
-| 3            | 2018-01-02         | 2018-03-11        |
-| 94           | 2018-01-04         | 2018-01-29        |
+| customer_id | first_order_date | last_order_date |
+| ----------- | ---------------- | --------------- |
+| 1           | 2018-01-01       | 2018-02-10      |
+| 3           | 2018-01-02       | 2018-03-11      |
+| 94          | 2018-01-04       | 2018-01-29      |
 
 ## SQL MIN function syntax in Snowflake, Databricks, BigQuery, and Redshift
 

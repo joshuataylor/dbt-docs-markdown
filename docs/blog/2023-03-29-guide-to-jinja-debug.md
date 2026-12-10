@@ -2,7 +2,7 @@ On this page
 
 # The missing guide to debug() in dbt
 
-March 29, 2023 · 7 min read
+March 29, 2023 · 8 min read
 
 [![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
 
@@ -20,12 +20,15 @@ Let’s dive into the last time I used `debug()` and how it helped me solve bugs
 
 ## Jinja in dbt
 
-While working on a feature for [the dbt\_project\_evaluator package](https://github.com/dbt-labs/dbt-project-evaluator), my dbt runs started to fail consistently providing me the following message:
+While working on a feature for [the dbt_project_evaluator package](https://github.com/dbt-labs/dbt-project-evaluator), my dbt runs started to fail consistently providing me the following message:
 
 ```plain
 16:49:26  Database error while running on-run-end
+
 16:49:26  Encountered an error:
+
 Runtime Error
+
   Parser Error:
 ```
 
@@ -69,6 +72,7 @@ In my case,
 
 ```sql
 {% set my_results = run_query(sql_statement) %}
+
 {{ debug() }}
 ```
 
@@ -76,6 +80,7 @@ failed without entering the debug mode, but
 
 ```sql
 {{ debug() }}
+
 {% set my_results = run_query(sql_statement) %}
 ```
 
@@ -93,23 +98,41 @@ The first command we can type is `h` to list the help and the available commands
 
 ```plain
 Documented commands (type help <topic>):
+
 ========================================
+
 EOF    clear      display  l         pfile    return           tbreak     where
+
 a      commands   down     list      pinfo    retval           u
+
 alias  condition  enable   ll        pinfo2   run              unalias
+
 args   cont       exit     longlist  pp       rv               undisplay
+
 b      context    h        n         psource  s                unt
+
 break  continue   help     next      q        skip_hidden      until
+
 bt     d          ignore   p         quit     skip_predicates  up
+
 c      debug      j        pdef      r        source           w
+
 cl     disable    jump     pdoc      restart  step             whatis
 
+
+
 Miscellaneous help topics:
+
 ==========================
+
 exec  pdb
 
+
+
 Undocumented commands:
+
 ======================
+
 interact
 ```
 
@@ -172,4 +195,4 @@ I hope that this short guide gave you an idea of how `debug()` could help you de
 
 [Older post](./2023-03-24-audit-helper-for-migration.md)
 
-[Audit\_helper in dbt: Bringing data auditing to a higher level](./2023-03-24-audit-helper-for-migration.md)
+[Audit_helper in dbt: Bringing data auditing to a higher level](./2023-03-24-audit-helper-for-migration.md)

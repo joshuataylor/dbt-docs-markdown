@@ -33,7 +33,9 @@ For example, consider a table of employees with the following columns:
 
 ```sql
 employee_id (primary key)
+
 first_name
+
 last_name
 ```
 
@@ -49,8 +51,11 @@ For example, consider a table of students with the following columns:
 
 ```sql
 student_id (primary key)
+
 email (unique key)
+
 first_name
+
 last_name
 ```
 
@@ -68,6 +73,7 @@ customers table:
 
 ```sql
 customer_id (primary key)
+
 customer_name
 ```
 
@@ -75,7 +81,9 @@ orders table:
 
 ```sql
 order_id (primary key)
+
 order_date
+
 customer_id (foreign key)
 ```
 
@@ -93,15 +101,25 @@ The following is the complete spec for entities:
 
 ```yaml
 semantic_models:
+
   - name: semantic_model_name
+
    ..rest of the semantic model config
+
     entities:
+
       - name: entity_name  ## Required
+
         type: Primary, natural, foreign, or unique ## Required
+
         description: A description of the field or role the entity takes in this table  ## Optional
+
         expr: The field that denotes that entity (transaction_id).  ## Optional
+
               Defaults to name if unspecified.  
+
         config: Specify configurations for entity.  ## Optional
+
           meta: {<dictionary>} Set metadata for a resource and organize resources. Accepts plain text, spaces, and quotes.  ## Optional
 ```
 
@@ -111,23 +129,41 @@ Here's an example of how to define entities in a semantic model:
 
 ```yaml
 entities:
+
   - name: transaction
+
     type: primary
+
     expr: id_transaction
+
   - name: order
+
     type: foreign
+
     expr: id_order
+
   - name: user
+
     type: foreign
+
     expr: substring(id_order from 2)
+
     entities:
+
   - name: transaction
+
     type: 
+
     description: A description of the field or role the entity takes in this table ## Optional
+
     expr: The field that denotes that entity (transaction_id).  
+
           Defaults to name if unspecified.
+
     config:
+
       meta:
+
         data_owner: "Finance team"
 ```
 
@@ -139,9 +175,13 @@ If a table doesn't have any key (like a primary key), use *surrogate combination
 
 ```yaml
 
+
 entities:
+
   - name: brand_target_key # Entity name or identified.
+
     type: foreign # This can be any entity type key. 
+
     expr: date_key || '|' || brand_code # Defines the expression for linking fields to form the surrogate key.
 ```
 
@@ -153,7 +193,9 @@ Consider a `date_categories` table with the following columns:
 
 ```sql
 date_id (primary key)
+
 date_day (unique key)
+
 fiscal_year_name
 ```
 
@@ -161,8 +203,11 @@ And an `orders` table with the following columns:
 
 ```sql
 order_id (primary key)
+
 ordered_at
+
 delivered_at
+
 order_total
 ```
 
@@ -174,29 +219,53 @@ First, we need to define two `unique` entities in the `date_categories` with the
 
 ```yaml
 semantic_models:
+
 - name: date_categories
+
   description: A date dimension table providing fiscal time attributes for analysis.
+
   model: ref('date_categories')
+
   entities:
+
   - name: date_id
+
     type: primary
 
+
+
   - name: ordered_at_entity
+
     type: unique
+
     expr: date_day
+
+
 
   - name: delivered_at_entity
+
     type: unique
+
     expr: date_day
 
+
+
   dimensions:
+
   - name: date_day
+
     type: time
+
     type_params:
+
       time_granularity: day
 
+
+
   - name: fiscal_year_name
+
     description: Formatted fiscal year string (for example, 'FY2025')
+
     type: categorical
 ```
 
@@ -206,35 +275,65 @@ Then, we need to add these same entities as `foreign` keys to our `orders` model
 
 ```yaml
 semantic_models:
+
   - name: orders
+
     defaults:
+
       agg_time_dimension: ordered_at
+
     description: |
+
       Order fact table. This table is at the order grain with one row per order.
+
     model: ref('orders')
+
     entities:
+
       - name: order_id
+
         type: primary
 
+
+
       - name: ordered_at_entity
+
         type: foreign
+
         expr: ordered_at
+
+
 
       - name: delivered_at_entity
+
         type: foreign
+
         expr: delivered_at
 
+
+
     dimensions:
+
       - name: ordered_at
+
         expr: ordered_at
+
         type: time
+
         type_params:
+
           time_granularity: day
 
+
+
     measures:
+
       - name: order_total
+
         description: Total amount for each order including taxes.
+
         agg: sum
+
         create_metric: True
 ```
 

@@ -34,6 +34,7 @@ dbt State requires a dbt account, even when running dbt locally, to authenticate
 
       ```bash
       python3 -m venv .venv
+
       source .venv/bin/activate
       ```
 
@@ -135,11 +136,13 @@ The more team members you have using dbt State, the better it gets; more team me
 
 Lag tolerance controls how long dbt State waits before rebuilding a node once its upstream data changes. A node rebuilds only when its last build is older than the tolerance window and its upstream data has changed. You can set it at the project, environment, or model level. If not configured, `lag_tolerance` defaults to `45m`. We recommend starting with the following Jinja expression:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     lag_tolerance: "{{ '4h' if target.name == 'prod' else '7d' }}"
 ```
 

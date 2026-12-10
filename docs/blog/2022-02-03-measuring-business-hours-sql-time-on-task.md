@@ -2,7 +2,7 @@ On this page
 
 # How We Calculate Time on Task, the Business Hours Between Two Dates
 
-February 3, 2022 · 10 min read
+February 3, 2022 · 11 min read
 
 [![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
 
@@ -83,13 +83,13 @@ You might have already picked up the huge caveat here — a consistent schedule
 
 ### What if a ticket comes in outside business hours?
 
-In the past, we had a workaround baked into the ticket table itself! We maintain a `all_business_hours` model in our project using the `date_spine` macro from dbt\_utils. This creates a table at the hour level, and we add a custom boolean column that indicates whether that hour is within our 8am - 8pm working hour window. We then join this to our ticket data, and for each ticket timestamp of interest, create a new column that returns *the next available business hour.*
+In the past, we had a workaround baked into the ticket table itself! We maintain a `all_business_hours` model in our project using the `date_spine` macro from dbt_utils. This creates a table at the hour level, and we add a custom boolean column that indicates whether that hour is within our 8am - 8pm working hour window. We then join this to our ticket data, and for each ticket timestamp of interest, create a new column that returns *the next available business hour.*
 
-So for any timestamp that is already in business hours like the above example, the timestamp\_business column is identical, but for any ticket that comes in outside business hours, it returns the first business hour of the following day - i.e. a ticket made late Wednesday night has a start\_business timestamp of 8:00am on Thursday. This allows us to only ever perform these calculations on timestamps that appear within our working hours.
+So for any timestamp that is already in business hours like the above example, the timestamp_business column is identical, but for any ticket that comes in outside business hours, it returns the first business hour of the following day - i.e. a ticket made late Wednesday night has a start_business timestamp of 8:00am on Thursday. This allows us to only ever perform these calculations on timestamps that appear within our working hours.
 
 ### What about holidays?
 
-We maintain a [seed file](../docs/build/seeds.md) in our project that has the dates of holidays for the next 5 years or so - we join this to our hour-level date\_dim table, and incorporate holidays into the boolean column mentioned above. This way, any ticket that comes in on a holiday gets fast forwarded to the beginning of the next working day. Not a perfect solution, so curious to hear how this is handled elsewhere!
+We maintain a [seed file](../docs/build/seeds.md) in our project that has the dates of holidays for the next 5 years or so - we join this to our hour-level date_dim table, and incorporate holidays into the boolean column mentioned above. This way, any ticket that comes in on a holiday gets fast forwarded to the beginning of the next working day. Not a perfect solution, so curious to hear how this is handled elsewhere!
 
 ## The customizable option: a bespoke calendar + subquery
 
@@ -97,7 +97,7 @@ Our first measurement approach recently needed to be adjusted when our business 
 
 ### How we accounted for changing business hours
 
-We realized that since we were already maintaining an hourly-grain date dimension table using the [datespine macro from dbt\_utils](https://github.com/dbt-labs/dbt-utils/blob/0.7.4/macros/sql/date_spine.sql), as mentioned above, we could adjust the boolean `is_business_hour` to reflect the changing schedules over time. Then, we can use the hourly grain table to control the aggregation properly without overly complex macros. The options to accomplish that were:
+We realized that since we were already maintaining an hourly-grain date dimension table using the [datespine macro from dbt_utils](https://github.com/dbt-labs/dbt-utils/blob/0.7.4/macros/sql/date_spine.sql), as mentioned above, we could adjust the boolean `is_business_hour` to reflect the changing schedules over time. Then, we can use the hourly grain table to control the aggregation properly without overly complex macros. The options to accomplish that were:
 
 1. Join directly to the hour-grain table, aggregate after the fact
 
@@ -119,20 +119,29 @@ Which reduces down to:
 
 ```text
 
+
 select
+
+
 
     (60 - extract(minute from start_time) +
 
+
+
     ( select count_if(is_business_hour) * 60 from all_business_hours where date_hour > start_date  and date_hour < end_date ) +
 
+
+
    ( extract(minute  from end_time)
+
+
 
 from table
 ```
 
 ## What's the value of accurately measuring business hours?
 
-Let’s step back and think about what utility these metrics actually have. What is the benefit of having a schedule-sensitive metric versus just doing a simple date\_diff() function and finding the total elapsed time?
+Let’s step back and think about what utility these metrics actually have. What is the benefit of having a schedule-sensitive metric versus just doing a simple date_diff() function and finding the total elapsed time?
 
 I've found business-adjusted time measures to be helpful in a few ways:
 

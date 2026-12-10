@@ -15,30 +15,52 @@ Refer to [GitHub](https://github.com/dbt-labs/dbt/blob/HEAD/core/dbt/context/bas
 
 ```python
     def log(msg: str, info: bool = False) -> str: 
+
         """Logs a line to either the log file or stdout.
 
+
+
         :param msg: The message to log
+
         :param info: If `False`, write to the log file. If `True`, write to
+
             both the log file and stdout.
+
+
 
         > macros/my_log_macro.sql
 
+
+
             {% macro some_macro(arg1, arg2) %}
+
               {{ log("Running some_macro: " ~ arg1 ~ ", " ~ arg2) }}
+
             {% endmacro %}"
+
         """
+
         if info:
+
             fire_event(JinjaLogInfo(msg=msg, node_info=get_node_info()))
+
         else:
+
             fire_event(JinjaLogDebug(msg=msg, node_info=get_node_info()))
+
         return ""
 ```
 
 ```sql
 
+
 {% macro some_macro(arg1, arg2) %}
 
+
+
 	{{ log("Running some_macro: " ~ arg1 ~ ", " ~ arg2) }}
+
+
 
 {% endmacro %}
 ```

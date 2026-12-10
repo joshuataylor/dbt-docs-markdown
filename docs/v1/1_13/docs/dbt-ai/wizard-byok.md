@@ -67,7 +67,9 @@ In the terminal, use the `providers` subcommand to list, configure, and enable p
 
 ```bash
 wizard providers list
+
 wizard providers configure PROVIDER_NAME
+
 wizard providers enable PROVIDER_NAME
 ```
 
@@ -77,14 +79,23 @@ The `wizard providers list` command shows you the currently configured providers
 
 ```bash
 ➜  jaffle-shop git:(mwong-v2) wizard providers list
+
 provider              enabled  route      auth         models
+
 dbt                   true     remote     dbt          3
+
 openai                false    local      missing      3
+
 openai_subscription   false    local      missing      1
+
 anthropic             false    local      missing      3
+
 bedrock               true     local      configured   15
+
 azure                 false    local      missing      3
+
 snowflake             false    local      missing      3
+
 gemini                false    local      missing      3
 ```
 
@@ -94,6 +105,7 @@ So for example, if you're using OpenAI, you would run and follow the prompts to 
 
 ```bash
 wizard providers configure openai
+
 wizard providers enable openai
 ```
 
@@ -125,16 +137,28 @@ Example provider menu:
 ```bash
 /providers
 
+
+
   Model Providers
+
   Select a provider to inspect or update it.
+
  
+
 › 1. dbt                  enabled; 3/3 models selected; uses dbt login; active
+
   2. openai               disabled; 3/3 models selected; missing credentials; needs setup
+
   3. openai_subscription  disabled; 1/1 models selected; not connected; needs setup
+
   4. anthropic            disabled; 3/3 models selected; authenticated; needs setup
+
   5. bedrock              enabled; 15/15 models selected; authenticated; active
+
   6. azure                disabled; 3/3 models selected; missing credentials; needs setup
+
   7. snowflake            disabled; 3/3 models selected; missing credentials; needs setup
+
   8. gemini               disabled; 3/3 models selected; missing credentials; needs setup
 ```
 
@@ -201,6 +225,7 @@ export SNOWFLAKE_API_KEY="..."
 
 ```bash
 export DATABRICKS_API_KEY="dapi..."
+
 export DATABRICKS_API_BASE="https://adb-1234567890.azuredatabricks.net"
 ```
 
@@ -236,9 +261,13 @@ AWS Bedrock is supported in the CLI only. dbt Wizard currently supports Bedrock 
 
 ```bash
 export AWS_BEARER_TOKEN_BEDROCK="ABSK..."
+
 wizard providers enable bedrock
+
 wizard providers bedrock set-region us-east-1
+
 wizard providers list
+
 wizard debug models
 ```
 
@@ -256,9 +285,13 @@ You can [authenticate](#authentication-options) with Snowflake Cortex using an A
 
 ```bash
 wizard providers list
+
 wizard providers enable snowflake
+
 wizard providers configure snowflake
+
 wizard providers list
+
 wizard debug models
 ```
 
@@ -266,9 +299,13 @@ The `wizard providers configure snowflake` command walks you through the followi
 
 ```text
 Enable this provider? [Y/n]:
+
 Models to enable [1]:
+
 Snowflake account ID:
+
 Snowflake API base override (optional):
+
 Paste API key/token, or press enter to configure it later:
 ```
 
@@ -298,9 +335,13 @@ dbt Wizard connects to Databricks through the [Unity Catalog AI Gateway](https:/
 
 ```bash
 export DATABRICKS_API_KEY="dapi..."
+
 wizard providers configure databricks
+
 wizard providers enable databricks
+
 wizard providers list
+
 wizard debug models
 ```
 
@@ -308,9 +349,13 @@ The `wizard providers configure databricks` command first asks for your workspac
 
 ```text
 Enable this provider? [Y/n]:
+
 Models to enable [1]:
+
 Databricks workspace URL (e.g. https://adb-1234567890.azuredatabricks.net):
+
 Endpoint name for databricks/claude-sonnet-4-6:
+
 Paste API key/token, or press enter to configure it later:
 ```
 

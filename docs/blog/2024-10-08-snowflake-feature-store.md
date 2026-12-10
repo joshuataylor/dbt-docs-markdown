@@ -2,7 +2,7 @@ On this page
 
 # Snowflake feature store and dbt: A bridge between data pipelines and ML
 
-October 8, 2024 · 14 min read
+October 8, 2024 · 15 min read
 
 [![Randy Pettus](/img/blog/authors/randy-pettus.png)](./authors/randy-pettus.md)
 
@@ -82,11 +82,17 @@ Window aggregations play an important role in the creation of features. Because 
 
 ```sql
 {% macro rolling_agg(column, partition_by, order_by, interval='30 days', agg_function='sum') %}
+
    {{ agg_function }}({{ column }}) over (
+
        partition by {{ partition_by }}
+
        order by {{ order_by }}
+
        range between interval '{{ interval }}' preceding and current row
+
    )
+
 {% endmacro %}
 ```
 
@@ -94,28 +100,51 @@ Now, we use this macro in our feature table to build out various aggregations of
 
 ```sql
 
+
 select
+
    tx_datetime,
+
    customer_id,
+
    tx_amount,
+
    {{ rolling_agg("TX_AMOUNT", "CUSTOMER_ID", "TX_DATETIME", "1 days", "sum") }}
+
    as tx_amount_1d,
+
    {{ rolling_agg("TX_AMOUNT", "CUSTOMER_ID", "TX_DATETIME", "7 days", "sum") }}
+
    as tx_amount_7d,
+
    {{ rolling_agg("TX_AMOUNT", "CUSTOMER_ID", "TX_DATETIME", "30 days", "sum") }}
+
    as tx_amount_30d,
+
    {{ rolling_agg("TX_AMOUNT", "CUSTOMER_ID", "TX_DATETIME", "1 days", "avg") }}
+
    as tx_amount_avg_1d,
+
    {{ rolling_agg("TX_AMOUNT", "CUSTOMER_ID", "TX_DATETIME", "7 days", "avg") }}
+
    as tx_amount_avg_7d,
+
    {{ rolling_agg("TX_AMOUNT", "CUSTOMER_ID", "TX_DATETIME", "30 days", "avg") }}
+
    as tx_amount_avg_30d,
+
    {{ rolling_agg("*", "CUSTOMER_ID", "TX_DATETIME", "1 days", "count") }}
+
    as tx_cnt_1d,
+
    {{ rolling_agg("*", "CUSTOMER_ID", "TX_DATETIME", "7 days", "count") }}
+
    as tx_cnt_7d,
+
    {{ rolling_agg("*", "CUSTOMER_ID", "TX_DATETIME", "30 days", "count") }}
+
    as tx_cnt_30d
+
 from {{ ref("stg_transactions") }}
 ```
 
@@ -127,18 +156,31 @@ Let’s go ahead and create the Feature Store in Snowflake:
 
 ```sql
 from snowflake.ml.feature_store import (
+
     FeatureStore,
+
     FeatureView,
+
     Entity,
+
     CreationMode
+
 )
 
+
+
 fs = FeatureStore(
+
     session=session, 
+
     database=fs_db, 
+
     name=fs_schema, 
+
     default_warehouse='WH_DBT',
+
     creation_mode=CreationMode.CREATE_IF_NOT_EXIST,
+
 )
 ```
 
@@ -150,8 +192,11 @@ Let’s create some example entities.
 
 ```python
 customer = Entity(name="CUSTOMER", join_keys=["CUSTOMER_ID"])
+
 transaction = Entity(name="TRANSACTION", join_keys=["TRANSACTION_ID"])
+
 fs.register_entity(customer)
+
 fs.register_entity(transaction)
 ```
 
@@ -161,36 +206,67 @@ After registering entities, the next step is to register a [feature view](https:
 
 ```python
 # Create a dataframe from our feature table produced in dbt
+
 customers_transactions_df = session.sql(f"""
+
     SELECT 
+
         CUSTOMER_ID,
+
         TX_DATETIME,
+
         TX_AMOUNT_1D,
+
         TX_AMOUNT_7D,
+
         TX_AMOUNT_30D,
+
         TX_AMOUNT_AVG_1D,
+
         TX_AMOUNT_AVG_7D,
+
         TX_AMOUNT_AVG_30D,
+
         TX_CNT_1D,
+
         TX_CNT_7D,
+
         TX_CNT_30D     
+
     FROM {fs_db}.{fs_data_schema}.ft_customer_transactions
+
     """)
 
+
+
 # Create a feature view on top of these features
+
 customer_transactions_fv = FeatureView(
+
     name="customer_transactions_fv", 
+
     entities=[customer],
+
     feature_df=customers_transactions_df,
+
     timestamp_col="TX_DATETIME",
+
     refresh_freq=None,
+
     desc="Customer transaction features with window aggregates")
 
+
+
 # Register the feature view for use beyond the session
+
 customer_transactions_fv = fs.register_feature_view(
+
     feature_view=customer_transactions_fv,
+
     version="1",
+
     #overwrite=True,
+
     block=True)
 ```
 
@@ -208,20 +284,35 @@ To generate the training set, we need to supply a spine dataframe, representing 
 
 ```python
 spine_df = session.create_dataframe(
+
     [
+
         ('1', '3937', "2019-05-01 00:00"), 
+
         ('2', '2', "2019-05-01 00:00"),
+
         ('3', '927', "2019-05-01 00:00"),
+
     ], 
+
     schema=["INSTANCE_ID", "CUSTOMER_ID", "EVENT_TIMESTAMP"])
 
+
+
 train_dataset = fs.generate_dataset(
+
     name= "customers_fv",
+
     version= "1_0",
+
     spine_df=spine_df,
+
     features=[customer_transactions_fv],
+
     spine_timestamp_col= "EVENT_TIMESTAMP",
+
     spine_label_cols = []
+
 )
 ```
 
@@ -235,22 +326,36 @@ Now with this training set, data scientists can use [Snowflake Snowpark](https:/
 
 ### Retrieve features for predictions
 
-For inference, data pipelines retrieve feature values using the [retrieve\_feature\_values](https://docs.snowflake.com/en/developer-guide/snowflake-ml/feature-store/modeling#retrieving-features-and-making-predictions) method. These retrieved values can be fed directly to a model’s predict capability in your Python session using a developed model or by invoking a model’s predict method from Snowflake’s Model Registry. For batch scoring purposes, teams can build this entire pipeline using [Snowflake ML](https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview). The following code demonstrates how the features are retrieved using this method.
+For inference, data pipelines retrieve feature values using the [retrieve_feature_values](https://docs.snowflake.com/en/developer-guide/snowflake-ml/feature-store/modeling#retrieving-features-and-making-predictions) method. These retrieved values can be fed directly to a model’s predict capability in your Python session using a developed model or by invoking a model’s predict method from Snowflake’s Model Registry. For batch scoring purposes, teams can build this entire pipeline using [Snowflake ML](https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview). The following code demonstrates how the features are retrieved using this method.
 
 ```python
 infernce_spine = session.create_dataframe(
+
     [
+
         ('1', '3937', "2019-07-01 00:00"), 
+
         ('2', '2', "2019-07-01 00:00"),
+
         ('3', '927', "2019-07-01 00:00"),
+
     ], 
+
     schema=["INSTANCE_ID", "CUSTOMER_ID", "EVENT_TIMESTAMP"])
 
+
+
 inference_dataset = fs.retrieve_feature_values(
+
     spine_df=infernce_spine,
+
     features=[customer_transactions_fv],
+
     spine_timestamp_col="EVENT_TIMESTAMP",
+
 )
+
+
 
 inference_dataset.to_pandas()
 ```

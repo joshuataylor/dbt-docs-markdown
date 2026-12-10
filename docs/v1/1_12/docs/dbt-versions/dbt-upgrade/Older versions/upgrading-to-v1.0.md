@@ -61,7 +61,7 @@ The [**dbt RPC Server**](../../../../reference/commands/rpc.md) has been split o
 Several under-the-hood changes from past minor versions, tagged with deprecation warnings, have now been fully deprecated.
 
 * The `packages` argument of [dispatch](../../../../reference/dbt-jinja-functions/dispatch.md) has been deprecated and will raise an exception when used.
-* The "adapter\_macro" macro has been deprecated. Instead, use the [dispatch](../../../../reference/dbt-jinja-functions/dispatch.md) method to find a macro and call the result.
+* The "adapter_macro" macro has been deprecated. Instead, use the [dispatch](../../../../reference/dbt-jinja-functions/dispatch.md) method to find a macro and call the result.
 * The `release` arg has been removed from the `execute_macro` method.
 
 ## New features and changed documentation

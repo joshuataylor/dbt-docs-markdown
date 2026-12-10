@@ -42,33 +42,49 @@ Check out the [tutorial on using Jinja](../../guides/using-jinja.md) for a step-
 
 Here's an example of a dbt model that leverages Jinja:
 
-/models/order\_payment\_method\_amounts.sql
+/models/order_payment_method_amounts.sql
 
 ```sql
 {% set payment_methods = ["bank_transfer", "credit_card", "gift_card"] %}
 
+
+
 select
+
     order_id,
+
     {% for payment_method in payment_methods %}
+
     sum(case when payment_method = '{{payment_method}}' then amount end) as {{payment_method}}_amount,
+
     {% endfor %}
+
     sum(amount) as total_amount
+
 from app_data.payments
+
 group by 1
 ```
 
 This query will get compiled to:
 
-/models/order\_payment\_method\_amounts.sql
+/models/order_payment_method_amounts.sql
 
 ```sql
 select
+
     order_id,
+
     sum(case when payment_method = 'bank_transfer' then amount end) as bank_transfer_amount,
+
     sum(case when payment_method = 'credit_card' then amount end) as credit_card_amount,
+
     sum(case when payment_method = 'gift_card' then amount end) as gift_card_amount,
+
     sum(amount) as total_amount
+
 from app_data.payments
+
 group by 1
 ```
 
@@ -89,36 +105,47 @@ When used in a dbt model, your Jinja needs to compile to a valid query. To check
 
 Macro files can contain one or more macros — here's an example:
 
-macros/cents\_to\_dollars.sql
+macros/cents_to_dollars.sql
 
 ```sql
 
+
 {% macro cents_to_dollars(column_name, scale=2) %}
+
     ({{ column_name }} / 100)::numeric(16, {{ scale }})
+
 {% endmacro %}
 ```
 
 A model which uses this macro might look like:
 
-models/stg\_payments.sql
+models/stg_payments.sql
 
 ```sql
 select
+
   id as payment_id,
+
   {{ cents_to_dollars('amount') }} as amount_usd,
+
   ...
+
 from app_data.payments
 ```
 
 This would be *compiled* to:
 
-target/compiled/models/stg\_payments.sql
+target/compiled/models/stg_payments.sql
 
 ```sql
 select
+
   id as payment_id,
+
   (amount / 100)::numeric(16, 2) as amount_usd,
+
   ...
+
 from app_data.payments
 ```
 
@@ -136,14 +163,23 @@ After installing a package into your project, you can use any of the macros in y
 
 ```sql
 
+
 select
+
   field_1,
+
   field_2,
+
   field_3,
+
   field_4,
+
   field_5,
+
   count(*)
+
 from my_table
+
 {{ dbt_utils.dimensions(5) }}
 ```
 
@@ -206,14 +242,23 @@ macros/properties.yml
 
 ```yml
 macros:
+
   - name: cents_to_dollars
+
     description: A macro to convert cents to dollars
+
     arguments:
+
       - name: column_name
+
         type: column
+
         description: The name of the column you want to convert
+
       - name: precision
+
         type: integer
+
         description: Number of decimal places. Defaults to 2.
 ```
 
@@ -241,9 +286,13 @@ macros/properties.yml
 
 ```yaml
 macros:
+
   - name: materialization_my_materialization_name_default
+
     description: A custom materialization to insert records into an append-only table and track when they were added.
+
   - name: materialization_my_materialization_name_xyz
+
     description: A custom materialization to insert records into an append-only table and track when they were added.
 ```
 
@@ -253,7 +302,9 @@ The output of a dbt run counts over 100 macros in your project!
 
 ```shell
 $ dbt run
+
 Running with dbt=1.7.0
+
 Found 1 model, 0 tests, 0 snapshots, 0 analyses, 138 macros, 0 operations, 0 seed files, 0 sources
 ```
 
@@ -277,15 +328,26 @@ Writing a macro for the first time? Check whether we've open sourced one in [dbt
 
 ```sql
 -- 🙅 This works, but can be hard to maintain as your code grows
+
 {% for payment_method in ["bank_transfer", "credit_card", "gift_card"] %}
+
 ...
+
 {% endfor %}
 
 
+
+
+
 -- ✅ This is our preferred method of setting variables
+
 {% set payment_methods = ["bank_transfer", "credit_card", "gift_card"] %}
 
+
+
 {% for payment_method in payment_methods %}
+
 ...
+
 {% endfor %}
 ```

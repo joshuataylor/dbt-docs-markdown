@@ -23,35 +23,61 @@ To express this metric in SQL, the company will:
 * Write a query to calculate the number of data model runs per account.
 * Then count the number of accounts who have more than five data model runs.
 
-models/model\_name.sql
+models/model_name.sql
 
 ```sql
 with data_models_per_user as (
+
     select
+
         account_id as account,
+
         count(model_runs) as data_model_runs
+
     from 
+
         {{ ref('fct_model_runs') }}
+
     group by 
+
         account_id
+
 ),
 
+
+
 activated_accounts as (
+
     select
+
         count(distinct account_id) as activated_accounts
+
     from 
+
         {{ ref('dim_accounts') }}
+
     left join 
+
         data_models_per_user 
+
     on 
+
         {{ ref('dim_accounts') }}.account_id = data_models_per_user.account
+
     where 
+
         data_models_per_user.data_model_runs > 5
+
 )
 
+
+
 select
+
     *
+
 from 
+
     activated_accounts
 ```
 
@@ -68,53 +94,97 @@ Using the same `activated_accounts` example mentioned in [the usage example](#us
 * Specify the foreign entity `account` in the `model_runs` semantic model.
 * Then create the `Activated Accounts` metric by filtering accounts that have more than five data model runs.
 
-models/model\_runs.yml
+models/model_runs.yml
 
 ```yaml
 models:
+
   - name: model_runs
+
     semantic_model:
+
       enabled: true
+
     # ... other configurations ...
+
     columns:
+
       - name: model_run_id
+
         entity:
+
           type: primary
+
           name: model_run
+
       - name: account_id
+
         entity:
+
           type: foreign
+
           name: account
+
     
+
     metrics:
+
       - name: data_model_runs
+
         type: simple
+
         agg: sum
+
         expr: 1
 
+
+
   - name: accounts
+
     semantic_model:
+
       enabled: true
+
     # ... other configurations ...
+
     columns:
+
       - name: account_id
+
         entity:
+
           type: primary
+
           name: account
+
     
+
     metrics:
+
       - name: accounts
+
         type: simple
+
         agg: sum
+
         expr: 1
+
       
+
       # Metric that filters accounts based on another metric
+
       - name: activated_accounts
+
         label: Activated Accounts
+
         type: simple
+
         agg: sum
+
         expr: 1
+
         filter: |
+
           {{ Metric('data_model_runs', group_by=['account']) }} > 5
 ```
 
@@ -124,11 +194,17 @@ Let’s break down the SQL the system generates based on the metric definition w
 
   ```sql
   select
+
   	sum(1) as data_model_runs,
+
   	account
+
   from 
+
   	data_model_runs
+
   group by
+
   	account
   ```
 
@@ -136,33 +212,44 @@ Let’s break down the SQL the system generates based on the metric definition w
 
   ```sql
   select
+
     sum(1) as activated_accounts
+
   from accounts
+
   left join (
+
     select
+
         sum(1) as data_model_runs, 
+
   	      account
+
       from data_model_runs
+
       group by 
+
   	      account
+
   ) as subq on accounts.account = subq.account
+
   where data_model_runs > 5
   ```
 
   The intermediate tables used to create this metric is: Accounts with the `data_model_runs` dimension
 
-  | account | data\_model runs |
-  | ------- | ---------------- |
-  | 1       | 4                |
-  | 2       | 7                |
-  | 3       | 9                |
-  | 4       | 1                |
+  | account | data_model runs |
+  | ------- | --------------- |
+  | 1       | 4               |
+  | 2       | 7               |
+  | 3       | 9               |
+  | 4       | 1               |
 
   MetricFlow then filters this table to accounts with more than 5 data model runs and counts the number of accounts that meet this criteria:
 
-  | activated\_accounts |
-  | ------------------- |
-  | 2                   |
+  | activated_accounts |
+  | ------------------ |
+  | 2                  |
 
 #### Query filter
 

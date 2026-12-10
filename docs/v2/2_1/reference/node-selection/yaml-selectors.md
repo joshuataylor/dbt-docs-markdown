@@ -16,11 +16,17 @@ selectors.yml
 
 ```yml
 selectors:
+
   - name: nodes_to_joy
+
     definition: ...
+
   - name: nodes_to_a_grecian_urn
+
     description: Attic shape with a fair attitude
+
     default: true
+
     definition: ...
 ```
 
@@ -42,6 +48,7 @@ Use the `union` and `intersection` operator-equivalent keywords to organize mult
 
 ```yml
 definition:
+
   'tag:nightly'
 ```
 
@@ -51,6 +58,7 @@ This simple syntax supports use of the `+`, `@`, and `*` [graph](./graph-operato
 
 ```yml
 definition:
+
   tag: nightly
 ```
 
@@ -64,18 +72,32 @@ Review [methods](./methods.md) for the available list.
 
 ```yml
 definition:
+
   method: tag
+
   value: nightly
+
+
 
   # Optional keywords map to the `+` and `@` graph operators:
 
+
+
   children: true | false
+
   parents: true | false
 
+
+
   children_depth: 1    # if children: true, degrees to include
+
   parents_depth: 1     # if parents: true, degrees to include
 
+
+
   childrens_parents: true | false     # @ operator
+
+
 
   indirect_selection: eager | cautious | buildable | empty # include all tests selected indirectly? eager by default
 ```
@@ -84,7 +106,9 @@ The `*` operator to select all nodes can be written as:
 
 ```yml
 definition:
+
   method: fqn
+
   value: "*"
 ```
 
@@ -94,17 +118,25 @@ The `exclude` keyword is only supported by fully-qualified dictionaries. It may 
 
 ```yml
 - method: tag
+
   value: nightly
+
   exclude:
+
     - "@tag:daily"
 ```
 
 ```yml
 - union:
+
     - method: tag
+
       value: nightly
+
     - exclude:
+
        - method: tag
+
          value: daily
 ```
 
@@ -118,19 +150,33 @@ As a general rule, dbt will indirectly select *all* tests if they touch *any* re
 
 ```yml
 - union:
+
     - method: fqn
+
       value: model_a
+
       indirect_selection: eager  # default: will include all tests that touch model_a
+
     - method: fqn
+
       value: model_b
+
       indirect_selection: cautious  # will not include tests touching model_b
+
                         # if they have other unselected parents
+
     - method: fqn
+
       value: model_c
+
       indirect_selection: buildable  # will not include tests touching model_c
+
                         # if they have other unselected parents (unless they have an ancestor that is selected)
+
     - method: fqn
+
       value: model_d
+
       indirect_selection: empty  # will include tests for only the selected node and ignore all tests attached to model_d
 ```
 
@@ -152,21 +198,37 @@ selectors.yml
 
 ```yml
 
+
 selectors:
+
   - name: nightly_diet_snowplow
+
     description: "Non-incremental Snowplow models that power nightly exports"
+
     definition:
 
+
+
       # Optional `union` and `intersection` keywords map to the ` ` and `,` set operators:
+
       union:
+
         - intersection:
+
             - '@source:snowplow'
+
             - 'tag:nightly'
+
         - 'models/export'
+
         - exclude:
+
             - intersection:
+
                 - 'package:snowplow'
+
                 - 'config.materialized:incremental'
+
             - export_performance_timing
 ```
 
@@ -176,26 +238,47 @@ selectors.yml
 
 ```yml
 selectors:
+
   - name: nightly_diet_snowplow
+
     description: "Non-incremental Snowplow models that power nightly exports"
+
     definition:
+
       # Optional `union` and `intersection` keywords map to the ` ` and `,` set operators:
+
       union:
+
         - intersection:
+
             - method: source
+
               value: snowplow
+
               childrens_parents: true
+
             - method: tag
+
               value: nightly
+
         - method: path
+
           value: models/export
+
         - exclude:
+
             - intersection:
+
                 - method: package
+
                   value: snowplow
+
                 - method: config.materialized
+
                   value: incremental
+
             - method: fqn
+
               value: export_performance_timing
 ```
 
@@ -215,13 +298,21 @@ Let's say we define a default selector that only selects resources defined in ou
 
 ```yml
 selectors:
+
   - name: root_project_only
+
     description: >
+
         Only resources from the root project.
+
         Excludes resources defined in installed packages.
+
     default: true
+
     definition:
+
       method: package
+
       value: <my_root_project_name>
 ```
 
@@ -229,7 +320,9 @@ If I run an "unqualified" command, dbt will use the selection criteria defined i
 
 ```text
 dbt build
+
 dbt source freshness
+
 dbt docs generate
 ```
 
@@ -249,11 +342,17 @@ Only one selector may set `default: true` for a given invocation; otherwise, dbt
 
 ```yml
 selectors:
+
   - name: default_for_dev
+
     default: "{{ target.name == 'dev' | as_bool }}"
+
     definition: ...
+
   - name: default_for_prod
+
     default: "{{ target.name == 'prod' | as_bool }}"
+
     definition: ...
 ```
 
@@ -263,21 +362,37 @@ Selectors can reuse and extend definitions from other selectors, via the `select
 
 ```yml
 selectors:
+
   - name: foo_and_bar
+
     definition:
+
       intersection:
+
         - tag: foo
+
         - tag: bar
 
+
+
   - name: foo_bar_less_buzz
+
     definition:
+
       intersection:
+
         # reuse the definition from above
+
         - method: selector
+
           value: foo_and_bar
+
         # with a modification!
+
         - exclude:
+
             - method: tag
+
               value: buzz
 ```
 
@@ -291,14 +406,23 @@ If selector definitions reference each other in a cycle, dbt raises `DbtRecursio
 
 ```yaml
 selectors:
+
   - name: selector_a
+
     definition:
+
       method: selector
+
       value: selector_b
 
+
+
   - name: selector_b
+
     definition:
+
       method: selector
+
       value: selector_a
 ```
 

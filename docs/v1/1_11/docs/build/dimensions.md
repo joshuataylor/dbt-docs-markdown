@@ -22,11 +22,17 @@ Refer to the following for the complete specification for dimensions:
 
 ```yaml
 dimensions:
+
   - name: Name of the group that will be visible to the user in downstream tools # Required
+
     type: Categorical or Time # Required
+
     label: Recommended adding a string that defines the display value in downstream tools. # Optional
+
     type_params: Specific type params such as if the time is primary or used as a partition # Required
+
     description: Same as always # Optional
+
     expr: The column name or expression. If not provided the default is the dimension name # Optional
 ```
 
@@ -36,34 +42,63 @@ Refer to the following example to see how dimensions are used in a semantic mode
 
 ```yaml
 semantic_models:
+
   - name: transactions
+
     description: A record for every transaction that takes place. Carts are considered multiple transactions for each SKU. 
+
     model: {{ ref('fct_transactions') }}
+
     defaults:
+
       agg_time_dimension: order_date
+
 # --- entities --- 
+
   entities: 
+
     - name: transaction
+
       type: primary
+
       ...
+
 # --- measures --- 
+
   measures: 
+
       ... 
+
 # --- dimensions ---
+
   dimensions:
+
     - name: order_date
+
       type: time
+
       type_params:
+
         time_granularity: day
+
       label: "Date of transaction" # Recommend adding a label to provide more context to users consuming the data
+
       config: 
+
         meta:
+
           data_owner: "Finance team"
+
       expr: ts
+
     - name: is_bulk
+
       type: categorical
+
       expr: case when quantity > 10 then true else false end
+
     - name: type
+
       type: categorical
 ```
 
@@ -75,15 +110,25 @@ MetricFlow requires that all semantic models have a primary entity. This is to g
 
 ```yaml
 semantic_model:
+
   name: bookings_monthly_source
+
   description: bookings_monthly_source
+
   defaults:
+
     agg_time_dimension: ds
+
   model: ref('bookings_monthly_source')
+
   measures:
+
     - name: bookings_monthly
+
       agg: sum
+
       create_metric: true
+
   primary_entity: booking_id
 ```
 
@@ -116,11 +161,17 @@ They can refer to existing columns in your dbt model or be calculated using a SQ
 
 ```yaml
 dimensions: 
+
   - name: is_bulk_transaction
+
     type: categorical
+
     expr: case when quantity > 10 then true else false end
+
     config:
+
       meta:
+
         usage: "Filter to identify bulk transactions, like where quantity > 10."
 ```
 
@@ -132,15 +183,19 @@ Time has additional parameters specified under the `type_params` section. When y
 
 ```bash
 # dbt users
+
 dbt sl query --metrics users_created,users_deleted --group-by metric_time__year --order-by metric_time__year
 
+
+
 # dbt v1 users
+
 mf query --metrics users_created,users_deleted --group-by metric_time__year --order-by metric_time__year
 ```
 
 You can set `is_partition` for time to define specific time spans. (Applies to dbt v1.11 and earlier) Additionally, use the `type_params` section to set `time_granularity` to adjust aggregation details (daily, weekly, and so on).
 
-### is\_partition
+### is_partition
 
 Use `is_partition: True` to show that a dimension exists over a specific time window. For example, a date-partitioned dimensional table. When you query metrics from different tables, the Semantic Layer uses this parameter to ensure that the correct dimensional values are joined to measures.
 
@@ -148,35 +203,61 @@ Use `is_partition: True` to show that a dimension exists over a specific time wi
 
 ```yaml
 dimensions: 
+
   - name: created_at
+
     type: time
+
     label: "Date of creation"
+
     expr: ts_created # ts_created is the underlying column name from the table 
+
     config:
+
       meta:
+
         notes: "Only valid for orders from 2022 onward"
+
     is_partition: True
+
     type_params:
-      time_granularity: day
-  - name: deleted_at
-    type: time
-    label: "Date of deletion"
-    expr: ts_deleted # ts_deleted is the underlying column name from the table
-    is_partition: True 
-    type_params:
+
       time_granularity: day
 
+  - name: deleted_at
+
+    type: time
+
+    label: "Date of deletion"
+
+    expr: ts_deleted # ts_deleted is the underlying column name from the table
+
+    is_partition: True 
+
+    type_params:
+
+      time_granularity: day
+
+
+
 measures:
+
   - name: users_deleted
+
     expr: 1
+
     agg: sum
+
     agg_time_dimension: deleted_at
+
   - name: users_created
+
     expr: 1
+
     agg: sum
 ```
 
-### time\_granularity
+### time_granularity
 
 (Applies to dbt v1.9 to v1.11)
 
@@ -200,28 +281,51 @@ Aggregation between metrics with different granularities is possible, with the S
 
 ```yaml
 dimensions: 
+
   - name: created_at
+
     type: time
+
     label: "Date of creation"
+
     expr: ts_created # ts_created is the underlying column name from the table 
+
     is_partition: True 
+
     type_params:
+
       time_granularity: hour 
+
   - name: deleted_at
+
     type: time
+
     label: "Date of deletion"
+
     expr: ts_deleted # ts_deleted is the underlying column name from the table 
+
     is_partition: True 
+
     type_params:
+
       time_granularity: day 
 
+
+
 measures:
+
   - name: users_deleted
+
     expr: 1
+
     agg: sum 
+
     agg_time_dimension: deleted_at
+
   - name: users_created
+
     expr: 1
+
     agg: sum
 ```
 
@@ -243,10 +347,10 @@ MetricFlow associates the metric with the earliest available dimension value wit
 
 MetricFlow supports the following basic structure of an SCD Type II data platform table:
 
-| entity\_key | dimensions\_1 | dimensions\_2 | ... | dimensions\_x | valid\_from | valid\_to  |
-| ----------- | ------------- | ------------- | --- | ------------- | ----------- | ---------- |
-| 123         | value\_a      | value\_x      | ... | value\_n      | 2024-01-01  | 2024-06-30 |
-| 123         | value\_b      | value\_y      | ... | value\_m      | 2024-07-01  | 2024-12-31 |
+| entity_key | dimensions_1 | dimensions_2 | ... | dimensions_x | valid_from | valid_to   |
+| ---------- | ------------ | ------------ | --- | ------------ | ---------- | ---------- |
+| 123        | value_a      | value_x      | ... | value_n      | 2024-01-01 | 2024-06-30 |
+| 123        | value_b      | value_y      | ... | value_m      | 2024-07-01 | 2024-12-31 |
 
 * `entity_key` (required): A unique identifier for each row in the table, such as a primary key or another unique identifier specific to the entity.
 * `valid_from` (required): Start date timestamp for when the dimension is valid. Use `validity_params: is_start: True` in the semantic model to specify this.
@@ -267,20 +371,35 @@ Here’s an example configuration:
 
 ```yaml
 - name: tier_start #  The name of the dimension.
+
   type: time # The type of dimension (such as time)
+
   label: "Start date of tier" # A readable label for the dimension
+
   expr: start_date # Expression or column name the dimension represents
+
   type_params: # Additional parameters for the dimension type
+
     time_granularity: day # Specifies the granularity of the time dimension (such as day)
+
     validity_params: # Defines the validity window
+
       is_start: True # Indicates the start of the validity period. 
+
 - name: tier_end 
+
   type: time
+
   label: "End date of tier"
+
   expr: end_date
+
   type_params:
+
     time_granularity: day
+
     validity_params:
+
       is_end: True # Indicates the end of the validity period.
 ```
 
@@ -304,12 +423,19 @@ This is an example of SQL code that shows how a sample metric called `num_events
 
 ```sql
 select metric_time, dimensions_1, sum(1) as num_events
+
 from events a
+
 left outer join scd_dimensions b
+
 on 
+
   a.entity_key = b.entity_key 
+
   and a.metric_time >= b.valid_from 
+
   and (a.metric_time < b. valid_to or b.valid_to is null)
+
 group by 1, 2
 ```
 
@@ -321,13 +447,13 @@ The following are examples of how to use SCD Type II tables in a semantic model:
 
 This example shows how to create slowly changing dimensions (SCD) using a semantic model. The SCD table contains information about salespersons' tier and the time length of that tier. Suppose you have the underlying SCD table:
 
-| sales\_person\_id | tier | start\_date | end\_date  |
-| ----------------- | ---- | ----------- | ---------- |
-| 111               | 1    | 2019-02-03  | 2020-01-05 |
-| 111               | 2    | 2020-01-05  | 2048-01-01 |
-| 222               | 2    | 2020-03-05  | 2048-01-01 |
-| 333               | 2    | 2020-08-19  | 2021-10-22 |
-| 333               | 3    | 2021-10-22  | 2048-01-01 |
+| sales_person_id | tier | start_date | end_date   |
+| --------------- | ---- | ---------- | ---------- |
+| 111             | 1    | 2019-02-03 | 2020-01-05 |
+| 111             | 2    | 2020-01-05 | 2048-01-01 |
+| 222             | 2    | 2020-03-05 | 2048-01-01 |
+| 333             | 2    | 2020-08-19 | 2021-10-22 |
+| 333             | 3    | 2021-10-22 | 2048-01-01 |
 
 As mentioned earlier, the `validity_params` include two important arguments that specify the columns in the SCD table that mark the start and end dates (or timestamps) for each tier or dimension:
 
@@ -340,37 +466,69 @@ Additionally, the entity is tagged as `natural` to differentiate it from a `prim
 
 ```yaml
 semantic_models:
+
   - name: sales_person_tiers
+
     description: SCD Type II table of tiers for salespeople 
+
     model: {{ ref('sales_person_tiers') }}
+
     defaults:
+
       agg_time_dimension: tier_start
 
+
+
     dimensions:
+
       - name: tier_start
+
         type: time
+
         label: "Start date of tier"
+
         expr: start_date
+
         type_params:
+
           time_granularity: day
+
           validity_params:
+
             is_start: True
+
       - name: tier_end 
+
         type: time
+
         label: "End date of tier"
+
         expr: end_date
+
         type_params:
+
           time_granularity: day
+
           validity_params:
+
             is_end: True
+
       - name: tier
+
         type: categorical
+
+
 
     primary_entity: sales_person
 
+
+
     entities:
+
       - name: sales_person
+
         type: natural 
+
         expr: sales_person_id
 ```
 
@@ -380,48 +538,91 @@ The following code represents a separate semantic model that holds a fact table 
 
 ```yaml
 semantic_models: 
+
   - name: transactions 
+
     description: |
+
       Each row represents one transaction.
+
       There is a transaction, product, sales_person, and customer id for 
+
       every transaction. There is only one transaction id per 
+
       transaction. The `metric_time` or date is reflected in UTC.
+
     model: {{ ref('fct_transactions') }}
+
     defaults:
+
       agg_time_dimension: metric_time
 
+
+
     entities:
+
       - name: transaction_id
+
         type: primary
+
       - name: customer
+
         type: foreign
+
         expr: customer_id
+
       - name: product
+
         type: foreign
+
         expr: product_id
+
       - name: sales_person
+
         type: foreign
+
         expr: sales_person_id
+
+
 
     measures:
+
       - name: transactions
+
         expr: 1
+
         agg: sum
+
       - name: gross_sales
+
         expr: sales_price
+
         agg: sum
+
       - name: sales_persons_with_a_sale
+
         expr: sales_person_id
+
         agg: count_distinct
 
+
+
     dimensions:
+
       - name: metric_time
+
         type: time
+
         label: "Date of transaction"
+
         is_partition: true
+
         type_params:
+
           time_granularity: day
+
       - name: sales_geo
+
         type: categorical
 ```
 
@@ -433,22 +634,26 @@ In the sales tier example, For instance, if a salesperson was Tier 1 from 2022-0
 
 This example shows how to create slowly changing dimensions (SCD) using a semantic model. The SCD table contains information about salespersons' tier and the time length of that tier. Suppose you have the underlying SCD table:
 
-| sales\_person\_id | tier | start\_date | end\_date  |
-| ----------------- | ---- | ----------- | ---------- |
-| 111               | 1    | 2019-02-03  | 2020-01-05 |
-| 111               | 2    | 2020-01-05  | 2048-01-01 |
-| 222               | 2    | 2020-03-05  | 2048-01-01 |
-| 333               | 2    | 2020-08-19  | 2021-10-22 |
-| 333               | 3    | 2021-10-22  | 2048-01-01 |
+| sales_person_id | tier | start_date | end_date   |
+| --------------- | ---- | ---------- | ---------- |
+| 111             | 1    | 2019-02-03 | 2020-01-05 |
+| 111             | 2    | 2020-01-05 | 2048-01-01 |
+| 222             | 2    | 2020-03-05 | 2048-01-01 |
+| 333             | 2    | 2020-08-19 | 2021-10-22 |
+| 333             | 3    | 2021-10-22 | 2048-01-01 |
 
-In the sales tier example, if sales\_person\_id 456 is Tier 2 from 2022-03-08 onwards, but there is no associated tier level dimension for this person from 2022-03-01 to 2022-03-08, then all transactions associated with sales\_person\_id 456 for the month of March will be grouped under 'NA' since no tier is present prior to Tier 2.
+In the sales tier example, if sales_person_id 456 is Tier 2 from 2022-03-08 onwards, but there is no associated tier level dimension for this person from 2022-03-01 to 2022-03-08, then all transactions associated with sales_person_id 456 for the month of March will be grouped under 'NA' since no tier is present prior to Tier 2.
 
 The following command or code represents how to return the count of transactions generated by each sales tier per month:
 
 ```bash
 # dbt platform users
+
 dbt sl query --metrics transactions --group-by metric_time__month,sales_person__tier --order-by metric_time__month,sales_person__tier
 
+
+
 # dbt v1 users
+
 mf query --metrics transactions --group-by metric_time__month,sales_person__tier --order-by metric_time__month,sales_person__tier
 ```

@@ -1,18 +1,26 @@
-# pre\_clone
+# pre_clone
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       pre_clone: never | if_missing | always
 
+
+
 snapshots:
+
   <resource-path>:
+
     +state:
+
       pre_clone: never | if_missing | always
 ```
 
@@ -22,9 +30,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         pre_clone: never | if_missing | always
 ```
 
@@ -32,10 +44,15 @@ snapshots/\<filename>.yml
 
 ```yaml
 snapshots:
+
   - name: my_snapshot
+
     relation: source('my_source', 'my_table')
+
     config:
+
       state:
+
         pre_clone: never | if_missing | always
 ```
 
@@ -45,9 +62,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "pre_clone": "never" | "if_missing" | "always"
+
     }
+
 ) }}
 ```
 
@@ -77,13 +98,17 @@ To verify the clone, open the CI run's debug logs in the dbt platform run detail
 
 Use `always` when you want development to reflect the current production state before every run:
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     config:
+
       state:
+
         pre_clone: always
 ```
 
@@ -91,11 +116,13 @@ models:
 
 Use `never` when you want development to be fully independent from production:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     pre_clone: never
 ```
 

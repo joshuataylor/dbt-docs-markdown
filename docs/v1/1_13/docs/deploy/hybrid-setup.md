@@ -38,12 +38,15 @@ Before connecting your dbt v1 project to a dbt project, make sure models that yo
 
    Here's an example using a `dbt_project.yml` file where the marts directory is set as public so they can be consumed by downstream tools:
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    models:
+
      define_public_models: # This is my project name, remember it must be specified
+
        marts:
+
          +access: public
    ```
 
@@ -104,7 +107,9 @@ Once you have the values from the previous step, you can prepare your dbt v1 pro
 
    ```bash
       Core:
+
       - installed: 1.11.0
+
       - latest:    1.11.0 - Up to date!
    ```
 
@@ -114,8 +119,11 @@ Once you have the values from the previous step, you can prepare your dbt v1 pro
 
    ```bash
    export DBT_CLOUD_ACCOUNT_ID=your_account_id
+
    export DBT_CLOUD_ENVIRONMENT_ID=your_environment_id
+
    export DBT_CLOUD_TOKEN=your_token
+
    export DBT_ENGINE_UPLOAD_TO_ARTIFACTS_INGEST_API=True
    ```
 
@@ -128,11 +136,17 @@ Once you have the values from the previous step, you can prepare your dbt v1 pro
 
    ```yaml
    name: "jaffle_shop"
+
    version: "3.0.0"
+
    require-dbt-version: ">=1.5.0"
+
    ....rest of dbt_project.yml configuration...
 
+
+
    dbt-cloud:
+
      tenant_hostname: cloud.getdbt.com # Replace with your Tenant URL
    ```
 

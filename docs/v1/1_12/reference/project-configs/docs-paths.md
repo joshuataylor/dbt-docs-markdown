@@ -1,6 +1,6 @@
 # docs-paths
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 docs-paths: [directorypath]
@@ -21,7 +21,6 @@ Paths specified in `docs-paths` must be relative to the location of your `dbt_pr
 * ✅ **Do**
 
   * Use relative path:
-
     ```yml
     docs-paths: ["docs"]
     ```
@@ -29,7 +28,6 @@ Paths specified in `docs-paths` must be relative to the location of your `dbt_pr
 * ❌ **Don't**
 
   * Avoid absolute paths:
-
     ```yml
     docs-paths: ["/Users/username/project/docs"]
     ```
@@ -38,7 +36,7 @@ Paths specified in `docs-paths` must be relative to the location of your `dbt_pr
 
 Use a subdirectory named `docs` for docs blocks:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 docs-paths: ["docs"]

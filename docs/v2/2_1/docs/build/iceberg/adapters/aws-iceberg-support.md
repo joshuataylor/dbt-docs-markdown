@@ -31,14 +31,23 @@ profiles.yml
 
 ```yaml
 my_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: athena
+
       s3_staging_dir: s3://my-athena-results-bucket/staging/
+
       region_name: <region>
+
       database: awsdatacatalog
+
       schema: my_schema
+
       threads: 4
 ```
 
@@ -46,16 +55,24 @@ For the full set of connection options, see the [dbt-athena setup page](../../..
 
 2. To create an Iceberg table without `catalogs.yml`, set `table_type='iceberg'` in your model config:
 
-models/my\_iceberg\_model.sql
+models/my_iceberg_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
         table_type = 'iceberg',
+
         format = 'parquet'
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -74,21 +91,37 @@ Athena accesses an S3 Tables bucket through a federated Glue catalog named `s3ta
 
 ```shell
 aws glue create-catalog \
+
   --name "s3tablescatalog" \
+
   --catalog-input '{
+
     "Description": "Federated catalog for S3 Tables",
+
     "FederatedCatalog": {
+
       "Identifier": "arn:aws:s3tables:<region>:<account-id>:bucket/*",
+
       "ConnectionName": "aws:s3tables"
+
     },
+
     "CreateDatabaseDefaultPermissions": [{
+
       "Principal": {"DataLakePrincipalIdentifier": "IAM_ALLOWED_PRINCIPALS"},
+
       "Permissions": ["ALL"]
+
     }],
+
     "CreateTableDefaultPermissions": [{
+
       "Principal": {"DataLakePrincipalIdentifier": "IAM_ALLOWED_PRINCIPALS"},
+
       "Permissions": ["ALL"]
+
     }]
+
   }'
 ```
 
@@ -100,10 +133,11 @@ You can optionally use Lake Formation if you need fine-grained permissions or ce
 
 1. Enable the `use_catalogs_v2` behavior flag in `dbt_project.yml`:
 
-   dbt\_project.yml
+   dbt_project.yml
 
    ```yaml
    flags:
+
      use_catalogs_v2: true
    ```
 
@@ -113,12 +147,19 @@ catalogs.yml
 
 ```yaml
 catalogs:
+
   - name: s3_tables_catalog
+
     type: s3_tables
+
     table_format: iceberg
+
     config:
+
       athena:
+
         catalog_database: s3tablescatalog/<your-table-bucket-name>
+
         file_format: parquet
 ```
 
@@ -126,16 +167,24 @@ Set `catalog_database` to the federated Glue catalog name for your S3 table buck
 
 3. Add the `catalog_name` config parameter in either a config block (inside the `.sql` model file), properties YAML file (model folder), or your project YAML file (`dbt_project.yml`):
 
-models/my\_s3\_tables\_model.sql
+models/my_s3_tables_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'table',
+
         catalog_name = 's3_tables_catalog',
+
         schema = 'my_namespace'
+
     )
+
 }}
+
+
 
 select * from {{ ref('jaffle_shop_customers') }}
 ```
@@ -156,18 +205,28 @@ Refer to [Full-refresh limitation](#full-refresh-limitation) before rebuilding a
 
 To update an existing table with new or changed rows, use the `incremental` materialization with the `merge` strategy. Set a `unique_key` so dbt can match incoming records to existing rows:
 
-models/my\_incremental\_s3\_tables\_model.sql
+models/my_incremental_s3_tables_model.sql
 
 ```sql
 {{
+
     config(
+
         materialized = 'incremental',
+
         incremental_strategy = 'merge',
+
         unique_key = 'id',
+
         catalog_name = 's3_tables_catalog',
+
         schema = 'my_namespace'
+
     )
+
 }}
+
+
 
 select * from {{ ref('my_s3_tables_model') }}
 ```
@@ -188,6 +247,7 @@ Running an incremental S3 Tables model with `--full-refresh` fails with this err
 
 ```text
 An error occurred (InvalidRequestException) when calling the StartQueryExecution
+
 operation: Unsupported DDL query for S3 table buckets
 ```
 

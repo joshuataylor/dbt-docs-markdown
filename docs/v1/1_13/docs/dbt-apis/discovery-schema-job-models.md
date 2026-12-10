@@ -25,18 +25,31 @@ The example query below finds a model by its unique database, schema, and identi
 
 ```graphql
 {
+
   job(id: 123) {
+
     models(
+
       database: "analytics"
+
       schema: "analytics"
+
       identifier: "dim_customers"
+
       first: 10
+
       after: "{somePaginationCursorValue}"
+
     ) {
+
       uniqueId
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 
@@ -46,13 +59,21 @@ The example query below finds all models in this schema and their respective exe
 
 ```graphql
 {
+
   job(id: 123) {
+
     models(schema: "analytics", first: 10, after: "{somePaginationCursorValue}") {
+
       uniqueId
+
       executionTime
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 
@@ -62,13 +83,21 @@ Job-based `models` queries support `first` and `after` for cursor pagination. Ea
 
 ```graphql
 query JobModelsPage($jobId: BigInt!, $runId: BigInt, $first: Int!, $after: String) {
+
   job(id: $jobId, runId: $runId) {
+
     models(first: $first, after: $after) {
+
       uniqueId
+
       executionTime
+
       paginationCursor
+
     }
+
   }
+
 }
 ```
 

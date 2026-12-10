@@ -10,11 +10,17 @@ The GROUP BY statement appears at the end of a query, after any joins and [WHERE
 
 ```sql
 select 
+
 	my_first_field,
+
 	count(id) as cnt --or any other aggregate function (sum, avg, etc.) 
+
 from my_table
+
 where my_first_field is not null
+
 group by 1 --grouped by my_first_field
+
 order by 1 desc
 ```
 
@@ -32,23 +38,29 @@ Grouping by explicit column name (versus column number in query) can be two fold
 
 ```sql
 select
+
     customer_id,
+
     count(order_id) as num_orders
+
 from {{ ref('orders') }}
+
 group by 1
+
 order by 1
+
 limit 5
 ```
 
 This simple query using the sample dataset [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `order` table will return customers and the count of orders they’ve placed:
 
-| customer\_id | num\_orders |
-| ------------ | ----------- |
-| 1            | 2           |
-| 2            | 1           |
-| 3            | 3           |
-| 6            | 1           |
-| 7            | 1           |
+| customer_id | num_orders |
+| ----------- | ---------- |
+| 1           | 2          |
+| 2           | 1          |
+| 3           | 3          |
+| 6           | 1          |
+| 7           | 1          |
 
 Note that the `order by` and `limit` statements are after the `group by` in the query.
 

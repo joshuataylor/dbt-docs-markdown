@@ -181,7 +181,6 @@ Confirm your development environment is running dbt v2:
    * Improved autocomplete functionality
 
 3. Run a simple command to test functionality:
-
    ```bash
    dbt compile
    ```
@@ -443,15 +442,25 @@ Now that your project is running on dbt v2, you have access to `dbt lint`. The `
 
 ```bash
 # Lint all SQL files in the project
+
 dbt lint
 
+
+
 # Lint a specific file
+
 dbt lint models/my_model.sql
 
+
+
 # Automatically fix violations
+
 dbt lint --fix
 
+
+
 # Lint only files changed in your working tree
+
 dbt lint --changed
 ```
 

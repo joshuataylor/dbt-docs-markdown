@@ -2,7 +2,7 @@
 
 The `config-version:` tag is optional.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 config-version: 2

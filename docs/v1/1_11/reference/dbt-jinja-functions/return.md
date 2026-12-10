@@ -11,13 +11,17 @@ The `return` function can be used in macros to return data to the caller. The ty
 
 In the following example, `{{ return([1,2,3]) }}` acts as an *expression* that directly outputs a string, making it suitable for directly inserting returned values into SQL code.
 
-macros/get\_data.sql
+macros/get_data.sql
 
 ```sql
 {% macro get_data() %}
 
+
+
   {{ return([1,2,3]) }}
+
   
+
 {% endmacro %}
 ```
 
@@ -25,24 +29,34 @@ Alternatively, you can use a statement with a [do](https://jinja.palletsprojects
 
 In the following example ,`{% do return([1,2,3]) %}` acts as a *statement* that executes the return action but does not output a string:
 
-macros/get\_data.sql
+macros/get_data.sql
 
 ```sql
 {% macro get_data() %}
 
+
+
   {% do return([1,2,3]) %}
+
   
+
 {% endmacro %}
 ```
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 
+
 select
+
   -- getdata() returns a list!
+
   {% for i in get_data() %}
+
     {{ i }}
+
     {%- if not loop.last %},{% endif -%}
+
   {% endfor %}
 ```

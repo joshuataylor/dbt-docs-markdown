@@ -12,12 +12,20 @@ Exclude a specific resource by its name or lineage:
 
 ```bash
 # test
+
 dbt test --exclude "not_null_orders_order_id"   # test all models except the not_null_orders_order_id test
+
 dbt test --exclude "orders"                     # test all models except tests associated with the orders model
 
+
+
 # seed
+
 dbt seed --exclude "account_parent_mappings"    # load all seeds except account_parent_mappings
 
+
+
 # snapshot
+
 dbt snapshot --exclude "snap_order_statuses"    # execute all snapshots except snap_order_statuses
 ```

@@ -10,18 +10,31 @@ Let's zoom into the staging directory from our `models` file tree [in the overvi
 
 ```shell
 models/staging
+
 ├── __sources.yml
+
 ├── stg_customers.sql
+
 ├── stg_customers.yml
+
 ├── stg_locations.sql
+
 ├── stg_locations.yml
+
 ├── stg_order_items.sql
+
 ├── stg_order_items.yml
+
 ├── stg_orders.sql
+
 ├── stg_orders.yml
+
 ├── stg_products.sql
+
 ├── stg_products.yml
+
 ├── stg_supplies.sql
+
 └── stg_supplies.yml
 ```
 
@@ -48,37 +61,71 @@ While our later layers of transformation will vary greatly from model to model, 
 ```sql
 -- stg_orders.sql
 
+
+
 with
+
+
 
 source as (
 
+
+
     select * from {{ source('ecom', 'raw_orders') }}
+
+
 
 ),
 
+
+
 renamed as (
+
+
 
     select
 
+
+
         ---------- ids
+
         id as order_id,
+
         store_id as location_id,
+
         customer as customer_id,
 
+
+
         ---------- numerics
+
         subtotal as subtotal_cents,
+
         tax_paid as tax_paid_cents,
+
         order_total as order_total_cents,
+
         {{ cents_to_dollars('subtotal') }} as subtotal,
+
         {{ cents_to_dollars('tax_paid') }} as tax_paid,
+
         {{ cents_to_dollars('order_total') }} as order_total,
 
+
+
         ---------- timestamps
+
         {{ dbt.date_trunc('day', 'ordered_at') }} as ordered_at
+
+
 
     from source
 
+
+
 )
+
+
 
 select * from renamed
 ```
@@ -101,9 +148,14 @@ select * from renamed
     ```yaml
     # dbt_project.yml
 
+
+
     models:
+
       jaffle_shop:
+
         staging:
+
           +materialized: view
     ```
 

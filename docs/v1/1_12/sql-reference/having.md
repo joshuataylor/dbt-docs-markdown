@@ -14,10 +14,15 @@ The HAVING condition is followed after a [GROUP BY statement](./group-by.md) and
 
 ```sql
 select
+
 	-- query
+
 from <table>
+
 group by <field(s)>
+
 having condition
+
 [optional order by]
 ```
 
@@ -29,10 +34,15 @@ That example syntax looks a little gibberish without some real fields, so let’
 
 ```sql
 select
+
     customer_id,
+
     count(order_id) as num_orders
+
 from {{ ref('orders') }}
+
 group by 1
+
 having num_orders > 1 --if you replace this with `where`, this query would not successfully run
 ```
 
@@ -40,28 +50,39 @@ having num_orders > 1 --if you replace this with `where`, this query would not s
 
 ```sql
 with counts as (
+
 	select
+
 		customer_id,
+
 		count(order_id) as num_orders
+
 	from {{ ref('orders') }}
+
 	group by 1
+
 )
+
 select
+
 	customer_id,
+
 	num_orders
+
 from counts
+
 where num_orders > 1
 ```
 
 This simple query using the sample dataset [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `orders` table will return customers who have had more than one order:
 
-| customer\_id | num\_orders |
-| ------------ | ----------- |
-| 1            | 2           |
-| 3            | 3           |
-| 94           | 2           |
-| 64           | 2           |
-| 54           | 4           |
+| customer_id | num_orders |
+| ----------- | ---------- |
+| 1           | 2          |
+| 3           | 3          |
+| 94          | 2          |
+| 64          | 2          |
+| 54          | 4          |
 
 The query above using the CTE utilizes more lines compared to the simpler query using HAVING, but will produce the same result.
 

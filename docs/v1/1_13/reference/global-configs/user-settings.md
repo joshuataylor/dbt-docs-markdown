@@ -6,10 +6,11 @@ Today, `user_settings.yml` is primarily written by [`dbt login`](../commands/log
 
 Settings in this file are separate from project-level configuration ([`dbt_project.yml`](../dbt_project.yml.md)) and connection configuration ([`profiles.yml`](../../docs/local/profiles.yml.md)). Use this file for preferences that belong to you, not the project, as an alternative to setting environment variables or populating an `.env` file.
 
-\~/.dbt/user\_settings.yml
+\~/.dbt/user_settings.yml
 
 ```yaml
 flags:
+
   manage_state: true
 ```
 

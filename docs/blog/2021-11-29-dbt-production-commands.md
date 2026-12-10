@@ -59,7 +59,10 @@ The simplest version of your project’s scheduled run commands could be:
 
 ```text
 
+
 dbt run
+
+
 
 dbt test
 ```
@@ -72,11 +75,18 @@ In practice however, we often find that this is more effective:
 
 ```text
 
+
 dbt test -s source:* (or dbt test -m source:* if you are on a version earlier than dbt v0.21.0)
+
+
 
 dbt run
 
+
+
 dbt test --exclude source:*
+
+
 
 dbt source `freshness ` (or dbt source snapshot-freshness if you are on a version earlier to dbt v0.21.0) (this could optionally be the first step)
 ```

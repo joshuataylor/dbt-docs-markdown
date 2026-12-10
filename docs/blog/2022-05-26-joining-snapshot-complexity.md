@@ -22,19 +22,19 @@ Snapshots provide a picture of changes throughout history — a snapshot-in-time
 
 Here’s an example of a dataset.
 
-| entity\_id | important\_status | updated\_at           |
-| ---------- | ----------------- | --------------------- |
-| 1          | available         | 2021-11-15 16:00:0000 |
-| 2          | not\_available    | 2021-11-15 15:30:0000 |
+| entity_id | important_status | updated_at            |
+| --------- | ---------------- | --------------------- |
+| 1         | available        | 2021-11-15 16:00:0000 |
+| 2         | not_available    | 2021-11-15 15:30:0000 |
 
 When you apply a snapshot to this data, you’ll see the history of the data, and the `valid_from` and `valid_to` timestamps to capture when the row values were valid, and the values during those timespans.
 
-| entity\_id | important\_status | dbt\_valid\_from      | dbt\_valid\_to        |
-| ---------- | ----------------- | --------------------- | --------------------- |
-| 1          | available         | 2021-11-15 16:00:0000 | NULL                  |
-| 1          | pending           | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
-| 1          | not\_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  |
-| 2          | not\_available    | 2021-11-15 15:30:0000 | NULL                  |
+| entity_id | important_status | dbt_valid_from        | dbt_valid_to          |
+| --------- | ---------------- | --------------------- | --------------------- |
+| 1         | available        | 2021-11-15 16:00:0000 | NULL                  |
+| 1         | pending          | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
+| 1         | not_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  |
+| 2         | not_available    | 2021-11-15 15:30:0000 | NULL                  |
 
 Snapshots are incredibly useful, but they do add a bit of complexity for joining tables downstream because you’ve added multiple rows of history per id. What happens when you have 10 snapshots that you want to join together, and you want to capture the history of all the datasets?
 
@@ -42,22 +42,22 @@ Consider the complexity of the problem: you’ve successfully captured the histo
 
 `history_table_1`:
 
-| product\_id | important\_status | dbt\_valid\_from      | dbt\_valid\_to        |
-| ----------- | ----------------- | --------------------- | --------------------- |
-| 1           | available         | 2021-11-15 16:00:0000 | NULL                  |
-| 1           | pending           | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
-| 1           | not\_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  |
-| 2           | not\_available    | 2021-11-15 15:30:0000 | NULL                  |
+| product_id | important_status | dbt_valid_from        | dbt_valid_to          |
+| ---------- | ---------------- | --------------------- | --------------------- |
+| 1          | available        | 2021-11-15 16:00:0000 | NULL                  |
+| 1          | pending          | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
+| 1          | not_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  |
+| 2          | not_available    | 2021-11-15 15:30:0000 | NULL                  |
 
 `history_table_2`:
 
-| product\_id | order\_id | product\_order\_id | order\_status | dbt\_valid\_from      | dbt\_valid\_to        |
-| ----------- | --------- | ------------------ | ------------- | --------------------- | --------------------- |
-| 1           | A         | 1A                 | available     | 2021-11-15 16:00:0000 | NULL                  |
-| 1           | A         | 1A                 | pending       | 2021-10-31 12:00:000  | 2021-11-15 16:00:0000 |
-| 1           | B         | 1B                 | available     | 2021-11-15 15:30:0000 | NULL                  |
-| 1           | B         | 1B                 | pending       | 2021-11-10 10:00:000  | 2021-11-15 15:30:0000 |
-| 2           | C         | 2C                 | available     | 2021-11-10 15:00:0000 | NULL                  |
+| product_id | order_id | product_order_id | order_status | dbt_valid_from        | dbt_valid_to          |
+| ---------- | -------- | ---------------- | ------------ | --------------------- | --------------------- |
+| 1          | A        | 1A               | available    | 2021-11-15 16:00:0000 | NULL                  |
+| 1          | A        | 1A               | pending      | 2021-10-31 12:00:000  | 2021-11-15 16:00:0000 |
+| 1          | B        | 1B               | available    | 2021-11-15 15:30:0000 | NULL                  |
+| 1          | B        | 1B               | pending      | 2021-11-10 10:00:000  | 2021-11-15 15:30:0000 |
+| 2          | C        | 2C               | available    | 2021-11-10 15:00:0000 | NULL                  |
 
 This doesn’t look so bad. How complex can this get? Let’s take a look at the math. Say `historical_table_1` has *x* historical rows per `product_id`, and *y* ids total. That’s *x\*y = n* rows of data. `historical_table_2` has *z* historical rows per `product_id`, and *w* ids (*z\*w = m* rows). The subsequent join on `product_id` then [changes the complexity](https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-1674cfa8a23c/) from *O(n)* to *O(n\*m)* very quickly (*x\*y\*z\*w* possibilities!). The complexity continues to increase as we join together more and more historical tables.
 
@@ -111,15 +111,25 @@ You can snapshot by checking your `change_id` if you’ve implemented the removi
 
 ```sql
 {% snapshot snp_product %}
+
 {{
+
    config(
+
      target_schema=generate_schema_name('snapshots'),
+
      unique_key='assetid',
+
      strategy='check',
+
      check_cols=['change_id']
+
    )
+
 }}
+
 select * from {{ ref('base_product') }}
+
 {% endsnapshot %}
 ```
 
@@ -133,10 +143,11 @@ Now that you’ve deduped and you’ve snapped, you need to future-proof! This i
 
 Note
 
-This is a great place to set a global variable! You can define your future-proof variable in the dbt\_project.yml file.
+This is a great place to set a global variable! You can define your future-proof variable in the dbt_project.yml file.
 
 ```jsx
 vars:
+
  future_proof_date: '9999-12-31'
 ```
 
@@ -154,37 +165,49 @@ What happens in this step?
 
 Step 4 walks you through how to do your first join, in which you need to fan out the data spine to the finest grain possible and to include the id onto which we will join the rest of the data. This step is crucial to joining the snapshots in subsequent steps.
 
-Let’s look at how we’d do this with an example. You may have many events associated with a single `product_id`. Each `product_id` may have several `order_ids`, and each `order_id` may have another id associated with it. Which means that the grain of each table needs to be identified. The point here is that we need to build in an id at the finest grain. To do so, we’ll add in a [dbt\_utils.generate\_surrogate\_key](https://github.com/dbt-labs/dbt-utils/blob/main/macros/sql/generate_surrogate_key.sql) in the staging models that live on top of the snapshot tables.
+Let’s look at how we’d do this with an example. You may have many events associated with a single `product_id`. Each `product_id` may have several `order_ids`, and each `order_id` may have another id associated with it. Which means that the grain of each table needs to be identified. The point here is that we need to build in an id at the finest grain. To do so, we’ll add in a [dbt_utils.generate_surrogate_key](https://github.com/dbt-labs/dbt-utils/blob/main/macros/sql/generate_surrogate_key.sql) in the staging models that live on top of the snapshot tables.
 
 Then, in your joining model, let’s add a CTE to build out our spine with our ids of these different grains.
 
 ```sql
 build_spine as (
+
 	historical_table_1.*,
+
 	historical_table_2.product_order_id,
+
 	historical_table_3.other_entity_grain_id, 
+
 	...
+
 from historical_table_1
+
 left join
+
 	historical_table_2 
+
 	on historical_table_1.product_id = historical_table_2.product_id
+
 left join 
+
 	historical_table_3
+
 	on historical_table_1.product_id = historical_table_3.product_id
+
 ... )
 ```
 
 The result will be all the columns from your first table, fanned out as much as possible by the added `id` columns. We will use these `id` columns to join the historical data from our tables. It is extremely important to note that if you have tables as part of this pattern that are captured at the same grain as the original table, you **do not** want to join in that table and id as part of the spine. It will fan-out *too much* and cause duplicates in your data. Instead, simply join the tables with the same grain as the original table (in this case, `historical_table_1` on `product_id`) in the next step, using the macro.
 
-| product\_id | important\_status | dbt\_valid\_from      | dbt\_valid\_to        | product\_order\_id |
-| ----------- | ----------------- | --------------------- | --------------------- | ------------------ |
-| 1           | available         | 2021-11-15 16:00:0000 | NULL                  | 1A                 |
-| 1           | pending           | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 | 1A                 |
-| 1           | not\_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  | 1A                 |
-| 1           | available         | 2021-11-15 16:00:0000 | NULL                  | 1B                 |
-| 1           | pending           | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 | 1B                 |
-| 1           | not\_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  | 1B                 |
-| 2           | not\_available    | 2021-11-15 15:30:0000 | NULL                  | 2C                 |
+| product_id | important_status | dbt_valid_from        | dbt_valid_to          | product_order_id |
+| ---------- | ---------------- | --------------------- | --------------------- | ---------------- |
+| 1          | available        | 2021-11-15 16:00:0000 | NULL                  | 1A               |
+| 1          | pending          | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 | 1A               |
+| 1          | not_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  | 1A               |
+| 1          | available        | 2021-11-15 16:00:0000 | NULL                  | 1B               |
+| 1          | pending          | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 | 1B               |
+| 1          | not_available    | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  | 1B               |
+| 2          | not_available    | 2021-11-15 15:30:0000 | NULL                  | 2C               |
 
 ## Step 5: Join your snapshots onto id spine
 
@@ -205,26 +228,47 @@ Your parameters are `cte_join`, the table that is creating the spine of your fin
 
 ```sql
 -- requires any extra columns from table_join_on to be listed prior to using this macro.
+
 -- assumes we have replaced instances of valid_to = null with a future_proof_date = '9999-12-31'.
+
  
+
 {% macro join_snapshots(cte_join, cte_join_on, cte_join_valid_to,
+
    cte_join_valid_from, cte_join_on_valid_to, cte_join_on_valid_from,
+
    cte_join_id, cte_join_on_id) %}
+
  
+
  
+
        {{cte_join}}.*,
+
        greatest({{cte_join}}.{{cte_join_valid_from}},
+
                coalesce( {{cte_join_on}}.{{cte_join_on_valid_from}}, {{cte_join}}.{{cte_join_valid_from}}))
+
            as add_{{cte_join_on}}_valid_from,
+
        least({{cte_join}}.{{cte_join_valid_to}},
+
            coalesce({{cte_join_on}}.{{cte_join_on_valid_to}}, {{cte_join}}.{{cte_join_valid_to}})) as add_{{cte_join_on}}_valid_to
+
   
+
    from {{cte_join}}
+
    left join {{cte_join_on}} on {{cte_join}}.{{cte_join_id}} = {{cte_join_on}}.{{cte_join_on_id}}
+
       and ({{cte_join_on}}.{{cte_join_on_valid_from}} <= {{cte_join}}.{{cte_join_valid_to}}
+
       and {{cte_join_on}}.{{cte_join_on_valid_to}} >= {{cte_join}}.{{cte_join_valid_from}})
+
       
+
   
+
 {% endmacro %}
 ```
 
@@ -232,15 +276,15 @@ The joining logic finds where the ids match and where the timestamps overlap bet
 
 You should see something like this as your end result:
 
-| product\_id | product\_order\_id | order\_id | important\_status | order\_status | greatest\_valid\_from | least\_valid\_to      |
-| ----------- | ------------------ | --------- | ----------------- | ------------- | --------------------- | --------------------- |
-| 1           | 1A                 | A         | available         | available     | 2021-11-15 16:00:0000 | 9999-12-31            |
-| 1           | 1A                 | A         | pending           | pending       | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
-| 1           | 1A                 | A         | not\_available    | pending       | 2021-10-31 10:00:000  | 2021-11-10 08:00:000  |
-| 1           | 1B                 | B         | available         | available     | 2021-11-15 16:00:0000 | 9999-12-31            |
-| 1           | 1B                 | B         | pending           | pending       | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
-| 1           | 1B                 | B         | not\_available    | pending       | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  |
-| 2           | 2C                 | C         | not\_available    | available     | 2021-11-15 15:30:0000 | 9999-12-31            |
+| product_id | product_order_id | order_id | important_status | order_status | greatest_valid_from   | least_valid_to        |
+| ---------- | ---------------- | -------- | ---------------- | ------------ | --------------------- | --------------------- |
+| 1          | 1A               | A        | available        | available    | 2021-11-15 16:00:0000 | 9999-12-31            |
+| 1          | 1A               | A        | pending          | pending      | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
+| 1          | 1A               | A        | not_available    | pending      | 2021-10-31 10:00:000  | 2021-11-10 08:00:000  |
+| 1          | 1B               | B        | available        | available    | 2021-11-15 16:00:0000 | 9999-12-31            |
+| 1          | 1B               | B        | pending          | pending      | 2021-11-10 08:00:000  | 2021-11-15 16:00:0000 |
+| 1          | 1B               | B        | not_available    | pending      | 2021-10-01 10:00:000  | 2021-11-10 08:00:000  |
+| 2          | 2C               | C        | not_available    | available    | 2021-11-15 15:30:0000 | 9999-12-31            |
 
 ### Continue joining on your tables, and narrowing your valid timespans.
 
@@ -260,10 +304,11 @@ What happens in this step?
 
 Step 7 walks you through the option of building in a global variable to run only the most current data.
 
-It could be useful to add a current records only variable to run your project. This is a fast way to skip the historical data, without having to build out new models, or filter on your historical table. You can have a separate job set up to target a new schema, and build tables with current data only, that are ready for the present-day reports. You’ll know this is right for your project if you a BI tool that doesn’t love to filter on big, history-filled tables (like Tableau), but would prefer to have easily accessible, ready to run tables. To build in this feature, add a global variable in the *dbt\_project.yml,* so your `future_proof_date` has a friend:
+It could be useful to add a current records only variable to run your project. This is a fast way to skip the historical data, without having to build out new models, or filter on your historical table. You can have a separate job set up to target a new schema, and build tables with current data only, that are ready for the present-day reports. You’ll know this is right for your project if you a BI tool that doesn’t love to filter on big, history-filled tables (like Tableau), but would prefer to have easily accessible, ready to run tables. To build in this feature, add a global variable in the *dbt_project.yml,* so your `future_proof_date` has a friend:
 
 ```jsx
 future_proof_date: '9999-12-31'
+
 current_records_only: true
 ```
 
@@ -272,7 +317,11 @@ And add a Jinja-if to your staging models, so that you’re asking your project 
 ```sql
 {% if var("current_records_only") %}
 
+
+
 where valid_to = cast('{{ var("future_proof_date") }}' as timestamp)
+
+
 
 {% endif %}
 ```

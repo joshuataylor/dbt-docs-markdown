@@ -1,12 +1,16 @@
 # dispatch (config)
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: packagename
+
     search_order: [packagename]
+
   - macro_namespace: packagename
+
     search_order: [packagename]
 ```
 
@@ -18,11 +22,13 @@ Optionally override the [dispatch](../dbt-jinja-functions/dispatch.md) search lo
 
 I want to "shim" the `dbt_utils` package with the `spark_utils` compatibility package.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: dbt_utils
+
     search_order: ['spark_utils', 'dbt_utils']
 ```
 
@@ -30,10 +36,12 @@ I've reimplemented certain macros from the `dbt_utils` package in my root projec
 
 *Note: This is the default behavior. You may optionally choose to express that search order explicitly as:*
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 dispatch:
+
   - macro_namespace: dbt_utils
+
     search_order: ['my_root_project', 'dbt_utils']
 ```

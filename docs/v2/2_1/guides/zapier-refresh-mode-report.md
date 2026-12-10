@@ -59,8 +59,11 @@ Choose **Run Python** as the Event. Run the following code:
 
 ```python
 store = StoreClient('abc123') #replace with your UUID secret
+
 store.set('DBT_WEBHOOK_KEY', 'abc123') #replace with your dbt API token
+
 store.set('MODE_API_TOKEN', 'abc123') #replace with your Mode API Token
+
 store.set('MODE_API_SECRET', 'abc123') #replace with your Mode API Secret
 ```
 
@@ -72,7 +75,7 @@ Select **Code by Zapier** as the App, and **Run Python** as the Event.
 
 In the **Set up action** area, add two items to **Input Data**: `raw_body` and `auth_header`. Map those to the `1. Raw Body` and `1. Headers Http Authorization` fields from the **Catch Raw Hook** step above.
 
-![Screenshot of the Zapier UI, showing the mappings of raw\_body and auth\_header](/img/guides/orchestration/webhooks/zapier-common/run-python.png?v=2 "Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header")Screenshot of the Zapier UI, showing the mappings of raw\_body and auth\_header
+![Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header](/img/guides/orchestration/webhooks/zapier-common/run-python.png?v=2 "Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header")Screenshot of the Zapier UI, showing the mappings of raw_body and auth_header
 
 In the **Code** field, paste the following code, replacing `YOUR_SECRET_HERE` in the StoreClient constructor with the secret you created when setting up the Storage by Zapier integration (not your dbt secret), and setting the `account_username` and `report_token` variables to actual values.
 
@@ -80,53 +83,102 @@ The code below will validate the authenticity of the request, then send a [`run 
 
 ```python
 import hashlib
+
 import hmac
+
 import json
 
+
+
 #replace with the report token you want to run
+
 account_username = 'YOUR_MODE_ACCOUNT_USERNAME_HERE'
+
 report_token = 'YOUR_REPORT_TOKEN_HERE'
 
+
+
 auth_header = input_data['auth_header']
+
 raw_body = input_data['raw_body']
 
+
+
 # Access secret credentials
+
 secret_store = StoreClient('YOUR_SECRET_HERE')
+
 hook_secret = secret_store.get('DBT_WEBHOOK_KEY')
+
 username = secret_store.get('MODE_API_TOKEN')
+
 password = secret_store.get('MODE_API_SECRET')
 
+
+
 # Validate the webhook came from dbt
+
 signature = hmac.new(hook_secret.encode('utf-8'), raw_body.encode('utf-8'), hashlib.sha256).hexdigest()
 
+
+
 if signature != auth_header:
+
   raise Exception("Calculated signature doesn't match contents of the Authorization header. This webhook may not have been sent from dbt.")
 
+
+
 full_body = json.loads(raw_body)
+
 hook_data = full_body['data'] 
+
+
 
 if hook_data['runStatus'] == "Success":
 
+
+
   # Create a report run with the Mode API
+
   url = f'https://app.mode.com/api/{account_username}/reports/{report_token}/run'
 
+
+
   params = {
+
     'parameters': {
+
       "user_id": 123, 
+
       "location": "San Francisco"
+
     } 
+
   }
+
   headers = {
+
     'Content-Type': 'application/json',
+
     'Accept': 'application/hal+json'
+
   }
+
   response = requests.post(
+
     url, 
+
     json=params, 
+
     headers=headers, 
+
     auth=HTTPBasicAuth(username, password)
+
   )
+
   response.raise_for_status()
+
+
 
 return
 ```

@@ -20,30 +20,40 @@ Dimensions are defined in a top-level `dimensions:` list on the semantic model.
 
 ### Available dimension properties (legacy spec)
 
-| Property      | Type    | Required        | Description                                                                                                                    |
-| ------------- | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| name          | string  | Yes             | Unique within the semantic model. Displayed in downstream tools; can act as alias when `expr` differs.                         |
-| type          | string  | Yes             | `time` or `categorical`.                                                                                                       |
-| type\_params  | object  | Yes (time only) | For time dimensions (for example, `time_granularity`, `is_primary`, `time_partitioning_granularity`). Omitted for categorical. |
-| is\_partition | boolean | No              | Whether this dimension is a partition dimension for the model.                                                                 |
-| description   | string  | No              | Documentation for the dimension.                                                                                               |
-| expr          | string  | No              | Column or SQL expression. Defaults to the dimension name if omitted.                                                           |
-| label         | string  | No              | Display value in downstream tools.                                                                                             |
-| meta          | object  | No              | Metadata key-value pairs.                                                                                                      |
+| Property     | Type    | Required        | Description                                                                                                                    |
+| ------------ | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| name         | string  | Yes             | Unique within the semantic model. Displayed in downstream tools; can act as alias when `expr` differs.                         |
+| type         | string  | Yes             | `time` or `categorical`.                                                                                                       |
+| type_params  | object  | Yes (time only) | For time dimensions (for example, `time_granularity`, `is_primary`, `time_partitioning_granularity`). Omitted for categorical. |
+| is_partition | boolean | No              | Whether this dimension is a partition dimension for the model.                                                                 |
+| description  | string  | No              | Documentation for the dimension.                                                                                               |
+| expr         | string  | No              | Column or SQL expression. Defaults to the dimension name if omitted.                                                           |
+| label        | string  | No              | Display value in downstream tools.                                                                                             |
+| meta         | object  | No              | Metadata key-value pairs.                                                                                                      |
 
 ### Full structure (standalone semantic model, legacy spec)
 
 ```yaml
 dimensions:
+
   - name: <dimension_name>       # Required
+
     type: time | categorical    # Required
+
     type_params:                 # Required for time
+
       time_granularity: day | week | month | quarter | year
+
       is_primary: true | false
+
     is_partition: true | false   # Optional
+
     description: <string>        # Optional
+
     expr: <column_or_sql>        # Optional, defaults to name
+
     label: <display_name>        # Optional
+
     meta: {}                     # Optional
 ```
 

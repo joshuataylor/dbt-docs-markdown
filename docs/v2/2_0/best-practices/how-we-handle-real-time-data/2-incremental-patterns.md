@@ -33,59 +33,109 @@ Configure the SQL model with the following settings:
 
 The following example uses Snowflake SQL syntax (`::` type casting, `timestamp_ntz`, `cluster_by` config). Make sure you adapt the SQL and clustering syntax for your warehouse.
 
-models/fct\_events.sql
+models/fct_events.sql
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'merge',         -- default on Snowflake
+
     unique_key = 'event_id',
+
     cluster_by = ['event_date']             -- helps MERGE performance (syntax varies by warehouse)
+
 ) }}
+
+
 
 with source_events as (
 
+
+
     select
+
         event_id,
+
         event_ts::timestamp_ntz       as event_ts,  -- Snowflake syntax for type casting
+
         to_date(event_ts)             as event_date,
+
         user_id,
+
         event_type,
+
         payload
+
     from {{ source('raw', 'events') }}
 
+
+
     {% if is_incremental() %} 
+
       -- Only pull new/changed rows since last successful load
+
       where event_ts >
+
             (select max(event_ts) from {{ this }})
+
     {% endif %}
+
+
 
 ),
 
+
+
 deduped as (
 
+
+
     -- optional: if the raw feed can produce duplicates
+
     select *
+
     from (
+
         select
+
             *,
+
             row_number() over (
+
                 partition by event_id
+
                 order by event_ts desc
+
             ) as _rn
+
         from source_events
+
     )
+
     where _rn = 1
+
+
 
 )
 
+
+
 select
+
     event_id,
+
     event_ts,
+
     event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from deduped;
 ```
 
@@ -117,53 +167,93 @@ To use this pattern, set up the stream in your data warehouse and then create a 
 
 ```sql
 create or replace stream RAW.EVENTS_STREAM
+
 on table RAW.EVENTS;
 ```
 
 2. Create a model consuming the stream:
 
-models/fct\_events\_cdc.sql
+models/fct_events_cdc.sql
 
 ```sql
 {{ config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'merge',
+
     unique_key = 'event_id',
+
     cluster_by = ['event_date'],
+
     snowflake_warehouse = 'TRANSFORM_WH'
+
 ) }}
+
+
 
 with changes as (
 
+
+
     select
+
         event_id,
+
         event_ts::timestamp_ntz        as event_ts,
+
         to_date(event_ts)              as event_date,
+
         user_id,
+
         event_type,
+
         payload,
+
         metadata$action                as change_type
+
     -- points at the STREAM, not the table
+
     from {{ source('raw', 'events_stream') }}
+
+
 
 ),
 
+
+
 filtered as (
 
+
+
     select *
+
     from changes
+
     where change_type in ('INSERT', 'UPDATE')
+
     -- If you want to physically delete, you could also handle 'DELETE' here
+
+
 
 )
 
+
+
 select
+
     event_id,
+
     event_ts,
+
     event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from filtered;
 ```
 
@@ -179,7 +269,7 @@ There are some key differences from [pattern 1](#incremental-merge-from-append-o
 
 For large `fact` tables where backfills or long lookback windows are challenging, use `incremental_strategy='microbatch'` (available in dbt v1.9 or higher and **v1 Latest** release track in dbt platform). Refer to [incremental microbatch](../../docs/build/incremental-microbatch.md) for more details. Note that Microsoft Fabric doesn't support microbatch yet. Refer to [incremental strategy by adapter](../../docs/build/incremental-strategy.md#supported-incremental-strategies-by-adapter) for more details.
 
-microbatch must have event\_time
+microbatch must have event_time
 
 Every upstream model feeding this microbatch model must also be configured with `event_time` so dbt can push time-filters upstream. Otherwise, each batch could re-scan full upstream tables.
 
@@ -194,27 +284,45 @@ Every upstream model feeding this microbatch model must also be configured with 
 
 Let's say you have a `fact_events` table with a `event_ts` column and you want to process it in hourly chunks. You can configure the model as follows:
 
-models/fct\_events\_microbatch.sql
+models/fct_events_microbatch.sql
 
 ```sql
 {{ config(
+
     materialized        = 'incremental',
+
     incremental_strategy= 'microbatch',
+
     event_time          = 'event_ts',   -- time column in this model
+
     batch_size          = 'hour',       -- process in hourly chunks
+
     lookback            = 1,            -- reprocess 1 prior batch to catch late data
+
     unique_key          = 'event_id',
+
     cluster_by          = ['event_date'],
+
     full_refresh        = false
+
 ) }}
 
+
+
 select
+
     event_id,
+
     event_ts::timestamp_ntz   as event_ts,
+
     to_date(event_ts)         as event_date,
+
     user_id,
+
     event_type,
+
     payload
+
 from {{ ref('stg_events') }};
 ```
 

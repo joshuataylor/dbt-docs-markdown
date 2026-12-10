@@ -53,6 +53,7 @@ Run `dbt login` from your **local terminal** (not in the dbt platform UI).
 
 ```shell
 dbt login
+
 dbt login status
 ```
 
@@ -84,8 +85,11 @@ Set the following [environment variables](../../docs/build/environment-variables
 
 ```shell
 export DBT_CLOUD_ACCOUNT_HOST=abc123.us1.dbt.com
+
 export DBT_CLOUD_ACCOUNT_ID=12345
+
 export DBT_CLOUD_TOKEN=dbtc_xxxxxxxx
+
 export DBT_CLOUD_PROJECT_ID=67890
 ```
 
@@ -133,9 +137,13 @@ The CLI opens your default browser and shows the authentication URL:
 
 ```text
 Opening your browser to complete login...
+
 → https://us1.dbt.com/register
 
+
+
 If you need to reset your password, complete the reset, then re-run dbt login to finish authenticating.
+
 Waiting for authentication…
 ```
 
@@ -157,6 +165,8 @@ When authentication fails, the CLI shows:
 ```text
 Authentication failed. Re-run dbt login to try again.
 
+
+
 [Placeholder for user-facing error message on failure reason]
 ```
 
@@ -169,7 +179,10 @@ If you have a dbt platform account, you can use the same account to authenticate
 ```text
 Usage: dbt login [OPTIONS] <COMMAND>
 
+
+
 Commands:
+
   status          Show dbt authentication status
 ```
 
@@ -205,12 +218,19 @@ The output should look like this:
 
 ```shell
 dbtf license info
+
 ...
+
 status: valid
+
 licensing_enabled: true
+
 license_type: developer
+
 features: compare, state-aware-orchestration, strict-static-analysis
+
 issued_at: June 17, 2026 10:55 UTC
+
 expires_at: June 18, 2026 10:55 UTC
 ```
 

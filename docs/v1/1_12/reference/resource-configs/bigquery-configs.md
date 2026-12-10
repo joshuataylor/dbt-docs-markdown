@@ -25,16 +25,27 @@ The `partition_by` config can be supplied as a dictionary with the following for
 
 ```python
 {
+
   "field": "<field name>",
+
   "data_type": "<timestamp | date | datetime | int64>",
+
   "granularity": "<hour | day | month | year>"
 
+
+
   # Only required if data_type is "int64"
+
   "range": {
+
     "start": <int>,
+
     "end": <int>,
+
     "interval": <int>
+
   }
+
 }
 ```
 
@@ -46,41 +57,66 @@ If the `data_type` is specified as a `date` and the granularity is day, dbt will
 
 ##### Source code
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{ config(
+
     materialized='table',
+
     partition_by={
+
       "field": "created_at",
+
       "data_type": "timestamp",
+
       "granularity": "day"
+
     }
+
 )}}
 
+
+
 select
+
   user_id,
+
   event_name,
+
   created_at
+
+
 
 from {{ ref('events') }}
 ```
 
 ##### Compiled code
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 create table `projectname`.`analytics`.`bigquery_table`
+
 partition by timestamp_trunc(created_at, day)
+
 as (
 
+
+
   select
+
     user_id,
+
     event_name,
+
     created_at
 
+
+
   from `analytics`.`events`
+
+
 
 )
 ```
@@ -93,47 +129,77 @@ dbt will always instruct BigQuery to partition your table by the values of the c
 
 ##### Source code
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{ config(
+
     materialized="incremental",
+
     partition_by={
+
       "field": "created_date",
+
       "data_type": "timestamp",
+
       "granularity": "day",
+
       "time_ingestion_partitioning": true
+
     }
+
 ) }}
 
+
+
 select
+
   user_id,
+
   event_name,
+
   created_at,
+
   -- values of this column must match the data type + granularity defined above
+
   timestamp_trunc(created_at, day) as created_date
+
+
 
 from {{ ref('events') }}
 ```
 
 ##### Compiled code
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 create table `projectname`.`analytics`.`bigquery_table` (`user_id` INT64, `event_name` STRING, `created_at` TIMESTAMP)
+
 partition by timestamp_trunc(_PARTITIONTIME, day);
 
+
+
 insert into `projectname`.`analytics`.`bigquery_table` (_partitiontime, `user_id`, `event_name`, `created_at`)
+
 select created_date as _partitiontime, * EXCEPT(created_date) from (
+
     select
+
       user_id,
+
       event_name,
+
       created_at,
+
       -- values of this column must match granularity defined above
+
       timestamp_trunc(created_at, day) as created_date
 
+
+
     from `projectname`.`analytics`.`events`
+
 );
 ```
 
@@ -143,48 +209,80 @@ If the `data_type` is specified as `int64`, then a `range` key must also be prov
 
 ##### Source code
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{ config(
+
     materialized='table',
+
     partition_by={
+
       "field": "user_id",
+
       "data_type": "int64",
+
       "range": {
+
         "start": 0,
+
         "end": 100,
+
         "interval": 10
+
       }
+
     }
+
 )}}
 
+
+
 select
+
   user_id,
+
   event_name,
+
   created_at
+
+
 
 from {{ ref('events') }}
 ```
 
 ##### Compiled code
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 create table analytics.bigquery_table
+
 partition by range_bucket(
+
   user_id,
+
   generate_array(0, 100, 10)
+
 )
+
 as (
 
+
+
   select
+
     user_id,
+
     event_name,
+
     created_at
 
+
+
   from analytics.events
+
+
 
 )
 ```
@@ -197,18 +295,27 @@ If your model has `partition_by` configured, you may optionally specify two addi
 
 * `partition_expiration_days` (integer): If set for date- or timestamp-type partitions, the partition will expire that many days after the date it represents. E.g. A partition representing `2021-01-01`, set to expire after 7 days, will no longer be queryable as of `2021-01-08`, its storage costs zeroed out, and its contents will eventually be deleted. Note that [table expiration](#controlling-table-expiration) will take precedence if specified.
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{ config(
+
     materialized = 'table',
+
     partition_by = {
+
       "field": "created_at",
+
       "data_type": "timestamp",
+
       "granularity": "day"
+
     },
+
     require_partition_filter = true,
+
     partition_expiration_days = 7
+
 )}}
 ```
 
@@ -218,30 +325,44 @@ BigQuery tables can be [clustered](https://cloud.google.com/bigquery/docs/cluste
 
 Clustering on a single column:
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table",
+
     cluster_by = "order_id",
+
   )
+
 }}
+
+
 
 select * from ...
 ```
 
 Clustering on multiple columns:
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table",
+
     cluster_by = ["customer_id", "order_id"],
+
   )
+
 }}
+
+
 
 select * from ...
 ```
@@ -258,34 +379,48 @@ profiles.yml
 
 ```yaml
 my_profile:
+
   target: dev
+
   outputs:
+
     dev:
+
       type: bigquery
+
       method: oauth
+
       project: abc-123
+
       dataset: my_dataset
+
       reservation: 'projects/abc-123/locations/US/reservations/my-reservation'
 ```
 
 2. **Project level** (`dbt_project.yml`) — applies to all matching models.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     +reservation: 'projects/abc-123/locations/US/reservations/my-reservation'
 ```
 
 3. **Model level** (`{{ config(...) }}`) — overrides project and target settings for a single model.
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     reservation='projects/abc-123/locations/US/reservations/my-reservation'
+
 ) }}
+
+
 
 select ...
 ```
@@ -298,18 +433,27 @@ select ...
 
 To specify the KMS key name for a model (or a group of models), use the `kms_key_name` model configuration. The following example sets the `kms_key_name` for all of the models in the `encrypted/` directory of your dbt project.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 name: my_project
+
 version: 1.0.0
+
+
 
 ...
 
+
+
 models:
+
   my_project:
+
     encrypted:
+
       +kms_key_name: 'projects/PROJECT_ID/locations/global/keyRings/test/cryptoKeys/quickstart'
 ```
 
@@ -331,28 +475,43 @@ model.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table",
+
     labels = {'contains_pii': 'yes', 'contains_pie': 'no'}
+
   )
+
 }}
+
+
 
 select * from {{ ref('another_model') }}
 ```
 
-**Configuring labels in dbt\_project.yml**
+**Configuring labels in dbt_project.yml**
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 models:
+
   my_project:
+
     snowplow:
+
       +labels:
+
         domain: clickstream
+
     finance:
+
       +labels:
+
         domain: finance
 ```
 
@@ -374,20 +533,35 @@ Define the `query_comment` macro to add labels to your queries via the query com
 
 ```sql
 -- macros/query_comment.sql
+
 {% macro query_comment(node) %}
+
     {%- set comment_dict = {} -%}
+
     {%- do comment_dict.update(
+
         app='dbt',
+
         dbt_version=dbt_version,
+
         profile_name=target.get('profile_name'),
+
         target_name=target.get('target_name'),
+
     ) -%}
+
     {%- if node is not none -%}
+
       {%- do comment_dict.update(node.config.get("labels", {})) -%}
+
     {% else %}
+
       {%- do comment_dict.update(node_id='internal') -%}
+
     {%- endif -%}
+
     {% do return(tojson(comment_dict)) %}
+
 {% endmacro %}
 ```
 
@@ -399,20 +573,31 @@ Enable job labeling in your `dbt_project.yml` by setting `comment: "{{ query_com
 
 ```yaml
 # dbt_project.yml
+
 name: analytics
+
 profile: bq
+
 version: "1.0.0"
 
+
+
 models:
+
   analytics:
+
     +materialized: table
 
+
+
 query-comment:
+
   comment: "{{ query_comment(node) }}"
+
   job-label: true
 ```
 
-When enabled, BigQuery will parse the JSON comment and apply the key-value pairs as labels to each job. You can then filter and analyze jobs in the BigQuery console or via the INFORMATION\_SCHEMA.JOBS view using these labels.
+When enabled, BigQuery will parse the JSON comment and apply the key-value pairs as labels to each job. You can then filter and analyze jobs in the BigQuery console or via the INFORMATION_SCHEMA.JOBS view using these labels.
 
 ### Specifying tags
 
@@ -422,11 +607,18 @@ model.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table",
+
     labels = {'contains_pii': ''}
+
   )
+
 }}
+
+
 
 select * from {{ ref('another_model') }}
 ```
@@ -458,15 +650,26 @@ model.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "table",
+
     resource_tags = {
+
       "my-project-id/environment": "production",
+
       "my-project-id/data_classification": "sensitive",
+
       "my-project-id/access_level": "restricted"
+
     }
+
   )
+
 }}
+
+
 
 select * from {{ ref('another_model') }}
 ```
@@ -475,18 +678,27 @@ select * from {{ ref('another_model') }}
 
 To configure tags in a `dbt_project.yml` file, refer to the following example:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_project:
+
     production:
+
       +resource_tags:
+
         my-project-id/environment: production
+
         my-project-id/data_classification: sensitive
+
     staging:
+
       +resource_tags:
+
         my-project-id/environment: staging
+
         my-project-id/data_classification: internal
 ```
 
@@ -498,15 +710,26 @@ model.sql
 
 ```sql
 {{
+
   config(
+
     materialized = "materialized_view",
+
     tags = ["reporting", "daily"],  # dbt tags for internal organization
+
     resource_tags = {  # BigQuery tags for IAM access control
+
       "my-project-id/environment": "production",
+
       "my-project-id/data_classification": "sensitive"
+
     }
+
   )
+
 }}
+
+
 
 select * from {{ ref('my_table') }}
 ```
@@ -523,11 +746,17 @@ models/\<filename>.yml
 
 ```yaml
 
+
 models:
+
 - name: policy_tag_table
+
   columns:
+
     - name: field
+
       policy_tags:
+
         - 'projects/<gcp-project>/locations/<location>/taxonomies/<taxonomy>/policyTags/<tag>'
 ```
 
@@ -563,10 +792,15 @@ The `merge` incremental strategy will generate a `merge` statement that looks so
 
 ```merge
 merge into {{ destination_table }} DEST
+
 using ({{ model_sql }}) SRC
+
 on SRC.{{ unique_key }} = DEST.{{ unique_key }}
 
+
+
 when matched then update ...
+
 when not matched then insert ...
 ```
 
@@ -580,34 +814,64 @@ The `insert_overwrite` strategy generates a merge statement that replaces entire
 
 ```sql
 /*
+
   Create a temporary table from the model SQL
+
 */
+
 create temporary table {{ model_name }}__dbt_tmp as (
+
   {{ model_sql }}
+
 );
 
+
+
 /*
+
   If applicable, determine the partitions to overwrite by
+
   querying the temp table.
+
 */
+
+
 
 declare dbt_partitions_for_replacement array<date>;
+
 set (dbt_partitions_for_replacement) = (
+
     select as struct
+
         array_agg(distinct date(max_tstamp))
+
     from `my_project`.`my_dataset`.{{ model_name }}__dbt_tmp
+
 );
 
+
+
 /*
+
   Overwrite partitions in the destination table which match
+
   the partitions in the temporary table
+
 */
+
 merge into {{ destination_table }} DEST
+
 using {{ model_name }}__dbt_tmp SRC
+
 on FALSE
 
+
+
 when not matched by source and {{ partition_column }} in unnest(dbt_partitions_for_replacement)
+
 then delete
+
+
 
 when not matched then insert ...
 ```
@@ -628,29 +892,54 @@ models/session.sql
 
 ```sql
 {% set partitions_to_replace = [
+
   'timestamp(current_date)',
+
   'timestamp(date_sub(current_date, interval 1 day))'
+
 ] %}
 
+
+
 {{
+
   config(
+
     materialized = 'incremental',
+
     incremental_strategy = 'insert_overwrite',
+
     partition_by = {'field': 'session_start', 'data_type': 'timestamp'},
+
     partitions = partitions_to_replace
+
   )
+
 }}
+
+
 
 with events as (
 
+
+
     select * from {{ref('events')}}
 
+
+
     {% if is_incremental() %}
+
         -- recalculate yesterday + today
+
         where timestamp_trunc(event_timestamp, day) in ({{ partitions_to_replace | join(',') }})
+
     {% endif %}
 
+
+
 ),
+
+
 
 ... rest of model ...
 ```
@@ -673,26 +962,48 @@ When building your model SQL, you can take advantage of the introspection perfor
 
 ```sql
 {{
+
   config(
+
     materialized = 'incremental',
+
     partition_by = {'field': 'session_start', 'data_type': 'timestamp'},
+
     incremental_strategy = 'insert_overwrite'
+
   )
+
 }}
+
+
 
 with events as (
 
+
+
   select * from {{ref('events')}}
+
+
 
   {% if is_incremental() %}
 
+
+
     -- recalculate latest day's data + previous
+
     -- NOTE: The _dbt_max_partition variable is used to introspect the destination table
+
     where date(event_timestamp) >= date_sub(date(_dbt_max_partition), interval 1 day)
+
+
 
 {% endif %}
 
+
+
 ),
+
+
 
 ... rest of model ...
 ```
@@ -703,27 +1014,46 @@ If you are replacing entire partitions in your incremental runs, you can opt to 
 
 You can enable this by switching on `copy_partitions: True` in the `partition_by` configuration. This approach works only in combination with "dynamic" partition replacement.
 
-bigquery\_table.sql
+bigquery_table.sql
 
 ```sql
 {{ config(
+
     materialized="incremental",
+
     incremental_strategy="insert_overwrite",
+
     partition_by={
+
       "field": "created_date",
+
       "data_type": "timestamp",
+
       "granularity": "day",
+
       "time_ingestion_partitioning": true,
+
       "copy_partitions": true
+
     }
+
 ) }}
 
+
+
 select
+
   user_id,
+
   event_name,
+
   created_at,
+
   -- values of this column must match the data type + granularity defined above
+
   timestamp_trunc(created_at, day) as created_date
+
+
 
 from {{ ref('events') }}
 ```
@@ -732,7 +1062,9 @@ logs/dbt.log
 
 ```text
 ...
+
 [0m16:03:13.017641 [debug] [Thread-3 (]: BigQuery adapter: Copying table(s) "/projects/projectname/datasets/analytics/tables/bigquery_table__dbt_tmp$20230112" to "/projects/projectname/datasets/analytics/tables/bigquery_table$20230112" with disposition: "WRITE_TRUNCATE"
+
 ...
 ```
 
@@ -740,11 +1072,13 @@ logs/dbt.log
 
 By default, dbt-created tables never expire. You can configure certain model(s) to expire after a set number of hours by setting `hours_to_expiration`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +hours_to_expiration: 6
 ```
 
@@ -752,34 +1086,49 @@ models/\<modelname>.sql
 
 ```sql
 
+
 {{ config(
+
     hours_to_expiration = 6
+
 ) }}
+
+
 
 select ...
 ```
 
-The `hours_to_expiration` config only applies when the underlying table is first created. It doesn't reset on incremental runs.To work around this, call a macro in your +post-hook that resets the expiration timestamp manually. Update the hours argument to match your hours\_to\_expiration value.
+The `hours_to_expiration` config only applies when the underlying table is first created. It doesn't reset on incremental runs.To work around this, call a macro in your +post-hook that resets the expiration timestamp manually. Update the hours argument to match your hours_to_expiration value.
 
 **Example macro SQL:**
 
 ```sql
 {% macro reset_expiration_for_incremental(hours) %}
+
   -- Check if the current model is being run incrementally
+
   {% if is_incremental() %}
+
     -- Set expiration timestamp because it's only applied on creation, not on merge
+
     ALTER TABLE {{ this }}
+
       SET OPTIONS (expiration_timestamp = TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL {{ hours }} HOUR))
+
   {% endif %}
+
 {% endmacro %}
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_project:
+
     +post-hook:
+
       - "{{ reset_expiration_for_incremental(hours=6) }}"
 ```
 
@@ -796,15 +1145,21 @@ The `grants` config and the `grant_access_to` config are distinct.
 
 You can use the two features together: "authorize" a view model with the `grants_access_to` configuration, and then add `grants` to that view model to share its query results (and *only* its query results) with other users, groups, or service accounts.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   <resource-path>:
+
     +grant_access_to:
+
       - project: project_1
+
         dataset: dataset_1
+
       - project: project_2
+
         dataset: dataset_2
 ```
 
@@ -812,11 +1167,17 @@ models/\<modelname>.sql
 
 ```sql
 
+
 {{ config(
+
     grant_access_to=[
+
       {'project': 'project_1', 'dataset': 'dataset_1'},
+
       {'project': 'project_2', 'dataset': 'dataset_2'}
+
     ]
+
 ) }}
 ```
 
@@ -842,31 +1203,53 @@ The BigQuery adapter supports [materialized views](https://cloud.google.com/bigq
 
 ### Project file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +materialized: materialized_view
+
     +on_configuration_change: apply | continue | fail
+
     +cluster_by: <field-name> | [<field-name>]
+
     +partition_by:
+
       - field: <field-name>
+
       - data_type: timestamp | date | datetime | int64
+
         # only if `data_type` is not 'int64'
+
       - granularity: hour | day | month | year
+
         # only if `data_type` is 'int64'
+
       - range:
+
         - start: <integer>
+
         - end: <integer>
+
         - interval: <integer>
+
     +enable_refresh: true | false
+
     +refresh_interval_minutes: <float>
+
     +max_staleness: <interval>
+
     +description: <string>
+
     +labels: {<label-name>: <label-value>}
+
     +resource_tags: {<tag-key>: <tag-value>}
+
     +hours_to_expiration: <integer>
+
     +kms_key_name: <path-to-key>
 ```
 
@@ -876,71 +1259,129 @@ models/properties.yml
 
 ```yaml
 
+
 models:
+
   - name: [<model-name>]
+
     config:
+
       materialized: materialized_view
+
       on_configuration_change: apply | continue | fail
+
       cluster_by: <field-name> | [<field-name>]
+
       partition_by:
+
         - field: <field-name>
+
         - data_type: timestamp | date | datetime | int64
+
           # only if `data_type` is not 'int64'
+
         - granularity: hour | day | month | year
+
           # only if `data_type` is 'int64'
+
         - range:
+
           - start: <integer>
+
           - end: <integer>
+
           - interval: <integer>
+
       enable_refresh: true | false
+
       refresh_interval_minutes: <float>
+
       max_staleness: <interval>
+
       description: <string>
+
       labels: {<label-name>: <label-value>}
+
       resource_tags: {<tag-key>: <tag-value>}
+
       hours_to_expiration: <integer>
+
       kms_key_name: <path-to-key>
 ```
 
 ### SQL file config
 
-models/\<model\_name>.sql
+models/\<model_name>.sql
 
 ```jinja
 {{ config(
+
     materialized='materialized_view',
+
     on_configuration_change="apply" | "continue" | "fail",
+
     cluster_by="<field-name>" | ["<field-name>"],
+
     partition_by={
+
         "field": "<field-name>",
+
         "data_type": "timestamp" | "date" | "datetime" | "int64",
 
+
+
         # only if `data_type` is not 'int64'
+
         "granularity": "hour" | "day" | "month" | "year",
 
+
+
         # only if `data_type` is 'int64'
+
         "range": {
+
             "start": <integer>,
+
             "end": <integer>,
+
             "interval": <integer>,
+
         }
+
     },
+
+
 
     # auto-refresh options
+
     enable_refresh= true | false,
+
     refresh_interval_minutes=<float>,
+
     max_staleness="<interval>",
 
+
+
     # additional options
+
     description="<description>",
+
     labels={
+
         "<label-name>": "<label-value>",
+
     },
+
     resource_tags={
+
         "<tag-key>": "<tag-value>",
+
     },
+
     hours_to_expiration=<integer>,
+
     kms_key_name="<path_to_key>",
+
 ) }}
 ```
 
@@ -949,7 +1390,7 @@ Many of these parameters correspond to their table counterparts and have been li
 Learn more about these parameters in BigQuery's docs:
 
 * [CREATE MATERIALIZED VIEW statement](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement)
-* [materialized\_view\_option\_list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_option_list)
+* [materialized_view_option_list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_option_list)
 
 ### Auto-refresh
 
@@ -963,8 +1404,8 @@ BigQuery supports [automatic refresh](https://cloud.google.com/bigquery/docs/mat
 
 Learn more about these parameters in BigQuery's docs:
 
-* [materialized\_view\_option\_list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_option_list)
-* [max\_staleness](https://cloud.google.com/bigquery/docs/materialized-views-create#max_staleness)
+* [materialized_view_option_list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_option_list)
+* [max_staleness](https://cloud.google.com/bigquery/docs/materialized-views-create#max_staleness)
 
 ### Limitations
 
@@ -993,23 +1434,36 @@ BigQuery DataFrames can execute pandas and scikit-learn. There's no need to mana
 ```bash
 # IAM permission if using service account
 
+
+
 #Create Service Account
+
 gcloud iam service-accounts create dbt-bigframes-sa
+
 #Grant BigQuery User Role
+
 gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/bigquery.user
+
 #Grant BigQuery Data Editor role. This can be restricted at dataset level
+
 gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/bigquery.dataEditor
+
 #Grant Service Account user 
+
 gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/iam.serviceAccountUser
+
 #Grant Colab Enterprise User
+
 gcloud projects add-iam-policy-binding ${GOOGLE_CLOUD_PROJECT} --member=serviceAccount:dbt-bigframes-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com --role=roles/aiplatform.colabEnterpriseUser
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   my_dbt_project:
+
     submission_method: bigframes
 ```
 
@@ -1017,20 +1471,35 @@ profiles.yml
 
 ```yaml
 my_dbt_project_sa:
+
   outputs:
+
     dev:
+
       compute_region: us-central1
+
       dataset: <BIGQUERY_DATASET>
+
       gcs_bucket: <GCS BUCKET USED FOR BIGFRAME LOGS>
+
       job_execution_timeout_seconds: 300
+
       job_retries: 1
+
       keyfile: <SERVICE ACCOUNT KEY FILE>
+
       location: US
+
       method: service-account
+
       priority: interactive
+
       project: <BIGQUERY_PROJECT>
+
       threads: 1
+
       type: bigquery
+
   target: dev
 ```
 
@@ -1054,17 +1523,25 @@ The following configurations are needed to run Python models on Dataproc. You ca
 
 ```python
 def model(dbt, session):
+
     dbt.config(
+
         submission_method="cluster",
+
         dataproc_cluster_name="my-favorite-cluster"
+
     )
+
     ...
 ```
 
 ```yml
 models:
+
   - name: my_python_model
+
     config:
+
       submission_method: serverless
 ```
 
@@ -1074,13 +1551,21 @@ Any user or service account that runs dbt Python models will need the following 
 
 ```text
 dataproc.batches.create
+
 dataproc.clusters.use
+
 dataproc.jobs.create
+
 dataproc.jobs.get
+
 dataproc.operations.get
+
 dataproc.operations.list
+
 storage.buckets.get
+
 storage.objects.create
+
 storage.objects.delete
 ```
 
@@ -1103,20 +1588,35 @@ Installation of third-party packages on Dataproc varies depending on whether it'
 
   ```yml
   my-profile:
+
       target: dev
+
       outputs:
+
           dev:
+
           type: bigquery
+
           method: oauth
+
           project: abc-123
+
           dataset: my_dataset
+
           
+
           # for dbt Python models to be run on Dataproc Serverless
+
           gcs_bucket: dbt-python
+
           dataproc_region: us-central1
+
           submission_method: serverless
+
           dataproc_batch:
+
               runtime_config:
+
                   container_image: {HOSTNAME}/{PROJECT_ID}/{IMAGE}:{TAG}
   ```
 

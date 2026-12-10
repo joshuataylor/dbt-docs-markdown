@@ -21,7 +21,7 @@ The flags you can set to configure dbt.
 
 ## [User settings](../reference/global-configs/user-settings.md)
 
-[Configure user-scoped dbt settings in \~/.dbt/user\_settings.yml.](../reference/global-configs/user-settings.md)
+[Configure user-scoped dbt settings in \~/.dbt/user_settings.yml.](../reference/global-configs/user-settings.md)
 
 [Previous](../reference/global-configs/snowflake-changes.md)
 

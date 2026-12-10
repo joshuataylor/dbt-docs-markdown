@@ -2,7 +2,7 @@ On this page
 
 # Building the Remote dbt MCP Server
 
-August 26, 2025 · 7 min read
+August 26, 2025 · 8 min read
 
 [![Devon Fulcher](/img/blog/authors/devon_fulcher.JPG)](./authors/devon-fulcher.md)
 
@@ -42,6 +42,7 @@ For this example to work, you will need to install LangGraph dependencies and se
 
 ```shell
 pip install langgraph "langchain[anthropic]" langchain-mcp-adapters
+
 export ANTHROPIC_API_KEY=<your-api-key>
 ```
 
@@ -50,12 +51,20 @@ First, we need to define the URL & headers that the MCP client will use. These v
 ```python
 import os
 
+
+
 url = f"https://{os.environ.get('DBT_HOST')}/api/ai/v1/mcp/"
+
 headers = {
+
   "x-dbt-user-id": os.environ.get("DBT_USER_ID"),
+
   "x-dbt-prod-environment-id": os.environ.get("DBT_PROD_ENV_ID"),
+
   "x-dbt-dev-environment-id": os.environ.get("DBT_DEV_ENV_ID"),
+
   "Authorization": f"token {os.environ.get('DBT_TOKEN')}",
+
 }
 ```
 
@@ -64,14 +73,24 @@ Next, we need to create an MCP client, so our agent knows how to use the remote 
 ```python
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
+
+
 client = MultiServerMCPClient(
+
   {
+
     "dbt": {
+
       "url": url,
+
       "headers": headers,
+
       "transport": "streamable_http",
+
     }
+
   }
+
 )
 ```
 
@@ -85,13 +104,21 @@ Now, we can create our LangGraph agent.
 
 ```python
 from langgraph.prebuilt import create_react_agent
+
 from langgraph.checkpoint.memory import InMemorySaver
 
+
+
 agent = create_react_agent(
+
   model="anthropic:claude-3-7-sonnet-latest",
+
   tools=tools,
+
   # This allows the agent to have conversational memory.
+
   checkpointer=InMemorySaver(),
+
 )
 ```
 
@@ -99,13 +126,21 @@ Finally, we can run the agent in a loop. This example relies on `print_stream_it
 
 ```python
 # This config maintains the conversation thread.
+
 config = {"configurable": {"thread_id": "1"}}
+
 while True:
+
   user_input = input("User > ")
+
   agent_response = agent.invoke(
+
     {"messages": {"role": "user", "content": user_input}},
+
     config
+
   )
+
   print_stream_item(item)
 ```
 
@@ -113,12 +148,19 @@ With our agent implemented, we can run the program and ask it a question. You sh
 
 ```shell
 User > How much revenue did we make last month?
+
 Agent > I'll help you find out the revenue for last month. Let me first check what metrics are available in the dbt Semantic Layer.
+
     using tool: list_metrics
+
 Agent > I see that we have a "revenue" metric available. Let me get the dimensions for this metric to understand how I can query for last month's data:
+
     using tool: get_dimensions
+
 Agent > Now I'll query the revenue metric for last month. I'll use the "metric_time" dimension with a MONTH grain:
+
     using tool: query_metrics
+
 Agent > Based on the results, the total revenue for last month was **$102,379.00**.
 ```
 

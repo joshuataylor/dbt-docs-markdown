@@ -2,7 +2,7 @@ On this page
 
 # The Spiritual Alignment of dbt + Airflow
 
-November 29, 2021 · 13 min read
+November 29, 2021 · 14 min read
 
 [![Sung Won Chung](/img/blog/authors/sung.jpeg)](./authors/sung-chung.md)
 
@@ -121,7 +121,7 @@ dbt provides common programmatic interfaces (the [dbt Cloud Admin + Metadata API
 
 ## Why I ❤️ dbt Cloud + Airflow
 
-dbt Core is a fantastic framework for developing data transformation + testing logic. It is less fantastic as a shared interface for data analysts + engineers to collaborate ***on production runs of transformation jobs***.
+dbt Core is a fantastic framework for developing data transformation + testing logic. It is less fantastic as a shared interface for data analysts + engineers to collaborate **_on production runs of transformation jobs_**.
 
 dbt Labs and the Astronomer team has been hard at work with co-developing some options for dbt Core, and [a new dbt Cloud Provider](https://registry.astronomer.io/providers/dbt-cloud) for those using dbt Cloud that's ready for use by all OSS Airflow users. The best choice for you will depend on things like the resources available to your team, the complexity of your use case, and how long your implementation might need to be supported.
 
@@ -131,7 +131,7 @@ If you productionalize your dbt runs in Airflow using the dbt Core operator, you
 
 ### dbt Core + Airflow
 
-Let’s take a look at an example, from GitLab’s [dbt\_full\_refresh](https://gitlab.com/gitlab-data/analytics/-/blob/master/dags/transformation/dbt_full_refresh.py) Airflow pipeline.
+Let’s take a look at an example, from GitLab’s [dbt_full_refresh](https://gitlab.com/gitlab-data/analytics/-/blob/master/dags/transformation/dbt_full_refresh.py) Airflow pipeline.
 
 If this task fails in the Airflow pipeline, there are a number of aspects of the pipeline to debug: was it an issue with Kubernetes or secrets, the Docker image, or the dbt transformation code itself?
 

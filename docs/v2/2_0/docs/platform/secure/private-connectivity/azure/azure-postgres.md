@@ -32,11 +32,18 @@ From your Azure portal:
    ```text
    Subject: New Azure Multi-Tenant Private Link Request
 
+
+
    - Type: Azure Database for Postgres Flexible Server
+
    - dbt platform account URL:
+
    - Postgres Flexible Server name:
+
    - Azure Database for Postgres Flexible Server resource ID:
+
    - dbt Azure multi-tenant environment (US or EMEA):
+
    - Azure Postgres server region (for example, WestEurope, NorthEurope):
    ```
 

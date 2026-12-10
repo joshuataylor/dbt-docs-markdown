@@ -1,6 +1,6 @@
-# static\_analysis
+# static_analysis
 
-static\_analysis controls how dbt v2 analyzes SQL at compile time for models, tests, seeds, and snapshots.
+static_analysis controls how dbt v2 analyzes SQL at compile time for models, tests, seeds, and snapshots.
 
 info
 
@@ -12,11 +12,13 @@ To check out which Snowflake functions are supported in dbt v2 in `strict` mode,
 
 ## Models
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   resource-path:
+
     +static_analysis: strict | baseline | off
 ```
 
@@ -24,12 +26,15 @@ models/filename.yml
 
 ```yml
 models:
+
   - name: model_name
+
     config:
+
       static_analysis: strict | baseline | off
 ```
 
-models/model\_name.sql
+models/model_name.sql
 
 ```sql
 {{ config(static_analysis='strict' | 'baseline' | 'off') }}
@@ -37,10 +42,11 @@ models/model\_name.sql
 
 ## Tests
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   +static_analysis: strict | baseline | off
 ```
 
@@ -48,22 +54,31 @@ models/filename.yml
 
 ```yml
 models:
+
   - name: model_name
+
     data_tests:
+
       - not_null:
+
           arguments:
+
             column_name: your_column_name
+
           config:
+
             static_analysis: strict | baseline | off
 ```
 
 ## Seeds
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   resource-path:
+
     +static_analysis: strict | baseline | off
 ```
 
@@ -71,18 +86,23 @@ seeds/filename.yml
 
 ```yml
 seeds:
+
   - name: seed_name
+
     config:
+
       static_analysis: strict | baseline | off
 ```
 
 ## Snapshots
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   resource-path:
+
     +static_analysis: strict | baseline | off
 ```
 
@@ -90,18 +110,23 @@ snapshots/filename.yml
 
 ```yml
 snapshots:
+
   - name: snapshot_name
+
     config:
+
       static_analysis: strict | baseline | off
 ```
 
 ## Unit tests
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 unit_tests:
+
   resource-path:
+
     +static_analysis: strict | baseline | off
 ```
 
@@ -109,9 +134,13 @@ models/filename.yml
 
 ```yml
 unit_tests:
+
   - name: unit_test_name
+
     model: model_name
+
     config:
+
       static_analysis: strict | baseline | off
 ```
 
@@ -179,6 +208,7 @@ You can override model-level configuration for a run using the [`--static-analys
 
 ```bash
 dbt run --static-analysis off # disable static analysis for all models
+
 dbt run --static-analysis baseline # use baseline analysis for all models
 ```
 
@@ -199,17 +229,25 @@ The following examples show how to disable or configure `static_analysis` for di
 
 The recommended way to get maximum SQL validation for your entire project is to set `strict` in the top-level `models` configuration in your `dbt_project.yml`. This configuration applies strict analysis to every model in your project, so you don't need to configure each model individually:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     +static_analysis: strict
+
     staging:
+
       +materialized: view
+
     marts:
+
       +materialized: table
 ```
 
@@ -221,17 +259,25 @@ In this example, strict static analysis applies only to Jaffle Shop models. Inst
 
 This example shows how to disable static analysis for all models in a package. The [`+` prefix](./plus-prefix.md) applies the config to all models in the package.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     marts:
+
       +materialized: table
 
+
+
   a_package_with_introspective_queries:
+
     +static_analysis: off
 ```
 
@@ -239,12 +285,15 @@ models:
 
 This example shows how to disable static analysis for a single model in YAML.
 
-models/my\_udf\_using\_model.yml
+models/my_udf_using_model.yml
 
 ```yml
 models:
+
   - name: model_with_static_analysis_off
+
     config:
+
       static_analysis: off
 ```
 
@@ -252,14 +301,19 @@ models:
 
 This example shows how to disable static analysis for a model using a custom [user-defined function (UDF)](../../docs/build/udfs.md) in a SQL file.
 
-models/my\_udf\_using\_model.sql
+models/my_udf_using_model.sql
 
 ```sql
 {{ config(static_analysis='off') }}
 
+
+
 select
+
   user_id,
+
   my_cool_udf(ip_address) as cleaned_ip
+
 from {{ ref('my_model') }}
 ```
 
@@ -267,11 +321,13 @@ from {{ ref('my_model') }}
 
 This example shows how to set static analysis for all tests in a project using `dbt_project.yml`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 # dbt_project.yml
+
 data_tests:
+
   +static_analysis: baseline
 ```
 
@@ -281,13 +337,21 @@ models/filename.yml
 
 ```yaml
 # models/filename.yml
+
 models:
+
   - name: my_model
+
     data_tests:
+
       - not_null:
+
           arguments:
+
             column_name: order_id
+
           config:
+
             static_analysis: off
 ```
 
@@ -295,12 +359,15 @@ models:
 
 This example shows how to set static analysis for all seeds in a project.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 # dbt_project.yml
+
 seeds:
+
   your_project:
+
     +static_analysis: baseline
 ```
 
@@ -310,9 +377,13 @@ seeds/filename.yml
 
 ```yaml
 # seeds/filename.yml
+
 seeds:
+
   - name: my_seed
+
     config:
+
       static_analysis: off
 ```
 
@@ -320,12 +391,15 @@ seeds:
 
 This example shows how to set static analysis for all snapshots in a project.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 # dbt_project.yml
+
 snapshots:
+
   your_project:
+
     +static_analysis: baseline
 ```
 
@@ -335,9 +409,13 @@ snapshots/filename.yml
 
 ```yaml
 # snapshots/filename.yml
+
 snapshots:
+
   - name: my_snapshot
+
     config:
+
       static_analysis: off
 ```
 

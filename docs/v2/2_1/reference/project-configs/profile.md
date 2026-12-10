@@ -1,6 +1,6 @@
 # profile
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 profile: string

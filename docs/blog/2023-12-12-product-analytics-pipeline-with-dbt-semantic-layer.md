@@ -2,7 +2,7 @@ On this page
 
 # How we built consistent product launch metrics with the dbt Semantic Layer
 
-December 12, 2023 · 9 min read
+December 12, 2023 · 10 min read
 
 [![Jordan Stein](/img/blog/authors/jordan.jpeg)](./authors/jordan-stein.md)
 
@@ -48,12 +48,19 @@ Finally, we reference the measures defined in our semantic model to create metri
 
 ```yaml
 ## Example of a metric definition 
+
 metrics:
+
   - name: queries
+
     description: The total number of queries run
+
     type: simple
+
     label: Semantic Layer Queries
+
     type_params:
+
       measure: queries
 ```
 

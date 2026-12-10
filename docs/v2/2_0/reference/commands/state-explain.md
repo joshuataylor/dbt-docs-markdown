@@ -12,8 +12,11 @@ The output shows all nodes from the last run, with a summary of the State decisi
 
 ```shell
 SKIP_EXECUTION model.jaffle_shop.customers - model was a no-op because its query is up to date and its upstream data is within freshness tolerance
+
 READY_TO_EXECUTE model.jaffle_shop.orders - model was executed because the view definition is newer than the cached execution
+
 READY_TO_EXECUTE test.jaffle_shop.not_null_customers_customer_id - data test was executed because it has no prior execution or its query changed
+
 UNKNOWN unit_test.jaffle_shop.orders.test_order_items_compute_to_bools_correctly - dbt State explain details unavailable
 ```
 
@@ -43,26 +46,47 @@ In dbt v2, `--verbose` adds a run configuration summary at the top and shows the
 
 ```shell
 Run configuration:
+
   - started at: 2026-08-17T12:24:15.822733+00:00
+
   - profile: my_profile
+
   - target: dev
+
   - defer to target: prod
+
   - freshness tolerance: 2700 seconds
+
   - tolerate nondeterminism: true
+
   - clone incremental in dev: IF_TABLE_MISSING
+
   - metadata cache TTL: 0 seconds
+
   - select: fqn:my_node_name
+
 SKIP_EXECUTION model.jaffle_shop.customers - model was a no-op because its query is up to date and its upstream data is within freshness tolerance
+
   - table analysis ("ANALYTICS"."MY_SCHEMA"."CUSTOMERS")
+
     - the model table exists already [SUCCESS, TARGET_TABLE_EXISTS]
+
   - query analysis
+
     - the model query has not changed [SUCCESS, NODE_QUERY_UNCHANGED]
+
     - upstream model queries have not changed [SUCCESS]
+
   - data freshness analysis
+
     - upstream dependencies
+
       - "ANALYTICS"."MY_SCHEMA_RAW"."RAW_CUSTOMERS" [FRESH]
+
         - no updates since "ANALYTICS"."MY_SCHEMA"."CUSTOMERS" last executed
+
         - last updated: 5 days ago
+
     - upstream data is up to date [SUCCESS]
 ```
 

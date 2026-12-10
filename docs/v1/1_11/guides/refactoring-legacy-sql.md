@@ -77,9 +77,13 @@ Sources are an easy way to get your feet wet using config files to define aspect
 
 ```yml
 sources:
+
   - name: jaffle_shop
+
     tables:
+
       - name: orders
+
       - name: customers
 ```
 
@@ -148,34 +152,64 @@ In practice this looks like:
 
 ```sql
 
+
 with
+
+
 
 import_orders as (
 
+
+
     -- query only non-test orders
+
     select * from {{ source('jaffle_shop', 'orders') }}
+
     where amount > 0
+
 ),
 
+
+
 import_customers as (
+
     select * from {{ source('jaffle_shop', 'customers') }}
+
 ),
+
+
 
 logical_cte_1 as (
 
+
+
     -- perform some math on import_orders
 
+
+
 ),
+
+
 
 logical_cte_2 as (
 
+
+
     -- perform some math on import_customers
+
 ),
+
+
 
 final_cte as (
 
+
+
     -- join together logical_cte_1 and logical_cte_2
+
 )
+
+
 
 select * from final_cte
 ```
@@ -186,8 +220,8 @@ Notice there are no nested queries here, which makes reading our logic much more
 
 Let's start with our components, and identify raw data that is being used in our analysis. For this exercise, the components are three sources:
 
-* jaffle\_shop.customers
-* jaffle\_shop.orders
+* jaffle_shop.customers
+* jaffle_shop.orders
 * stripe.payment
 
 Let's make a CTE for each of these under the `Import CTEs` comment. These import CTEs should be only simple `select *` statements, but can have filters if necessary.
@@ -250,7 +284,7 @@ Our final model accomplishes the result set we want, and it uses the components 
 
 [Wistia video](https://fast.wistia.net/embed/iframe/dymp75cwh6?seo=false\&videoFoam=true)
 
-We'll want to audit our results using the dbt [audit\_helper package](https://hub.getdbt.com/dbt-labs/audit_helper/latest/).
+We'll want to audit our results using the dbt [audit_helper package](https://hub.getdbt.com/dbt-labs/audit_helper/latest/).
 
 Under the hood, it generates comparison queries between our before and after states, so that we can compare our original query results to our refactored results to identify differences.
 

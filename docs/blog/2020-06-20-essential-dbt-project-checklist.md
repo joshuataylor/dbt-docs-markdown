@@ -28,7 +28,7 @@ In every single audit, we found opportunities to:
 
 This post is the checklist I created to guide our internal work, and I’m sharing it here so you can use it to clean up your own dbt project. Think of this checklist like a `Where's Waldo?` book: you’ll still have to go out and find him, but with this in hand, you’ll at least know what you’re looking for.
 
-## ✅ dbt\_project.yml
+## ✅ dbt_project.yml
 
 ***
 
@@ -36,14 +36,14 @@ This post is the checklist I created to guide our internal work, and I’m shari
 
   * What is the name of your project?
 
-    * Did you keep it as ‘my\_new\_project’ per the init project or renamed it to make sense?
-    * Our recommendation is to name it after your company such as ‘fishtown\_analytics’.
-    * If you have multiple dbt projects, something like ‘fishtown\_analytics\_marketing’ might make more sense.
+    * Did you keep it as ‘my_new_project’ per the init project or renamed it to make sense?
+    * Our recommendation is to name it after your company such as ‘fishtown_analytics’.
+    * If you have multiple dbt projects, something like ‘fishtown_analytics_marketing’ might make more sense.
 
 * Do you have unnecessary configurations like materialized: view?
 
   * By default, dbt models are materialized as “views”. This removes the need to declare any models as views.
-  * If all of your models in a folder are tables, define the materialization on the dbt\_project.yml file rather than on the model file. This removes clutter from the model file.
+  * If all of your models in a folder are tables, define the materialization on the dbt_project.yml file rather than on the model file. This removes clutter from the model file.
 
 * Do you have a ton of placeholder comments from the init command?
   * This creates unnecessary clutter.
@@ -75,7 +75,7 @@ This post is the checklist I created to guide our internal work, and I’m shari
 
 * How up to date are the versions of your dbt Packages?
   * You can check this by looking at your packages.yml file and comparing it to the packages hub page.
-* Do you have the dbt\_utils package installed?
+* Do you have the dbt_utils package installed?
   * This is by far our most popular and essential package. The package contains clever macros to improve your dbt Project. Once implemented, you have access to the macros (no need to copy them over to your project).
 
 **Useful links**
@@ -164,7 +164,7 @@ This post is the checklist I created to guide our internal work, and I’m shari
   * Did you make complex macros as approachable as possible?
     * Way to do this are providing argument names and in-line documentation using `{# <insert text> #}`
 
-* If you have incremental models, are they using unique keys and is\_incremental() macro?
+* If you have incremental models, are they using unique keys and is_incremental() macro?
 
 * If you have tags, do they make sense? Do they get utilized?
 
@@ -181,7 +181,7 @@ This post is the checklist I created to guide our internal work, and I’m shari
 ***
 
 * Do your models have tests?
-  * The ideal project has 100% test coverage on all of its models. While there are cases where this doesn’t make sense, our rule of thumb is models should have at least a not\_null/unique test on the primary key.
+  * The ideal project has 100% test coverage on all of its models. While there are cases where this doesn’t make sense, our rule of thumb is models should have at least a not_null/unique test on the primary key.
 * What are you testing for? Does it make sense?
 * What are the assumptions you should be testing for?
   * Think about your core business logic as well as your understanding of your sources.

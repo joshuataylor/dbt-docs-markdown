@@ -2,7 +2,7 @@ On this page
 
 # Maximum override: Configuring unique connections in dbt Cloud
 
-April 22, 2024 · 6 min read
+April 22, 2024 · 7 min read
 
 [![Gwen Windflower](/img/blog/authors/gwen-windflower.jpeg)](./authors/gwen-windflower.md)
 
@@ -32,9 +32,13 @@ The most pressing use case for dbt Cloud users is the ability to use different a
 
 ```yaml
 account: 123dev
+
 project: dev
+
 dataset: dbt_winnie
+
 method: oauth
+
 threads: 1
 ```
 
@@ -42,9 +46,13 @@ threads: 1
 
 ```yaml
 account: 123dev
+
 project: staging
+
 dataset: main
+
 method: service-account-json
+
 threads: 16
 ```
 
@@ -52,9 +60,13 @@ threads: 16
 
 ```yaml
 account: 456prod
+
 project: analytics
+
 dataset: main
+
 method: service-account-json
+
 threads: 16
 ```
 
@@ -98,8 +110,8 @@ I encourage you to take these new features for a spin by creating a staging envi
 
 **Tags:**
 
-* [analytics\_craft](./tags/analytics-craft.md)
-* [dbt\_tutorials](./tags/dbt-tutorials.md)
+* [analytics_craft](./tags/analytics-craft.md)
+* [dbt_tutorials](./tags/dbt-tutorials.md)
 
 [Newer post](./2024-05-02-latest-dbt-stability.md)
 

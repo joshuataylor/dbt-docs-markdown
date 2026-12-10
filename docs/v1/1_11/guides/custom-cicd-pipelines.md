@@ -112,7 +112,7 @@ Here’s a video showing these steps:
 
   * “Protected” means that the variable is only available in pipelines that run on protected branches or protected tags - that won’t work for us because we want to run this pipeline on multiple branches. “Masked” means that it will be available to your pipeline runner, but will be masked in the logs.
 
-  ![\[View of the GitLab window for entering DBT\_API\_KEY](/img/guides/orchestration/custom-cicd-pipelines/dbt-api-key-gitlab.png?v=2 "\[View of the GitLab window for entering DBT_API_KEY")\[View of the GitLab window for entering DBT\_API\_KEY
+  ![\[View of the GitLab window for entering DBT_API_KEY](/img/guides/orchestration/custom-cicd-pipelines/dbt-api-key-gitlab.png?v=2 "\[View of the GitLab window for entering DBT_API_KEY")\[View of the GitLab window for entering DBT_API_KEY
 
   Here’s a video showing these steps:
 
@@ -135,7 +135,7 @@ In Azure:
 * Click *OK* and then *Save* to save the variable.
 * Save your new Azure pipeline.
 
-![View of the Azure pipelines window for entering DBT\_API\_KEY](/img/guides/orchestration/custom-cicd-pipelines/dbt-api-key-azure.png?v=2 "View of the Azure pipelines window for entering DBT_API_KEY")View of the Azure pipelines window for entering DBT\_API\_KEY
+![View of the Azure pipelines window for entering DBT_API_KEY](/img/guides/orchestration/custom-cicd-pipelines/dbt-api-key-azure.png?v=2 "View of the Azure pipelines window for entering DBT_API_KEY")View of the Azure pipelines window for entering DBT_API_KEY
 
 #### Bitbucket
 
@@ -157,7 +157,7 @@ In Bitbucket:
 
 * Click **Add** to save the variable
 
-  ![View of the Bitbucket window for entering DBT\_API\_KEY](/img/guides/orchestration/custom-cicd-pipelines/dbt-api-key-bitbucket.png?v=2 "View of the Bitbucket window for entering DBT_API_KEY")View of the Bitbucket window for entering DBT\_API\_KEY
+  ![View of the Bitbucket window for entering DBT_API_KEY](/img/guides/orchestration/custom-cicd-pipelines/dbt-api-key-bitbucket.png?v=2 "View of the Bitbucket window for entering DBT_API_KEY")View of the Bitbucket window for entering DBT_API_KEY
 
   Here’s a video showing these steps:
 
@@ -181,7 +181,9 @@ In your project, create a new folder at the root level named `python`. In that f
 
 ```yaml
 my_awesome_project
+
 ├── python
+
 │   └── run_and_monitor_dbt_job.py
 ```
 
@@ -189,15 +191,25 @@ The following Python file has everything you need to call the dbt API, but requi
 
 ```python
 #------------------------------------------------------------------------------
+
 # get environment variables
+
 #------------------------------------------------------------------------------
+
 api_base        = os.getenv('DBT_URL', 'https://cloud.getdbt.com/') # default to multitenant url
+
 job_cause       = os.getenv('DBT_JOB_CAUSE', 'API-triggered job') # default to generic message
+
 git_branch      = os.getenv('DBT_JOB_BRANCH', None) # default to None
+
 schema_override = os.getenv('DBT_JOB_SCHEMA_OVERRIDE', None) # default to None
+
 api_key         = os.environ['DBT_API_KEY']  # no default here, just throw an error here if key not provided
+
 account_id      = os.environ['DBT_ACCOUNT_ID'] # no default here, just throw an error here if id not provided
+
 project_id      = os.environ['DBT_PROJECT_ID'] # no default here, just throw an error here if id not provided
+
 job_id          = os.environ['DBT_PR_JOB_ID'] # no default here, just throw an error here if id not provided
 ```
 
@@ -219,11 +231,17 @@ For this new job, we'll add a file for the dbt API call named `dbt_run_on_merge.
 
 ```yaml
 my_awesome_project
+
 ├── python
+
 │   └── run_and_monitor_dbt_job.py
+
 ├── .github
+
 │   ├── workflows
+
 │   │   └── dbt_run_on_merge.yml
+
 │   │   └── lint_on_push.yml
 ```
 
@@ -236,37 +254,70 @@ For information about `github` context property names and their use cases, refer
 ```yaml
 name: run dbt job on push
 
+
+
 # This filter says only run this job when there is a push to the default branch
+
 # This works off the assumption that you've restricted this branch to only all PRs to push to the default branch
+
 # Update the name to match the name of your default branch
+
 on:
+
   push:
+
     branches:
+
       - 'main'
+
+
 
 jobs:
 
+
+
   # the job calls the dbt API to run a job
+
   run_dbt_cloud_job:
+
     name: Run dbt Job
+
     runs-on: ubuntu-latest
 
+
+
   # Set the environment variables needed for the run
+
     env:
+
       DBT_ACCOUNT_ID: 00000 # enter your account id
+
       DBT_PROJECT_ID: 00000 # enter your project id
+
       DBT_PR_JOB_ID:  00000 # enter your job id
+
       DBT_API_KEY: ${{ secrets.DBT_API_KEY }}
+
       DBT_URL: https://cloud.getdbt.com # enter a URL that matches your job
+
       DBT_JOB_CAUSE: 'GitHub Pipeline CI Job' 
+
       DBT_JOB_BRANCH: ${{ github.head_ref }} # Resolves to the head_ref or source branch of the pull request in a workflow run. 
 
+
+
     steps:
+
       - uses: "actions/checkout@v4"
+
       - uses: "actions/setup-python@v5"
+
         with:
+
           python-version: "3.9"
+
       - name: Run dbt job
+
         run: "python python/run_and_monitor_dbt_job.py"
 ```
 
@@ -281,24 +332,44 @@ Please note that the `rules:` section now says to run **only** when there are pu
 ```yaml
 image: python:3.9
 
+
+
 variables:
+
   DBT_ACCOUNT_ID: 00000 # enter your account id
+
   DBT_PROJECT_ID: 00000 # enter your project id
+
   DBT_PR_JOB_ID:  00000 # enter your job id
+
   DBT_API_KEY: $DBT_API_KEY # secret variable in gitlab account
+
   DBT_URL: https://cloud.getdbt.com 
+
   DBT_JOB_CAUSE: 'GitLab Pipeline CI Job' 
+
   DBT_JOB_BRANCH: $CI_COMMIT_BRANCH
 
+
+
 stages:
+
   - build
 
+
+
 # this job calls the dbt API to run a job
+
 run-dbt-cloud-job:
+
   stage: build
+
   rules:
+
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == 'main'
+
   script:
+
     - python python/run_and_monitor_dbt_job.py
 ```
 
@@ -307,36 +378,68 @@ run-dbt-cloud-job:
 ```yaml
 image: python:3.9
 
+
+
 variables:
+
   DBT_ACCOUNT_ID: 00000 # enter your account id
+
   DBT_PROJECT_ID: 00000 # enter your project id
+
   DBT_PR_JOB_ID:  00000 # enter your job id
+
   DBT_API_KEY: $DBT_API_KEY # secret variable in gitlab account
+
   DBT_URL: https://cloud.getdbt.com 
+
   DBT_JOB_CAUSE: 'GitLab Pipeline CI Job' 
+
   DBT_JOB_BRANCH: $CI_COMMIT_BRANCH
 
+
+
 stages:
+
   - pre-build
+
   - build
 
+
+
 # this job runs SQLFluff with a specific set of rules
+
 # note the dialect is set to Snowflake, so make that specific to your setup
+
 # details on linter rules: https://docs.sqlfluff.com/en/stable/rules.html
+
 lint-project:
+
   stage: pre-build
+
   rules:
+
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != 'main'
+
   script:
+
     - python -m pip install sqlfluff==0.13.1
+
     - sqlfluff lint models --dialect snowflake --rules L019,L020,L021,L022
 
+
+
 # this job calls the dbt API to run a job
+
 run-dbt-cloud-job:
+
   stage: build
+
   rules:
+
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == 'main'
+
   script:
+
     - python python/run_and_monitor_dbt_job.py
 ```
 
@@ -351,29 +454,54 @@ Read through [Azure's docs](https://learn.microsoft.com/en-us/azure/devops/pipel
 ```yaml
 name: Run dbt Job
 
+
+
 trigger: [ main ] # runs on pushes to main
 
+
+
 variables:
+
   DBT_URL:                 https://cloud.getdbt.com # no trailing backslash, adjust this accordingly for single-tenant deployments
+
   DBT_JOB_CAUSE:           'Azure Pipeline CI Job' # provide a descriptive job cause here for easier debugging down the road
+
   DBT_ACCOUNT_ID:          00000 # enter your account id
+
   DBT_PROJECT_ID:          00000 # enter your project id
+
   DBT_PR_JOB_ID:           00000 # enter your job id
 
+
+
 steps:
+
   - task: UsePythonVersion@0
+
     inputs:
+
       versionSpec: '3.7'
+
     displayName: 'Use Python 3.7'
 
-  - script: |
-      python -m pip install requests
-    displayName: 'Install python dependencies'
+
 
   - script: |
+
+      python -m pip install requests
+
+    displayName: 'Install python dependencies'
+
+
+
+  - script: |
+
       python -u ./python/run_and_monitor_dbt_job.py
+
     displayName: 'Run dbt job '
+
     env:
+
       DBT_API_KEY: $(DBT_API_KEY) # Set these values as secrets in the Azure pipelines Web UI
 ```
 
@@ -387,17 +515,31 @@ For this job, we'll set it up using the `bitbucket-pipelines.yml` file as in the
 image: python:3.11.1
 
 
+
+
+
 pipelines:
+
   branches:
+
     'main': # override if your default branch doesn't run on a branch named "main"
+
       - step:
+
           name: 'Run dbt Job'
+
           script:
+
             - export DBT_URL="https://cloud.getdbt.com" # if you have a single-tenant deployment, adjust this accordingly
+
             - export DBT_JOB_CAUSE="Bitbucket Pipeline CI Job"
+
             - export DBT_ACCOUNT_ID=00000 # enter your account id here
+
             - export DBT_PROJECT_ID=00000 # enter your project id here
+
             - export DBT_PR_JOB_ID=00000 # enter your job id here
+
             - python python/run_and_monitor_dbt_job.py
 ```
 
@@ -407,24 +549,45 @@ pipelines:
 image: python:3.11.1
 
 
+
+
+
 pipelines:
+
   branches:
+
     '**': # this sets a wildcard to run on every branch unless specified by name below
+
       - step:
+
           name: Lint dbt project
+
           script:
+
             - python -m pip install sqlfluff==0.13.1
+
             - sqlfluff lint models --dialect snowflake --rules L019,L020,L021,L022
 
+
+
     'main': # override if your default branch doesn't run on a branch named "main"
+
       - step:
+
           name: 'Run dbt Job'
+
           script:
+
             - export DBT_URL="https://cloud.getdbt.com" # if you have a single-tenant deployment, adjust this accordingly
+
             - export DBT_JOB_CAUSE="Bitbucket Pipeline CI Job"
+
             - export DBT_ACCOUNT_ID=00000 # enter your account id here
+
             - export DBT_PROJECT_ID=00000 # enter your project id here
+
             - export DBT_PR_JOB_ID=00000 # enter your job id here
+
             - python python/run_and_monitor_dbt_job.py
 ```
 
@@ -436,9 +599,13 @@ Add the following files to your dbt project:
 
 ```text
 my_awesome_project
+
 ├── ci-configuration
+
 │   └── buildspec-merge.yml
+
 ├── python
+
 │   └── run_and_monitor_dbt_cloud_job.py
 ```
 
@@ -446,79 +613,153 @@ my_awesome_project
 
 ```python
 import requests
+
 import os
+
 import time
 
+
+
 api_base        = os.getenv('DBT_URL', 'https://cloud.getdbt.com')
+
 job_cause       = os.getenv('DBT_JOB_CAUSE', 'API-triggered job')
+
 git_branch      = os.getenv('DBT_JOB_BRANCH', None)
+
 schema_override = os.getenv('DBT_JOB_SCHEMA_OVERRIDE', None)
+
 api_key         = os.environ['DBT_API_KEY']
+
 account_id      = os.environ['DBT_ACCOUNT_ID']
+
 project_id      = os.environ['DBT_PROJECT_ID']
+
 job_id          = os.environ['DBT_PR_JOB_ID']
 
+
+
 print(f"""
+
 Configuration:
+
 api_base: {api_base}
+
 job_cause: {job_cause}
+
 git_branch: {git_branch}
+
 schema_override: {schema_override}
+
 account_id: {account_id}
+
 project_id: {project_id}
+
 job_id: {job_id}
+
 """)
 
+
+
 req_auth_header = {'Authorization': f'Token {api_key}'}
+
 req_job_url = f'{api_base}/api/v2/accounts/{account_id}/jobs/{job_id}/run/'
+
 run_status_map = {
+
   1:  'Queued',
+
   2:  'Starting',
+
   3:  'Running',
+
   10: 'Success',
+
   20: 'Error',
+
   30: 'Cancelled',
+
 }
 
+
+
 def run_job(url, headers, cause, branch=None, schema_override=None) -> int:
+
   req_payload = {'cause': cause}
+
   if branch:
+
     req_payload['git_branch'] = branch.replace('refs/heads/', '')
+
   if schema_override:
+
     req_payload['schema_override'] = schema_override.replace('-', '_')
+
   print(f'Triggering job:\n\turl: {url}\n\tpayload: {req_payload}')
+
   run_job_resp = requests.post(url, headers=headers, data=req_payload).json()
+
   return run_job_resp['data']['id']
 
+
+
 def get_run_status(url, headers) -> str:
+
   req_status_resp = requests.get(url, headers=headers).json()
+
   run_status_code = req_status_resp['data']['status']
+
   return run_status_map[run_status_code]
 
+
+
 def main():
+
   print('Beginning request for job run...')
+
   try:
+
     run_id = run_job(req_job_url, req_auth_header, job_cause, git_branch, schema_override)
+
   except Exception as e:
+
     print(f'ERROR! - Could not trigger job:\n {e}')
+
     raise
 
+
+
   req_status_url = f'{api_base}/api/v2/accounts/{account_id}/runs/{run_id}/'
+
   run_status_link = f'{api_base}/#/accounts/{account_id}/projects/{project_id}/runs/{run_id}/'
+
   print(f'Job running! See job status at {run_status_link}')
 
+
+
   time.sleep(30)
+
   while True:
+
     status = get_run_status(req_status_url, req_auth_header)
+
     print(f'Run status -> {status}')
+
     if status in ['Error', 'Cancelled']:
+
       raise Exception(f'Run failed or canceled. See why at {run_status_link}')
+
     if status == 'Success':
+
       print(f'Job completed successfully! See details at {run_status_link}')
+
       return
+
     time.sleep(10)
 
+
+
 if __name__ == "__main__":
+
     main()
 ```
 
@@ -534,24 +775,44 @@ Replace the placeholder values with your actual dbt account details:
 ```yaml
 version: 0.2
 
+
+
 env:
+
   variables:
+
     DBT_ACCOUNT_ID: YOUR_DBT_ACCOUNT_ID
+
     DBT_PROJECT_ID: YOUR_DBT_PROJECT_ID
+
     DBT_PR_JOB_ID: YOUR_DBT_MERGE_JOB_ID
+
     DBT_URL: https://cloud.getdbt.com
+
     DBT_JOB_CAUSE: 'CodeCommit Merge CI Job'
+
   parameter-store:
+
     DBT_API_KEY: "YOUR_SSM_PARAMETER_NAME"
 
+
+
 phases:
+
   install:
+
     commands:
+
       - apt-get update -y
+
       - python -m pip install --upgrade pip
+
       - pip install requests
+
   build:
+
     commands:
+
       - python -u ./python/run_and_monitor_dbt_cloud_job.py
 ```
 
@@ -567,19 +828,33 @@ Note the service role name shown in the **Environment** section. In **IAM**, fin
 
 ```json
 {
+
   "Version": "2012-10-17",
+
   "Statement": [
+
     {
+
       "Effect": "Allow",
+
       "Action": ["ssm:GetParameter", "ssm:GetParameters"],
+
       "Resource": "arn:aws:ssm:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:parameter/YOUR_SSM_PARAMETER_NAME"
+
     },
+
     {
+
       "Effect": "Allow",
+
       "Action": ["kms:Decrypt"],
+
       "Resource": "arn:aws:kms:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:key/alias/aws/ssm"
+
     }
+
   ]
+
 }
 ```
 
@@ -591,16 +866,27 @@ Note the service role name shown in the **Environment** section. In **IAM**, fin
 
 ```json
 {
+
   "source": ["aws.codecommit"],
+
   "account": ["YOUR_AWS_ACCOUNT_ID"],
+
   "region": ["YOUR_AWS_REGION"],
+
   "detail-type": ["CodeCommit Repository State Change"],
+
   "resources": ["arn:aws:codecommit:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:YOUR_CODECOMMIT_REPO_NAME"],
+
   "detail": {
+
     "event": ["referenceUpdated"],
+
     "referenceType": ["branch"],
+
     "referenceName": ["main"]
+
   }
+
 }
 ```
 
@@ -678,23 +964,43 @@ The following variables control this job:
 image: python:3.11.1
 
 
+
+
+
 pipelines:
+
   # This job will run when pull requests are created in the repository
+
   pull-requests:
+
     '**':
+
       - step:
+
           name: 'Run dbt PR Job'
+
           script:
+
             # Check to only build if PR destination is master (or other branch). 
+
             # Comment or remove line below if you want to run on all PR’s regardless of destination branch.
+
             - if [ "${BITBUCKET_PR_DESTINATION_BRANCH}" != "main" ]; then printf ‘PR Destination is not master, exiting.’; exit; fi
+
             - export DBT_URL="https://cloud.getdbt.com"
+
             - export DBT_JOB_CAUSE="Bitbucket Pipeline CI Job"
+
             - export DBT_JOB_BRANCH=$BITBUCKET_BRANCH
+
             - export DBT_JOB_SCHEMA_OVERRIDE="DBT_CLOUD_PR_"$BITBUCKET_PROJECT_KEY"_"$BITBUCKET_PR_ID
+
             - export DBT_ACCOUNT_ID=00000 # enter your account id here
+
             - export DBT_PROJECT_ID=00000 # enter your project id here
+
             - export DBT_PR_JOB_ID=00000 # enter your job id here
+
             - python python/run_and_monitor_dbt_job.py
 ```
 
@@ -726,26 +1032,48 @@ Replace the placeholder values with your actual dbt account details:
 ```yaml
 version: 0.2
 
+
+
 env:
+
   variables:
+
     DBT_ACCOUNT_ID: YOUR_DBT_ACCOUNT_ID
+
     DBT_PROJECT_ID: YOUR_DBT_PROJECT_ID
+
     DBT_PR_JOB_ID: YOUR_DBT_PR_JOB_ID
+
     DBT_URL: https://cloud.getdbt.com
+
     DBT_JOB_CAUSE: 'CodeCommit Pipeline CI Job'
+
     DBT_JOB_BRANCH: ''
+
     DBT_JOB_SCHEMA_OVERRIDE: ''
+
   parameter-store:
+
     DBT_API_KEY: "YOUR_SSM_PARAMETER_NAME"
 
+
+
 phases:
+
   install:
+
     commands:
+
       - apt-get update -y
+
       - python -m pip install --upgrade pip
+
       - pip install requests
+
   build:
+
     commands:
+
       - python -u ./python/run_and_monitor_dbt_cloud_job.py
 ```
 
@@ -761,19 +1089,33 @@ Note the service role name shown in the **Environment** section. In **IAM**, fin
 
 ```json
 {
+
   "Version": "2012-10-17",
+
   "Statement": [
+
     {
+
       "Effect": "Allow",
+
       "Action": ["ssm:GetParameter", "ssm:GetParameters"],
+
       "Resource": "arn:aws:ssm:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:parameter/YOUR_SSM_PARAMETER_NAME"
+
     },
+
     {
+
       "Effect": "Allow",
+
       "Action": ["kms:Decrypt"],
+
       "Resource": "arn:aws:kms:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:key/alias/aws/ssm"
+
     }
+
   ]
+
 }
 ```
 
@@ -788,24 +1130,44 @@ The Lambda function receives the pull request event from EventBridge, extracts t
 ```python
 import boto3
 
+
+
 def lambda_handler(event, context):
+
     cb = boto3.client('codebuild')
 
+
+
     source_ref = event['detail']['sourceReference']
+
     pr_id = event['detail']['pullRequestId']
+
     repo_name = event['detail']['repositoryNames'][0]
 
+
+
     branch = source_ref.replace('refs/heads/', '')
+
     schema_override = f'DBT_CLOUD_PR_{repo_name}_{pr_id}'.replace('-', '_').upper()
+
+
 
     print(f'Triggering CodeBuild for branch: {branch}, schema_override: {schema_override}')
 
+
+
     cb.start_build(
+
         projectName='YOUR_CODEBUILD_PROJECT_NAME',
+
         environmentVariablesOverride=[
+
             {'name': 'DBT_JOB_BRANCH', 'value': branch, 'type': 'PLAINTEXT'},
+
             {'name': 'DBT_JOB_SCHEMA_OVERRIDE', 'value': schema_override, 'type': 'PLAINTEXT'}
+
         ]
+
     )
 ```
 
@@ -816,14 +1178,23 @@ Replace `YOUR_CODEBUILD_PROJECT_NAME` with the name of the CodeBuild project you
 
 ```json
 {
+
   "Version": "2012-10-17",
+
   "Statement": [
+
     {
+
       "Effect": "Allow",
+
       "Action": "codebuild:StartBuild",
+
       "Resource": "arn:aws:codebuild:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:project/YOUR_CODEBUILD_PROJECT_NAME"
+
     }
+
   ]
+
 }
 ```
 
@@ -837,15 +1208,25 @@ Replace `YOUR_CODEBUILD_PROJECT_NAME` with the name of the CodeBuild project you
 
    ```json
    {
+
      "source": ["aws.codecommit"],
+
      "account": ["YOUR_AWS_ACCOUNT_ID"],
+
      "region": ["YOUR_AWS_REGION"],
+
      "detail-type": ["CodeCommit Pull Request State Change"],
+
      "resources": ["arn:aws:codecommit:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:YOUR_CODECOMMIT_REPO_NAME"],
+
      "detail": {
+
        "event": ["pullRequestCreated"],
+
        "repositoryNames": ["YOUR_CODECOMMIT_REPO_NAME"]
+
      }
+
    }
    ```
 
@@ -890,35 +1271,66 @@ Add this as a macro to your project. It takes 2 arguments that lets you control 
 
 ```sql
 {# 
+
     This macro finds PR schemas older than a set date and drops them 
+
     The macro defaults to 10 days old, but can be configured with the input argument age_in_days
+
     Sample usage with different date:
+
         dbt run-operation pr_schema_cleanup --args "{'database_to_clean': 'analytics','age_in_days':'15'}"
+
 #}
+
 {% macro pr_schema_cleanup(database_to_clean, age_in_days=10) %}
 
+
+
     {% set find_old_schemas %}
+
         select 
+
             'drop schema {{ database_to_clean }}.'||schema_name||';'
+
         from {{ database_to_clean }}.information_schema.schemata
+
         where
+
             catalog_name = '{{ database_to_clean | upper }}'
+
             and schema_name ilike 'DBT_CLOUD_PR%'
+
             and last_altered <= (current_date() - interval '{{ age_in_days }} days')
+
     {% endset %}
+
+
 
     {% if execute %}
 
+
+
         {{ log('Schema drop statements:' ,True) }}
+
+
 
         {% set schema_drop_list = run_query(find_old_schemas).columns[0].values() %}
 
+
+
         {% for schema_to_drop in schema_drop_list %}
+
             {% do run_query(schema_to_drop) %}
+
             {{ log(schema_to_drop ,True) }}
+
         {% endfor %}
 
+
+
     {% endif %}
+
+
 
 {% endmacro %}
 ```

@@ -57,15 +57,25 @@ In this article, we’ll use a current task of mine, where I mapped the followin
 
 ```text
 models/core/activity_based_interest
+
 ├── events
+
 │   ├── activity_based_interest_activated.sql
+
 │   ├── activity_based_interest_deactivated.sql
+
 │   ├── activity_based_interest_updated.sql
+
 │   ├── downgrade_interest_level_for_user.sql
+
 │   ├── set_inactive_interest_rate_after_july_1st_in_bec_for_user.sql
+
 │   ├── set_inactive_interest_rate_from_july_1st_in_bec_for_user.sql
+
 │   └── set_interest_levels_from_june_1st_in_bec_for_user.sql
+
 └── models
+
     └── f_activity_based_interest.sql
 ```
 
@@ -94,34 +104,63 @@ outputs:
 
 ```text
 13:09:42  Running with dbt=1.3.1
+
 13:09:45  version: 2
 
+
+
 models:
+
   - name: activity_based_interest_activated
+
     description: ""
+
     columns:
+
       - name: id
+
         description: ""
+
+
 
       - name: user_id
+
         description: ""
+
+
 
       - name: start_date
+
         description: ""
+
+
 
       - name: end_date
+
         description: ""
+
+
 
       - name: tier_threshold_amount
+
         description: ""
+
+
 
       - name: tier_interest_percentage
+
         description: ""
+
+
 
       - name: event_time
+
         description: ""
 
+
+
       - name: event_day
+
         description: ""
 ```
 
@@ -139,51 +178,97 @@ This returns a single `.yml` file, containing documentation for all of the model
 
 ```text
 13:16:21  Running with dbt=1.3.1
+
 13:16:27  version: 2
 
+
+
 models:
+
   - name: activity_based_interest_activated
+
     description: ""
+
     columns:
+
       - name: id
+
         description: ""
 
+
+
       - name: user_id
+
         description: ""
+
+
 
 ... (truncated for example purposes)
 
+
+
   - name: set_inactive_interest_rate_after_july_1st_in_bec_for_user
+
     description: ""
+
     columns:
+
       - name: id
+
         description: ""
 
+
+
       - name: user_id
+
         description: ""
+
+
 
       - name: start_date
+
         description: ""
+
+
 
       - name: event_time
+
         description: ""
 
+
+
       - name: event_day
+
         description: ""
+
+
 
   - name: set_inactive_interest_rate_from_july_1st_in_bec_for_user
+
     description: ""
+
     columns:
+
       - name: id
+
         description: ""
+
+
 
       - name: user_id
+
         description: ""
+
+
 
       - name: event_time
+
         description: ""
 
+
+
       - name: event_day
+
         description: ""
 ```
 
@@ -193,10 +278,11 @@ In order to not have to manually write all of the model names, we can programmat
 
 ```text
 $ dbt ls -m models/core/activity_based_interest --output name | xargs -I{} echo -n ' "{}",'
+
  "activity_based_interest_activated", "activity_based_interest_deactivated", "activity_based_interest_updated", "downgrade_interest_level_for_user", "f_activity_based_interest", "set_inactive_interest_rate_after_july_1st_in_bec_for_user", "set_inactive_interest_rate_from_july_1st_in_bec_for_user", "set_interest_levels_from_june_1st_in_bec_for_user",%
 ```
 
-1. `dbt ls -m models/core/activity_based_interest`: This command lists all dbt models in the models/core/activity\_based\_interest directory.
+1. `dbt ls -m models/core/activity_based_interest`: This command lists all dbt models in the models/core/activity_based_interest directory.
 
 2. `--output name`: This option filters the output to only show the name of each model, rather than the context + model name.
 
@@ -220,58 +306,103 @@ Which in turn can be copy-pasted into a new `.yml` file. In our example, we writ
 
 ```text
 models/core/activity_based_interest
+
 ├── _activity_based_interest_docs.md --New docs block markdown file
+
 ├── _activity_based_interest_docs.yml
+
 ├── events
+
 │   ├── activity_based_interest_activated.sql
+
 │   ├── activity_based_interest_deactivated.sql
+
 │   ├── activity_based_interest_updated.sql
+
 │   ├── downgrade_interest_level_for_user.sql
+
 │   ├── set_inactive_interest_rate_after_july_1st_in_bec_for_user.sql
+
 │   ├── set_inactive_interest_rate_from_july_1st_in_bec_for_user.sql
+
 │   └── set_interest_levels_from_june_1st_in_bec_for_user.sql
+
 └── models
+
     └── f_activity_based_interest.sql
 ```
 
 ```text
 $ cat models/core/activity_based_interest/_activity_based_interest_docs.md
+
 {% docs activity_based_interest__id %}  
+
+
 
 Primary key of the table. See SQL for key definition.
 
+
+
 {% enddocs %}
+
+
 
 {% docs activity_based_interest__user_id %}  
 
+
+
 The internal company id for a given user.
+
+
 
 {% enddocs %}
 ```
 
 ```text
 $ cat models/core/activity_based_interest/_activity_based_interest_docs.yml
+
 version: 2
 
+
+
 models:
+
   - name: activity_based_interest_activated
+
     description: ""
+
     columns:
+
       - name: id
+
         description: "{{ doc('activity_based_interest__id') }}"
 
+
+
       - name: user_id
+
         description: "{{ doc('activity_based_interest__user_id') }}"
+
+
 
 ... (truncated for example purposes)
 
+
+
   - name: set_inactive_interest_rate_after_july_1st_in_bec_for_user
+
     description: ""
+
     columns:
+
       - name: id
+
         description: "{{ doc('activity_based_interest__id') }}"
 
+
+
       - name: user_id
+
         description: "{{ doc('activity_based_interest__user_id') }}"
 ```
 
@@ -291,15 +422,25 @@ To cut down on copy-pasting between your markdown and YAML files, find all of th
 
 ```text
 $ grep '      \- name:' models/core/activity_based_interest/_activity_based_interest_docs.yml | cut -c 15- | sort -u
+
 end_date
+
 event_day
+
 event_time
+
 id
+
 is_active
+
 last_updated_date
+
 start_date
+
 tier_interest_percentage
+
 tier_threshold_amount
+
 user_id
 ```
 
@@ -315,15 +456,25 @@ Copy-paste the above output into your `.md` file, so it looks like the following
 
 ```text
 $ cat models/core/activity_based_interest/_activity_based_interest_docs.md
+
 end_date
+
 event_day
+
 event_time
+
 id
+
 is_active
+
 last_updated_date
+
 start_date
+
 tier_interest_percentage
+
 tier_threshold_amount
+
 user_id
 ```
 
@@ -358,6 +509,7 @@ Run `dbt docs generate`. If there are syntax errors, this will be found out at t
 
   ```yaml
          - name: user_id
+
            description: "{{ doc('dynamic_docs') }}, additional static info" 
   ```
 

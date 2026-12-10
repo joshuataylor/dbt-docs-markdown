@@ -28,20 +28,29 @@ dbt run --full-refresh
 
 You can also supply the flag by its short name: `dbt run -f`.
 
-In the dbt compilation context, this flag will be available as [flags.FULL\_REFRESH](../dbt-jinja-functions/flags.md). Further, the `is_incremental()` macro will return `false` for *all* models in response when the `--full-refresh` flag is specified.
+In the dbt compilation context, this flag will be available as [flags.FULL_REFRESH](../dbt-jinja-functions/flags.md). Further, the `is_incremental()` macro will return `false` for *all* models in response when the `--full-refresh` flag is specified.
 
 models/example.sql
 
 ```sql
 select * from all_events
 
+
+
 -- if the table already exists and `--full-refresh` is
+
 -- not set, then only add new records. otherwise, select
+
 -- all records.
+
 {% if is_incremental() %}
+
    where collector_tstamp > (
+
      select coalesce(max(max_tstamp), '0001-01-01') from {{ this }}
+
    )
+
 {% endif %}
 ```
 
@@ -71,7 +80,7 @@ The `run` command supports the `--empty` flag for building schema-only dry runs.
 
 ## Status codes
 
-When calling the [list\_runs api](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/List%20Runs), you will get a status code for each run returned. The available run status codes are as follows:
+When calling the [list_runs api](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/List%20Runs), you will get a status code for each run returned. The available run status codes are as follows:
 
 * Queued = 1
 * Starting = 2

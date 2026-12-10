@@ -25,7 +25,7 @@ Unit testing and integration testing are two common paradigms in create well-tes
 * **Integration tests** are tests which operate against the entire integrated project or application.
 * **Unit tests** are tests which verify a single element within a software project, such as an individual function or macro.
 
-Many dbt Packages use integration tests as their primary testing methodology. For example [dbt-utils](https://github.com/dbt-labs/dbt-utils) has [the integration\_tests directory](https://github.com/dbt-labs/dbt-utils/tree/main/integration_tests) so that we can run integration tests by using the generic tests and macros contained within the package. The integration tests directory is essentially a standard dbt project within the dbt-utils package that is tested much the same way any dbt project would be.
+Many dbt Packages use integration tests as their primary testing methodology. For example [dbt-utils](https://github.com/dbt-labs/dbt-utils) has [the integration_tests directory](https://github.com/dbt-labs/dbt-utils/tree/main/integration_tests) so that we can run integration tests by using the generic tests and macros contained within the package. The integration tests directory is essentially a standard dbt project within the dbt-utils package that is tested much the same way any dbt project would be.
 
 To use the integration tests - you’d simply run `dbt test` within the `integration_tests` directory. The tests execute as normal - meaning you can use your favorite methods of running CI against your dbt project to ensure that your integration tests are passing.
 
@@ -33,13 +33,18 @@ Integration tests can help give you peace of mind that your package is performin
 
 In this scenario it can be helpful to go beyond integration tests and implement unit tests for your macros. These unit tests can be run with a [dbt run operation](https://docs.getdbt.com/reference/commands/run-operation). Let’s take a look at a quick example of how this can be done.
 
-Consider a dbt Package called dbt\_sample\_package . We would like to implement a simple macro to create a string literal from a string text in a macro named `to_literal` in the file `macros/to_literal.sql`.
+Consider a dbt Package called dbt_sample_package . We would like to implement a simple macro to create a string literal from a string text in a macro named `to_literal` in the file `macros/to_literal.sql`.
 
 ```sql
 -- macros/to_literal.sql
+
 {% macro to_literal(text) %}
 
+
+
     '{{- text -}}'
+
+
 
 {% endmacro %}
 ```
@@ -48,19 +53,30 @@ Consider a dbt Package called dbt\_sample\_package . We would like to implement 
 
 To implement a unit testing macro corresponding to the `to_literal` macro we can create a macro to test our original macro in `integration_tests/macros/test_to_literal.sql`.
 
-Then we call the `to_literal` macro in the testing macro. and if the result isn’t the same as expected, we raise an error using the [exceptions.raise\_compiler\_error macro](https://docs.getdbt.com/reference/dbt-jinja-functions/exceptions).
+Then we call the `to_literal` macro in the testing macro. and if the result isn’t the same as expected, we raise an error using the [exceptions.raise_compiler_error macro](https://docs.getdbt.com/reference/dbt-jinja-functions/exceptions).
 
 ```sql
 -- integration_tests/macros/test_to_literal.sql
+
 {% macro test_to_literal() %}
+
+
 
     {% = dbt_sample_package.to_literal('test string') %}
 
+
+
     {% if result != "'test string'" %}
+
+
 
         {{ exceptions.raise_compiler_error('The test is failed') }}
 
+
+
     {% endif %}
+
+
 
 {% endmacro %}
 ```
@@ -79,11 +95,18 @@ If we want to run all tests with a single command, it would be good to bundle th
 
 ```sql
 -- integration_tests/macros/run_unit_tests.sql
+
 {% macro run_unit_tests() %}
+
+
 
     {% do test_to_literal() %}
 
+
+
     {% do another_test() %}
+
+
 
 {% endmacro %}
 ```
@@ -96,21 +119,38 @@ Your dbt Package may support multiple adapters. If you are a postgres user, you 
 
 ```sql
 -- macros/to_literal.sql
+
 {% macro to_literal(text) %}
+
+
 
     {{ return(adapter.dispatch('to_literal', 'dbt_sample_package')(text)) }}
 
+
+
 {% endmacro %}
+
+
 
 {% macro default__to_literal(text) %}
 
+
+
     '{{- text -}}'
+
+
 
 {% endmacro %}
 
+
+
 {% macro postgres__to_literal(text) %}
 
+
+
     E'{{- text -}}'
+
+
 
 {% endmacro %}
 ```
@@ -121,33 +161,62 @@ You may think of how we can implement unit testing macros efficiently. We can us
 
 ```sql
 -- integration_tests/macros/test_to_literal.sql
+
 {% macro test_to_literal() %}
+
+
 
     {{ return(adapter.dispatch('test_to_literal', 'integration_tests')(text)) }}
 
+
+
 {% endmacro %}
+
+
 
 {% macro default__test_to_literal() %}
 
+
+
     {% result = dbt_sample_package.to_literal('test string') %}
+
+
 
     {% if result != "'test string'" %}
 
+
+
         {{ exceptions.raise_compiler_error('The test is failed') }}
 
+
+
     {% endif %}
+
+
 
 {% endmacro %}
 
+
+
 {% macro postgres__test_to_literal() %}
+
+
 
     {% result = dbt_sample_package.to_literal('test string') %}
 
+
+
     {% if result != "E'test string'" %}
+
+
 
         {{ exceptions.raise_compiler_error('The test is failed') }}
 
+
+
     {% endif %}
+
+
 
 {% endmacro%}
 ```
@@ -158,11 +227,17 @@ We can then select unit tests based on the specified adapter. Let’s assume we 
 
 ```shell
 # Run unit tests on BigQuery
+
 dbt run-operation run_unit_tests --profile bigquery
+
 # `default__test_to_literal` is internally called.
 
+
+
 # Run unit tests on postgres
+
 dbt run-operation run_unit_tests --profile postgres
+
 # `postgres__test_to_literal` is internally called.
 ```
 
@@ -178,25 +253,46 @@ Using this, we can re-implement the example using the `dbt_unittest.assert_equal
 
 ```sql
 -- integration_tests/macros/test_to_literal.sql
+
 {% macro test_to_literal() %}
+
+
 
     {{ return(adapter.dispatch('test_to_literal', 'integration_tests')(text)) }}
 
+
+
 {% endmacro %}
+
+
 
 {% macro default__test_to_literal() %}
 
+
+
     {% result = dbt_sample_package.to_literal('test string') %}
+
+
 
     {{ dbt_unittest.assert_equals(result, "'test string'") }}
 
+
+
 {% endmacro %}
+
+
 
 {% macro postgres__test_to_literal() %}
 
+
+
     {% result = dbt_sample_package.to_literal('test string') %}
 
+
+
     {{ dbt_unittest.assert_equals(result, "E'test string'") }}
+
+
 
 {% endmacro %}
 ```
@@ -205,7 +301,7 @@ Using this, we can re-implement the example using the `dbt_unittest.assert_equal
 
 I practiced the idea even in the development of `yu-iskw/dbt-unittest`. The actual testing macros are located [here](https://github.com/yu-iskw/dbt-unittest/tree/main/integration_tests/macros/tests). Moreover, we are able to implement the continuous integration workflow as regular software development. For instance, I implemented [a workflow with GitHub Actions](https://github.com/yu-iskw/dbt-unittest/blob/main/.github/workflows/unit-tests.yml). It enables me to notice there is something wrong with changes.
 
-Aside from that, it would be great to take a look at other dbt Packages for integration testing and unit testing on dbt hub. For instance, [the dbt\_datamocktool package](https://hub.getdbt.com/mjirv/dbt_datamocktool/latest/) is another useful package for unit testing dbt projects. We can create mock CSV seeds to stand in for the sources and refs that your models use and test that the model produces the desired output. That would be useful to mock testing data for your dbt project.
+Aside from that, it would be great to take a look at other dbt Packages for integration testing and unit testing on dbt hub. For instance, [the dbt_datamocktool package](https://hub.getdbt.com/mjirv/dbt_datamocktool/latest/) is another useful package for unit testing dbt projects. We can create mock CSV seeds to stand in for the sources and refs that your models use and test that the model produces the desired output. That would be useful to mock testing data for your dbt project.
 
 ## Summary
 

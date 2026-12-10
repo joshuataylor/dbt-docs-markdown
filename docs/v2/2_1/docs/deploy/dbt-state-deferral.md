@@ -6,11 +6,13 @@ By default, dbt State defers to your production environment. You only need to co
 
 * **dbt platform**: To defer to an environment other than the default (for example, staging), add `defer-env-id` to the `dbt-cloud` block in `dbt_project.yml`. Refer to [Configure the dbt platform CLI](../platform/dbt-cli-installation.md) for more information.
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yaml
   dbt-cloud:
+
     project-id: <your-project-id>
+
     defer-env-id: <your-environment-id>
   ```
 
@@ -24,10 +26,15 @@ By default, dbt State defers to your production environment. You only need to co
 
   ```yaml
   my_project:
+
     outputs:
+
       uat:
+
         type: snowflake
+
         # ... connection settings
+
         defer_to_target: staging
   ```
 
@@ -50,10 +57,11 @@ This feature is for **self-managed deployments**, meaning you orchestrate dbt ru
 * dbt State is enabled for your project.
 * `project-id` is set in the `dbt-cloud` block in `dbt_project.yml`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 dbt-cloud:
+
   project-id: <your-project-id>
 ```
 
@@ -67,19 +75,21 @@ If you have multiple projects or orgs that use dbt State, configure the `dbt-clo
 
 * **For dbt platform users with multiple projects**: Add `project-id` to identify which project dbt State should use.
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yaml
   dbt-cloud:
+
     project-id: <your-project-id>
   ```
 
 * **For self-managed deployments with multiple dbt State orgs**: Add `state-org-id` to identify which org dbt State should use.
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yaml
   dbt-cloud:
+
     state-org-id: <your-org-id>
   ```
 

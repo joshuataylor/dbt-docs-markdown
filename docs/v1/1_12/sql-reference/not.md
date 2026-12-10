@@ -25,21 +25,26 @@ Let’s dive into a practical example using the NOT operator.
 
 ```sql
 select
+
    payment_id,
+
    order_id,
+
    payment_method
+
 from {{ ref('payments') }}
+
 where payment_method not like '%card' 
 ```
 
 This simple query using the sample dataset [Jaffle Shop’s](https://github.com/dbt-labs/jaffle_shop) `payments` table is returning all rows whose `payment_method` is not a card-type (ex. gift card or credit card):
 
-| **payment\_id** | **order\_id** | **payment\_method** |
-| --------------- | ------------- | ------------------- |
-| 3               | 3             | coupon              |
-| 4               | 4             | coupon              |
-| 5               | 5             | bank\_transfer      |
-| 10              | 9             | bank\_transfer      |
+| **payment_id** | **order_id** | **payment_method** |
+| -------------- | ------------ | ------------------ |
+| 3              | 3            | coupon             |
+| 4              | 4            | coupon             |
+| 5              | 5            | bank_transfer      |
+| 10             | 9            | bank_transfer      |
 
 ## SQL NOT syntax in Snowflake, Databricks, BigQuery, and Redshift
 

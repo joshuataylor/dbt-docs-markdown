@@ -72,7 +72,7 @@ Choose a platform for configs such as:
 
 ## [Firebolt configurations](./resource-configs/firebolt-configs.md)
 
-[Configure Firebolt-specific settings for dbt models, including quote\_columns and other adapter options.](./resource-configs/firebolt-configs.md)
+[Configure Firebolt-specific settings for dbt models, including quote_columns and other adapter options.](./resource-configs/firebolt-configs.md)
 
 ## [Greenplum configurations](./resource-configs/greenplum-configs.md)
 
@@ -140,7 +140,7 @@ Choose a platform for configs such as:
 
 ## [Teradata configurations](./resource-configs/teradata-configs.md)
 
-[Configure Teradata-specific settings for dbt models, including quote\_columns and other adapter options.](./resource-configs/teradata-configs.md)
+[Configure Teradata-specific settings for dbt models, including quote_columns and other adapter options.](./resource-configs/teradata-configs.md)
 
 ## [Upsolver configurations](./resource-configs/upsolver-configs.md)
 
@@ -148,7 +148,7 @@ Choose a platform for configs such as:
 
 ## [Vertica configurations](./resource-configs/vertica-configs.md)
 
-[Configure Vertica-specific settings for dbt models, including incremental model configurations and supported on\_schema\_change options.](./resource-configs/vertica-configs.md)
+[Configure Vertica-specific settings for dbt models, including incremental model configurations and supported on_schema_change options.](./resource-configs/vertica-configs.md)
 
 ## [IBM watsonx.data Presto configurations](./resource-configs/watsonx-presto-config.md)
 

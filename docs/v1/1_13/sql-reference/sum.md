@@ -18,24 +18,29 @@ Let’s take a look at a practical example using the SUM function below.
 
 ### SUM example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle\_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select
+
 	customer_id,
+
 	sum(order_amount) as all_orders_amount
+
 from {{ ref('orders') }}
+
 group by 1
+
 limit 3
 ```
 
 This simple query is returning the summed amount of all orders for a customer in the Jaffle Shop’s `orders` table:
 
-| customer\_id | all\_orders\_amount |
-| ------------ | ------------------- |
-| 1            | 33                  |
-| 3            | 65                  |
-| 94           | 24                  |
+| customer_id | all_orders_amount |
+| ----------- | ----------------- |
+| 1           | 33                |
+| 3           | 65                |
+| 94          | 24                |
 
 ## SQL SUM function syntax in Snowflake, Databricks, BigQuery, and Redshift
 

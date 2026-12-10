@@ -26,11 +26,11 @@
 
 ## [Build seeds in a schema outside target schema](../faqs/Seeds/seed-custom-schemas.md)
 
-[Use schema config in your dbt\_project.yml file](../faqs/Seeds/seed-custom-schemas.md)
+[Use schema config in your dbt_project.yml file](../faqs/Seeds/seed-custom-schemas.md)
 
 ## [Set a datatype for a column in seed](../faqs/Seeds/seed-datatypes.md)
 
-[Use column\_types to set a datatype](../faqs/Seeds/seed-datatypes.md)
+[Use column_types to set a datatype](../faqs/Seeds/seed-datatypes.md)
 
 ## [Use hooks to run with seeds](../faqs/Seeds/seed-hooks.md)
 

@@ -34,6 +34,7 @@ Add the following to your shell profile. This example uses `dbto`, but you can c
 
 ```shell
 # ~/.zshrc or ~/.bashrc
+
 alias dbto='uvx --from dbt-oss dbt'
 ```
 

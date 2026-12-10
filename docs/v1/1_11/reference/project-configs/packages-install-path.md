@@ -1,6 +1,6 @@
 # packages-install-path
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 packages-install-path: directorypath
@@ -18,7 +18,7 @@ By default, dbt will install packages in the `dbt_packages` directory, i.e. `pac
 
 ### Install packages in a subdirectory named `packages` instead of `dbt_packages`
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 packages-install-path: packages

@@ -4,9 +4,13 @@ models/\<schema>.yml
 
 ```yml
 
+
 models:
+
   - name: model_name
+
     config:
+
       access: private | protected | public # changed to config in v1.10
 ```
 
@@ -18,49 +22,66 @@ There are multiple approaches to configuring access:
 
 * In `properties.yml` using the older method (dbt v 1.9 and older), top-level — directly under the model:
 
-  models/properties\_my\_public\_model.yml
+  models/properties_my_public_model.yml
 
   ```yml
 
+
   models:
+
     - name: my_public_model
+
       access: public
+
       
   ```
 
 * In `properties.yml` using the latest method (for v1.10 or higher). Use either the older method or the latest method, but not both for the same model:
 
-  models/properties\_my\_public\_model.yml
+  models/properties_my_public_model.yml
 
   ```yml
 
+
   models:
+
     - name: my_public_model
+
       config:
+
         access: public
+
       
   ```
 
 * In `dbt_project.yml`:
 
-  dbt\_project.yml
+  dbt_project.yml
 
   ```yml
   models:
+
     my_project_name:
+
       subfolder_name:
+
         +group: my_group
+
         +access: private  # sets default for all models in this subfolder
   ```
 
 * In the `my_public_model.sql` file:
 
-  models/my\_public\_model.sql
+  models/my_public_model.sql
 
   ```sql
   -- models/my_public_model.sql
 
+
+
   {{ config(access = "public") }}
+
+
 
   select ...
   ```
@@ -83,9 +104,13 @@ If you try to reference a model outside of its supported access, you will see an
 
 ```shell
 dbt run -s marketing_model
+
 ...
+
 dbt.exceptions.DbtReferenceError: Parsing Error
+
   Node model.jaffle_shop.marketing_model attempted to reference node model.jaffle_shop.finance_model, 
+
   which is not allowed because the referenced node is private to the finance group.
 ```
 

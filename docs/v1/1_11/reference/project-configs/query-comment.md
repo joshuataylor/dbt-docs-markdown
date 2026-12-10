@@ -1,6 +1,6 @@
 # query-comment
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 query-comment: string
@@ -8,16 +8,23 @@ query-comment: string
 
 The `query-comment` configuration also accepts a dictionary input, like so:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   my_dbt_project:
+
     +materialized: table
 
+
+
 query-comment:
+
   comment: string
+
   append: true | false
+
   job-label: true | false  # BigQuery only
 ```
 
@@ -37,10 +44,15 @@ By default, dbt automatically inserts a JSON comment in each query it runs. This
 
   ```sql
   /* {"app": "dbt", "dbt_version": "1.10.0rc2", "profile_name": "debug",
+
       "target_name": "dev", "node_id": "model.dbt2.my_model"} */
 
+
+
   create view analytics.analytics.orders as (
+
       select ...
+
     );
   ```
 
@@ -59,7 +71,7 @@ This syntax is useful on databases like Snowflake which [remove leading SQL comm
 
 The following example injects a comment that reads `/* executed by dbt */` into the header of the SQL queries that dbt runs.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 query-comment: "executed by dbt"
@@ -70,12 +82,14 @@ query-comment: "executed by dbt"
 ```sql
 /* executed by dbt */
 
+
+
 select ...
 ```
 
 ### Disable query comments
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 query-comment:
@@ -83,7 +97,7 @@ query-comment:
 
 Or:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 query-comment: null
@@ -93,7 +107,7 @@ query-comment: null
 
 The following example injects a comment that varies based on the configured `user` specified in the active dbt target.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 query-comment: "run by {{ target.user }} in dbt"
@@ -104,6 +118,8 @@ query-comment: "run by {{ target.user }} in dbt"
 ```sql
 /* run by drew in dbt */
 
+
+
 select ...
 ```
 
@@ -113,11 +129,13 @@ The following example uses the dictionary syntax to append (rather than prepend)
 
 Note that the `comment:` field is omitted to allow the default to be appended.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 query-comment:
+
   append: True
 ```
 
@@ -125,7 +143,9 @@ query-comment:
 
 ```sql
 select ...
+
 /* {"app": "dbt", "dbt_version": "1.6.0rc2", "profile_name": "debug", "target_name": "dev", "node_id": "model.dbt2.my_model"} */
+
 ;
 ```
 
@@ -133,11 +153,13 @@ select ...
 
 If `query-comment.job-label` is set to true, dbt will include the query comment items, if a dictionary, or the comment string, as job labels on the query it executes. These will be included in addition to labels specified in the [BigQuery-specific config](./query-comment.md#bigquery-include-query-comment-items-as-job-labels).
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 query-comment:
+
   job-label: True
 ```
 
@@ -145,12 +167,15 @@ query-comment:
 
 The following example uses the dictionary syntax to append (rather than prepend) a comment that varies based on the configured `user` specified in the active dbt target.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 
+
 query-comment:
+
   comment: "run by {{ target.user }} in dbt"
+
   append: True
 ```
 
@@ -158,7 +183,9 @@ query-comment:
 
 ```sql
 select ...
+
 /* run by drew in dbt */
+
 ;
 ```
 
@@ -166,20 +193,25 @@ select ...
 
 The `query-comment` config can reference macros in your dbt project. Simply create a macro with any name (`query_comment` is a good start!) in your `macros` directory, like so:
 
-macros/query\_comment.sql
+macros/query_comment.sql
 
 ```jinja2
 
+
 {% macro query_comment() %}
 
+
+
   dbt {{ dbt_version }}: running {{ node.unique_id }} for target {{ target.name }}
+
+
 
 {% endmacro %}
 ```
 
 Then call the macro in your `dbt_project.yml` file. Make sure you quote the macro to avoid the YAML parser from trying to interpret the `{` as the start of a dictionary.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 query-comment: "{{ query_comment() }}"
@@ -189,40 +221,65 @@ query-comment: "{{ query_comment() }}"
 
 The following example shows a JSON query comment which can be parsed to understand the performance characteristics of your dbt project.
 
-macros/query\_comment.sql
+macros/query_comment.sql
 
 ```jinja2
 {% macro query_comment(node) %}
+
     {%- set comment_dict = {} -%}
+
     {%- do comment_dict.update(
+
         app='dbt',
+
         dbt_version=dbt_version,
+
         profile_name=target.get('profile_name'),
+
         target_name=target.get('target_name'),
+
     ) -%}
+
     {%- if node is not none -%}
+
       {%- do comment_dict.update(
+
         file=node.original_file_path,
+
         node_id=node.unique_id,
+
         node_name=node.name,
+
         resource_type=node.resource_type,
+
         package_name=node.package_name,
+
         relation={
+
             "database": node.database,
+
             "schema": node.schema,
+
             "identifier": node.identifier
+
         }
+
       ) -%}
+
     {% else %}
+
       {%- do comment_dict.update(node_id='internal') -%}
+
     {%- endif -%}
+
     {% do return(tojson(comment_dict)) %}
+
 {% endmacro %}
 ```
 
 As above, call this macro as follows:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 query-comment: "{{ query_comment(node) }}"
@@ -234,17 +291,17 @@ The following context variables are available when generating a query comment:
 
 | Context Variable | Description                                                                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| dbt\_version     | The version of dbt being used. For details about release versioning, refer to [Versioning](../commands/version.md#versioning). |
-| env\_var         | See [env\_var](../dbt-jinja-functions/env_var.md)                                                                              |
+| dbt_version      | The version of dbt being used. For details about release versioning, refer to [Versioning](../commands/version.md#versioning). |
+| env_var          | See [env_var](../dbt-jinja-functions/env_var.md)                                                                               |
 | modules          | See [modules](../dbt-jinja-functions/modules.md)                                                                               |
-| run\_started\_at | When the dbt invocation began                                                                                                                                 |
-| invocation\_id   | A unique ID for the dbt invocation                                                                                                                            |
+| run_started_at   | When the dbt invocation began                                                                                                                                 |
+| invocation_id    | A unique ID for the dbt invocation                                                                                                                            |
 | fromjson         | See [fromjson](../dbt-jinja-functions/fromjson.md)                                                                             |
 | tojson           | See [tojson](../dbt-jinja-functions/tojson.md)                                                                                 |
 | log              | See [log](../dbt-jinja-functions/log.md)                                                                                       |
 | var              | See [var](../dbt-jinja-functions/var.md)                                                                                       |
 | target           | See [target](../dbt-jinja-functions/target.md)                                                                                 |
-| connection\_name | A string representing the internal name for the connection. This string is generated by dbt.                                                                  |
+| connection_name  | A string representing the internal name for the connection. This string is generated by dbt.                                                                  |
 | node             | A dictionary representation of the parsed node object. Use `node.unique_id`, `node.database`, `node.schema`, and so on.                                       |
 
 Note: The `var()` function in `query-comment` macros only access variables passed through the `--vars` argument in the CLI. Variables defined in the vars block of your `dbt_project.yml` are not accessible when generating query comments.

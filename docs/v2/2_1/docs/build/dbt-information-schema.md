@@ -46,6 +46,7 @@ By default, the `dbt.node_columns` table contains only YAML-declared columns for
 
   ```shell
   dbt build --write-catalog
+
   dbt build --static-analysis strict --write-catalog # to get inferred model column types and column-level lineage
   ```
 
@@ -69,6 +70,7 @@ Use `--info-schema-dir` or `DBT_ENGINE_INFO_SCHEMA_DIR` to write the Information
 
 ```shell
 dbt build --info-schema-dir /tmp/my_schema
+
 # writes to /tmp/my_schema/v1/
 ```
 
@@ -82,6 +84,7 @@ Use `dbt show --info <view>` to query a view directly from the CLI:
 
 ```shell
 dbt show --info models
+
 dbt show --info models --format json --limit 20
 ```
 
@@ -99,6 +102,7 @@ Point any Parquet-compatible tool at the files in `target/info_schema/v1/`. For 
 
 ```python
 import pandas as pd
+
 models = pd.read_parquet("target/info_schema/v1/dbt.models.parquet")
 ```
 
@@ -112,6 +116,7 @@ Set the `info_schema` version in `dbt_project.yml`. Currently, `1` is the only a
 
 ```yaml
 info_schema:
+
   version: 1
 ```
 

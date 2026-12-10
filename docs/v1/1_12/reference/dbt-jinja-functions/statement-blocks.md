@@ -8,14 +8,20 @@ We recommend using the [`run_query` macro](./run_query.md) instead of `statement
 
 `statement`s are SQL queries that hit the database and return results to your Jinja context. Here’s an example of a `statement` which gets all of the states from a users table.
 
-get\_states\_statement.sql
+get_states_statement.sql
 
 ```sql
 -- depends_on: {{ ref('users') }}
 
+
+
 {%- call statement('states', fetch_result=True) -%}
 
+
+
     select distinct state from {{ ref('users') }}
+
+
 
 {%- endcall -%}
 ```
@@ -28,18 +34,27 @@ statement(name=None, fetch_result=False, auto_begin=True)
 
 When executing a `statement`, dbt needs to understand how to resolve references to other dbt models or resources. If you are already `ref`ing the model outside of the statement block, the dependency will be automatically inferred, but otherwise you will need to [force the dependency](./ref.md#forcing-dependencies) with `-- depends_on`.
 
- Example using -- depends\_on
+ Example using -- depends_on
 
 ```sql
 -- depends_on: {{ ref('users') }}
 
+
+
 {% call statement('states', fetch_result=True) -%}
+
+
 
     select distinct state from {{ ref('users') }}
 
+
+
     /*
+
     The unique states are: {{ load_result('states')['data'] }}
+
     */
+
 {%- endcall %}
 ```
 
@@ -47,15 +62,26 @@ When executing a `statement`, dbt needs to understand how to resolve references 
 
 ```sql
 
+
 {% call statement('states', fetch_result=True) -%}
+
+
 
     select distinct state from {{ ref('users') }}
 
+
+
     /*
+
     The unique states are: {{ load_result('states')['data'] }}
+
     */
 
+
+
 {%- endcall %}
+
+
 
 select id * 2 from {{ ref('users') }}
 ```
@@ -74,11 +100,13 @@ Once the statement block has executed, the result set is accessible via the `loa
 
 For the above statement, that could look like:
 
-load\_states.sql
+load_states.sql
 
 ```sql
 {%- set states = load_result('states') -%}
+
 {%- set states_data = states['data'] -%}
+
 {%- set states_status = states['response'] -%}
 ```
 
@@ -89,10 +117,17 @@ states.sql
 ```python
 >>> log(states_data)
 
+
+
 [
+
   ['PA'],
+
   ['NY'],
+
   ['CA'],
+
 	...
+
 ]
 ```

@@ -38,7 +38,7 @@ For global command options that also apply to `dbt init`, refer to [Command line
 
 If you've just cloned or downloaded an existing dbt project, `dbt init` can still help you set up your connection profile so that you can start working quickly. It will prompt you for connection information, as above, and add a profile (using the `profile` name from the project) to your local `profiles.yml`, or create the file if it doesn't already exist.
 
-## profile\_template.yml
+## profile_template.yml
 
 `dbt init` knows how to prompt for connection information by looking for a file named `profile_template.yml`. It will look for this file in two places:
 
@@ -46,38 +46,64 @@ If you've just cloned or downloaded an existing dbt project, `dbt init` can stil
 
 * **Existing project:** If you're the maintainer of an existing project, and you want to help new users get connected to your database quickly and easily, you can include your own custom `profile_template.yml` in the root of your project, alongside `dbt_project.yml`. For common connection attributes, set the values in `fixed`; leave user-specific attributes in `prompts`, but with custom hints and defaults as you'd like.
 
-profile\_template.yml
+profile_template.yml
 
 ```yml
 fixed:
+
   account: abc123
+
   authenticator: externalbrowser
+
   database: analytics
+
   role: transformer
+
   type: snowflake
+
   warehouse: transforming
+
 prompts:
+
   target:
+
     type: string
+
     hint: your desired target name
+
   user:
+
     type: string
+
     hint: yourname@jaffleshop.com
+
   schema:
+
     type: string
+
     hint: usually dbt_<yourname>
+
   threads:
+
     hint: "your favorite number, 1-10"
+
     type: int
+
     default: 8
 ```
 
 ```text
 $ dbt init
+
 Running with dbt=1.0.0
+
 Setting up your profile.
+
 user (yourname@jaffleshop.com): summerintern@jaffleshop.com
+
 schema (usually dbt_<yourname>): dbt_summerintern
+
 threads (your favorite number, 1-10) [8]: 6
+
 Profile internal-snowflake written to /Users/intern/.dbt/profiles.yml using project's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
 ```

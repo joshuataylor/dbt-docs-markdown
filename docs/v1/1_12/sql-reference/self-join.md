@@ -14,9 +14,13 @@ No funny venn diagrams here—there’s actually even no special syntax for self
 
 ```text
 select
+
 	<fields>
+
 from <table_1> as t1
+
 [<join_type>] join <table_2> as t2
+
 on t1.id = t2.id
 ```
 
@@ -26,34 +30,41 @@ Since you can choose the dialect of join for a self join, you can specify if you
 
 Given a `products` table that looks likes this, where there exists both a primary key (`sku_id`) and foreign key (`parent_id`) to that primary key:
 
-| **sku\_id** | **sku\_name** | **parent\_id** |
-| ----------- | ------------- | -------------- |
-| 1           | Lilieth Bed   | 4              |
-| 2           | Holloway Desk | 3              |
-| 3           | Basic Desk    | null           |
-| 4           | Basic Bed     | null           |
+| **sku_id** | **sku_name**  | **parent_id** |
+| ---------- | ------------- | ------------- |
+| 1          | Lilieth Bed   | 4             |
+| 2          | Holloway Desk | 3             |
+| 3          | Basic Desk    | null          |
+| 4          | Basic Bed     | null          |
 
 And this query utilizing a self join to join `parent_name` onto skus:
 
 ```sql
 select
+
    products.sku_id,
+
    products.sku_name,
+
    products.parent_id,
+
    parents.sku_name as parent_name
+
 from {{ ref('products') }} as products
+
 left join {{ ref('products') }} as parents
+
 on products.parent_id = parents.sku_id
 ```
 
 This query utilizing a self join adds the `parent_name` of skus that have non-null `parent_ids`:
 
-| sku\_id | sku\_name     | parent\_id | parent\_name |
-| ------- | ------------- | ---------- | ------------ |
-| 1       | Lilieth Bed   | 4          | Basic Bed    |
-| 2       | Holloway Desk | 3          | Basic Desk   |
-| 3       | Basic Desk    | null       | null         |
-| 4       | Basic Bed     | null       | null         |
+| sku_id | sku_name      | parent_id | parent_name |
+| ------ | ------------- | --------- | ----------- |
+| 1      | Lilieth Bed   | 4         | Basic Bed   |
+| 2      | Holloway Desk | 3         | Basic Desk  |
+| 3      | Basic Desk    | null      | null        |
+| 4      | Basic Bed     | null      | null        |
 
 ## SQL self join use cases
 

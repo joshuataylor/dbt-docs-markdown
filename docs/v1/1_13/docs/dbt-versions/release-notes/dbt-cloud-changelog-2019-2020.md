@@ -47,7 +47,7 @@ This release adds a few new pieces of connective tissue, notably OAuth for BigQu
 * User can OAuth for BigQuery in profile credentials
 * Adding SparkAdapter backend models, mappers, and services
 * Added BigQuery OAuth integration
-* Adding db index for owner\_thread\_id
+* Adding db index for owner_thread_id
 
 #### Fixed
 
@@ -73,7 +73,7 @@ This release adds support for triggering runs with overridden attributes via the
 * Support BigQuery retry configs with value 0
 * Prevent web IDE from crashing after running an invalid dbt command
 * Apply additional log scrubbing to filter short-lived git credentials
-* Fix older migration to make auth\_url field nullable
+* Fix older migration to make auth_url field nullable
 * Support paths in GitLab instance URL
 * Fix for auth token request url in GitLab oauth flow
 
@@ -305,7 +305,7 @@ This release includes dbt 0.17.0 and a number of IDE quality of life improvement
 
 * Added dbt 0.17.0
 * Added the ability to create a new folder in the IDE
-* Added gitignore status to file system and display dbt artifacts, including directories dbt\_modules, logs, and target
+* Added gitignore status to file system and display dbt artifacts, including directories dbt_modules, logs, and target
 * (Cloud only) Added rollbar and update some various error handling clean up
 * (On-premises only) Admin site: allow Repository's Pull Request Template field to be blank
 * (On-premises only) Added AWS KMS support
@@ -385,7 +385,7 @@ This version adds some new permission sets, and a new release candidate of dbt.
 #### Fixed
 
 * Removed .sql from CSV download filename
-* Fixed breaking JobDefinition API with new param custom\_branch\_only
+* Fixed breaking JobDefinition API with new param custom_branch_only
 * Fixed Studio IDE query table column heading casing
 
 ***
@@ -399,7 +399,7 @@ This release includes bugfixes around how permissions are applied to runs and ru
 #### Fixed
 
 * Fixed permission checks around Runs and Run Steps, this should only affect Enterprise accounts with per-project permissions.
-* Fixed receiving arbitrary remote\_url when creating a git url repository.
+* Fixed receiving arbitrary remote_url when creating a git url repository.
 * Fixed issue when handling non-resource specific errors from RPC server in Studio IDE.
 * Fixed a bug where the scheduler would stop if the database went away.
 * Fixed IDE query results table not supporting horizontal scrolling.

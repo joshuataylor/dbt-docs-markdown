@@ -2,7 +2,7 @@ On this page
 
 # dbt + Machine Learning: What makes a great baton pass?
 
-March 10, 2022 · 11 min read
+March 10, 2022 · 12 min read
 
 [![Sung Won Chung](/img/blog/authors/sung.jpeg)](./authors/sung-chung.md)
 

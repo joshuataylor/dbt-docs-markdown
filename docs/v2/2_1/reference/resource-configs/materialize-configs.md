@@ -16,20 +16,25 @@ Enable the configuration of [clusters](https://github.com/MaterializeInc/materia
 
 The default [cluster](https://materialize.com/docs/overview/key-concepts/#clusters) that is used to maintain materialized views or indexes can be configured in your [profile](../../docs/local/profiles.yml.md) using the `cluster` connection parameter. To override the cluster that is used for specific models (or groups of models), use the `cluster` configuration parameter.
 
-my\_view\_cluster.sql
+my_view_cluster.sql
 
 ```sql
 {{ config(materialized='materializedview', cluster='not_default') }}
 
+
+
 select ...
 ```
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   project_name:
+
     +materialized: materializedview
+
     +cluster: not_default
 ```
 
@@ -50,21 +55,28 @@ Materialized views (`materializedview`), views (`view`) and sources (`source`) m
 * `cluster` (string, optional): the cluster to use to create the index. If unspecified, indexes will be created in the cluster used to create the materialization.
 * `default` (bool, optional): Default: `False`. If set to `True`, creates a default index that uses all columns.
 
-my\_view\_index.sql
+my_view_index.sql
 
 ```sql
 {{ config(materialized='view',
+
           indexes=[{'columns': ['col_a'], 'cluster': 'cluster_a'}]) }}
+
           indexes=[{'columns': ['symbol']}]) }}
+
+
 
 select ...
 ```
 
-my\_view\_default\_index.sql
+my_view_default_index.sql
 
 ```sql
 {{ config(materialized='view',
+
     indexes=[{'default': True}]) }}
+
+
 
 select ...
 ```
@@ -73,11 +85,14 @@ select ...
 
 If you set the optional `--store-failures` flag or [`store_failures` config](./store_failures.md), dbt will create a materialized view for each configured test that can keep track of failures over time. By default, test views are created in a schema suffixed with `dbt_test__audit`. To specify a custom suffix, use the `schema` config.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 data_tests:
+
   project_name:
+
     +store_failures: true
+
     +schema: test
 ```

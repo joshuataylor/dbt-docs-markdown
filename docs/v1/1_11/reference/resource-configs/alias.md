@@ -10,12 +10,15 @@ For example, if you have a model that calculates `sales_total` and want to give 
 
 In the `dbt_project.yml` file, the following example sets a default `alias` for the `sales_total` model at the project level:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   your_project:
+
     sales_total:
+
       +alias: sales_dashboard
 ```
 
@@ -25,19 +28,25 @@ models/properties.yml
 
 ```yml
 
+
 models:
+
   - name: sales_total
+
     config:
+
       alias: sales_dashboard
 ```
 
 The following assigns the `alias` directly in the In `models/sales_total.sql` file:
 
-models/sales\_total.sql
+models/sales_total.sql
 
 ```sql
 {{ config(
+
     alias="sales_dashboard"
+
 ) }}
 ```
 
@@ -49,12 +58,15 @@ Configure a seed's alias in your project file (`dbt_project.yml`) or a propertie
 
 In the `dbt_project.yml` file at the project level:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   your_project:
+
     product_categories:
+
       +alias: categories_data
 ```
 
@@ -64,9 +76,13 @@ seeds/properties.yml
 
 ```yml
 
+
 seeds:
+
   - name: product_categories
+
     config:
+
       alias: categories_data
 ```
 
@@ -74,12 +90,15 @@ This would return the name `analytics.finance.categories_data` in the database.
 
 In the following second example, the seed at `seeds/country_codes.csv` will be built as a table named `country_mappings`.
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 seeds:
+
   jaffle_shop:
+
     country_codes:
+
       +alias: country_mappings
 ```
 
@@ -91,34 +110,43 @@ The following examples demonstrate how to `alias` a snapshot named `your_snapsho
 
 In the `dbt_project.yml` file at the project level:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 snapshots:
+
   your_project:
+
     your_snapshot:
+
       +alias: the_best_snapshot
 ```
 
 In the `snapshots/snapshot_name.yml` file:
 
-snapshots/snapshot\_name.yml
+snapshots/snapshot_name.yml
 
 ```yml
 
+
 snapshots:
+
   - name: your_snapshot_name
+
     config:
+
       alias: the_best_snapshot
 ```
 
 In `snapshots/your_snapshot.sql` file:
 
-snapshots/your\_snapshot.sql
+snapshots/your_snapshot.sql
 
 ```sql
 {{ config(
+
     alias="the_best_snapshot"
+
 ) }}
 ```
 
@@ -132,11 +160,13 @@ The following examples demonstrate how to `alias` a unique data test named `orde
 
 In the `dbt_project.yml` file at the project level:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 data_tests:
+
   your_project:
+
     +alias: unique_order_id_test
 ```
 
@@ -146,23 +176,33 @@ models/properties.yml
 
 ```yml
 models:
+
   - name: orders
+
     columns:
+
       - name: order_id
+
         data_tests:
+
           - unique:
+
               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+
                 alias: unique_order_id_test
 ```
 
 In `tests/unique_order_id_test.sql` file:
 
-tests/unique\_order\_id\_test.sql
+tests/unique_order_id_test.sql
 
 ```sql
 {{ config(
+
     alias="unique_order_id_test",
+
     severity="error"
+
 ) }}
 ```
 
@@ -176,12 +216,15 @@ The following examples demonstrate how to `alias` a function named `calculate_ta
 
 In the `dbt_project.yml` file at the project level:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 functions:
+
   your_project:
+
     calculate_tax:
+
       +alias: tax_calculator
 ```
 
@@ -191,18 +234,23 @@ functions/properties.yml
 
 ```yml
 functions:
+
   - name: calculate_tax
+
     config:
+
       alias: tax_calculator
 ```
 
 In `functions/calculate_tax.sql`:
 
-functions/calculate\_tax.sql
+functions/calculate_tax.sql
 
 ```sql
 {{ config(
+
     alias="tax_calculator"
+
 ) }}
 ```
 

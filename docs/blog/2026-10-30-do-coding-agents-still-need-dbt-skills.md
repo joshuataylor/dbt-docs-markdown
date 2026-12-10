@@ -34,7 +34,7 @@ I wanted something closer to a real analytics engineering job than a set of task
 
 ### The data
 
-I used the [Formula 1 World Championship dataset](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) from Kaggle, which is a copy of the old Ergast F1 database (hence the stg\_ergast model names later on): 14 relational tables covering every race from 1950 to 2024, about 700,000 rows in total, including 589,000 lap times. I loaded everything into Snowflake as text, exactly as it appeared in the CSVs, so cleaning and typing were part of the work. The agents built against dbt v2.
+I used the [Formula 1 World Championship dataset](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020) from Kaggle, which is a copy of the old Ergast F1 database (hence the stg_ergast model names later on): 14 relational tables covering every race from 1950 to 2024, about 700,000 rows in total, including 589,000 lap times. I loaded everything into Snowflake as text, exactly as it appeared in the CSVs, so cleaning and typing were part of the work. The agents built against dbt v2.
 
 F1 data is full of traps that don't look like traps:
 

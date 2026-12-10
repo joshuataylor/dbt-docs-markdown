@@ -39,12 +39,20 @@ Private connection endpoints can't connect across cloud providers (AWS, Azure, a
    ```text
    Subject: New AWS Multi-Tenant PrivateLink Request
 
+
+
    - Type: Teradata
+
    - dbt platform account URL:
+
    - Display name (appears in the dbt connection dropdown):
+
    - VPC Endpoint Service Name:
+
    - Port: 1025 (change if not default)
+
    - Teradata AWS Region (for example, us-east-1, eu-west-2):
+
    - dbt AWS multi-tenant environment (US, EMEA, AU, JP):
    ```
 

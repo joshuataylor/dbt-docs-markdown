@@ -20,7 +20,7 @@ To the extent possible, dbt tries to abstract away the complexity of table forma
 
 [![](/img/icons/dbt-icon.svg)](./catalogs-yml.md)
 
-#### [Using table\_format + catalogs.yml](./catalogs-yml.md)
+#### [Using table_format + catalogs.yml](./catalogs-yml.md)
 
 [dbt support for Iceberg + catalogs](./catalogs-yml.md)
 

@@ -85,11 +85,17 @@ Let’s do the same thing with simple SQL query:
 
 ```sql
 select 
+
   order_id, 
+
   sum(amount) as total_order_amount
+
 from order_items
+
 where 
+
   date_trunc('year', ordered_at) = '2025-01-01'
+
 group by 1
 ```
 
@@ -175,9 +181,13 @@ Let’s think of a simple example SQL statement:
 
 ```sql
 select 
+
   *
+
 from a
+
 join b on a.id = b.a_id
+
 join c on b.id = c.b_id
 ```
 

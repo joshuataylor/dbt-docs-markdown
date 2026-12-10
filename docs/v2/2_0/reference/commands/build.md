@@ -68,8 +68,11 @@ To disable a single check rather than the entire gate, set `enabled: false` on t
 
 ```yaml
 checks:
+
   - name: all_models_have_descriptions
+
     config:
+
       enabled: false
 ```
 
@@ -87,10 +90,16 @@ models.sql
 
 ```jinja
 {{ config(
+
     pre_hook = [
+
         "alter external table {{ source('sys', 'customers').render() }} refresh"
+
     ]
+
 ) }}
+
+
 
 select ...
 ```
@@ -111,29 +120,54 @@ Unit tests and data tests can be selected using `--select test_type:unit` or `--
 
 ```text
 $ dbt build
+
 Running with dbt=1.9.0-b2
+
 Found 1 model, 4 tests, 1 snapshot, 1 analysis, 341 macros, 0 operations, 1 seed file, 2 sources, 2 exposures
 
+
+
 18:49:43 | Concurrency: 1 threads (target='dev')
+
 18:49:43 |
+
 18:49:43 | 1 of 7 START seed file dbt_jcohen.my_seed............................ [RUN]
+
 18:49:43 | 1 of 7 OK loaded seed file dbt_jcohen.my_seed........................ [INSERT 2 in 0.09s]
+
 18:49:43 | 2 of 7 START view model dbt_jcohen.my_model.......................... [RUN]
+
 18:49:43 | 2 of 7 OK created view model dbt_jcohen.my_model..................... [CREATE VIEW in 0.12s]
+
 18:49:43 | 3 of 7 START test not_null_my_seed_id................................ [RUN]
+
 18:49:43 | 3 of 7 PASS not_null_my_seed_id...................................... [PASS in 0.05s]
+
 18:49:43 | 4 of 7 START test unique_my_seed_id.................................. [RUN]
+
 18:49:43 | 4 of 7 PASS unique_my_seed_id........................................ [PASS in 0.03s]
+
 18:49:43 | 5 of 7 START snapshot snapshots.my_snapshot.......................... [RUN]
+
 18:49:43 | 5 of 7 OK snapshotted snapshots.my_snapshot.......................... [INSERT 0 5 in 0.27s]
+
 18:49:43 | 6 of 7 START test not_null_my_model_id............................... [RUN]
+
 18:49:43 | 6 of 7 PASS not_null_my_model_id..................................... [PASS in 0.03s]
+
 18:49:43 | 7 of 7 START test unique_my_model_id................................. [RUN]
+
 18:49:43 | 7 of 7 PASS unique_my_model_id....................................... [PASS in 0.02s]
+
 18:49:43 |
+
 18:49:43 | Finished running 1 seed, 1 view model, 4 tests, 1 snapshot in 1.01s.
 
+
+
 Completed successfully
+
+
 
 Done. PASS=7 WARN=0 ERROR=0 SKIP=0 TOTAL=7
 ```
@@ -146,7 +180,10 @@ The `build` command builds [user-defined functions](../../docs/build/udfs.md) as
 
 ```bash
 dbt build --select "resource_type:function"
+
 dbt-fusion 2.0.1
+
  Succeeded [  0.98s] function dbt_schema.whoami (function)
+
  Succeeded [  1.12s] function dbt_schema.area_of_circle (function)
 ```

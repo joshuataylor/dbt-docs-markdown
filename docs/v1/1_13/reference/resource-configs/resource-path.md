@@ -6,10 +6,15 @@ It represents the nested dictionary keys that provide the path to a directory of
 
 ```yml
 resource_type:
+
   project_name:
+
     directory_name:
+
       subdirectory_name:
+
         instance_of_resource_type (by name):
+
           ...
 ```
 
@@ -21,10 +26,11 @@ The following examples are mostly for models and a source, but the same concepts
 
 To apply a configuration to all models, do not use a `<resource-path>`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 models:
+
   +enabled: false # this will disable all models (not a thing you probably want to do)
 ```
 
@@ -32,13 +38,17 @@ models:
 
 To apply a configuration to all models in *your* project only, use your [project name](../project-configs/name.md) as the `<resource-path>`:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     +enabled: false # this will apply to all models in your project, but not any installed packages
 ```
 
@@ -46,14 +56,19 @@ models:
 
 To apply a configuration to all models in a subdirectory of your project, e.g. `staging`, nest the directory under the project name:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     staging:
+
       +enabled: false # this will apply to all models in the `staging/` directory of your project
 ```
 
@@ -61,9 +76,13 @@ In the following project, this would apply to models in the `staging/` directory
 
 ```text
 .
+
 ├── dbt_project.yml
+
 └── models
+
     ├── marts
+
     └── staging
 ```
 
@@ -71,16 +90,23 @@ In the following project, this would apply to models in the `staging/` directory
 
 To apply a configuration to a specific model, nest the full path under the project name. For a model at `/staging/stripe/payments.sql`, this would look like:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yml
 name: jaffle_shop
 
+
+
 models:
+
   jaffle_shop:
+
     staging:
+
       stripe:
+
         payments:
+
           +enabled: false # this will apply to only one model
 ```
 
@@ -88,17 +114,29 @@ In the following project, this would only apply to the `payments` model:
 
 ```text
 .
+
 ├── dbt_project.yml
+
 └── models
+
     ├── marts
+
     │   └── core
+
     │       ├── dim_customers.sql
+
     │       └── fct_orders.sql
+
     └── staging
+
         ├── jaffle_shop
+
         │   ├── customers.sql
+
         │   └── orders.sql
+
         └── stripe
+
             └── payments.sql
 ```
 
@@ -106,13 +144,18 @@ In the following project, this would only apply to the `payments` model:
 
 To disable a source table nested in a YAML file in a subfolder, you will need to supply the subfolder(s) within the path to that YAML file, as well as the source name and the table name in the `dbt_project.yml` file. The following example shows how to disable a source table nested in a YAML file in a subfolder:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 sources:
+
   your_project_name:
+
     subdirectory_name:
+
       source_name:
+
         source_table_name:
+
           +enabled: false
 ```

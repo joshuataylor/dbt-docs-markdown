@@ -22,19 +22,33 @@ ChatGPT can only infer so much, so tables with names and fields that resemble en
 
 ```sql
 create or replace TRANSIENT TABLE STAGING.BASE.STG_STAFF_MEMBER (
+
       ID NUMBER(38,0),
+
       CREATEDATETIME TIMESTAMP_NTZ(9),
+
       UPDATEDATETIME TIMESTAMP_NTZ(9),
+
       VERSION NUMBER(38,0),
+
       FIRSTNAME VARCHAR(16777216),
+
       JOBTITLE VARCHAR(16777216),
+
       LASTNAME VARCHAR(16777216),
+
       MIDDLENAME VARCHAR(16777216),
+
       ISCAREADMIN BOOLEAN,
+
       ISARCHIVED BOOLEAN,
+
       ADDRESSID VARCHAR(16777216),
+
       ENTERPRISEID VARCHAR(16777216),
+
       ISDELETED BOOLEAN
+
 );
 ```
 
@@ -55,55 +69,106 @@ And the output of this simple prompt is nothing short of amazing:
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: STAFF_MEMBER
+
     description: This table contains information about the staff members.
+
     columns:
+
       - name: ID
+
         description: The unique identifier for the staff member.
+
         tests:
+
           - unique
+
           - not_null
+
       - name: CREATEDATETIME
+
         description: The timestamp when the record was created.
+
         tests:
+
           - not_null
+
       - name: UPDATEDATETIME
+
         description: The timestamp when the record was last updated.
+
       - name: VERSION
+
         description: Version number of the record.
+
       - name: FIRSTNAME
+
         description: The first name of the staff member.
+
         tests:
+
           - not_null
+
       - name: JOBTITLE
+
         description: The job title of the staff member.
+
         tests:
+
           - not_null
+
       - name: LASTNAME
+
         description: The last name of the staff member.
+
         tests:
+
           - not_null
+
       - name: MIDDLENAME
+
         description: The middle name of the staff member.
+
       - name: ISCARADMIN
+
         description: Boolean value indicating if the staff member is a care administrator.
+
         tests:
+
           - accepted_values:
+
               values: ['true', 'false']
+
       - name: ISARCHIVED
+
         description: Boolean value indicating if the staff member record is archived.
+
         tests:
+
           - accepted_values:
+
               values: ['true', 'false']
+
       - name: COMMUNITYID
+
         description: Identifier for the community of the staff member.
+
       - name: ENTERPRISEID
+
         description: Identifier for the enterprise of the staff member.
+
       - name: ISDELETED
+
         description: Boolean value indicating if the staff member record is deleted.
+
         tests:
+
           - accepted_values:
+
               values: ['true', 'false']
 ```
 
@@ -115,13 +180,13 @@ A prompt for it would look something like:
 
 ## Specify details on generic tests in your prompts
 
-dbt has four built-in generic tests: unique, not\_null, accepted\_values and relationships. My approach to adding details on these to the prompts is one of ‘more is better’, as in it’s faster to just delete tests that I don’t need in certain fields than having to add them manually.
+dbt has four built-in generic tests: unique, not_null, accepted_values and relationships. My approach to adding details on these to the prompts is one of ‘more is better’, as in it’s faster to just delete tests that I don’t need in certain fields than having to add them manually.
 
-ChatGPT will throw unique and not\_null tests for mostly all columns that have ‘id’ in their name, and in my experience it adds them to a few more columns than it should, which is usually quick to fix.
+ChatGPT will throw unique and not_null tests for mostly all columns that have ‘id’ in their name, and in my experience it adds them to a few more columns than it should, which is usually quick to fix.
 
-Accepted\_values and relationships are slightly trickier but the model can be adjusted to account for these in fairly simple ways. My tips are:
+Accepted_values and relationships are slightly trickier but the model can be adjusted to account for these in fairly simple ways. My tips are:
 
-* accepted\_values: add extra detail to the schema like an extra keyword like ‘CATEGORICAL’ after the data type
+* accepted_values: add extra detail to the schema like an extra keyword like ‘CATEGORICAL’ after the data type
 * relationships: bind the relationships to fields with specific names. For better results, pass on a list of valid table names from your schema that it can refer to.
 
 One way of doing this is with a prompt like this:
@@ -133,65 +198,126 @@ Which results in the following output:
 ```yaml
 version: 2
 
+
+
 models:
+
   - name: STAFF_MEMBER
+
     description: This table contains information about the staff members.
+
     columns:
+
       - name: ID
+
         description: The unique identifier for the staff member.
+
         tests:
+
           - unique
+
           - not_null
+
       - name: CREATEDATETIME
+
         description: The timestamp when the record was created.
+
         tests:
+
           - not_null
+
       - name: UPDATEDATETIME
+
         description: The timestamp when the record was last updated.
+
       - name: VERSION
+
         description: Version number of the record.
+
       - name: FIRSTNAME
+
         description: The first name of the staff member.
+
         tests:
+
           - not_null
+
       - name: JOBTITLE
+
         description: The job title of the staff member. This is a categorical field.
+
         tests:
+
           - not_null
+
           - accepted_values:
+
               values: ['Job Title 1', 'Job Title 2', 'Job Title 3'] # replace these with actual job titles
+
       - name: LASTNAME
+
         description: The last name of the staff member.
+
         tests:
+
           - not_null
+
       - name: MIDDLENAME
+
         description: The middle name of the staff member.
+
       - name: ISCARADMIN
+
         description: Boolean value indicating if the staff member is a care administrator.
+
         tests:
+
           - accepted_values:
+
               values: ['true', 'false']
+
       - name: ISARCHIVED
+
         description: Boolean value indicating if the staff member record is archived.
+
         tests:
+
           - accepted_values:
+
               values: ['true', 'false']
+
       - name: COMMUNITYID
+
         description: Identifier for the community of the staff member.
+
         tests:
+
           - relationships:
+
               to: STAGING.COMMUNITY.ID # replace with actual reference table
+
               field: ID
+
       - name: ENTERPRISEID
+
         description: Identifier for the enterprise of the staff member.
+
         tests:
+
           - relationships:
+
               to: STAGING.ENTERPRISE.ID # replace with actual reference table
+
               field: ID
+
       - name: ISDELETED
+
         description: Boolean value indicating if the staff member record is deleted.
+
         tests:
+
           - accepted_values:
+
               values: ['true', 'false']
 ```
 

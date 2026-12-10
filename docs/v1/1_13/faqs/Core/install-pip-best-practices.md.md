@@ -25,8 +25,11 @@ We recommend using [virtual environments](https://docs.python-guide.org/dev/virt
 
 ```shell
 
+
 python3 -m venv dbt-env				# create the environment
+
 source dbt-env/bin/activate			# activate the environment for Mac and Linux
+
 dbt-env\Scripts\activate			# activate the environment for Windows
 ```
 
@@ -41,6 +44,7 @@ dbt installations are tested using the latest versions of `pip` and `setuptools`
 Before installing dbt, make sure you have the latest versions:
 
 ```shell
+
 
 python -m pip install --upgrade pip wheel setuptools
 ```

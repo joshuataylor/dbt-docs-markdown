@@ -41,26 +41,36 @@ Click the name of the adapter in the following table for more information about 
 
 The `incremental_strategy` config can either be defined in specific models or for all models in your `dbt_project.yml` file:
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +incremental_strategy: "insert_overwrite"
 ```
 
 or:
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{
+
   config(
+
     materialized='incremental',
+
     unique_key='date_day',
+
     incremental_strategy='delete+insert',
+
     ...
+
   )
+
 }}
+
+
 
 select ...
 ```
@@ -71,39 +81,57 @@ If you use the `merge` strategy and specify a `unique_key`, by default, dbt will
 
 On adapters which support the `merge` strategy, you may optionally pass a list of column names to a `merge_update_columns` config. In that case, dbt will update *only* the columns specified by the config, and keep the previous values of other columns.
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{
+
   config(
+
     materialized = 'incremental',
+
     unique_key = 'id',
+
     merge_update_columns = ['email', 'ip_address'],
+
     ...
+
   )
+
 }}
+
+
 
 select ...
 ```
 
 Alternatively, you can specify a list of columns to exclude from being updated by passing a list of column names to a `merge_exclude_columns` config.
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{
+
   config(
+
     materialized = 'incremental',
+
     unique_key = 'id',
+
     merge_exclude_columns = ['created_at'],
+
     ...
+
   )
+
 }}
+
+
 
 select ...
 ```
 
-### About incremental\_predicates
+### About incremental_predicates
 
 `incremental_predicates` is an advanced use of incremental models, where data volume is large enough to justify additional investments in performance. This config accepts a list of any valid SQL expression(s). dbt does not check the syntax of the SQL statements.
 
@@ -111,17 +139,29 @@ This an example of a model configuration in a `yml` file you might expect to see
 
 ```yml
 
+
 models:
+
   - name: my_incremental_model
+
     config:
+
       materialized: incremental
+
       unique_key: id
+
       # this will affect how the data is stored on disk, and indexed to limit scans
+
       cluster_by: ['session_start']  
+
       incremental_strategy: merge
+
       # this limits the scan of the existing table to the last 7 days of data
+
       incremental_predicates: ["DBT_INTERNAL_DEST.session_start > dateadd(day, -7, current_date)"]
+
       # `incremental_predicates` accepts a list of SQL statements. 
+
       # `DBT_INTERNAL_DEST` and `DBT_INTERNAL_SOURCE` are the standard aliases for the target table and temporary table, respectively, during an incremental run using the merge strategy. 
 ```
 
@@ -130,17 +170,31 @@ Alternatively, here are the same configurations configured within a model file:
 ```sql
 -- in models/my_incremental_model.sql
 
+
+
 {{
+
   config(
+
     materialized = 'incremental',
+
     unique_key = 'id',
+
     cluster_by = ['session_start'],  
+
     incremental_strategy = 'merge',
+
     incremental_predicates = [
+
       "DBT_INTERNAL_DEST.session_start > dateadd(day, -7, current_date)"
+
     ]
+
   )
+
 }}
+
+
 
 ...
 ```
@@ -149,14 +203,23 @@ This will template (in the `dbt.log` file) a `merge` statement like:
 
 ```sql
 merge into <existing_table> DBT_INTERNAL_DEST
+
     from <temp_table_with_new_records> DBT_INTERNAL_SOURCE
+
     on
+
         -- unique key
+
         DBT_INTERNAL_DEST.id = DBT_INTERNAL_SOURCE.id
+
         and
+
         -- custom predicate: limits data scan in the "old" data / existing table
+
         DBT_INTERNAL_DEST.session_start > dateadd(day, -7, current_date)
+
     when matched then update ...
+
     when not matched then insert ...
 ```
 
@@ -165,12 +228,21 @@ Limit the data scan of *upstream* tables within the body of their incremental mo
 ```sql
 with large_source_table as (
 
+
+
     select * from {{ ref('large_source_table') }}
+
     {% if is_incremental() %}
+
         where session_start >= dateadd(day, -3, current_date)
+
     {% endif %}
 
+
+
 ),
+
+
 
 ...
 ```
@@ -201,31 +273,53 @@ macros/append.sql
 ```sql
 {% macro get_incremental_append_sql(arg_dict) %}
 
+
+
   {% do return(some_custom_macro_with_sql(arg_dict["target_relation"], arg_dict["temp_relation"], arg_dict["unique_key"], arg_dict["dest_columns"], arg_dict["incremental_predicates"])) %}
 
+
+
 {% endmacro %}
+
+
+
 
 
 {% macro some_custom_macro_with_sql(target_relation, temp_relation, unique_key, dest_columns, incremental_predicates) %}
 
+
+
     {%- set dest_cols_csv = get_quoted_csv(dest_columns | map(attribute="name")) -%}
 
+
+
     insert into {{ target_relation }} ({{ dest_cols_csv }})
+
     (
+
         select {{ dest_cols_csv }}
+
         from {{ temp_relation }}
+
     )
+
+
 
 {% endmacro %}
 ```
 
-Define a model models/my\_model.sql:
+Define a model models/my_model.sql:
 
 ```sql
 {{ config(
+
     materialized="incremental",
+
     incremental_strategy="append",
+
 ) }}
+
+
 
 select * from {{ ref("some_model") }}
 ```
@@ -289,37 +383,60 @@ dbt won't validate user-defined strategies, it will just look for the macro by t
 
 For example, a user-defined strategy named `insert_only` can be defined and used with the following files:
 
-macros/my\_custom\_strategies.sql
+macros/my_custom_strategies.sql
 
 ```sql
 {% macro get_incremental_insert_only_sql(arg_dict) %}
 
+
+
   {% do return(some_custom_macro_with_sql(arg_dict["target_relation"], arg_dict["temp_relation"], arg_dict["unique_key"], arg_dict["dest_columns"], arg_dict["incremental_predicates"])) %}
 
+
+
 {% endmacro %}
+
+
+
 
 
 {% macro some_custom_macro_with_sql(target_relation, temp_relation, unique_key, dest_columns, incremental_predicates) %}
 
+
+
     {%- set dest_cols_csv = get_quoted_csv(dest_columns | map(attribute="name")) -%}
 
+
+
     insert into {{ target_relation }} ({{ dest_cols_csv }})
+
     (
+
         select {{ dest_cols_csv }}
+
         from {{ temp_relation }}
+
     )
+
+
 
 {% endmacro %}
 ```
 
-models/my\_model.sql
+models/my_model.sql
 
 ```sql
 {{ config(
+
     materialized="incremental",
+
     incremental_strategy="insert_only",
+
     ...
+
 ) }}
+
+
 
 ...
 ```
@@ -333,10 +450,12 @@ To use the `merge_null_safe` custom incremental strategy from the `example` pack
 * [Install the package](./packages.md#how-do-i-add-a-package-to-my-project)
 * Add the following macro to your project:
 
-macros/my\_custom\_strategies.sql
+macros/my_custom_strategies.sql
 
 ```sql
 {% macro get_incremental_merge_null_safe_sql(arg_dict) %}
+
     {% do return(example.get_incremental_merge_null_safe_sql(arg_dict)) %}
+
 {% endmacro %}
 ```

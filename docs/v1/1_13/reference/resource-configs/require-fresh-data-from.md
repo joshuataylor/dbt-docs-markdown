@@ -1,13 +1,16 @@
-# require\_fresh\_data\_from
+# require_fresh_data_from
 
 ## Project YAML file
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   <resource-path>:
+
     +state:
+
       require_fresh_data_from: any | all
 ```
 
@@ -17,9 +20,13 @@ models/\<filename>.yml
 
 ```yaml
 models:
+
   - name: my_model
+
     config:
+
       state:
+
         require_fresh_data_from: any | all
 ```
 
@@ -29,9 +36,13 @@ models/\<filename>.sql
 
 ```sql
 {{ config(
+
     state={
+
       "require_fresh_data_from": "any" | "all"
+
     }
+
 ) }}
 ```
 
@@ -54,23 +65,29 @@ models/\<filename>.sql
 
 Use `all` for a model that joins multiple sources and should only rebuild when every upstream dependency has updated:
 
-models/fct\_orders.yml
+models/fct_orders.yml
 
 ```yaml
 models:
+
   - name: fct_orders
+
     config:
+
       state:
+
         require_fresh_data_from: all
 ```
 
 ### Apply a project-wide default
 
-dbt\_project.yml
+dbt_project.yml
 
 ```yaml
 models:
+
   +state:
+
     require_fresh_data_from: all
 ```
 

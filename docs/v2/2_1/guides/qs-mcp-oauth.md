@@ -36,7 +36,7 @@ Only accounts with static subdomains (for example, `abc123` in `abc123.us1.dbt.c
 1. Log in to your dbt platform account.
 2. Go to **Account settings** and copy your **Access URL** (for example, `abc123.us1.dbt.com`).
 
-Multi-cell and DBT\_HOST format
+Multi-cell and DBT_HOST format
 
 * The `DBT_HOST` field accepts both `abc123.us1.dbt.com` and `https://abc123.us1.dbt.com`.
 
@@ -63,15 +63,25 @@ Multi-cell and DBT\_HOST format
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "YOUR-ACCESS-URL"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -88,7 +98,9 @@ Run this command, replacing `YOUR-ACCESS-URL` with your Access URL:
 
 ```shell
 claude mcp add dbt \
+
 -e DBT_HOST=YOUR-ACCESS-URL \
+
 -- uvx dbt-mcp
 ```
 
@@ -96,7 +108,9 @@ For example, if your Access URL is `abc123.us1.dbt.com`:
 
 ```shell
 claude mcp add dbt \
+
 -e DBT_HOST=abc123.us1.dbt.com \
+
 -- uvx dbt-mcp
 ```
 
@@ -119,15 +133,25 @@ VS Code uses `"servers"`, not `"mcpServers"`
 
 ```json
 {
+
   "servers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "YOUR-ACCESS-URL"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -139,6 +163,7 @@ To also run dbt platform CLI commands (`dbt run`, `dbt build`, `dbt test`, and m
 
 ```json
 "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
 "DBT_PATH": "/path/to/your/dbt/executable"
 ```
 
@@ -174,12 +199,19 @@ These variables expect hostnames or numeric IDs — not full URLs:
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=cloud.getdbt.com            # https://cloud.getdbt.com also works
+
 DBT_PROD_ENV_ID=54321
+
 DBT_USER_ID=123
 
+
+
 # ❌ Wrong — IDs must be numeric, not full URLs
+
 DBT_PROD_ENV_ID=https://cloud.getdbt.com/deploy/12345/projects/67890/environments/54321
+
 DBT_USER_ID=https://cloud.getdbt.com/settings/profile
 ```
 
@@ -203,20 +235,35 @@ Use the configuration below, replacing the placeholder values with your IDs from
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "cloud.getdbt.com",
+
         "DBT_TOKEN": "your-token-here",
+
         "DBT_PROD_ENV_ID": "12345",
+
         "DBT_DEV_ENV_ID": "67890",
+
         "DBT_USER_ID": "123",
+
         "DBT_ACCOUNT_ID": "99999"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -233,9 +280,13 @@ Run this command, replacing the placeholders with your actual values:
 
 ```bash
 claude mcp add dbt \
+
 -e DBT_HOST=cloud.getdbt.com \
+
 -e DBT_TOKEN=your-token-here \
+
 -e DBT_PROD_ENV_ID=12345 \
+
 -- uvx dbt-mcp
 ```
 
@@ -248,20 +299,35 @@ Add `-e DBT_DEV_ENV_ID=...` and `-e DBT_USER_ID=...` if you use `execute_sql`; a
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "cloud.getdbt.com",
+
         "DBT_TOKEN": "your-token-here",
+
         "DBT_PROD_ENV_ID": "12345",
+
         "DBT_DEV_ENV_ID": "67890",
+
         "DBT_USER_ID": "123",
+
         "DBT_ACCOUNT_ID": "99999"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -277,20 +343,35 @@ VS Code uses `"servers"`, not `"mcpServers"`
 
 ```json
 {
+
   "servers": {
+
     "dbt": {
+
       "command": "uvx",
+
       "args": ["dbt-mcp"],
+
       "env": {
+
         "DBT_HOST": "cloud.getdbt.com",
+
         "DBT_TOKEN": "your-token-here",
+
         "DBT_PROD_ENV_ID": "12345",
+
         "DBT_DEV_ENV_ID": "67890",
+
         "DBT_USER_ID": "123",
+
         "DBT_ACCOUNT_ID": "99999"
+
       }
+
     }
+
   }
+
 }
 ```
 
@@ -302,6 +383,7 @@ To also run dbt commands (`dbt run`, `dbt build`, `dbt test`, and more), add the
 
 ```json
 "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+
 "DBT_PATH": "/path/to/your/dbt/executable"
 ```
 
@@ -363,13 +445,21 @@ Can't find the uvx executable
 
 ```json
 {
+
   "mcpServers": {
+
     "dbt": {
+
       "command": "/full/path/to/uvx",
+
       "args": ["dbt-mcp"],
+
       "env": { }
+
     }
+
   }
+
 }
 ```
 
@@ -412,7 +502,7 @@ Server not starting
 * Invalid or expired authentication tokens — generate a new token and update your config.
 * Missing required environment variables for the toolset you're trying to use — see [Tool requirements](../docs/dbt-ai/setup-local-mcp.md#tool-requirements-at-a-glance).
 
-execute\_sql tool not working
+execute_sql tool not working
 
 **Symptoms:** The `execute_sql` tool returns an authentication error or is unavailable.
 
@@ -452,12 +542,19 @@ Pasting full URLs instead of IDs
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=cloud.getdbt.com            # https://cloud.getdbt.com also works
+
 DBT_PROD_ENV_ID=54321
+
 DBT_USER_ID=123
 
+
+
 # ❌ Wrong — IDs must be numeric, not full URLs
+
 DBT_PROD_ENV_ID=https://cloud.getdbt.com/deploy/12345/projects/67890/environments/54321
+
 DBT_USER_ID=https://cloud.getdbt.com/settings/profile
 ```
 
@@ -471,7 +568,9 @@ Multi-cell or static subdomain account connection issues
 
 ```bash
 # ✅ Correct
+
 DBT_HOST=abc123.us1.dbt.com
+
 DBT_ACCOUNT_ID=12345  # required for PAT-based auth
 ```
 

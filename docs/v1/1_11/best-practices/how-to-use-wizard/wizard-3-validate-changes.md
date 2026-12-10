@@ -26,6 +26,7 @@ Start by asking dbt Wizard to establish the scope before it runs commands or edi
 
 ```text
 Review my uncommitted changes. Explain which dbt resources changed, trace their
+
 downstream impact, and propose a validation plan. Do not edit files yet.
 ```
 
@@ -33,7 +34,9 @@ For a targeted review, name the resource and the behavior that must remain stabl
 
 ```text
 Validate the changes to fct_orders. Its grain must remain one row per order,
+
 order_total must not change for completed orders, and downstream finance models
+
 must still compile. Show me the validation plan before running it.
 ```
 
@@ -66,6 +69,7 @@ You can redirect the plan at any time. For example:
 
 ```text
 Do not build every downstream model. Build fct_orders and its first-degree
+
 children, then compile the rest of the downstream graph.
 ```
 
@@ -84,6 +88,7 @@ If a check fails, ask dbt Wizard to investigate the failure before changing the 
 
 ```text
 Explain whether this failure is caused by my code, existing warehouse data,
+
 or the validation environment. Do not weaken or remove the test.
 ```
 

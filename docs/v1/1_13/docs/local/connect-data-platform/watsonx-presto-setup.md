@@ -35,29 +35,54 @@ To connect dbt with watsonx.data Presto(java), you need to configure a profile i
 
 ```yaml
 my_project:
+
   outputs:
+
     software:
+
       type: watsonx_presto
+
       method: BasicAuth
+
       user: [user]
+
       password: [password]
+
       host: [hostname]
+
       catalog: [catalog_name]
+
       schema: [your dbt schema]
+
       port: [port number]
+
       threads: [1 or more]
+
       ssl_verify: path/to/certificate
 
+
+
     saas:
+
       type: watsonx_presto
+
       method: BasicAuth
+
       user: [user]
+
       password: [api_key]
+
       host: [hostname]
+
       catalog: [catalog_name]
+
       schema: [your dbt schema]
+
       port: [port number]
+
       threads: [1 or more]
+
+
 
   target: software
 ```

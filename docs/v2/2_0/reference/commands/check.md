@@ -20,6 +20,7 @@ Run one or more checks:
 
 ```shell
 dbt check all_models_have_descriptions
+
 dbt check all_models_have_descriptions public_models_have_owners
 ```
 
@@ -33,6 +34,7 @@ By default, `dbt check` shows up to 10 violation rows per check. On large projec
 
 ```shell
 dbt check --limit 50     # show up to 50 violations per check
+
 dbt check --limit -1     # show all violations
 ```
 

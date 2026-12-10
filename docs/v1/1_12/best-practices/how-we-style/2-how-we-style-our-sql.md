@@ -49,17 +49,31 @@ info
 ```sql
 with
 
+
+
 orders as (
 
+
+
     select
+
         order_id,
+
         customer_id,
+
         order_total,
+
         order_date
+
+
 
     from {{ ref('orders') }}
 
+
+
     where order_date >= '2020-01-01'
+
+
 
 )
 ```
@@ -79,11 +93,17 @@ orders as (
 
 ```sql
 {{
+
     config(
+
       materialized = 'table',
+
       sort = 'id',
+
       dist = 'id'
+
     )
+
 }}
 ```
 
@@ -92,18 +112,33 @@ orders as (
 ```sql
 with
 
+
+
 events as (
 
+
+
     ...
+
+
 
 ),
 
+
+
 {# CTE comments go here #}
+
 filtered_events as (
+
+
 
     ...
 
+
+
 )
+
+
 
 select * from filtered_events
 ```
@@ -113,77 +148,151 @@ select * from filtered_events
 ```sql
 with
 
+
+
 my_data as (
 
+
+
     select
+
         id,
+
         field_1,
+
         field_2,
+
         field_3,
+
         cancellation_date,
+
         expiration_date,
+
         start_date
+
+
 
     from {{ ref('my_data') }}
 
+
+
 ),
+
+
 
 some_cte as (
 
+
+
     select
+
         id,
+
         field_4,
+
         field_5
+
+
 
     from {{ ref('some_cte') }}
 
+
+
 ),
+
+
 
 some_cte_agg as (
 
+
+
     select
+
         id,
+
         sum(field_4) as total_field_4,
+
         max(field_5) as max_field_5
+
+
 
     from some_cte
 
+
+
     group by 1
+
+
 
 ),
 
+
+
 joined as (
 
+
+
     select
+
         my_data.field_1,
+
         my_data.field_2,
+
         my_data.field_3,
 
+
+
         -- use line breaks to visually separate calculations into blocks
+
         case
+
             when my_data.cancellation_date is null
+
                 and my_data.expiration_date is not null
+
                 then expiration_date
+
             when my_data.cancellation_date is null
+
                 then my_data.start_date + 7
+
             else my_data.cancellation_date
+
         end as cancellation_date,
 
+
+
         some_cte_agg.total_field_4,
+
         some_cte_agg.max_field_5
+
+
 
     from my_data
 
+
+
     left join some_cte_agg
+
         on my_data.id = some_cte_agg.id
 
+
+
     where my_data.field_1 = 'abc' and
+
         (
+
             my_data.field_2 = 'def' or
+
             my_data.field_2 = 'ghi'
+
         )
 
+
+
 )
+
+
 
 select * from joined
 ```
