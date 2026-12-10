@@ -140,6 +140,17 @@ These tools provide information about the MCP server itself.
 * `get_mcp_server_branch`: Returns the current git branch of the running dbt MCP server.
 * `get_mcp_server_version`: Returns the current version of the dbt MCP server.
 
+### Column-level lineage on the remote MCP server
+
+`get_column_lineage` runs on dbt platform and doesn't require the dbt VS Code extension. Column level lineage runs in the background in a separate environment that's tied to the development environment in `x-dbt-dev-environment-id`. It doesn't read prod run artifacts or the Discovery API. `x-dbt-prod-environment-id` is only the defer target, which determines the warehouse tables used to resolve references. It doesn't change which models and columns are in the project.
+
+For `get_column_lineage` to return lineage for a column:
+
+* The model, and potentially its upstream models, must set `static_analysis: strict`.
+* The model must be on your project's default branch (for example, `main`). The environment automatically pulls the default branch, not your development branch.
+
+The environment uses a cached snapshot of the default branch that lasts about three days, and there's no way to refresh it. Models merged recently might return an empty result (`[]`) until the snapshot refreshes.
+
 ### Find jobs across project environments
 
 You can find jobs outside production, including staging, CI, or UAT (user acceptance testing), without changing your MCP config. Use the `list_jobs` tool to list jobs. Use `trigger_job_run` to start a run.
