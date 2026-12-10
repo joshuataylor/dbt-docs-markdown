@@ -256,11 +256,11 @@ Released by: **madhav2302**Dec 9, 2026, 08:42 PM
 
 Automated promotion
 
-[v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDev
+[v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDevCanary
 
-Released by: **itsannbat**Dec 10, 2026, 03:44 AM
+Released by: **akbog**Dec 10, 2026, 07:26 AM
 
-Automated promotion
+Planned Promotion
 
 [v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
