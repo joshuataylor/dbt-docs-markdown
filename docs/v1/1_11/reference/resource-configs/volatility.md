@@ -54,7 +54,7 @@ In dbt, you can use the following values for the `volatility` config:
 
 In this example, we're using the `deterministic` volatility for the `is_positive_int` function:
 
-functions/schema.yml
+functions/properties.yml
 
 ```yaml
 functions:

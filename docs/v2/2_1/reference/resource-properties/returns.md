@@ -46,7 +46,7 @@ An optional markdown string describing what the function returns. This is helpfu
 
 ### Simple scalar function
 
-functions/schema.yml
+functions/properties.yml
 
 ```yml
 
@@ -64,7 +64,7 @@ functions:
 
 ### Function with complex return type
 
-functions/schema.yml
+functions/properties.yml
 
 ```yml
 
@@ -83,7 +83,7 @@ functions:
 
 ### BigQuery function with ARRAY return type
 
-functions/schema.yml
+functions/properties.yml
 
 ```yml
 

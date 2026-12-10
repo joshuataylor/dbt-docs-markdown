@@ -19,20 +19,25 @@ dbt\_project.yml
 ```yml
 functions:
   <resource-path>:
-    # Function-specific configs are defined in the properties YAML file
-    # See functions/schema.yml examples below
+    +type: scalar | aggregate # optional, defaults to scalar
+    +volatility: deterministic | stable | non-deterministic # optional
+    +runtime_version: <string> # required for Python UDFs
+    +entry_point: <string> # required for Python UDFs
+    +packages: [<string>] # optional, Python UDFs only
+    +snowflake:
+      quote_args: true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
 ```
 
 #### Properties YAML file
 
-functions/schema.yml
+functions/properties.yml
 
 ```yaml
 
 functions:
   - name: [<function-name>]
     config:
-      type: scalar  # optional, defaults to scalar. Eventually will include aggregate | table
+      type: scalar | aggregate # optional, defaults to scalar
       volatility: deterministic | stable | non-deterministic # optional
       runtime_version: <string> # required for Python UDFs
       entry_point: <string> # required for Python UDFs
@@ -45,6 +50,23 @@ functions:
       alias: <string>
       tags: <string> | [<string>]
       meta: {<dictionary>}
+```
+
+#### SQL file config
+
+functions/\<function\_name>.sql
+
+```sql
+{{ config(
+    volatility="deterministic" | "stable" | "non-deterministic",  # optional
+    database="<string>",
+    schema="<string>",
+    alias="<string>",
+    tags="<string>" | ["<string>"],
+    meta={<dictionary>}
+) }}
+
+-- function body
 ```
 
 ### General configurations
@@ -72,7 +94,7 @@ functions:
 
 #### Properties YAML file
 
-functions/schema.yml
+functions/properties.yml
 
 ```yaml
 
@@ -87,9 +109,28 @@ functions:
       meta: {<dictionary>}
 ```
 
+#### SQL file config
+
+functions/\<function\_name>.sql
+
+```sql
+{{ config(
+    enabled=true | false,
+    tags="<string>" | ["<string>"],
+    database="<string>",
+    schema="<string>",
+    alias="<string>",
+    meta={<dictionary>}
+) }}
+
+-- function body
+```
+
 ## Configuring functions
 
-Functions are configured in YAML files, either in `dbt_project.yml` or within an individual function's YAML properties file. The function body is defined in a SQL file in the `functions/` directory.
+You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with `{{ config() }}` in the function's SQL file. The body lives in a SQL, Python, or JavaScript file under `functions/`. JavaScript bodies need dbt v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](../docs/build/udfs.md).
+
+In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn't support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
 
 Function configurations, like model configurations, are applied hierarchically. For more info, refer to [config inheritance](./define-configs.md#config-inheritance).
 
@@ -111,7 +152,7 @@ functions:
 
 #### Apply the `schema` configuration to all functions in your project
 
-To apply a configuration to all functions in your project only (i.e. *excluding* any functions in installed packages), provide your [project name](./project-configs/name.md) as part of the resource path.
+To apply a configuration to all functions in your project only (that is, *excluding* any functions in installed packages), provide your [project name](./project-configs/name.md) as part of the resource path.
 
 For a project named `jaffle_shop`:
 
@@ -128,9 +169,9 @@ Similarly, you can use the name of an installed package to configure functions i
 
 #### Apply the `schema` configuration to one function only
 
-To apply a configuration to one function only in a properties file, specify the configuration in the function's `config` block:
+To apply a configuration to one function only in a properties YAML file, specify the configuration in the function's `config` block:
 
-functions/schema.yml
+functions/is\_positive\_int.yml
 
 ```yml
 
@@ -149,6 +190,18 @@ functions:
   jaffle_shop:
     is_positive_int:
       +schema: udf_schema
+```
+
+You can also set configs with a `{{ config() }}` block at the top of the function's SQL file:
+
+functions/is\_positive\_int.sql
+
+```sql
+{{ config(
+    schema='udf_schema'
+) }}
+
+select a_string rlike '^[0-9]+$'
 ```
 
 ## Example function configuration
@@ -174,7 +227,7 @@ functions:
       +schema: marketing_udfs # this will take precedence
 ```
 
-functions/schema.yml
+functions/is\_positive\_int.yml
 
 ```yml
 

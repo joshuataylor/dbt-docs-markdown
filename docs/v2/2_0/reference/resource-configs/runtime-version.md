@@ -27,7 +27,7 @@ When creating Python UDFs, specify the Python version to run in `runtime_version
 
 In this example, we're using the Python version `3.11` for the UDF.
 
-functions/schema.yml
+functions/properties.yml
 
 ```yaml
 functions:

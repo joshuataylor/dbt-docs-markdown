@@ -23,7 +23,7 @@ Python UDFs are currently supported in Snowflake and BigQuery. Each warehouse us
 
 ### Snowflake
 
-functions/schema.yml
+functions/properties.yml
 
 ```yaml
 functions:
@@ -59,7 +59,7 @@ $$
 
 ### BigQuery
 
-functions/schema.yml
+functions/properties.yml
 
 ```yaml
 functions:
