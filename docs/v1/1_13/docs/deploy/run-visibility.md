@@ -6,7 +6,7 @@ You can view the history of your runs and the model timing dashboard to help ide
 
 ## Run history
 
-The **Run history** dashboard in dbt helps you monitor the health of your dbt project. It provides a detailed overview of all your project's job runs and empowers you with a variety of filters that enable you to focus on specific aspects. You can also use it to review recent runs, find errored runs, and track the progress of runs in progress. You can access it from the top navigation menu by clicking **Deploy** and then **Run history**.
+The **Run history** dashboard in dbt helps you monitor the health of your dbt project. It provides a detailed overview of all your project's job runs and empowers you with a variety of filters that enable you to focus on specific aspects. You can also use it to review recent runs, find errored runs, and track the progress of runs in progress. You can access it from the top navigation menu by clicking **Orchestration** and then **Runs**.
 
 The dashboard displays your full run history, including job name, status, associated environment, job trigger, commit SHA, schema, and timing info.
 
@@ -15,6 +15,10 @@ dbt developers can access their run history for the last 365 days through the db
 dbt Labs limits self-service retrieval of run history metadata to 365 days to improve dbt's performance.
 
 ![Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more.](/img/docs/dbt-platform/deployment/run-history.png?v=2 "Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more.")Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more.
+
+You can debug a failed run with dbt Wizard right from **Run history**. Select the **Debug with Wizard** badge on the failed run to start a chat about it. Refer to [Debug job failures](#debug-job-failures).
+
+![A failed run in Run history with the Debug with Wizard badge highlighted](/img/docs/dbt-platform/deployment/run-history-debug-with-wizard.png?v=2 "A failed run in Run history with the Debug with Wizard badge highlighted")A failed run in Run history with the Debug with Wizard badge highlighted
 
 ## Job run details
 
@@ -25,6 +29,35 @@ Click **Rerun now** to rerun the job immediately.
 An example of a completed run with a configuration for a [job completion trigger](./deploy-jobs.md#trigger-on-job-completion):
 
 ![Example of run details](/img/docs/dbt-platform/deployment/example-job-details.png?v=2 "Example of run details")Example of run details
+
+You can also debug a failed run with dbt Wizard from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
+
+![A failed run's details page with the Debug with Wizard button and menu highlighted](/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png?v=2 "A failed run's details page with the Debug with Wizard button and menu highlighted")A failed run's details page with the Debug with Wizard button and menu highlighted
+
+### Debug job failures
+
+You can debug a failed [job](./jobs.md) run with dbt Wizard in a couple of ways: start from the failed run, or ask in a chat. Both use the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured and doesn't require setup.
+
+#### From a failed run
+
+Every failed run has a **Debug with Wizard** option to help troubleshoot why the job failed and how to resolve. The debug option is available to all users who have access to Wizard. Debugging with dbt Wizard is available in the following **Orchestration** pages:
+
+* [**Run history**](./run-visibility.md#run-history): Displays a **Debug with Wizard** badge on the failed run. Opens dbt Wizard home tab and starts a new chat about that run
+* [**Run details**](./run-visibility.md#job-run-details): Click **Debug with Wizard** to open the home tab. Select the caret on the button to open the menu options **Debug with Wizard** or **Debug with Wizard in Studio**.
+  * Selecting **Debug with Wizard in Studio** opens the Studio IDE with the dbt Wizard panel.
+
+The chat opens pre-filled with a prompt that includes the run ID and job ID, so you can send it as is.
+
+#### From a chat
+
+If you're working in the Studio IDE or home tab, you can open dbt Wizard directly and ask it to debug a dbt failure (like a job run or command run). For example:
+
+* "What jobs have failed recently?"
+* "What is the root cause of the job failure?"
+* "How can I fix the recent job failure?"
+* "Fix the job failure."
+
+dbt Wizard will explain the likely root cause, suggested next steps to try, and more. The agent notes when your local project state may differ from the job — for example, if you're on a different branch or have uncommitted changes — so you have full context before acting on any suggested fixes.
 
 ### Run summary tab
 

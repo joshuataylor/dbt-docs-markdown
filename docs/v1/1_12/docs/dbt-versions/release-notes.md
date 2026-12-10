@@ -25,6 +25,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ##### Wizard
 
+* **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the dbt Wizard home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](../platform/wizard-home.md#debug-job-failures).
 * **New:** Admins can now choose which models users see in dbt Wizard. In **Account settings** → **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in dbt Wizard Desktop when users sign in with their dbt platform account. For setup steps, refer to [Manage AI providers and access](../platform/manage-dbt-ai.md#configure-ai-provider).
 * **Enhancement:** Files you @-mention in the dbt Wizard message box in dbt platform now show as chips with a file icon, both while you type and in sent messages. Press `Tab` or `Enter` to pick a suggestion, and backspace into a chip to edit it as text. In the Studio IDE, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](../dbt-ai/wizard-ide.md).
 

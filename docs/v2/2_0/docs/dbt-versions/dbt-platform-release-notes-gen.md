@@ -21,6 +21,12 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ## December 9, 2026
 
+### New
+
+#### dbt AI and agents
+
+* **Debug failed runs with dbt Wizard**: **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the dbt Wizard home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](../platform/wizard-home.md#debug-job-failures).
+
 ### Fixes
 
 #### Catalog

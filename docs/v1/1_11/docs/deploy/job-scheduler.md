@@ -2,9 +2,9 @@
 
 dbt platform
 
-info
+Use dbt Wizard to troubleshoot job failures
 
-Use the [dbt Wizard](../dbt-ai/wizard-ide.md) to investigate and troubleshoot dbt job and run failures by asking the agent about recent failures, root causes, and fixes — powered by the `troubleshooting-dbt-job-errors` skill in dbt Agent Skills.
+You can use [dbt Wizard](../platform/wizard-home.md) to investigate and troubleshoot dbt job and run failures. This uses the `troubleshooting-dbt-job-errors` skill in dbt Agent Skills. Refer to [Debug job failures](./run-visibility.md#debug-job-failures).
 
 The job scheduler is the backbone of running jobs in dbt, bringing power and simplicity to building data pipelines in both continuous integration and production contexts. The scheduler frees teams from having to build and maintain their own infrastructure, and ensures the timeliness and reliability of data transformations.
 

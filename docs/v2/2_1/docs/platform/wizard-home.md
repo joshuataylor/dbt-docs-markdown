@@ -29,7 +29,7 @@ If dbt Wizard stops responding, your account may have used up its usage credits.
 Use dbt Wizard in the home tab to:
 
 * **Answer project-aware questions**: Ask about lineage, dependencies, model logic, and project context.
-* **Debug failed jobs**: Investigate run and job failures using dbt Agent Skills with full project context.
+* **Debug failed jobs**: Investigate run and job failures using dbt Agent Skills with full project context. Click **Debug with Wizard** on a failed [run](../deploy/run-visibility.md#debug-job-failures), or ask in chat. Refer to [Debug job failures](#debug-job-failures).
 * **Create and manage branches**: Initiate and switch branches directly from the agent workflow.
 * **Make model and project changes**: Refactor SQL, update YAML, and modify project configuration through natural language.
 * **Generate and refine transformation logic**: Build or rewrite models, tests, documentation, and semantic definitions from plain-language prompts.
@@ -104,6 +104,31 @@ The home tab and Studio IDE support different parts of the development workflow:
 | **Inline preview**   | ✅ SQL diffs, DAG visualizations, build feedback                 | File diffs shown before changes are persisted                    |
 
 For most development workflows, you can move between the two surfaces freely. Use the home tab to investigate and generate, and drop into Studio IDE when you need direct control.
+
+## Debug job failures
+
+You can debug a failed [job](../deploy/jobs.md) run with dbt Wizard in a couple of ways: start from the failed run, or ask in a chat. Both use the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured and doesn't require setup.
+
+### From a failed run
+
+Every failed run has a **Debug with Wizard** option to help troubleshoot why the job failed and how to resolve. The debug option is available to all users who have access to Wizard. Debugging with dbt Wizard is available in the following **Orchestration** pages:
+
+* [**Run history**](../deploy/run-visibility.md#run-history): Displays a **Debug with Wizard** badge on the failed run. Opens dbt Wizard home tab and starts a new chat about that run
+* [**Run details**](../deploy/run-visibility.md#job-run-details): Click **Debug with Wizard** to open the home tab. Select the caret on the button to open the menu options **Debug with Wizard** or **Debug with Wizard in Studio**.
+  * Selecting **Debug with Wizard in Studio** opens the Studio IDE with the dbt Wizard panel.
+
+The chat opens pre-filled with a prompt that includes the run ID and job ID, so you can send it as is.
+
+### From a chat
+
+If you're working in the Studio IDE or home tab, you can open dbt Wizard directly and ask it to debug a dbt failure (like a job run or command run). For example:
+
+* "What jobs have failed recently?"
+* "What is the root cause of the job failure?"
+* "How can I fix the recent job failure?"
+* "Fix the job failure."
+
+dbt Wizard will explain the likely root cause, suggested next steps to try, and more. The agent notes when your local project state may differ from the job — for example, if you're on a different branch or have uncommitted changes — so you have full context before acting on any suggested fixes.
 
 ## Background chats
 
