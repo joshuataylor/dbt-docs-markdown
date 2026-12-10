@@ -80,7 +80,7 @@ To take full advantage of this guide, you'll need to meet the following prerequi
 
   * Username / Password
 
-   Apache Spark (CLI only)[Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+   Apache Spark (CLI only)[Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
 
   * Thrift
 
