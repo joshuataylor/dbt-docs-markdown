@@ -359,6 +359,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ##### Wizard
 
+* **Enhancement:** You can now set a $0 monthly [spend limit](../dbt-ai/pricing-billing/trial-and-billing.md#manage-your-spend-limit) for dbt Wizard to immediately stop all paid usage account-wide. You can also set a limit below your current period's accrued spend. dbt platform shows a warning instead of blocking submission, and the limit takes effect right away.
 * **Enhancement:** Account admins now receive email when dbt Wizard usage credits are exhausted, with separate notices for accounts that have no usage commitment and accounts that have used their full commitment.
 * **Fix:** Pinned models in the dbt Wizard context card now display the model name (for example, `customers`) instead of the raw metadata unique ID (for example, `model.jaffle_shop.customers`).
 
@@ -391,6 +392,9 @@ This is a first version and we're still shaping it. Tell us what works and what 
 #### APIs, Identity, and Administration
 
 * **Private beta:** Enterprise and Enterprise+ accounts can now [bring their own GitHub application](../platform/git/connect-github.md#custom-github-application) to natively connect GitHub Enterprise Server (self-hosted) and GitHub Enterprise Cloud with data residency (hosted on `ghe.com`), instead of using a git URL and SSH. Reach out to your account manager to join the private beta.
+* **Enhancement:** The billing period pane in workspace settings now shows a "Day X of Y" tally instead of "X days left." The total days are calculated from the actual billing window length, so the tally stays accurate for billing periods shorter or longer than 30 days.
+* **Enhancement:** The Models built (Enterprise Usage by Month) chart now always displays a rolling 12-month window ending at the current month. Expired or completed billing plans no longer anchor the window to the plan end date.
+* **Enhancement:** The List Service Tokens endpoint (`GET /api/v3/accounts/{account_id}/service-tokens/`) now accepts `limit` and `offset` query parameters. A query with no parameters still returns all service tokens, so existing callers keep the same results.
 * **Enhancement:** The external metadata ingestion checkbox in connection settings is now hidden unless it is already enabled for that connection. The toggle has also been removed from the account-level settings page.
 * **Enhancement:** Read-only users can now see their assigned analytics connection in project settings instead of **Not configured**.
 * **Enhancement:** When a GitLab host is unreachable, affected API endpoints now return HTTP 503 with the message "GitLab is unavailable, please try again." instead of an unclear failure. This applies when you create a repository or list GitLab groups.
@@ -407,6 +411,9 @@ This is a first version and we're still shaping it. Tell us what works and what 
 #### Integrations
 
 * **New:** [DuckDB support for Apache Iceberg](../build/iceberg/adapters/duckdb-iceberg-support.md) is now generally available for local use with dbt v2.
+* **Enhancement:** GitHub integration flows now return HTTP 503 with the message "GitHub is temporarily unavailable. Please try again in a few minutes." during GitHub outages, timeouts, and upstream 5xx errors, instead of a raw or generic failure.
+* **Fix:** When a connection test fails because an adapter requires a higher dbt version than the environment provides, you now see a clear HTTP 400 error message instead of a generic HTTP 500 server error.
+* **Fix:** When a managed repository cannot be downloaded because of a GitHub App permissions issue, you now see the message "This managed repository couldn't be downloaded due to a dbt Labs configuration issue. Please contact support." instead of a silent or generic failure.
 
 #### dbt platform
 
