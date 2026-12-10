@@ -294,15 +294,15 @@ Released by: **chayac**Dec 1, 2026, 08:36 PM
 
 Bug fixes for state:modified and S3 retries
 
-[v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stable
+[v2.0.14](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2014 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
-Released by: **ddk-dbt**Dec 10, 2026, 04:23 PM
+Released by: **ddk-dbt**Dec 10, 2026, 10:09 PM
 
 Automated ST snapshot
 
 [v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extendedST Wednesdayst-wednesday-stablest-wednesday-extendedST Thursdayst-thursday-stablest-thursday-extended
 
-Released by: **ddk-dbt**Dec 10, 2026, 04:23 PM
+Released by: **ddk-dbt**Dec 10, 2026, 10:09 PM
 
 Automated ST snapshot
 
@@ -434,7 +434,7 @@ planned
 
 [v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#200-preview212 "View this release in the dbt v2 changelog")GoodDevNightlyCanaryStablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-Released by: **ddk-dbt**Dec 10, 2026, 04:23 PM
+Released by: **ddk-dbt**Dec 10, 2026, 10:09 PM
 
 Automated ST snapshot
 
