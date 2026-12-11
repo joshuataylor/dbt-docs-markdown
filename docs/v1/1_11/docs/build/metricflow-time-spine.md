@@ -1,7 +1,5 @@
 # MetricFlow time spine
 
-(Applies to dbt v1.9 and later)
-
 It's common in analytics engineering to have a date dimension or "time spine" table as a base table for different types of time-based joins and aggregations. The structure of this table is typically a base column of daily or hourly dates, with additional columns for other time grains, like fiscal quarters, defined based on the base column. You can join other tables to the time spine on the base column to calculate metrics like revenue at a point in time, or to aggregate to a specific time grain.
 
 To use MetricFlow with time-based metrics and dimensions, you *must* provide a time spine. This table serves as the foundation for time-based joins and aggregations. You can either:
@@ -58,8 +56,6 @@ tip
 MetricFlow supports granularities ranging from milliseconds to years. Refer to the [Dimensions page](./dimensions.md?dimension=time_gran#time) (time_granularity tab) to find the full list of supported granularities.
 
 To create a time spine table from scratch, you can do so by adding the following code to your dbt project. This example creates a time spine at an hourly grain and a daily grain: `time_spine_hourly` and `time_spine_daily`.
-
-(Applies to dbt v1.9 and later)
 
 models/\_models.yml
 
@@ -435,8 +431,6 @@ and date_hour < dateadd(day, 30, current_timestamp())
 tip
 
 Check out our mini guide on [how to create a time spine table](../../guides/mf-time-spine.md) to get started!
-
-(Applies to dbt v1.9 and later)
 
 Custom date transformations can be complex, and organizations often have unique needs that can’t be easily generalized. Creating a custom calendar model allows you to define these transformations in SQL, offering more flexibility than native transformations in MetricFlow. This approach lets you map custom columns back to MetricFlow granularities, ensuring consistency while giving you control over the transformations.
 

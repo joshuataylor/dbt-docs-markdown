@@ -120,8 +120,6 @@ To get started, in VS Code:
 
    For users who only want to use dbt commands with dbt v1 or dbt v2
 
-   (Applies to dbt v1.11 and later)
-
    ```json
    {
 
@@ -150,7 +148,7 @@ To get started, in VS Code:
 
    **Finding your paths:**
 
-   * (Applies to dbt v1.11 and later) **DBT_ENGINE_PROJECT_DIR**: Full path to the folder containing your `dbt_project.yml` file
+   * **DBT_ENGINE_PROJECT_DIR**: Full path to the folder containing your `dbt_project.yml` file
 
      * macOS/Linux: Run `pwd` from your project folder.
      * Windows: Run `cd` from your project folder in Command Prompt.
@@ -169,8 +167,6 @@ To get started, in VS Code:
    IDs are integers, not URLs
 
    `DBT_PROD_ENV_ID`, `DBT_DEV_ENV_ID`, and `DBT_USER_ID` must be numeric IDs (for example, `54321`), not full URLs copied from your browser. `DBT_HOST` accepts both `cloud.getdbt.com` and `https://cloud.getdbt.com`.
-
-   (Applies to dbt v1.11 and later)
 
    ```json
    {
@@ -420,7 +416,7 @@ Server not starting
 
 **Common causes:**
 
-* Missing or incorrect (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` or `DBT_PATH` — verify the paths exist and are absolute paths.
+* Missing or incorrect `DBT_ENGINE_PROJECT_DIR` or `DBT_PATH` — verify the paths exist and are absolute paths.
 * Invalid or expired authentication tokens — generate a new token and update your config.
 * Missing required environment variables for the toolset you're trying to use — see [Tool requirements](./setup-local-mcp.md#tool-requirements-at-a-glance).
 

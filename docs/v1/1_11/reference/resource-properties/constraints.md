@@ -118,8 +118,6 @@ The structure of a constraint is:
 * `name` (optional): Human-friendly name for this constraint. Supported by some data platforms.
 * `columns` (model-level only): List of column names to apply the constraint over.
 
-(Applies to dbt v1.9 and later)
-
 Foreign key constraints accept two additional inputs:
 
 * `to`: A relation input, likely [`ref()`](../dbt-jinja-functions/ref.md)] and [`source()`](../dbt-jinja-functions/source.md), indicating the referenced table.

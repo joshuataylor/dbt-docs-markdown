@@ -1,7 +1,5 @@
 # Resource type
 
-(Applies to dbt v1.9 and later)
-
 The `--resource-type` and `--exclude-resource-type` flags include or exclude resource types from the `dbt build`, `dbt clone`, `dbt test`, and `dbt list` commands.
 
  Filtering test types with dbt test
@@ -25,8 +23,6 @@ Note
 The `--exclude-resource-type` flag is only available in dbt version 1.8 and higher. If you're using older versions, this flag won't be available.
 
 The available resource types are:
-
-(Applies to dbt v1.11 and later)
 
 * [`analysis`](../../docs/build/analyses.md)
 * [`exposure`](../../docs/build/exposures.md)
@@ -102,8 +98,6 @@ Usage
 dbt build --resource-type test
 ```
 
-(Applies to dbt v1.9 and later)
-
 ### Include only data tests during testing
 
 To run only data tests (excluding unit tests) when using `dbt test`, use the `test_type` selector:
@@ -137,8 +131,6 @@ Usage
 ```text
 dbt build --exclude-resource-type unit_test
 ```
-
-(Applies to dbt v1.9 and later)
 
 ### Exclude unit tests during testing
 

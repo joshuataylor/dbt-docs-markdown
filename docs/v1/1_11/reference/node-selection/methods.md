@@ -99,8 +99,6 @@ dbt ls --select "+exposure:*" --resource-type source    # list all source tables
 
 ### file
 
-(Applies to dbt v1.11 and later)
-
 The `file` method can be used to select a model or a function by its filename, including the file extension (`.sql`).
 
 ```bash
@@ -183,8 +181,6 @@ Since `this` always refers to the current project, using `package:this` ensures 
 
 ### path
 
-(Applies to dbt v1.11 and later)
-
 The `path` method is used to select models, sources, or functions defined at or under a specific path. Model definitions are in SQL/Python files (not YAML), and source definitions are in YAML files. Functions are defined in SQL files. While the `path` prefix is not explicitly required, it may be used to make selectors unambiguous.
 
 ```bash
@@ -212,8 +208,6 @@ dbt build --select "functions/my_function.sql"
 ```
 
 ### resource_type
-
-(Applies to dbt v1.11 and later)
 
 Use the `resource_type` method to select nodes of a particular type (`model`, `test`, `exposure`, `function`, and so on). This is similar to the `--resource-type` flag used by the `dbt build`, `dbt test`, `dbt clone`, and `dbt list` [commands](../dbt-commands.md#available-commands).
 
@@ -314,8 +308,6 @@ The following dbt commands produce `sources.json` artifacts whose results can be
 
 After issuing one of the above commands, you can reference the source freshness results by adding a selector to a subsequent command as follows:
 
-(Applies to dbt v1.11 and later)
-
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
 
@@ -328,7 +320,7 @@ dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
 
 **N.B.** [State-based selection](./state-selection.md) is a powerful, complex feature. Read about [known caveats and limitations](./state-comparison-caveats.md) to state comparison.
 
-The `state` method is used to select nodes by comparing them against a previous version of the same project, which is represented by a [manifest](../artifacts/manifest-json.md). The file path of the comparison manifest *must* be specified via the `--state` flag or (Applies to dbt v1.11 and later) `DBT_ENGINE_STATE` environment variable.
+The `state` method is used to select nodes by comparing them against a previous version of the same project, which is represented by a [manifest](../artifacts/manifest-json.md). The file path of the comparison manifest *must* be specified via the `--state` flag or `DBT_ENGINE_STATE` environment variable.
 
 `state:new`: There is no node with the same `unique_id` in the comparison manifest
 

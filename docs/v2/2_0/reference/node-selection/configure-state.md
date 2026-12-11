@@ -2,9 +2,9 @@
 
 State and [defer](./defer.md) can be set by environment variables as well as CLI flags:
 
-* `--state` or (Applies to dbt v1.11 and later) `DBT_ENGINE_STATE`: file path
-* `--defer` or (Applies to dbt v1.11 and later) `DBT_ENGINE_DEFER`: boolean
-* `--defer-state` or (Applies to dbt v1.11 and later) `DBT_ENGINE_DEFER_STATE`: file path to use for deferral only (optional)
+* `--state` or `DBT_ENGINE_STATE`: file path
+* `--defer` or `DBT_ENGINE_DEFER`: boolean
+* `--defer-state` or `DBT_ENGINE_DEFER_STATE`: file path to use for deferral only (optional)
 
 If `--defer-state` is not specified, deferral will use the artifacts supplied by `--state`. This enables more granular control in cases where you want to compare against logical state from one environment or past point in time, and defer to applied state from a different environment or point in time.
 
@@ -14,7 +14,7 @@ If both the flag and env var are provided, the flag takes precedence.
 
 Relative `--state` and `--defer-state` paths resolve differently depending on your engine. An absolute path works the same way on both, so use one if you aren't sure.
 
-You can set the project directory with [`--project-dir`](../dbt_project.yml.md) or the (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` environment variable.
+You can set the project directory with [`--project-dir`](../dbt_project.yml.md) or the `DBT_ENGINE_PROJECT_DIR` environment variable.
 
 (Applies to dbt v2.0 and later)
 
@@ -62,8 +62,6 @@ The following dbt commands produce `run_results.json` artifacts whose results ca
 
 After issuing one of the above commands, you can reference the results by adding a selector to a subsequent command as follows:
 
-(Applies to dbt v1.11 and later)
-
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
 
@@ -98,8 +96,6 @@ The `dbt source freshness` command produces a `sources.json` artifact whose resu
 When a job is selected, dbt will surface the artifacts from that job's most recent successful run. dbt will then use those artifacts to determine the set of fresh sources. In your job commands, you can signal dbt to run and test only on the fresher sources and their children by including the `source_status:fresher+` argument. This requires both the previous and current states to have the `sources.json` artifact available. Or plainly said, both job states need to run `dbt source freshness`.
 
 After issuing the `dbt source freshness` command, you can reference the source freshness results by adding a selector to a subsequent command:
-
-(Applies to dbt v1.11 and later)
 
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.

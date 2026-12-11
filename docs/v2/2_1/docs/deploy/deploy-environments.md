@@ -88,7 +88,7 @@ There is exactly one source (`sensitive_source`), and all downstream dbt models 
 
 **Cross-project references in dbt Mesh:** Let's say you have `Project B` downstream of `Project A` with cross-project refs configured in the models. When developers work in the IDE for `Project B`, cross-project refs will resolve to the staging environment of `Project A`, rather than production. You'll get the same results with those refs when jobs are run in the staging environment. Only the production environment will reference the production data, keeping the data and access isolated without needing separate projects.
 
-**Faster development enabled by deferral:** If `Project B` also has a staging deployment, then references to unbuilt upstream models(Applies to dbt v1.11 and later) and [user-defined functions (UDFs)](../build/udfs.md) within `Project B` will resolve to that environment using [deferral](../platform/about-defer.md), rather than resolving to the models(Applies to dbt v1.11 and later) and functions in production. This saves developers time and warehouse spend, while preserving clear separation of environments.
+**Faster development enabled by deferral:** If `Project B` also has a staging deployment, then references to unbuilt upstream models and [user-defined functions (UDFs)](../build/udfs.md) within `Project B` will resolve to that environment using [deferral](../platform/about-defer.md), rather than resolving to the models and functions in production. This saves developers time and warehouse spend, while preserving clear separation of environments.
 
 Finally, the staging environment has its own view in [Catalog](../explore/explore-projects.md), giving you a full view of your prod and pre-prod data.
 

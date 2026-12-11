@@ -1068,8 +1068,6 @@ group by 1
 
 #### Iceberg Snapshot source code example
 
-(Applies to dbt v1.9 and later)
-
 ```sql
 
 

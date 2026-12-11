@@ -113,8 +113,6 @@ Some of the examples use `NoNodesForSelectionCriteria`, which is a specific warn
 
 * This promotes only `NoNodesForSelectionCriteria` as an error, using an environment variable:
 
-  (Applies to dbt v1.11 and later)
-
   ```text
   DBT_ENGINE_WARN_ERROR_OPTIONS='{"error": ["NoNodesForSelectionCriteria"]}' dbt run
   ```
@@ -158,8 +156,6 @@ dbt run --warn-error-options '{"error": "*"}'
 ```
 
 ##### using environment variables
-
-(Applies to dbt v1.11 and later)
 
 ```bash
 WARN_ERROR=true dbt run 

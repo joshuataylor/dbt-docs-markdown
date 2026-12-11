@@ -42,8 +42,6 @@ This would result in the generated relation being located in the `staging` datab
 
 ## Snapshots
 
-(Applies to dbt v1.9 and later)
-
 Specify a custom database for a snapshot in your `dbt_project.yml`, snapshot.yml file, or config file.
 
 For example, if you have a snapshot that you want to load into a database other than the target database, you can configure it like this:

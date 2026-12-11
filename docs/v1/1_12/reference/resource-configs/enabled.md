@@ -28,8 +28,6 @@ models/\<modelname>.sql
 select ...
 ```
 
-(Applies to dbt v1.9 and later)
-
 models/properties.yml
 
 ```yaml
@@ -54,8 +52,6 @@ seeds:
     +enabled: true | false
 ```
 
-(Applies to dbt v1.9 and later)
-
 seeds/properties.yml
 
 ```yaml
@@ -79,8 +75,6 @@ snapshots:
 
     +enabled: true | false
 ```
-
-(Applies to dbt v1.9 and later)
 
 snapshots/properties.yml
 

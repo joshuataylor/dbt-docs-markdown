@@ -36,8 +36,6 @@ dbt v2 searches for the parent directory of `profiles.yml` in the following orde
 
 dbt v1 searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
 
-(Applies to dbt v1.11 and later)
-
 1. `--profiles-dir` flag
 2. `DBT_ENGINE_PROFILES_DIR` environment variable
 3. `DBT_PROFILES_DIR` environment variable (legacy variable but supported for backward compatibility)
@@ -46,7 +44,7 @@ dbt v1 searches for the parent directory of `profiles.yml` in the following orde
 
 **Note:** dbt v1 prefers `DBT_ENGINE_PROFILES_DIR` for the profiles directory, which aligns with the `DBT_ENGINE_*` env var naming in v1.11. Use `DBT_ENGINE_PROFILES_DIR` going forward; `DBT_PROFILES_DIR` remains supported for compatibility.
 
-Note: dbt v1 supports using the (Applies to dbt v1.11 and later) `DBT_ENGINE_PROFILES_DIR` environment variable or a `profiles.yml` file in the current working directory. These options aren't currently supported in dbt v2.
+Note: dbt v1 supports using the `DBT_ENGINE_PROFILES_DIR` environment variable or a `profiles.yml` file in the current working directory. These options aren't currently supported in dbt v2.
 
 `~/.dbt/profiles.yml` is the recommended location for the following reasons:
 

@@ -56,8 +56,6 @@ This would result in the generated relation being located in the `mappings` sche
 
 ## Snapshots
 
-(Applies to dbt v1.9 and later)
-
 Specify a [custom schema](../../docs/build/custom-schemas.md#understanding-custom-schemas) for a snapshot in your `dbt_project.yml` or property file.
 
 For example, if you have a snapshot that you want to load into a schema other than the target schema, you can configure it like this:

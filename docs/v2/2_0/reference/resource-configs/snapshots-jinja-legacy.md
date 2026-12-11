@@ -254,8 +254,6 @@ Configure your snapshot to tell dbt how to detect record changes. Snapshots are 
 
 The following table outlines the configurations available for snapshots:
 
-(Applies to dbt v1.9 and later)
-
 | Config                                                                                                   | Description                                                                                  | Required?                              | Example     |
 | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- |
 | [database](./database.md)                               | Specify a custom database for the snapshot                                                   | No                                     | analytics   |
@@ -307,8 +305,6 @@ select * from {{ source('jaffle_shop', 'orders') }}
 4. Check whether the result set of your query includes a reliable timestamp column that indicates when a record was last updated. For our example, the `updated_at` column reliably indicates record changes, so we can use the `timestamp` strategy. If your query result set does not have a reliable timestamp, you'll need to instead use the `check` strategy — more details on this in the next step.
 
 5. Add configurations to your snapshot using a `config` block. You can also [configure your snapshot from your `dbt_project.yml` file](../snapshot-configs.md).
-
-(Applies to dbt v1.9 and later)
 
 snapshots/orders_snapshot.sql
 
@@ -442,8 +438,6 @@ snapshots/orders.sql
 
 * #### Using a column name `updated_at`:
 
-  (Applies to dbt v1.9 and later)
-
   snapshots/orders.sql
 
   ```sql
@@ -483,8 +477,6 @@ snapshots/orders.sql
   Consider a data source that only has an `updated_at` column filled in when a record is updated (so a `null` value indicates that the record hasn't been updated after it was created).
 
   Since the `updated_at` configuration only takes a column name, rather than an expression, you should update your snapshot query to include the coalesced column.
-
-  (Applies to dbt v1.9 and later)
 
   snapshots/orders.sql
 

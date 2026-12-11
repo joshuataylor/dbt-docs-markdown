@@ -28,8 +28,6 @@ For **macros**, you can add `arguments` to a [macro property](../macro-propertie
 
 ## type
 
-(Applies to dbt v1.10 and later)
-
 The data type of your argument. Setting [`validate_macro_args`](../global-configs/behavior-flags/validate_macro_args.md) to `true` ensures that documented macro argument names match those in the macro definition and validates their types against the [supported types](#supported-types). When set to `false`, `type` is only used for documentation purposes and there are no restrictions on the values you can specify.
 
 tip

@@ -113,8 +113,6 @@ General configurations provide broader operational settings applicable across mu
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yaml
 models:
 
@@ -150,8 +148,6 @@ models:
 #### Property file
 
 models/properties.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yaml
 
@@ -192,8 +188,6 @@ models:
 #### SQL file config
 
 models/\<model_name>.sql
-
-(Applies to dbt v1.9 and later)
 
 ```sql
 

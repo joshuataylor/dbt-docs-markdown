@@ -2,8 +2,6 @@
 
 ## timestamp
 
-(Applies to dbt v1.9 and later)
-
 snapshots/\<filename>.yml
 
 ```yaml
@@ -33,8 +31,6 @@ snapshots:
 ```
 
 ## check
-
-(Applies to dbt v1.9 and later)
 
 snapshots/\<filename>.yml
 
@@ -76,8 +72,6 @@ This is a **required configuration**. There is no default value.
 
 ### Use the timestamp strategy
 
-(Applies to dbt v1.9 and later)
-
 snapshots/timestamp_example.yml
 
 ```yaml
@@ -99,8 +93,6 @@ snapshots:
 ```
 
 ### Use the check strategy
-
-(Applies to dbt v1.9 and later)
 
 snapshots/check_example.yml
 
@@ -137,8 +129,6 @@ It's possible to implement your own snapshot strategy by adding a macro with the
 
 1. Create a macro named `snapshot_timestamp_with_deletes_strategy`. Use the existing code as a guide and adjust as needed.
 2. Use this strategy via the `strategy` configuration:
-
-(Applies to dbt v1.9 and later)
 
 snapshots/\<filename>.yml
 

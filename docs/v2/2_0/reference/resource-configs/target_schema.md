@@ -34,7 +34,7 @@ On **BigQuery**, this is analogous to a `dataset`.
 
 ## Default
 
-(Applies to dbt v1.9 and later) In dbt v1.9+, this is not a required parameter.
+In dbt v1.9+, this is not a required parameter.
 
 ## Examples
 

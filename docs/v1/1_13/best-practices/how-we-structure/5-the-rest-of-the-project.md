@@ -95,8 +95,6 @@ A group is a collection of nodes within a dbt DAG. Groups enable intentional col
 
 Groups are defined in `.yml` files, nested under a `groups:` key. In version 1.10 and higher, you can add a `description` and a `meta` config to add more information about the group.
 
-(Applies to dbt v1.10 and later)
-
 models/marts/finance/finance.yml
 
 ```yaml

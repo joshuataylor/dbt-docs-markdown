@@ -4,8 +4,6 @@
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yml
 models:
 
@@ -60,8 +58,6 @@ select ...
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yml
 seeds:
 
@@ -102,8 +98,6 @@ seeds:
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yml
 snapshots:
 
@@ -111,8 +105,6 @@ snapshots:
 
     +tags: <string> | [<string>]
 ```
-
-(Applies to dbt v1.9 and later)
 
 snapshots/properties.yml
 
@@ -152,8 +144,6 @@ select ...
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yml
 saved-queries:
 
@@ -177,8 +167,6 @@ saved_queries:
 ## Sources
 
 dbt_project.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yml
 sources:
@@ -230,8 +218,6 @@ Note that for backwards compatibility, `tags` is supported as a top-level key fo
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yml
 exposures:
 
@@ -257,8 +243,6 @@ Note that for backwards compatibility, `tags` is supported as a top-level key fo
 ## Tests
 
 dbt_project.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yml
 data_tests:

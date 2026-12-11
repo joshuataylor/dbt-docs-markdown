@@ -68,8 +68,6 @@ snapshots:
       columns: true
 ```
 
-(Applies to dbt v1.9 and later)
-
 snapshots/snapshot_name.yml
 
 ```yaml

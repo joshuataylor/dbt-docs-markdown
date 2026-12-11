@@ -4,8 +4,6 @@ Learn how to define configurations for your resources in a dbt project
 
 Depending on the resource type, you can define configurations in a dbt project and also in an installed package by:
 
-(Applies to dbt v1.9 and later)
-
 1. Using a [`config` property](./resource-properties/config.md) in a `.yml` file for supported resource directories like `models/`, `snapshots/`, `seeds/`, `analyses`, `tests/`, and more.
 2. From the [`dbt_project.yml` file](./dbt_project.yml.md), under the corresponding resource key (`models:`, `snapshots:`, `data_tests:`, and so on)
 

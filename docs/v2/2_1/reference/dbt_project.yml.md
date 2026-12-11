@@ -6,7 +6,7 @@ Every [dbt project](../docs/build/projects.md) needs a `dbt_project.yml` file â€
 
 * dbt uses [YAML](https://yaml.org/) in a few different places. If you're new to YAML, it would be worth learning how arrays, dictionaries, and strings are represented.
 
-* By default, dbt looks for the `dbt_project.yml` in your current working directory and its parents, but you can set a different directory using the `--project-dir` flag or the (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` environment variable.
+* By default, dbt looks for the `dbt_project.yml` in your current working directory and its parents, but you can set a different directory using the `--project-dir` flag or the `DBT_ENGINE_PROJECT_DIR` environment variable.
 
 * Specify your dbt project ID in the `dbt_project.yml` file using `project-id` under the [`dbt-cloud` config](./dbt_cloud.yml.md#the-dbt-cloud-block-in-dbt_projectyml). Find your project ID in your dbt project URL: For example, in `https://YOUR_ACCESS_URL/develop/projects/123456`, the project ID is `123456`.
 

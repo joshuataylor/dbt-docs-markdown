@@ -2,8 +2,6 @@
 
 ## Available configurations
 
-(Applies to dbt v1.9 and later)
-
 Sources configurations support [`enabled`](./resource-configs/enabled.md), [`event_time`](./resource-configs/event-time.md), and [`meta`](./resource-configs/meta.md)
 
 ### General configurations
@@ -13,8 +11,6 @@ General configurations provide broader operational settings applicable across mu
 #### Project YAML file
 
 dbt_project.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yaml
 sources:
@@ -41,8 +37,6 @@ sources:
 #### Properties YAML file
 
 models/properties.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yaml
 
@@ -95,8 +89,6 @@ You can disable sources imported from a package to prevent them from rendering i
 * **Note**: To disable a source table nested in a properties YAML file in a subfolder, you will need to supply the subfolder(s) within the path to that properties YAML file, as well as the source name and the table name in the project YAML file (`dbt_project.yml`). The following example shows how to disable a source table nested in a properties YAML file in a subfolder:
 
   dbt_project.yml
-
-  (Applies to dbt v1.9 and later)
 
   ```yaml
   sources:
@@ -219,8 +211,6 @@ sources:
 ```
 
 #### Configure a source with an `event_time`
-
-(Applies to dbt v1.9 and later)
 
 To configure a source with an `event_time`, specify the `event_time` field in the source configuration. This field is used to represent the actual timestamp of the event, rather than something like a loading date.
 

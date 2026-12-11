@@ -80,8 +80,6 @@ snapshots:
     +group: GROUP_NAME
 ```
 
-(Applies to dbt v1.9 and later)
-
 snapshots/properties.yml
 
 ```yaml

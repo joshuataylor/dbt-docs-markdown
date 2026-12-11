@@ -24,7 +24,7 @@ Self-hosted configuration for users who only want to use dbt commands with dbt v
 
 After clicking:
 
-1. Update (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` with the full path to your dbt project (the folder containing `dbt_project.yml`).
+1. Update `DBT_ENGINE_PROJECT_DIR` with the full path to your dbt project (the folder containing `dbt_project.yml`).
 
 2. Update `DBT_PATH` with the full path to your dbt executable:
 
@@ -47,7 +47,7 @@ AI features are enabled by default. Admins can [turn them off or back on anytime
 After clicking:
 
 1. Replace `<your-dbt-host-with-custom-subdomain>` with your actual host (for example, `abc123.us1.dbt.com`).
-2. (For dbt platform + CLI) Update (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` and `DBT_PATH` as described above.
+2. (For dbt platform + CLI) Update `DBT_ENGINE_PROJECT_DIR` and `DBT_PATH` as described above.
 3. Save the configuration.
 
 ### Custom environment variables

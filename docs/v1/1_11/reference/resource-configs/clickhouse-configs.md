@@ -158,8 +158,6 @@ For the complete list of configuration options, see the [ClickHouse documentatio
 
 dbt snapshots allow a record to be made of changes to a mutable model over time. This in turn allows point-in-time queries on models, where analysts can “look back in time” at the previous state of a model. This functionality is supported by the ClickHouse connector and is configured using the following syntax:
 
-(Applies to dbt v1.9 and later)
-
 snapshots/\<model_name>.sql
 
 ```jinja

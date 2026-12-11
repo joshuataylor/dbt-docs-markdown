@@ -74,8 +74,6 @@ snapshots:
     +event_time: my_time_field
 ```
 
-(Applies to dbt v1.9 and later)
-
 snapshots/properties.yml
 
 ```yml
@@ -124,7 +122,7 @@ To avoid this, configure `event_time` on every upstream model that should be fil
 
 ### Usage
 
-`event_time` is required for the [incremental microbatch](../../docs/build/incremental-microbatch.md) strategy(Applies to dbt v1.10 and later) , the [`--sample` flag](../../docs/build/sample-flag.md), and highly recommended for [Advanced CI's compare changes](../../docs/deploy/advanced-ci.md#optimizing-comparisons) in CI/CD workflows, where it ensures the same time-slice of data is correctly compared between your CI and production environments.
+`event_time` is required for the [incremental microbatch](../../docs/build/incremental-microbatch.md) strategy, the [`--sample` flag](../../docs/build/sample-flag.md), and highly recommended for [Advanced CI's compare changes](../../docs/deploy/advanced-ci.md#optimizing-comparisons) in CI/CD workflows, where it ensures the same time-slice of data is correctly compared between your CI and production environments.
 
 ### Best practices
 

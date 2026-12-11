@@ -21,8 +21,6 @@ The following resource-specific configurations are only available to Snapshots:
 
 #### Project file
 
-(Applies to dbt v1.9 and later)
-
 dbt_project.yml
 
 ```yaml
@@ -52,8 +50,6 @@ snapshots:
 ```
 
 #### Property file
-
-(Applies to dbt v1.9 and later)
 
 Refer to [configuring snapshots](../docs/build/snapshots.md#configuring-snapshots) for the available configurations.
 
@@ -169,8 +165,6 @@ General configurations provide broader operational settings applicable across mu
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yaml
 snapshots:
 
@@ -194,8 +188,6 @@ snapshots:
 ```
 
 #### Property file
-
-(Applies to dbt v1.9 and later)
 
 snapshots/properties.yml
 
@@ -237,16 +229,10 @@ Starting from [the dbt **v1 Latest** release track](../docs/dbt-versions/dbt-rel
 
 Snapshots can be configured in multiple ways:
 
-(Applies to dbt v1.9 and later)
-
 1. Defined in YAML files using the `config` [resource property](./model-properties.md), typically in your [snapshots directory](./project-configs/snapshot-paths.md) or whichever folder you prefer. Available in [the dbt release track](../docs/dbt-versions/dbt-release-tracks.md), dbt v1.9 and higher.
-2. From the `dbt_project.yml` file, under the `snapshots:` key. To apply a configuration to a snapshot, or directory of snapshots, define the resource path as nested dictionary keys.
-
-Snapshot configurations are applied hierarchically in the order above with higher taking precedence. You can also apply [data tests](./snapshot-properties.md) to snapshots using the [`tests` property](./resource-properties/data-tests.md).
+2. From the `dbt_project.yml` file, under the `snapshots:` key. To apply a configuration to a snapshot, or directory of snapshots, define the resource path as nested dictionary keys. Snapshot configurations are applied hierarchically in the order above with higher taking precedence. You can also apply [data tests](./snapshot-properties.md) to snapshots using the [`tests` property](./resource-properties/data-tests.md).
 
 ### Examples
-
-(Applies to dbt v1.9 and later)
 
 The following examples demonstrate how to configure snapshots using the `dbt_project.yml` file and a `.yml` file.
 
@@ -282,8 +268,6 @@ The following examples demonstrate how to configure snapshots using the `dbt_pro
 
 * #### Apply configurations to one snapshot only
 
-  (Applies to dbt v1.9 and later)
-
   snapshots/postgres_app/order_snapshot.yml
 
   ```yaml
@@ -308,9 +292,7 @@ The following examples demonstrate how to configure snapshots using the `dbt_pro
          columns: true
   ```
 
-  Pro-tip: Use sources in snapshots: `select * from {{ source('jaffle_shop', 'orders') }}`
-
-  You can also use the full resource path (including the project name, and subdirectories) to configure an individual snapshot from your `dbt_project.yml` file.
+  Pro-tip: Use sources in snapshots: `select * from {{ source('jaffle_shop', 'orders') }}` You can also use the full resource path (including the project name, and subdirectories) to configure an individual snapshot from your `dbt_project.yml` file.
 
   For a project named `jaffle_shop`, with a snapshot file within the `snapshots/postgres_app/` directory, where the snapshot is named `orders_snapshot` (as above), this would look like:
 

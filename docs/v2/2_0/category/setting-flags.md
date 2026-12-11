@@ -13,7 +13,7 @@ The flags you can set to configure dbt.
 
 ## [Environment variable configs](../reference/global-configs/environment-variable-configs.md)
 
-[Environment variables contain a DBT\_ prefix. For a list of all dbt environment variables you can set, refer to Available flags.](../reference/global-configs/environment-variable-configs.md)
+[Environment variables use the DBTENGINE prefix. For a list of all dbt environment variables you can set, refer to Available flags.](../reference/global-configs/environment-variable-configs.md)
 
 ## [Project flags](../reference/global-configs/project-flags.md)
 

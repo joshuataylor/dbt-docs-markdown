@@ -56,8 +56,6 @@ models:
 
 ## Snapshots
 
-(Applies to dbt v1.9 and later)
-
 For [snapshots](../../docs/build/snapshots.md), configure the `unique_key` in the your `snapshot/filename.yml` file or in your `dbt_project.yml` file.
 
 snapshots/\<filename>.yml
@@ -142,8 +140,6 @@ select * from ..
 
 In this example, the `id` column is used as a unique key for a snapshot.
 
-(Applies to dbt v1.9 and later)
-
 snapshots/orders_snapshot.yml
 
 ```yaml
@@ -175,8 +171,6 @@ snapshots:
 
     +unique_key: id
 ```
-
-(Applies to dbt v1.9 and later)
 
 ### Use multiple unique keys
 

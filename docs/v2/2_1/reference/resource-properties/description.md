@@ -142,8 +142,6 @@ macros:
 
 ## Data tests
 
-(Applies to dbt v1.9 and later)
-
 You can add a description to a [singular data test](../../docs/build/data-tests.md#singular-data-tests) or a [generic data test](../../docs/build/data-tests.md#generic-data-tests).
 
 tests/schema.yml

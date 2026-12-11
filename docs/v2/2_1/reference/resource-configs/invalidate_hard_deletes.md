@@ -8,8 +8,6 @@ In dbt release tracks and dbt 1.9 and higher, the [`hard_deletes`](./hard-delete
 
 For new snapshots, set the config to `hard_deletes='invalidate'` instead of `invalidate_hard_deletes=true`. For existing snapshots, [arrange an update](../snapshot-configs.md#snapshot-configuration-migration) of pre-existing tables before enabling this setting.
 
-(Applies to dbt v1.9 and later)
-
 snapshots/\<filename>.yml
 
 ```yaml
@@ -47,8 +45,6 @@ Opt-in feature to enable invalidating hard deleted records while snapshotting th
 By default the feature is disabled.
 
 ## Example
-
-(Applies to dbt v1.9 and later)
 
 snapshots/orders.yml
 

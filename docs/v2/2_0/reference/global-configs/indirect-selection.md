@@ -72,8 +72,6 @@ Or you can run tests that only refer to selected nodes using an environment vari
 
 Env var
 
-(Applies to dbt v1.11 and later)
-
 ```text
 
 

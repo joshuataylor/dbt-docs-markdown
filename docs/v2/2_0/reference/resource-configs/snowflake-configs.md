@@ -259,8 +259,6 @@ select * from {{ source('raw', 'events') }}
 
 Learn more about `scheduler` in [Snowflake's docs](https://docs.snowflake.com/en/sql-reference/sql/create-dynamic-table#optional-parameters).
 
-(Applies to dbt v1.11 and later)
-
 ### Refresh warehouse
 
 Starting `dbt-snowflake` v1.11, you can use the `refresh_warehouse` parameter in your model configuration to specify a separate warehouse for the dynamic table's self-refresh operations. This is separate from [`snowflake_warehouse`](#configuring-virtual-warehouses), which controls DDL execution. By setting `refresh_warehouse`, you can use a smaller warehouse for automatic refreshes while keeping a larger `snowflake_warehouse` for DDL operations.
@@ -295,8 +293,6 @@ select * from {{ source('raw', 'events') }}
 
 Learn more about the `WAREHOUSE` parameter in [Snowflake's docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-warehouses).
 
-(Applies to dbt v1.9 and later)
-
 ### Refresh mode
 
 Snowflake allows three options for refresh mode:
@@ -315,8 +311,6 @@ Snowflake allows two options for initialize:
 * **ON_SCHEDULE** — Refreshes the dynamic table at the next scheduled refresh.
 
 Learn more about `initialize` in [Snowflake's docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-refresh).
-
-(Applies to dbt v1.11 and later)
 
 ### Immutable where
 
@@ -1678,8 +1672,6 @@ When `copy_grants` is `false` or unset, dbt adds `IGNORE GRANTS` for tables, vie
 
 This `IGNORE GRANTS` path does not apply to [dynamic tables](#copy-grants-dynamic-tables).
 
-(Applies to dbt v1.10 and later)
-
 ## Setting row access policies
 
 Configure [row access policies](https://docs.snowflake.com/en/user-guide/security-row-intro) on tables, views, and dynamic tables by using the `row_access_policy` config for models. The policy must already exist in Snowflake before you apply it to the model.
@@ -1753,8 +1745,6 @@ Per the [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/in
 > * DDL operations.
 > * DML operations (for tables only).
 > * Background maintenance operations on metadata performed by Snowflake.
-
-(Applies to dbt v1.9 and later)
 
 ## Pagination for object results
 

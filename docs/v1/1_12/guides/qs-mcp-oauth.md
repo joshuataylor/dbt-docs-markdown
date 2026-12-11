@@ -498,7 +498,7 @@ Server not starting
 
 **Common causes:**
 
-* Missing or incorrect (Applies to dbt v1.11 and later) `DBT_ENGINE_PROJECT_DIR` or `DBT_PATH` — verify the paths exist and are absolute paths.
+* Missing or incorrect `DBT_ENGINE_PROJECT_DIR` or `DBT_PATH` — verify the paths exist and are absolute paths.
 * Invalid or expired authentication tokens — generate a new token and update your config.
 * Missing required environment variables for the toolset you're trying to use — see [Tool requirements](../docs/dbt-ai/setup-local-mcp.md#tool-requirements-at-a-glance).
 

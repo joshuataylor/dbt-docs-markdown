@@ -36,8 +36,6 @@ This order is now in the "shipped" state, but we've lost the information about w
 
 ## Configuring snapshots
 
-(Applies to dbt v1.9 and later)
-
 Configure your snapshots in YAML files to tell dbt how to detect record changes. Define snapshots configurations in YAML files, alongside your models, for a cleaner, faster, and more consistent set up. Place snapshot YAML files in the models directory or in a snapshots directory.
 
 snapshots/orders_snapshot.yml
@@ -231,8 +229,6 @@ This allows for straightforward date range filtering.
 
 The unique key is used by dbt to match rows up, so it's extremely important to make sure this key is actually unique! If you're snapshotting a source, I'd recommend adding a uniqueness test to your source ([example](https://github.com/dbt-labs/jaffle_shop/blob/8e7c853c858018180bef1756ec93e193d9958c5b/models/staging/schema.yml#L26)).
 
-(Applies to dbt v1.9 and later)
-
  Use a schema that is separate to your models' schema
 
 Snapshots can't be rebuilt. Because of this, it's a good idea to put snapshots in a separate schema so end users know they're special. From there, you may want to set different privileges on your snapshots compared to your models, and even run them as a different user (or role, depending on your warehouse) to make it very difficult to drop a snapshot unless you really want to.
@@ -258,15 +254,11 @@ Snapshots ignore full refresh
 
 Snapshots ignore both the `full_refresh` config and the `--full-refresh` flag. A command such as `dbt build --full-refresh` or `dbt snapshot --full-refresh` that includes a snapshot node runs the snapshot as normal — it won't drop or recreate the snapshot table, so existing snapshot history is preserved.
 
-(Applies to dbt v1.9 and later)
-
 #### Note
 
 * These column names can be customized to your team or organizational conventions using the [snapshot_meta_column_names](#snapshot-meta-fields) config.
 * Use the `dbt_valid_to_current` config to set a custom indicator for the value of `dbt_valid_to` in current snapshot records (like a future date such as `9999-12-31`). By default, this value is `NULL`. When set, dbt will use this specified value instead of `NULL` for `dbt_valid_to` for current records in the snapshot table.
-* Use the [`hard_deletes`](../../reference/resource-configs/hard-deletes.md) config to track hard deletes by adding a new record when row become "deleted" in source. Supported options are `ignore`, `invalidate`, and `new_record`.
-
-Snapshots can be referenced in downstream models the same way as referencing models — by using the [ref](../../reference/dbt-jinja-functions/ref.md) function.
+* Use the [`hard_deletes`](../../reference/resource-configs/hard-deletes.md) config to track hard deletes by adding a new record when row become "deleted" in source. Supported options are `ignore`, `invalidate`, and `new_record`. Snapshots can be referenced in downstream models the same way as referencing models — by using the [ref](../../reference/dbt-jinja-functions/ref.md) function.
 
 ## Detecting row changes
 
@@ -294,8 +286,6 @@ The `timestamp` strategy requires the following configurations:
 | updated_at | A column which represents when the source row was last updated. May support ISO date strings and unix epoch integers, depending on the data platform you use. | `updated_at` |
 
 **Example usage:**
-
-(Applies to dbt v1.9 and later)
 
 snapshots/orders_snapshot.yml
 
@@ -334,8 +324,6 @@ check_cols = 'all'
 The `check` snapshot strategy can be configured to track changes to *all* columns by supplying `check_cols = 'all'`. It is better to explicitly enumerate the columns that you want to check. Consider using a surrogate key to condense many columns into a single column.
 
 #### Example usage
-
-(Applies to dbt v1.9 and later)
 
 snapshots/orders_snapshot.yml
 
@@ -401,8 +389,6 @@ In this example:
 * Use this approach when your `updated_at` column isn't reliable for tracking record updates, but you still want to use it — rather than the snapshot's execution time — whenever row changes are detected.
 
 ### Hard deletes (opt-in)
-
-(Applies to dbt v1.9 and later)
 
 In dbt v1.9 and higher, the [`hard_deletes`](../../reference/resource-configs/hard-deletes.md) config replaces the `invalidate_hard_deletes` config to give you more control on how to handle deleted rows from the source. The `hard_deletes` config is not a separate strategy but an additional opt-in feature that can be used with any snapshot strategy.
 

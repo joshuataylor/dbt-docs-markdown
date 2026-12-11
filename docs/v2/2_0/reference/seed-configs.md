@@ -52,8 +52,6 @@ General configurations provide broader operational settings applicable across mu
 
 dbt_project.yml
 
-(Applies to dbt v1.9 and later)
-
 ```yaml
 seeds:
 
@@ -87,8 +85,6 @@ seeds:
 #### Property file
 
 seeds/properties.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yaml
 

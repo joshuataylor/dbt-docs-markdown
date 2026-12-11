@@ -6,7 +6,7 @@ At the start of runs, dbt caches metadata about all the objects in all the schem
 
 There are two ways to optionally modify this behavior:
 
-* `POPULATE_CACHE` (default: `True`): Whether to populate the cache at all. To skip cache population entirely, use the `--no-populate-cache` flag or (Applies to dbt v1.11 and later) `DBT_ENGINE_POPULATE_CACHE: False`. Note that this does not *disable* the cache; missed cache lookups will run queries, and update the cache afterward.
+* `POPULATE_CACHE` (default: `True`): Whether to populate the cache at all. To skip cache population entirely, use the `--no-populate-cache` flag or `DBT_ENGINE_POPULATE_CACHE: False`. Note that this does not *disable* the cache; missed cache lookups will run queries, and update the cache afterward.
 * `CACHE_SELECTED_ONLY` (default `False`): Whether to limit cache population to just the resources selected in the current run. This can offer significant speed improvements when running a small subset of a large project, while still providing the benefit of caching upfront.
 
 For example, to quickly compile a model that requires no database metadata or introspective queries:

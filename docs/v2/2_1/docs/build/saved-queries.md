@@ -12,8 +12,6 @@ tip
 
 Note that we use dot notation (`.`) to indicate whether a parameter is nested within another parameter. For example, `query_params.metrics` means the `metrics` parameter is nested under `query_params`.
 
-(Applies to dbt v1.9 and later)
-
 | Parameter                  | Type              | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------- | ----------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `name`                     | String            | Required | Name of the saved query object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -45,8 +43,6 @@ In your saved query config, you can also leverage [caching](../use-dbt-semantic-
 In the following example, you can set the saved query in the `semantic_model.yml` file:
 
 semantic_model.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yaml
 saved_queries:
@@ -156,8 +152,6 @@ Once you've configured your saved query and set the foundation block, you can no
 The following is an example of a saved query with an export:
 
 semantic_model.yml
-
-(Applies to dbt v1.9 and later)
 
 ```yaml
 saved_queries:

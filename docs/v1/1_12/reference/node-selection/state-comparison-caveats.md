@@ -71,8 +71,6 @@ To prevent the `manifest.json` from being overwritten before dbt reads it for ch
 
 ### False positives
 
-(Applies to dbt v1.9 and later)
-
 To reduce false positives during `state:modified` selection due to env-aware logic, you can set the `state_modified_compare_more_unrendered_values` [behavior flag](../global-configs/behavior-flags/state_modified_compare_more_unrendered_values.md) to `true`.
 
 You need to build the state directory using dbt v1.9 or higher, or [the dbt **v1 Latest** release track](../../docs/dbt-versions/dbt-release-tracks.md), and you need to set `state_modified_compare_more_unrendered_values` to `true` within your dbt_project.yml.

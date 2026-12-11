@@ -2,7 +2,7 @@
 
 ### Suppress `print()` messages in stdout
 
-By default, dbt includes [`print()`](../dbt-jinja-functions/print.md) messages in standard out (stdout). You can use the (Applies to dbt v1.11 and later) `DBT_ENGINE_PRINT` environment variable to prevent these messages from showing up in stdout.
+By default, dbt includes [`print()`](../dbt-jinja-functions/print.md) messages in standard out (stdout). You can use the `DBT_ENGINE_PRINT` environment variable to prevent these messages from showing up in stdout.
 
 Syntax deprecation
 

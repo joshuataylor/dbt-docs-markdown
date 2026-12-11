@@ -1,7 +1,5 @@
 # check_cols
 
-(Applies to dbt v1.9 and later)
-
 snapshots/\<filename>.yml
 
 ```yml
@@ -52,8 +50,6 @@ No default is provided.
 
 ### Check a list of columns for changes
 
-(Applies to dbt v1.9 and later)
-
 snapshots/orders_snapshot_check.yml
 
 ```yaml
@@ -81,8 +77,6 @@ snapshots:
 To select from this snapshot in a downstream model: `select * from {{ ref('orders_snapshot_check') }}`
 
 ### Check all columns for changes
-
-(Applies to dbt v1.9 and later)
 
 orders_snapshot_check.yml
 

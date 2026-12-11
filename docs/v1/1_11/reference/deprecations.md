@@ -166,8 +166,6 @@ Example:
 
 CLI
 
-(Applies to dbt v1.11 and later)
-
 ```bash
 23:39:18  [WARNING]: Deprecated functionality
 
@@ -182,7 +180,7 @@ env var instead.
 
 #### ConfigLogPathDeprecation warning resolution
 
-Remove `log-path` from your `dbt_project.yml` and specify it via either the CLI flag `--log-path` or environment variable (Applies to dbt v1.11 and later) `DBT_ENGINE_LOG_PATH` [as documented here](./global-configs/logs.md#log-and-target-paths).
+Remove `log-path` from your `dbt_project.yml` and specify it via either the CLI flag `--log-path` or environment variable `DBT_ENGINE_LOG_PATH` [as documented here](./global-configs/logs.md#log-and-target-paths).
 
 ### ConfigSourcePathDeprecation
 
@@ -214,8 +212,6 @@ Example:
 
 CLI
 
-(Applies to dbt v1.11 and later)
-
 ```bash
 23:22:01  [WARNING]: Deprecated functionality
 
@@ -230,7 +226,7 @@ DBT_ENGINE_TARGET_PATH env var instead.
 
 #### ConfigTargetPathDeprecation warning resolution
 
-Remove `target-path` from your `dbt_project.yml` and specify it via either the CLI flag `--target-path` or environment variable (Applies to dbt v1.11 and later) [`DBT_ENGINE_TARGET_PATH`](./global-configs/logs.md#log-and-target-paths).
+Remove `target-path` from your `dbt_project.yml` and specify it via either the CLI flag `--target-path` or environment variable [`DBT_ENGINE_TARGET_PATH`](./global-configs/logs.md#log-and-target-paths).
 
 ### CustomKeyInConfigDeprecation
 

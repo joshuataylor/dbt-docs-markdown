@@ -80,8 +80,6 @@ If this `select` statement returns zero records, then every record in the suppli
 
 To use this generic test, specify it by name in the `data_tests` property of a model, source, snapshot, or seed:
 
-(Applies to dbt v1.9 and later)
-
 models/\<filename>.yml
 
 ```yaml
@@ -200,8 +198,6 @@ where id is not null
 
 When calling this test from a `.yml` file, supply the arguments to the test in a dictionary. Note that the standard arguments (`model` and `column_name`) are provided by the context, so you do not need to define them again.
 
-(Applies to dbt v1.9 and later)
-
 models/\<filename>.yml
 
 ```yaml
@@ -257,8 +253,6 @@ tests/generic/warn_if_odd.sql
 ```
 
 Any time the `warn_if_odd` test is used, it will *always* have warning-level severity, unless the specific test overrides that value:
-
-(Applies to dbt v1.9 and later)
 
 models/\<filename>.yml
 

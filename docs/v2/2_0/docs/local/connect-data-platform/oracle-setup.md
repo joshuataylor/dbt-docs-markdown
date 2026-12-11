@@ -297,8 +297,6 @@ export DBT_ORACLE_CONNECT_STRING="(description=(retry_count=20)(retry_delay=3)(a
 
 \~/.dbt/profiles.yml
 
-(Applies to dbt v1.11 and later)
-
 ```yaml
 dbt_test:
 
@@ -337,8 +335,6 @@ export DBT_ORACLE_SERVICE=example_high.adb.oraclecloud.com
 ```
 
 \~/.dbt/profiles.yml
-
-(Applies to dbt v1.11 and later)
 
 ```yaml
 dbt_test:

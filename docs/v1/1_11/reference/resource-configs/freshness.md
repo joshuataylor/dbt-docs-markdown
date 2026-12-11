@@ -161,8 +161,6 @@ sources:
 
 #### Using `loaded_at_query`
 
-(Applies to dbt v1.10 and later)
-
 ```yaml
 sources:
 

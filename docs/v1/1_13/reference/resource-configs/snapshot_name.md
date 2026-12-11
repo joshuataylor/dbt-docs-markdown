@@ -1,7 +1,5 @@
 # snapshot_name
 
-(Applies to dbt v1.9 and later)
-
 snapshots/\<filename>.yml
 
 ```yaml
@@ -35,8 +33,6 @@ The name does not need to match the file name. As a result, snapshot filenames d
 ## Examples
 
 ### Name a snapshot `order_snapshot`
-
-(Applies to dbt v1.9 and later)
 
 snapshots/order_snapshot.yml
 
