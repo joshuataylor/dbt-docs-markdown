@@ -107,5 +107,6 @@ As a dbt user, your main focus will be on writing models (select queries) that r
 * [What is a dbt project?](./build/projects.md)
 * [Supported features matrix](./dbt/supported-features.md)
 * [AI and agents](./dbt-ai/about-dbt-ai.md)
+* [Release notes](./dbt-versions/release-notes.md)
 * [Licensing](./dbt-licensing.md)
 * [v2 license agreement](https://www.getdbt.com/dbt-product-license-agreement)

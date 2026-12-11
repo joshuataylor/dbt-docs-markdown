@@ -61,11 +61,12 @@ This table outlines which month of the **v1 Latest** release track in dbt and wh
 
 The following flags are specific to dbt v2 and have no equivalent in dbt v1. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
 
-| Flag                                                                                                                                                        | Adapter  | Default | Introduced         | Becomes default |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | ------------------ | --------------- |
-| [require_resource_names_without_plus_prefix](./behavior-flags/require_resource_names_without_plus_prefix.md) | All      | `false` | 2.0.0-preview\.208 | Not yet set     |
-| [use_catalogs_v2](../../docs/build/iceberg/catalogs-yml.md?version=2#new-spec-recommended)                                                | All      | `true`  | 2.0.0-preview\.174 | 2.0.0           |
-| bigquery_noop_alter_relation_comment                                                                                                                        | BigQuery | `false` | 2.0.0-preview\.124 | Not yet set     |
+| Flag                                                                                                                                                        | Adapter                                                         | Default | Introduced         | Becomes default |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------- | ------------------ | --------------- |
+| [use_v2_empty_sql_rewrite](./behavior-flags/use_v2_empty_sql_rewrite.md)                                     | Snowflake, BigQuery, Databricks, Redshift, Apache Spark, DuckDB | `false` | 2.1.0b1            | Not yet set     |
+| [require_resource_names_without_plus_prefix](./behavior-flags/require_resource_names_without_plus_prefix.md) | All                                                             | `false` | 2.0.0-preview\.208 | Not yet set     |
+| [use_catalogs_v2](../../docs/build/iceberg/catalogs-yml.md?version=2#new-spec-recommended)                                                | All                                                             | `true`  | 2.0.0-preview\.174 | 2.0.0           |
+| bigquery_noop_alter_relation_comment                                                                                                                        | BigQuery                                                        | `false` | 2.0.0-preview\.124 | Not yet set     |
 
 ### Adapter-specific behavior change flags
 

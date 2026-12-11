@@ -88,6 +88,10 @@ Reference documentation for each dbt behavior change flag.
 
 [This flag was removed in v2. The new behavior is always enabled. If you're upgrading, remove this flag from your dbt_project.yml.](../reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values.md)
 
+## [use v2 empty SQL rewrite](../reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite.md)
+
+[This behavior change flag is specific to dbt v2.1+ and has no equivalent in .](../reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite.md)
+
 ## [validate macro args](../reference/global-configs/behavior-flags/validate_macro_args.md)
 
 [| validatemacroargs | v1 Latest | |](../reference/global-configs/behavior-flags/validate_macro_args.md)
