@@ -41,7 +41,7 @@ With the Studio IDE, you can seamlessly use [SQLFluff](https://sqlfluff.com/), a
 
 Linting considerations
 
-* The Studio IDE runs linting using the dbt v1 engine, even when your development environment uses the **v2 Stable** release track. For more information, refer to [dbt v2 limitations](../../dbt/supported-features.md#limitations).
+* The Studio IDE runs linting using the dbt v1 engine, even when your development environment uses the **v2 Stable** release track. For more information, refer to [dbt v2 limitations](../../dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations).
 * Linting doesn't support ephemeral models in dbt v1.5 and lower. Refer to the [FAQs](#faqs) for more info.
 
 ### Enable linting

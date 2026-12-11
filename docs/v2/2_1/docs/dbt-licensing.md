@@ -13,7 +13,7 @@ If you have a older project that isn’t ready to move to v2, continue using v1.
 
 ## Which one should I use?
 
-For most people: dbt v2. It has more [capabilities](./dbt/dbt-availability.md?version=2.0#what-you-get-with-v2) out of the box than the open source v2 — including a built-in high-performance SQL linter — even if you never create a dbt account.
+For most people: dbt v2. It has more [capabilities](./dbt/supported-features.md) out of the box than the open source v2 — including a built-in high-performance SQL linter — even if you never create a dbt account.
 
 We recommend everyone to just [install dbt](./local/install-dbt.md) and get dbt v2 by default.
 

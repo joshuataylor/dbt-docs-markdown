@@ -55,7 +55,7 @@ You're ready to use the dbt extension. Next, you can:
 * Follow the [getting started](#getting-started) workflow to finish setup.
 * [Upgrade your project to dbt v2](./upgrade-to-dbt-extension.md) if you're migrating from v1.
 * [Sign in](./sign-in-dbt-extension.md) to a dbt platform account if you want to use the extension's dbt platform capabilities, such as the **Catalog** tab.
-* Review the [limitations and unsupported features](./dbt/supported-features.md#limitations).
+* Review the [limitations and unsupported features](./dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations).
 
  Install dbt v2 from the command line, if you haven't already.
 
@@ -185,4 +185,4 @@ Once you've installed the dbt VS Code extension, go to the next pages to get sta
 
 1. Review the [Upgrade to dbt v2](./upgrade-to-dbt-extension.md) page to upgrade your dbt project to the next-gen engine today!
 2. [Sign in](./sign-in-dbt-extension.md) to a dbt platform account if you want to use the extension's dbt platform capabilities, such as the **Catalog** tab.
-3. Review the [limitations and unsupported features](./dbt/supported-features.md#limitations).
+3. Review the [limitations and unsupported features](./dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations).

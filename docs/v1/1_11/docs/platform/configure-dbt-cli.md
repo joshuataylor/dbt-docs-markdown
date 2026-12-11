@@ -71,7 +71,11 @@ As a tip, most command-line tools have a `--help` flag to show available command
 
 ## Lint SQL files
 
-From the dbt platform CLI, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the dbt platform CLI.
+info
+
+SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally using the standalone dbt v1 engine templater as a workaround. A native dbt v2 linter is available with the [`dbt lint` command](../../reference/commands/lint.md?version=2.0).
+
+If you use dbt v1, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the dbt platform CLI.
 
 The available SQLFluff commands are:
 

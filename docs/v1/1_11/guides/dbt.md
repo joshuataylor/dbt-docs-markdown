@@ -40,7 +40,7 @@ dbt v2 and the features it provides are available in multiple environments:
 | **Local CLI**            | [Install dbt v2](../docs/local/install-dbt.md?version=2) locally following this guide.                                            |
 | **VS Code / Cursor IDE** | [Install the dbt extension](../docs/install-dbt-extension.md) to unlock dbt v2's interactive power in your editor.                |
 
-To learn more about which tool is best for you, see the [v2 availability](../docs/dbt/dbt-availability.md) page. To learn about dbt v2 and how it works, read more [about dbt v2](../docs/introduction.md).
+To learn more about which tool is best for you, see the [v2 availability](../docs/dbt/supported-features.md) page. To learn about dbt v2 and how it works, read more [about dbt v2](../docs/introduction.md).
 
 ## Prerequisites
 

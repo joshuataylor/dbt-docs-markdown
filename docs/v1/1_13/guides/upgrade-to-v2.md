@@ -174,7 +174,7 @@ Confirm your development environment is running dbt v2:
 
 1. Open or create a dbt model file in the Studio IDE.
 
-2. Look for dbt v2-powered [features](../docs/dbt/supported-features.md#features-and-capabilities):
+2. Look for dbt v2-powered [features](../docs/dbt/supported-features.md#what-you-get-with-v2):
 
    * Faster parsing and compilation times
    * Enhanced SQL validation and error messages
@@ -289,7 +289,7 @@ Found an issue?
 
 If you encounter problems in staging:
 
-* Review the [v2 limitations](../docs/dbt/supported-features.md#limitations) to see if it's a known issue.
+* Review the [v2 limitations](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations) to see if it's a known issue.
 * Check job logs for specific error messages.
 * Test the same models in your development environment to isolate the problem.
 * Contact [dbt Support](../docs/dbt-support.md) or your account team for assistance.

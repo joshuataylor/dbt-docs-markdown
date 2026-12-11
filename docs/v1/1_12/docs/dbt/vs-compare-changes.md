@@ -25,7 +25,7 @@ Compare changes in development is available for models only. Support for seeds, 
 
 To use the dbt VS Code extension compare changes feature, you need:
 
-* A dbt v2 [supported data platform](./supported-features.md?version=2.0#requirements) (BigQuery, Databricks, Redshift, or Snowflake)
+* A dbt v2 [supported data platform](../dbt-versions/dbt-upgrade/upgrading-to-v2.md#supported-adapters) (BigQuery, Databricks, Redshift, or Snowflake)
 * The [dbt VS Code extension](../install-dbt-extension.md) installed with a self-hosted installation of the [dbt v2](./get-started-dbt.md)
 * A baseline state to compare your changes against — refer to [How it works](#how-it-works) to choose between [automatic deferral](../platform/about-defer.md) or [`manifest.json`](../../reference/artifacts/manifest-json.md?version=2.0) manual setup.
 

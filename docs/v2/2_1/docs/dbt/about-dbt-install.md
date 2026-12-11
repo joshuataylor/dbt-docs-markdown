@@ -79,7 +79,7 @@ Before installing dbt v2, ensure that you:
 
 ## Getting started
 
-If you're ready to get started, choose one of the following options. To learn more about which tool is best for you, see the [v2 availability](./dbt-availability.md) page.
+If you're ready to get started, choose one of the following options. To learn more about which tool is best for you, see the [v2 availability](./supported-features.md) page.
 
 [![](/img/icons/dbt-bit.svg)](../local/install-dbt.md?version=2)
 

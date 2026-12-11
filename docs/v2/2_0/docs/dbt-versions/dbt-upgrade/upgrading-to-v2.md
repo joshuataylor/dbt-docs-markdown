@@ -849,3 +849,21 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 | dbt OSS      | `dbt-oss` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](../../local/install-dbt-v2.md). |
 
 If you have a older project that isn’t ready to move to v2, continue using v1.x for compatibility. For new or upgraded projects, we recommend v2.
+
+## Limitations
+
+If your project uses any of the following, you can still use v2, but full migration may not be possible unless the project is updated:
+
+* Models that rely on materialization features v2 doesn't fully support, or that need configurations it's still missing
+
+* Tooling that depends on v1.x's exact log output
+
+* Workflows built around dbt platform features v2 doesn't yet support, like model-level notifications
+
+* Using the dbt VS Code extension in Cursor's Agent mode — lineage visualization only renders in Editor mode, so switch there if you need the full lineage tab
+
+* [Linting using SQLFluff](../../deploy/continuous-integration.md#to-configure-sqlfluff-linting) — You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with dbt v2 but we provide a [SQLFluff compatible high performance alternative](../../../reference/commands/lint.md?version=2.0) with dbt v2. Support varies by where you run it:
+
+  * **dbt platform CI jobs**: CI jobs on a dbt v2 version invoke [`dbt lint`](../../../reference/commands/lint.md?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](../../../reference/commands/lint.md?version=2.0#rule-parity-with-sqlfluff).
+  * **Studio IDE**: SQLFluff linting works, but uses the dbt v1 engine templater rather than dbt v2.
+  * **Local development**: You can run SQLFluff locally using the standalone dbt v1 engine templater as a workaround. A native dbt v2 linter is available with [`dbt lint` command](../../../reference/commands/lint.md?version=2.0)

@@ -94,4 +94,4 @@ Once you've upgraded your project to dbt v2, you can:
 * [Configure your local environment](./configure-dbt-extension.md) to mirror your dbt platform environment and [set environment variables](./configure-dbt-extension.md#configure-environment-variables) required by your project.
 * [Compare changes locally](./dbt/vs-compare-changes.md) to preview data changes caused by your local edits.
 * [Optimize static analysis for development and deployment](../best-practices/optimize-static-analysis-for-development-and-deployment.md) for stronger local validation without slowing deployment jobs.
-* Review the [limitations and unsupported features](./dbt/supported-features.md#limitations).
+* Review the [limitations and unsupported features](./dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations).

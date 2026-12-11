@@ -42,7 +42,7 @@ To find and fix deprecations:
 
 9. Click **Commit and sync** in the top left of Studio IDE to commit these changes to the project repository.
 
-10. You are now ready to enable dbt v2 if you [meet the requirements](../../dbt/supported-features.md#requirements)!
+10. You are now ready to enable dbt v2 if you [meet the requirements](../../dbt-versions/dbt-upgrade/upgrading-to-v2.md#supported-adapters)!
 
 ## Related docs
 

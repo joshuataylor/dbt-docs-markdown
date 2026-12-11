@@ -668,8 +668,8 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 * **Enhancement**: We've updated the version switcher on the docs site. The version switcher now just shows v1 and v2. v2 is the current generation of dbt, built on Rust for a faster, richer dev experience; v1 is the Python-based generation of dbt. Refer to [dbt versions](../introduction.md#dbt-versions) for what's different between v1 and v2.
 * **Enhancement:** [Static analysis](../build/about-static-analysis.md) now lives with the rest of your build docs and available in v2.
 * **Enhancement:** The Fusion upgrade readiness checklist now sits right next to the [v2 upgrade guide](./dbt-upgrade/upgrading-to-v2.md), and the networking and telemetry references moved in [local install](../local/dbt-networking-requirements.md) and [Reference](../../reference/telemetry-observability.md).
-* **Enhancement:** More adapters are closer to general availability — Snowflake, BigQuery, Databricks, and Redshift are now in **Preview**, and Spark and DuckDB are in **Beta**. Refer to [Adapter lifecycles](../dbt/dbt-availability.md?version=2.0#adapter-lifecycle) for the current status of each adapter.
-* **Enhancement:** Simplified and clarified the [Fusion feature tables](../dbt/dbt-availability.md?version=2.0#what-you-get-with-v2) to make it easier to see what's available and how to get it.
+* **Enhancement:** More adapters are closer to general availability — Snowflake, BigQuery, Databricks, and Redshift are now in **Preview**, and Spark and DuckDB are in **Beta**. Refer to [Adapter lifecycles](../supported-data-platforms.md?version=2.0#adapter-lifecycle) for the current status of each adapter.
+* **Enhancement:** Simplified and clarified the [Fusion feature tables](../dbt/supported-features.md) to make it easier to see what's available and how to get it.
 
 ## June 2026
 

@@ -45,7 +45,7 @@ When you assemble a bundle for air-gapped or firewall-restricted machines:
 2. Verify the binary against its published SHA-256 checksum before distributing it. Refer to [Verify binaries for manual and air-gapped installs](../dbt-versions/dbt-version-compatibility.md#verify-binaries-for-manual-and-air-gapped-installs).
 3. Point the dbt VS Code extension at the bundled binary with the `dbt.fusionPath` setting. Refer to [dbt extension settings](../configure-dbt-extension.md#dbt-extension-settings).
 
-For supported adapters, refer to [v2 requirements](../dbt/supported-features.md#requirements).
+For supported adapters, refer to [v2 requirements](../dbt-versions/dbt-upgrade/upgrading-to-v2.md#supported-adapters).
 
 ## Telemetry
 

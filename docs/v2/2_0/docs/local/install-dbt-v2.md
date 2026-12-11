@@ -61,7 +61,7 @@ The [standard dbt install](./install-dbt.md) gives you dbt v2, which adds the fo
 * `dbt lint` and error diagnostics
 * dbt VS Code extension integration
 
-For the full picture of what you get with dbt, refer to [v2 availability](../dbt/dbt-availability.md).
+For the full picture of what you get with dbt, refer to [v2 availability](../dbt/supported-features.md).
 
 ## Contributing
 

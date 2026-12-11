@@ -1,140 +1,28 @@
-# Supported features
+# dbt v2 features
 
-Learn about the features supported by dbt v2, including requirements and limitations.
+Learn about the features supported by dbt v2 and how they compare with dbt v1.
 
-When you install dbt, you get v2 by default. There's no separate feature set to choose between — v2 is just dbt, running faster, with more capability built in.
+Get started with many dbt features right away when you install dbt v2 and the dbt VS Code extension. When you install dbt, you get v2 by default.
 
-## Requirements
+## What you get with v2
 
-To use v2 in your project you must:
+For the best dbt experience, use dbt v2 with the dbt VS Code extension to access the following features:
 
-* Use a supported adapter and authentication method:
+* **dbt v1 workflows** (except dbt docs v1)
+* [**Syntax error detection**](../dbt-extension-features.md?version=2#live-error-detection) (Jinja, YAML, SQL)
+* [**dbt lint**](../../reference/commands/lint.md?version=2)
+* [**dbt docs v2**](../../reference/commands/cmd-docs.md?version=2#dbt-docs-v2) (lite or full): Full includes column-level lineage.
+* [**LSP**](../about-dbt-lsp.md?version=2): Go-to ref, source, and macro, CTE preview, hover to see schema, and more
+* [**SQL comprehension, type checking, and impact analysis**](https://docs.getdbt.com/blog/the-levels-of-sql-comprehension)
+* [**Precise column-level lineage**](../explore/column-level-lineage.md?version=2)
 
-   BigQuery
+Sign in to a dbt platform account for dbt platform-based capabilities like the **Catalog** tab.
 
-  * Service Account / User Token
-  * Native OAuth
-  * [Workload Identity Federation](../platform/manage-access/set-up-bigquery-oauth.md#set-up-bigquery-workload-identity-federation) (service-to-service OAuth with Microsoft Entra ID)
-  * [Required permissions](../local/connect-data-platform/bigquery-setup.md#required-permissions)
-
-   Databricks
-
-  * Service Account / User Token
-  * Native OAuth
-
-   Redshift
-
-  * Username / Password
-  * [External OAuth](../platform/manage-access/redshift-external-oauth.md)
-  * IAM profile
-
-   Snowflake
-
-  * Username / Password
-  * Native OAuth
-  * [External OAuth](../platform/manage-access/snowflake-external-oauth.md)
-  * Key pair using a modern PKCS#8 method
-  * MFA
-
-   ClickHouse[Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
-
-  * Username / Password
-
-   Apache Spark (CLI only)[Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
-
-  * Thrift
-
-    * Simple Authentication and Security Layer (SASL) PLAIN
-    * No SASL (NOSASL)
-
-  * Livy
-
-    * Basic authentication (username and password)
-    * When deployed on Amazon Web Services (AWS): AWS Signature Version 4
-      * Supports authentication using single sign-on, service accounts, or user tokens
-
-   DuckDB (CLI only)
-
-  DuckDB does not require authentication — it runs locally on your machine.
-
-  *Note that adapter lifecycle may differ between the dbt platform and local development. An adapter can reach GA in the dbt platform before it reaches GA for local use.*
-
-* Be able to run your project on the latest version of v1 with no deprecation warnings or errors.
-
-* Migrate your Semantic Layer configurations to the [latest YAML spec](../build/latest-metrics-spec.md).
+To learn more about VS Code-specific capabilities, refer to [dbt VS Code extension features](../dbt-extension-features.md).
 
 ## Parity with dbt v1
 
-dbt v2 supports nearly all of v1.x's capabilities today. Refer to [Limitations](#limitations) below for the small number of gaps that remain.
-
-v2 has also removed some deprecated features and introduced more rigorous validation of erroneous project code compared to v1.x. Refer to the [Upgrade guide](../dbt-versions/dbt-upgrade/upgrading-to-v2.md) for details.
-
-## Features and capabilities
-
-dbt v2 gives your team faster development workflows with semantic and syntax error detection, a faster linter, column-level lineage, language server and VS Code integration, docs v2 (full), and data diff. The dbt VS Code extension adds editor features like IntelliSense, hover info, and inline errors on top, powered by the LSP.
-
-Most v2 features work right away, with no login required. A few dbt platform-based capabilities become available once you log in with any dbt platform account. For the full free-vs-login breakdown, refer to [v2 feature availability](./dbt-availability.md). For LSP features specifically, refer to [About dbt LSP](../about-dbt-lsp.md).
-
-tip
-
-dbt platform [features](../platform/about-platform/dbt-platform-features.md) (like [Advanced CI](../deploy/advanced-ci.md), [dbt Mesh](../mesh/about-mesh.md), and more) are the enterprise layer on top of v2 — available no matter how you run dbt, depending on your [dbt plan](https://www.getdbt.com/pricing).
-
-## Limitations
-
-If your project uses any of the following, you can still use v2, but full migration may not be possible yet:
-
-* Models that rely on materialization features v2 doesn't fully support, or that need configurations it's still missing
-
-* Tooling that depends on v1.x's exact log output
-
-* Workflows built around dbt platform features v2 doesn't yet support, like model-level notifications
-
-* Using the dbt VS Code extension in Cursor's Agent mode — lineage visualization only renders in Editor mode, so switch there if you need the full lineage tab
-
-* [Linting using SQLFluff](../deploy/continuous-integration.md#to-configure-sqlfluff-linting) — You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with dbt v2 but we provide a [SQLFluff compatible high performance alternative](../../reference/commands/lint.md?version=2.0) with dbt v2. Support varies by where you run it:
-
-  * **dbt platform CI jobs**: CI jobs on a dbt v2 version invoke [`dbt lint`](../../reference/commands/lint.md?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](../../reference/commands/lint.md?version=2.0#rule-parity-with-sqlfluff).
-  * **Studio IDE**: SQLFluff linting works, but uses the dbt v1 engine templater rather than dbt v2.
-  * **Local development**: You can run SQLFluff locally using the standalone dbt v1 engine templater as a workaround. A native dbt v2 linter is available with [`dbt lint` command](../../reference/commands/lint.md?version=2.0)
-
-## Package support
-
-To determine if a package is compatible with dbt v2, visit the [dbt package hub](https://hub.getdbt.com/) and look for the dbt v2-compatible badge, or review the package's [`require-dbt-version` configuration](../../reference/project-configs/require-dbt-version.md#pin-to-a-range).
-
-* Packages with a `require-dbt-version` that equals or contains `2.0.0` are compatible with dbt v2. For example, `require-dbt-version: ">=1.10.0,<3.0.0"`.
-
-  Even if a package doesn't reflect compatibility in the package hub, it may still work with v2. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/dbt-package-compat?step=5) that aren't clearly compatible before deploying.
-
-* Package maintainers who would like to make their package compatible with v2 can refer to the [dbt v2 package upgrade guide](../../guides/dbt-package-compat.md) for instructions.
-
-Fivetran package considerations:
-
-* The Fivetran `source` and `transformation` packages have been combined into a single package.
-* If you manually installed source packages like `fivetran/github_source`, you need to ensure `fivetran/github` is installed and deactivate the transformation models.
-
-#### Package compatibility messages
-
-Inconsistent v2 warnings and `dbt-autofix` logs
-
-dbt v2 warnings and `dbt-autofix` logs may show different messages about package compatibility.
-
-If you use [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) while upgrading to v2 in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between `dbt-autofix` and v2 warnings.
-
-Here's why:
-
-* dbt v2 warnings are emitted based on a package's `require-dbt-version` and whether `require-dbt-version` contains `2.0.0`.
-* Some packages are already v2-compatible even though package maintainers haven't yet updated `require-dbt-version`.
-* `dbt-autofix` knows about these compatible packages and will not try to upgrade a package that it knows is already compatible.
-
-This means that even if you see a v2 warning for a package that `dbt-autofix` identifies as compatible, you don't need to change the package.
-
-The message discrepancy is temporary while we implement and roll out `dbt-autofix`'s enhanced compatibility detection to v2 warnings.
-
-Here's an example of a v2 warning in the Studio IDE that says a package isn't compatible with v2 but `dbt-autofix` indicates it is compatible:
-
-```text
-dbt1065: Package 'dbt_utils' requires dbt version [>=1.30,<2.0.0], but current version is 2.0.0. This package may not be compatible with your dbt version. dbt(1065) [Ln 1, Col 1]
-```
+dbt v2 supports nearly all of v1.x's capabilities today. v2 has also removed some deprecated features and introduced more rigorous validation of erroneous project code compared to v1.x. Refer to the [dbt v2 upgrade guide](../dbt-versions/dbt-upgrade/upgrading-to-v2.md) for details.
 
 ## More information about dbt v2
 

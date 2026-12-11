@@ -236,7 +236,7 @@ Additional dialect support is coming soon.
 
 Because [linting in the Studio IDE](../../docs/platform/studio-ide/lint-format.md) still uses SQLFluff, Studio IDE **Lint file** and `dbt lint` can report different violations for the same project code. Similarly, CI jobs on a dbt v2 version invoke `dbt lint` instead of SQLFluff, so results from [CI jobs](../../docs/deploy/continuous-integration.md#sql-linting) can differ from your SQLFluff results.
 
-If you need SQLFluff behavior, you can either lint in the Studio IDE, which continues to run SQLFluff, or run SQLFluff locally using the standalone dbt v1 engine templater. Refer to [dbt v2 limitations](../../docs/dbt/supported-features.md#limitations) for more information.
+If you need SQLFluff behavior, you can either lint in the Studio IDE, which continues to run SQLFluff, or run SQLFluff locally using the standalone dbt v1 engine templater. Refer to [dbt v2 limitations](../../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations) for more information.
 
 ## Promoting lint warnings to errors
 

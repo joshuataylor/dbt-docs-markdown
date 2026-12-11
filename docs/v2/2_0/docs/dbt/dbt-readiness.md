@@ -40,7 +40,7 @@ Start a new branch to begin resolving deprecation warnings using one of the foll
 
 ### Validate and upgrade your dbt packages
 
-The most commonly used dbt Labs managed packages (such as `dbt_utils` and `dbt_project_evaluator`) are already compatible with dbt v2, as are a large number of external and community packages. Review [the dbt package hub](https://hub.getdbt.com) to see verified dbt v2-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](./supported-features.md#package-support) for more information.
+The most commonly used dbt Labs managed packages (such as `dbt_utils` and `dbt_project_evaluator`) are already compatible with dbt v2, as are a large number of external and community packages. Review [the dbt package hub](https://hub.getdbt.com) to see verified dbt v2-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](../dbt-versions/dbt-upgrade/upgrading-to-v2.md#package-support) for more information.
 
 * [ ] Make sure that all of your packages are upgraded to the most recent version, many of which contain enhancements to support dbt v2.
 * [ ] Check package repositories to make sure they're compatible with dbt v2. If a package you use is not yet compatible, we recommend opening an issue with the maintainer, making the contribution yourself, or removing the package temporarily before you upgrade.
@@ -60,10 +60,10 @@ For more information about using `strict` in development and `baseline` in deplo
 
 ### Check for known dbt v2 limitations
 
-Your project may implement features that dbt v2 currently [limits](./supported-features.md#limitations) or doesn't support.
+Your project may implement features that dbt v2 currently [limits](../dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations) or doesn't support.
 
 * [ ] Remove unnecessary features from your project to make it dbt v2 compatible.
-* [ ] Monitor progress for critical features, knowing we are working to bring them to dbt v2. You can monitor their progress using the issues linked in the [limitations table](./supported-features.md#limitations).
+* [ ] Monitor progress for critical features, knowing we are working to bring them to dbt v2. You can monitor their progress using the issues linked in the [limitations table](../dbt-versions/dbt-upgrade/upgrading-to-v2.md#limitations).
 
 ### Review jobs configured in the dbt platform
 

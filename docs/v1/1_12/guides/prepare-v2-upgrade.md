@@ -140,7 +140,7 @@ With the readiness experience enabled, you can monitor your project's eligibilit
 Common blockers to eligibility include:
 
 * No environment is on a [release track](../docs/dbt-versions/dbt-release-tracks.md#which-release-tracks-are-available) that supports dbt v2 (a pinned legacy version such as 1.9 blocks eligibility)
-* Your [data platform isn’t supported](../docs/dbt/supported-features.md?version=2.0#requirements).
+* Your [data platform isn’t supported](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#supported-adapters).
 * None of the project’s jobs have run successfully
 * The job hasn’t run in the last 7 days, or its most recent run failed, showing an unknown status.
 * The job isn’t on the **v1 Latest** release track.
@@ -232,7 +232,7 @@ Check out the [autofix readme](https://github.com/dbt-labs/dbt-autofix/) for a c
 
 dbt v2 package compatibility
 
-In addition to deprecations, the autofix tool attempts to upgrade packages to the lowest supported dbt v2-compatible version. Check out [package support](../docs/dbt/supported-features.md#package-support) for more information about dbt v2 compatibility.
+In addition to deprecations, the autofix tool attempts to upgrade packages to the lowest supported dbt v2-compatible version. Check out [package support](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#package-support) for more information about dbt v2 compatibility.
 
 ### Step 1: Create a new branch
 
@@ -328,9 +328,9 @@ Run autofix first
 
 This section contains instructions for manual package upgrades. We recommend running the autofix tool before taking these steps.
 
-The autofix tool finds packages incompatible with dbt v2 and upgrades them to the lowest compatible version. For more information, check out [package support](../docs/dbt/supported-features.md#package-support).
+The autofix tool finds packages incompatible with dbt v2 and upgrades them to the lowest compatible version. For more information, check out [package support](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#package-support).
 
-dbt packages extend your project's functionality, but they must be compatible with dbt v2. Most commonly used packages from dbt Labs (like `dbt_utils` and `dbt_project_evaluator`) and many community packages [already support dbt v2](../docs/dbt/supported-features.md#package-support). Before upgrading, verify your packages are compatible and upgrade them to the latest versions. Check for packages that support version 2.0.0, or ask the maintainer if you're unsure.
+dbt packages extend your project's functionality, but they must be compatible with dbt v2. Most commonly used packages from dbt Labs (like `dbt_utils` and `dbt_project_evaluator`) and many community packages [already support dbt v2](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#package-support). Before upgrading, verify your packages are compatible and upgrade them to the latest versions. Check for packages that support version 2.0.0, or ask the maintainer if you're unsure.
 
 What if a package isn't compatible?
 
@@ -389,7 +389,7 @@ packages:
 
 ### Step 2: Check compatibility and find the latest package versions
 
-Review [the dbt package hub](https://hub.getdbt.com) to see verified dbt v2-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](../docs/dbt/supported-features.md#package-support) for more information.
+Review [the dbt package hub](https://hub.getdbt.com) to see verified dbt v2-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md#package-support) for more information.
 
 For packages that aren't dbt v2-compatible:
 
