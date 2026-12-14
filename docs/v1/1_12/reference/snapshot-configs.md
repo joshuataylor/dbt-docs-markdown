@@ -1,6 +1,6 @@
 # Snapshot configurations
 
-Learn about using snapshot configurations in dbt, including snapshot-specific configurations and general configurations.
+Snapshots capture how rows in a table change over time. Configs control the snapshot strategy, unique key, and where snapshot tables are built. Prefer setting them in YAML (`dbt_project.yml` or a snapshot's properties file). A `{{ config() }}` block in a snapshot SQL file still works, but it is the legacy method.
 
 ## Related documentation
 
@@ -13,11 +13,11 @@ For video tutorials on Snapshots, go to dbt Learn and check out the [Snapshots c
 
 ## Available configurations
 
+Snapshots support two kinds of configurations: [Snapshot-specific configurations](#snapshot-specific-configurations), which only apply to snapshots, and [general configurations](#general-configurations), which work across most resource types.
+
 ### Snapshot-specific configurations
 
-Resource-specific configurations are applicable to only one dbt resource type rather than multiple resource types. You can define these settings in the project file (`dbt_project.yml`), a property file (`models/properties.yml` for models, similarly for other resources), or within the resource’s file using the `{{ config() }}` macro.
-
-The following resource-specific configurations are only available to Snapshots:
+These configurations apply only to snapshots.
 
 #### Project file
 
@@ -159,7 +159,7 @@ If you use one of the latest configs, such as `dbt_valid_to_current`, without mi
 
 ### General configurations
 
-General configurations provide broader operational settings applicable across multiple resource types. Like resource-specific configurations, these can also be set in the project file, property files, or within resource-specific files.
+General configurations apply across multiple resource types.
 
 #### Project file
 
@@ -229,105 +229,113 @@ Starting from [the dbt **v1 Latest** release track](../docs/dbt-versions/dbt-rel
 
 Snapshots can be configured in multiple ways:
 
+(Applies to dbt v1.9 and later)
+
 1. Defined in YAML files using the `config` [resource property](./model-properties.md), typically in your [snapshots directory](./project-configs/snapshot-paths.md) or whichever folder you prefer. Available in [the dbt release track](../docs/dbt-versions/dbt-release-tracks.md), dbt v1.9 and higher.
-2. From the `dbt_project.yml` file, under the `snapshots:` key. To apply a configuration to a snapshot, or directory of snapshots, define the resource path as nested dictionary keys. Snapshot configurations are applied hierarchically in the order above with higher taking precedence. You can also apply [data tests](./snapshot-properties.md) to snapshots using the [`tests` property](./resource-properties/data-tests.md).
+2. From the `dbt_project.yml` file, under the `snapshots:` key. To apply a configuration to a snapshot, or directory of snapshots, define the resource path as nested dictionary keys.
+
+Snapshot configurations are applied hierarchically in the order above with higher taking precedence. You can also apply [data tests](./snapshot-properties.md) to snapshots using the [`tests` property](./resource-properties/data-tests.md).
 
 ### Examples
 
-The following examples demonstrate how to configure snapshots using the `dbt_project.yml` file and a `.yml` file.
+The following examples show how to apply configurations to all snapshots, to snapshots in your project only, and to a single snapshot.
 
-* #### Apply configurations to all snapshots
+#### Apply configurations to all snapshots
 
-  To apply a configuration to all snapshots, including those in any installed [packages](../docs/build/packages.md), nest the configuration directly under the `snapshots` key:
+To apply a configuration to all snapshots, including those in any installed [packages](../docs/build/packages.md), nest the configuration directly under the `snapshots` key:
 
-  dbt_project.yml
+dbt_project.yml
 
-  ```yml
-  snapshots:
+```yml
+snapshots:
+
+  +unique_key: id
+```
+
+#### Apply configurations to all snapshots in your project
+
+To apply a configuration to all snapshots in your project only (for example, *excluding* any snapshots in installed packages), provide your project name as part of the resource path.
+
+For a project named `jaffle_shop`:
+
+dbt_project.yml
+
+```yml
+snapshots:
+
+  jaffle_shop:
 
     +unique_key: id
-  ```
+```
 
-* #### Apply configurations to all snapshots in your project
+Similarly, you can use the name of an installed package to configure snapshots in that package.
 
-  To apply a configuration to all snapshots in your project only (for example, *excluding* any snapshots in installed packages), provide your project name as part of the resource path.
+#### Apply configurations to one snapshot only
 
-  For a project named `jaffle_shop`:
+(Applies to dbt v1.9 and later)
 
-  dbt_project.yml
+snapshots/postgres_app/order_snapshot.yml
 
-  ```yml
-  snapshots:
+```yaml
+snapshots:
 
-    jaffle_shop:
+ - name: orders_snapshot
 
-      +unique_key: id
-  ```
+   relation: source('jaffle_shop', 'orders')
 
-  Similarly, you can use the name of an installed package to configure snapshots in that package.
+   config:
 
-* #### Apply configurations to one snapshot only
+     unique_key: id
 
-  snapshots/postgres_app/order_snapshot.yml
+     strategy: timestamp
 
-  ```yaml
-  snapshots:
+     updated_at: updated_at
 
-   - name: orders_snapshot
+     persist_docs:
 
-     relation: source('jaffle_shop', 'orders')
+       relation: true
 
-     config:
+       columns: true
+```
 
-       unique_key: id
+Pro-tip: Use sources in snapshots: `select * from {{ source('jaffle_shop', 'orders') }}`
 
-       strategy: timestamp
+You can also use the full resource path (including the project name, and subdirectories) to configure an individual snapshot from your `dbt_project.yml` file.
 
-       updated_at: updated_at
+For a project named `jaffle_shop`, with a snapshot file within the `snapshots/postgres_app/` directory, where the snapshot is named `orders_snapshot` (as above), this would look like:
 
-       persist_docs:
+dbt_project.yml
 
-         relation: true
+```yml
+snapshots:
 
-         columns: true
-  ```
+  jaffle_shop:
 
-  Pro-tip: Use sources in snapshots: `select * from {{ source('jaffle_shop', 'orders') }}` You can also use the full resource path (including the project name, and subdirectories) to configure an individual snapshot from your `dbt_project.yml` file.
+    postgres_app:
 
-  For a project named `jaffle_shop`, with a snapshot file within the `snapshots/postgres_app/` directory, where the snapshot is named `orders_snapshot` (as above), this would look like:
+      orders_snapshot:
 
-  dbt_project.yml
+        +unique_key: id
 
-  ```yml
-  snapshots:
+        +strategy: timestamp
 
-    jaffle_shop:
+        +updated_at: updated_at
+```
 
-      postgres_app:
+You can also define some common configs in a snapshot's `config` block. However, we don't recommend this for a snapshot's required configuration.
 
-        orders_snapshot:
+dbt_project.yml
 
-          +unique_key: id
-
-          +strategy: timestamp
-
-          +updated_at: updated_at
-  ```
-
-  You can also define some common configs in a snapshot's `config` block. However, we don't recommend this for a snapshot's required configuration.
-
-  dbt_project.yml
-
-  ```yml
+```yml
 
 
-  snapshots:
+snapshots:
 
-    - name: orders_snapshot
+  - name: orders_snapshot
 
-      +persist_docs:
+    +persist_docs:
 
-        relation: true
+      relation: true
 
-        columns: true
-  ```
+      columns: true
+```

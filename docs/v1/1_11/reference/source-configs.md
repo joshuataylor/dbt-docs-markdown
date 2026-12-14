@@ -1,12 +1,14 @@
 # Source configurations
 
+Sources are the raw tables in your warehouse that dbt reads from. Configs control things like whether a source is enabled, freshness checks, and metadata. You can set source configs only in YAML: in `dbt_project.yml` or in a source's properties file.
+
 ## Available configurations
 
-Sources configurations support [`enabled`](./resource-configs/enabled.md), [`event_time`](./resource-configs/event-time.md), and [`meta`](./resource-configs/meta.md)
+Sources use [general configurations](#general-configurations), which work across most resource types.
 
 ### General configurations
 
-General configurations provide broader operational settings applicable across multiple resource types. Like resource-specific configurations, these can also be set in the project file, property files, or within resource-specific files.
+General configurations apply across multiple resource types.
 
 #### Project YAML file
 
@@ -110,7 +112,12 @@ You can disable sources imported from a package to prevent them from rendering i
 
 The following examples show how to configure sources in your dbt project.
 
-— [Disable all sources imported from a package](#disable-all-sources-imported-from-a-package) — [Conditionally enable a single source](#conditionally-enable-a-single-source) — [Disable a single source from a package](#disable-a-single-source-from-a-package) — [Configure a source with an `event_time`](#configure-a-source-with-an-event_time) — [Configure meta to a source](#configure-meta-to-a-source) — [Configure source freshness](#configure-source-freshness)
+* [Disable all sources imported from a package](#disable-all-sources-imported-from-a-package)
+* [Conditionally enable a single source](#conditionally-enable-a-single-source)
+* [Disable a single source from a package](#disable-a-single-source-from-a-package)
+* [Configure a source with an `event_time`](#configure-a-source-with-an-event_time)
+* [Configure meta to a source](#configure-meta-to-a-source)
+* [Configure source freshness](#configure-source-freshness)
 
 #### Disable all sources imported from a package
 

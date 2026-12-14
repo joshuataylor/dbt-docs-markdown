@@ -2,6 +2,8 @@
 
 Available in v2
 
+Checks are SQL queries that assert standards about your project metadata before warehouse work runs. Configs control severity, whether a check is enabled, and how `--select` filters results (`selection_filter_on`). You can set them in `dbt_project.yml`, in a check's properties YAML file, or with a `{{ config() }}` block in the check's SQL file.
+
 ## Related documentation
 
 * [Checks](../docs/build/checks.md)
@@ -10,7 +12,13 @@ Available in v2
 
 ## Available configurations
 
-### Project YAML file
+Checks support two kinds of configurations: [Check-specific configurations](#check-specific-configurations), which only apply to checks, and [general configurations](#general-configurations), which work across most resource types.
+
+### Check-specific configurations
+
+These configurations apply only to checks.
+
+#### Project YAML file
 
 dbt_project.yml
 
@@ -21,16 +29,10 @@ checks:
 
     +severity: error | warn
 
-    +enabled: true | false
-
     +selection_filter_on: column_name | [column_names] | none
-
-    +tags: string | [string]
-
-    +meta: {dictionary}
 ```
 
-### Properties YAML file
+#### Properties YAML file
 
 checks/\_checks.yml
 
@@ -47,16 +49,10 @@ checks:
 
       severity: error | warn
 
-      enabled: true | false
-
       selection_filter_on: column_name | [column_names] | none
-
-      tags: string | [string]
-
-      meta: {dictionary}
 ```
 
-### SQL config
+#### SQL config
 
 checks/\<check_name>.sql
 
@@ -65,9 +61,69 @@ checks/\<check_name>.sql
 
     severity = "error" | "warn",
 
-    enabled = true | false,
+    selection_filter_on = "column_name" | ["column_names"] | "none"
 
-    selection_filter_on = "column_name" | ["column_names"] | "none",
+) }}
+
+
+
+select ...
+
+from {{ info_schema('models') }}
+
+where ...
+```
+
+### General configurations
+
+General configurations apply across multiple resource types.
+
+#### Project YAML file
+
+dbt_project.yml
+
+```yaml
+checks:
+
+  <resource-path>:
+
+    +enabled: true | false
+
+    +tags: string | [string]
+
+    +meta: {dictionary}
+```
+
+#### Properties YAML file
+
+checks/\_checks.yml
+
+```yaml
+version: 2
+
+
+
+checks:
+
+  - name: check-name
+
+    config:
+
+      enabled: true | false
+
+      tags: string | [string]
+
+      meta: {dictionary}
+```
+
+#### SQL config
+
+checks/\<check_name>.sql
+
+```sql
+{{ config(
+
+    enabled = true | false,
 
     tags = ["string"],
 
@@ -86,7 +142,7 @@ where ...
 
 ## Examples
 
-The following examples show common ways to configure checks.
+The following examples show how to set `severity: warn` and how to use `selection_filter_on` so `--select` scopes check results.
 
 ### Warn on check failure
 

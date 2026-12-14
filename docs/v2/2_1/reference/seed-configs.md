@@ -1,12 +1,14 @@
 # Seed configurations
 
+Seeds are CSV files that dbt loads into your warehouse. Configs control how that load works, including column types, quoting, and delimiters. You can set seed configs only in YAML (`dbt_project.yml` or a seed's properties file), not in the CSV itself.
+
 ## Available configurations
+
+Seeds support two kinds of configurations: [Seed-specific configurations](#seed-specific-configurations), which only apply to seeds, and [general configurations](#general-configurations), which work across most resource types.
 
 ### Seed-specific configurations
 
-Resource-specific configurations are applicable to only one dbt resource type rather than multiple resource types. You can define these settings in the project file (`dbt_project.yml`), a property file (`models/properties.yml` for models, similarly for other resources), or within the resource’s file using the `{{ config() }}` macro.
-
-The following resource-specific configurations are only available to Seeds:
+These configurations apply only to seeds.
 
 #### Project file
 
@@ -46,7 +48,7 @@ seeds:
 
 ### General configurations
 
-General configurations provide broader operational settings applicable across multiple resource types. Like resource-specific configurations, these can also be set in the project file, property files, or within resource-specific files.
+General configurations apply across multiple resource types.
 
 #### Project file
 
@@ -127,6 +129,8 @@ Seeds can only be configured from YAML files, either in `dbt_project.yml` or wit
 Seed configurations, like model configurations, are applied hierarchically — configurations applied to a `marketing` subdirectory will take precedence over configurations applied to the entire `jaffle_shop` project, and configurations defined in a specific seed's properties will override configurations defined in `dbt_project.yml`.
 
 ### Examples
+
+The following examples show how to apply the `schema` config to all seeds, to seeds in your project only, and to a single seed.
 
 #### Apply the `schema` configuration to all seeds
 

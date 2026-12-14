@@ -1,5 +1,7 @@
 # Model configurations
 
+Models are the SQL (or Python) files that transform data in your warehouse. Configs control how dbt builds them, including materialization, schema, and tags. You can set them in `dbt_project.yml`, in a model's properties YAML file, with a `{{ config() }}` block in a SQL model file, or with `dbt.config()` in a Python model file.
+
 ## Related documentation
 
 * [Models](../docs/build/models.md)
@@ -7,11 +9,11 @@
 
 ## Available configurations
 
+Models support two kinds of configurations: [Model-specific configurations](#model-specific-configurations), which only apply to models, and [general configurations](#general-configurations), which work across most resource types.
+
 ### Model-specific configurations
 
-Resource-specific configurations are applicable to only one dbt resource type rather than multiple resource types. You can define these settings in the project file (`dbt_project.yml`), a property file (`models/properties.yml` for models, similarly for other resources), or within the resource’s file using the `{{ config() }}` macro.
-
-The following resource-specific configurations are only available to Models:
+These configurations apply only to models.
 
 #### Project file
 
@@ -93,7 +95,7 @@ models/\<model_name>.sql
 
 ### General configurations
 
-General configurations provide broader operational settings applicable across multiple resource types. Like resource-specific configurations, these can also be set in the project file, property files, or within resource-specific files.
+General configurations apply across multiple resource types.
 
 #### Project file
 
@@ -230,6 +232,8 @@ The most specific configuration always takes precedence. In the project YAML fil
 Model configurations in your root dbt project have *higher* precedence than configurations in installed packages. This enables you to override the configurations of installed packages, providing more control over your dbt runs.
 
 ## Example
+
+The following examples show how to configure models by directory in `dbt_project.yml`, on a single model in SQL or YAML, and with model freshness.
 
 ### Configuring directories of models in `dbt_project.yml`
 

@@ -1,5 +1,7 @@
 # Data test configurations
 
+Data tests are SQL assertions that check the quality of your data. Configs control severity, failure storage, and which rows a test runs on. You can set them in `dbt_project.yml`, in properties YAML (common for generic tests), or with a `{{ config() }}` block in the test's SQL file (typical for singular tests).
+
 ## Related documentation
 
 * [Data tests](../docs/build/data-tests.md)
@@ -14,13 +16,11 @@ Data test configs are applied hierarchically, in the order of specificity outlin
 
 ## Available configurations
 
-Click the link on each configuration option to read more about what it can do.
+Data tests support two kinds of configurations: [Data test-specific configurations](#data-test-specific-configurations), which only apply to data tests, and [general configurations](#general-configurations), which work across most resource types.
 
 ### Data test-specific configurations
 
-Resource-specific configurations are applicable to only one dbt resource type rather than multiple resource types. You can define these settings in the project file (`dbt_project.yml`), a property file (`models/properties.yml` for models, similarly for other resources), or within the resource’s file using the `{{ config() }}` macro.
-
-The following resource-specific configurations are only available to Data tests:
+These configurations apply only to data tests.
 
 #### Project file
 
@@ -154,7 +154,7 @@ Starting in dbt v1.12, you can set [`sql_header`](./resource-configs/sql_header.
 
 ### General configurations
 
-General configurations provide broader operational settings applicable across multiple resource types. Like resource-specific configurations, these can also be set in the project file, property files, or within resource-specific files.
+General configurations apply across multiple resource types.
 
 #### Project file
 
@@ -277,6 +277,8 @@ data_tests:
 This configuration mechanism is supported for specific instances of generic data tests only. To configure a specific singular test, you should use the `config()` macro in its SQL definition.
 
 ### Examples
+
+The following examples show how to tag a test, set severity defaults, disable package tests, use custom configs, and add descriptions.
 
 #### Add a tag to one test
 
