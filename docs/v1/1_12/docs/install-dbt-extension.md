@@ -6,7 +6,7 @@ The dbt extension — available for [VS Code and Cursor](https://marketplace.vis
 
 note
 
-This is the only official dbt Labs VS Code extension. Other extensions *can* work alongside the dbt VS Code extension, but they aren't tested or supported by dbt Labs.
+This is the only official dbt VS Code extension. Other extensions *can* work alongside the dbt VS Code extension, but they aren't tested or supported by dbt.
 
 ## Prerequisites
 

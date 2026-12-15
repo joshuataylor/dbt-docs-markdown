@@ -59,7 +59,7 @@ Types of dbt cloud-based platform related questions our Support team can assist 
 
 ## dbt Enterprise accounts
 
-Basic assistance with dbt project troubleshooting. Help with errors and issues in macros, models, and dbt Labs' packages. For strategic advice, best practices, or expansion conversations, consult your Account team.
+Basic assistance with dbt project troubleshooting. Help with errors and issues in macros, models, and dbt's packages. For strategic advice, best practices, or expansion conversations, consult your Account team.
 
 For customers on a dbt Enterprise-tier plan, we **also** offer basic assistance in troubleshooting issues with your dbt project:
 
@@ -67,7 +67,7 @@ For customers on a dbt Enterprise-tier plan, we **also** offer basic assistance 
 
   * in a macro I created...
   * in an incremental model I'm building...
-  * in one of dbt Labs' packages like dbt_utils or audit_helper...
+  * in one of dbt's packages like dbt_utils or audit_helper...
 
 * **I need help understanding and troubleshooting this error...**
 

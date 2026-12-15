@@ -152,7 +152,7 @@ Patch releases of `dbt-adapters` will *not* include breaking changes or new feat
 
 #### Versioning and releasing your adapter
 
-dbt Labs strongly recommends you to adopt the following approach when versioning and releasing your plugin.
+dbt strongly recommends you to adopt the following approach when versioning and releasing your plugin.
 
 * Declare major version compatibility with `dbt-adapters` and only set a boundary on the minor version if there is some known reason.
 * Do not import or rely on code from `dbt-core`.
@@ -1776,7 +1776,7 @@ We’d recommend *against* boilerplate announcements and encourage finding a uni
 
 * Plans for future / ongoing support / development.
 
-* The link to the documentation for using the adapter on the dbt Labs docs site.
+* The link to the documentation for using the adapter on the dbt docs site.
 
 * An announcement blog.
 

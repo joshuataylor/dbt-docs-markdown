@@ -205,7 +205,7 @@ The data used here is stored as CSV files in a public S3 bucket and the followin
 
 ### Connect dbt to Snowflake
 
-There are two ways to connect dbt to Snowflake. The first option is Partner Connect, which provides a streamlined setup to create your dbt account from within your new Snowflake trial account. The second option is to create your dbt account separately and build the Snowflake connection yourself (connect manually). If you want to get started quickly, dbt Labs recommends using Partner Connect. If you want to customize your setup from the very beginning and gain familiarity with the dbt setup flow, dbt Labs recommends connecting manually.
+There are two ways to connect dbt to Snowflake. The first option is Partner Connect, which provides a streamlined setup to create your dbt account from within your new Snowflake trial account. The second option is to create your dbt account separately and build the Snowflake connection yourself (connect manually). If you want to get started quickly, dbt recommends using Partner Connect. If you want to customize your setup from the very beginning and gain familiarity with the dbt setup flow, dbt recommends connecting manually.
 
 #### Use Partner Connect
 
@@ -1647,7 +1647,7 @@ This credential controls the physical access to underlying data accessed by the 
 
 * Use credentials with minimal privileges. The Semantic Layer requires read access to the schema(s) containing the dbt models used in your semantic models for downstream applications
 
-* Use [Extended Attributes](../docs/dbt-platform-environments.md#extended-attributes) and [Environment Variables](../docs/build/environment-variables.md) when connecting to the Semantic Layer. If you set a value directly in the Semantic Layer Credentials, it will have a higher priority than Extended Attributes. When using environment variables, the default value for the environment will be used.
+* Use [Extended Attributes](../docs/dbt-platform-environments.md#extended-attributes) and [Environment Variables](../docs/environment-variables.md) when connecting to the Semantic Layer. If you set a value directly in the Semantic Layer Credentials, it will have a higher priority than Extended Attributes. When using environment variables, the default value for the environment will be used. dbt substitutes these values with a pattern match, not Jinja, so job and personal overrides don't apply, built-in variables aren't available, and default values can contain only letters, numbers, and underscores.
 
   For example, set the warehouse by using `{{env_var('DBT_WAREHOUSE')}}` in your Semantic Layer credentials.
 
@@ -1710,7 +1710,7 @@ We recommend configuring credentials and service tokens to reflect your teams an
 
 * When you send a request through the APIs, the service token of the linked credential will follow access policies of the underlying view and tables used to build your semantic layer requests.
 
-* Use [Extended Attributes](../docs/dbt-platform-environments.md#extended-attributes) and [Environment Variables](../docs/build/environment-variables.md) when connecting to the Semantic Layer. If you set a value directly in the Semantic Layer Credentials, it will have a higher priority than Extended Attributes. When using environment variables, the default value for the environment will be used.
+* Use [Extended Attributes](../docs/dbt-platform-environments.md#extended-attributes) and [Environment Variables](../docs/environment-variables.md) when connecting to the Semantic Layer. If you set a value directly in the Semantic Layer Credentials, it will have a higher priority than Extended Attributes. When using environment variables, the default value for the environment will be used. dbt substitutes these values with a pattern match, not Jinja, so job and personal overrides don't apply, built-in variables aren't available, and default values can contain only letters, numbers, and underscores.
 
   For example, set the warehouse by using `{{env_var('DBT_WAREHOUSE')}}` in your Semantic Layer credentials.
 

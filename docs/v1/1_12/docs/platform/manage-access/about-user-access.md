@@ -244,7 +244,7 @@ There are a few things you need to know before you configure RBAC for SSO users:
 * You must have the appropriate SSO groups configured in the group details SSO section. If the SSO group name does not match *exactly*, users will not be placed in the group correctly.
 
   ![The Group details SSO section with a group configured.](/img/docs/dbt-platform/dbt-platform-enterprise/access-control/sso-window-details.png?v=2 "The Group details SSO section with a group configured.")The Group details SSO section with a group configured.
-* dbt Labs recommends that your dbt group names match the IdP group names.
+* dbt recommends that your dbt group names match the IdP group names.
 
 Let's say you have a new employee being onboarded into your organization using [Okta](./set-up-sso-okta.md) as the IdP and dbt groups with SSO mappings. In this scenario, users are working on `The Big Project` and a new analyst named `Euclid Ean` is joining the group.
 

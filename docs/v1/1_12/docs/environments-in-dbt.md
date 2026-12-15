@@ -27,5 +27,5 @@ Configure environments to tell dbt or dbt v1 how to build and execute your proje
 * [dbt environment best practices](../guides/set-up-ci.md)
 * [Deployment environments](./deploy/deploy-environments.md)
 * [About dbt versions](./dbt-versions.md)
-* [Set Environment variables in dbt](./build/environment-variables.md#special-environment-variables)
+* [Set Environment variables in dbt](./environment-variables.md#special-environment-variables)
 * [Use Environment variables in jinja](../reference/dbt-jinja-functions/env_var.md)

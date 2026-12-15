@@ -39,10 +39,10 @@ If you have a monorepo with several dbt projects, merging a single pull request 
 
 5. (optional) Options in the **Advanced settings** section:
 
-   * **Environment variables** — Define [environment variables](../build/environment-variables.md) to customize the behavior of your project when this job runs.
+   * **Environment variables** — Define [environment variables](../environment-variables.md) to customize the behavior of your project when this job runs.
    * **Target name** — Define the [target name](../build/custom-target-names.md). Similar to environment variables, this option lets you customize the behavior of the project.
    * **Run timeout** — Cancel this job if the run time exceeds the timeout value.
-   * **dbt version** — By default, it’s set to inherit the [dbt version](../dbt-versions.md) from the environment. dbt Labs strongly recommends that you don't change the default setting. This option to change the version at the job level is useful only when you upgrade a project to the next dbt version; otherwise, mismatched versions between the environment and job can lead to confusing behavior.
+   * **dbt version** — By default, it’s set to inherit the [dbt version](../dbt-versions.md) from the environment. dbt strongly recommends that you don't change the default setting. This option to change the version at the job level is useful only when you upgrade a project to the next dbt version; otherwise, mismatched versions between the environment and job can lead to confusing behavior.
    * **Threads** — By default, it’s set to 4 [threads](../local/profiles.yml.md#understanding-threads). Increase the thread count to increase model execution concurrency.
 
 ![Example of creating a merge job](/img/docs/dbt-platform/using-dbt-platform/example-create-merge-job.png?v=2 "Example of creating a merge job")Example of creating a merge job

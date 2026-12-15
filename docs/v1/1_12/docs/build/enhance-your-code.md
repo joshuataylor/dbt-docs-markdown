@@ -1,10 +1,10 @@
 # Enhance your code
 
-[![](/img/icons/dbt-bit.svg)](./environment-variables.md)
+[![](/img/icons/dbt-bit.svg)](../environment-variables.md)
 
-#### [Environment variables](./environment-variables.md)
+#### [Environment variables](../environment-variables.md)
 
-[Learn how you can use environment variables to customize the behavior of a dbt project.](./environment-variables.md)
+[Learn how you can use environment variables to customize the behavior of a dbt project.](../environment-variables.md)
 
 [![](/img/icons/dbt-bit.svg)](./hooks-operations.md)
 

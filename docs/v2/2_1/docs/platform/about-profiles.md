@@ -65,7 +65,7 @@ The following steps are the same regardless of which approach you take:
 
 4. Add any [**Extended attributes**](../dbt-platform-environments.md#extended-attributes) you need. If you use [`env_var()`](../../reference/dbt-jinja-functions/env_var.md) in Extended Attributes, the referenced environment variables must be *project-scoped* in order to work with connection tests. Since profiles are environment-agnostic, environment-scoped variables are not available during connection tests.
 
-   To set a project-scoped variable, go to **Orchestration** > **Environments** > **Environment variables**, and enter a value in the **Project default** column. Learn more in [environment variables](../build/environment-variables.md?version=2.0#setting-environment-variables).
+   To set a project-scoped variable, go to **Orchestration** > **Environments** > **Environment variables**, and enter a value in the **Project default** column. Learn more in [environment variables](../environment-variables.md?version=2.0#setting-environment-variables).
 
 5. Click **Save** at the top of the screen.
 

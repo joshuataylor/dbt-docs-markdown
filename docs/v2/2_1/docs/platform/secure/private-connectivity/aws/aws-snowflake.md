@@ -47,7 +47,7 @@ Before requesting a private endpoint, allowlist dbt Labs' AWS account in Snowfla
 
 1. Open a support case with Snowflake to allow access from the dbt AWS account.
 
-   * Snowflake prefers that the account owner opens the support case directly rather than dbt Labs acting on their behalf. For more information, refer to [Snowflake's knowledge base article](https://community.snowflake.com/s/article/HowtosetupPrivatelinktoSnowflakefromCloudServiceVendors).
+   * Snowflake prefers that the account owner opens the support case directly rather than dbt acting on their behalf. For more information, refer to [Snowflake's knowledge base article](https://community.snowflake.com/s/article/HowtosetupPrivatelinktoSnowflakefromCloudServiceVendors).
    * Provide your dbt account ID along with any other information requested in the article.
      * **AWS account ID**: `346425330055` — *Note: This account ID only applies to AWS dbt multi-tenant environments. For AWS Virtual Private/Single-Tenant account IDs, contact [dbt Support](mailto:support@getdbt.com).*
 
@@ -145,7 +145,7 @@ To configure Snowflake instances hosted on AWS for [PrivateLink](https://aws.ama
 
 1. Open a support case with Snowflake to allow access from the dbt AWS account.
 
-   * Snowflake prefers that the account owner opens the support case directly rather than dbt Labs acting on their behalf. For more information, refer to [Snowflake's knowledge base article](https://community.snowflake.com/s/article/HowtosetupPrivatelinktoSnowflakefromCloudServiceVendors).
+   * Snowflake prefers that the account owner opens the support case directly rather than dbt acting on their behalf. For more information, refer to [Snowflake's knowledge base article](https://community.snowflake.com/s/article/HowtosetupPrivatelinktoSnowflakefromCloudServiceVendors).
    * Provide them with your dbt account ID along with any other information requested in the article.
      * **AWS account ID**: `346425330055` — *Note: This account ID only applies to AWS dbt multi-tenant environments. For AWS Virtual Private/Single-Tenant account IDs, contact [dbt Support](mailto:support@getdbt.com).*
    * You need [Snowflake's `ACCOUNTADMIN` permissions](https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles).

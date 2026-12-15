@@ -970,7 +970,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 #### dbt v2
 
 * **Enhancement**: Eligible dbt platform accounts in the dbt v2 private preview can now use [Exposures](../platform-integrations/downstream-exposures.md).
-* **Enhancement**: v2 now automatically reads environment variables from a `.env` file in your current working directory (the folder you `cd` into and run dbt commands from in your terminal), if one exists. This provides a simple way to manage credentials and configuration without hardcoding them in your `profiles.yml`. The [dbt VS Code extension](../about-dbt-extension.md) also supports `.env` files and LSP-powered features. For more information, refer to [Configure environment variables](../local/configure-environment-variables.md).
+* **Enhancement**: v2 now automatically reads environment variables from a `.env` file in your current working directory (the folder you `cd` into and run dbt commands from in your terminal), if one exists. This provides a simple way to manage credentials and configuration without hardcoding them in your `profiles.yml`. The [dbt VS Code extension](../about-dbt-extension.md) also supports `.env` files and LSP-powered features. For more information, refer to [Configure environment variables](../environment-variables.md#local-environment-variables).
 
 #### dbt platform
 

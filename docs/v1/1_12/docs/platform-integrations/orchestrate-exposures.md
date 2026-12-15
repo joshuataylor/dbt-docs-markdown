@@ -51,7 +51,7 @@ To orchestrate downstream exposures and see refreshes happen automatically durin
 
 1. In the dbt platform, click **Deploy**, then **Environments**, and select the **Environment variables** tab.
 
-2. Click **Add variable** and set the [environment level variable](../build/environment-variables.md#setting-and-overriding-environment-variables) `DBT_ACTIVE_EXPOSURES` to `1` within the environment you want the refresh to happen.
+2. Click **Add variable** and set the [environment level variable](../environment-variables.md#setting-and-overriding-environment-variables) `DBT_ACTIVE_EXPOSURES` to `1` within the environment you want the refresh to happen.
 
 3. Then set the `DBT_ACTIVE_EXPOSURES_BUILD_AFTER` to control the maximum refresh frequency (in minutes) you want between each exposure refresh.
 

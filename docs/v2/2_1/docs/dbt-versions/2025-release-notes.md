@@ -203,7 +203,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
 * **Behavior change**: As of March 31st, 2025, dbt v1 versions 1.0, 1.1, and 1.2 have been deprecated from dbt. They are no longer available to select as versions for dbt projects. Workloads currently on these versions will be automatically upgraded to v1.3, which may cause new failures.
 * **Enhancement**: [Semantic Layer](../use-dbt-semantic-layer/dbt-sl.md) users on single-tenant configurations no longer need to contact their account representative to enable this feature. Setup is now self-service and available across all tenant configurations.
 * **New**: The Semantic Layer now supports Postgres as a data platform. For more details on how to set up the Semantic Layer for Postgres, see [Set up the Semantic Layer](../use-dbt-semantic-layer/setup-sl.md).
-* **New**: New [environment variable default](../build/environment-variables.md#dbt-cloud-context) `DBT_CLOUD_INVOCATION_CONTEXT`.
+* **New**: New [environment variable default](../environment-variables.md#dbt-platform-context) `DBT_CLOUD_INVOCATION_CONTEXT`.
 * **Enhancement**: Users assigned [read-only licenses](../platform/manage-access/about-user-access.md#licenses) are now able to view the [Deploy](../deploy/deployments.md) section of their dbt account and click into the individual sections but not edit or otherwise make any changes.
 
 #### dbt Developer day

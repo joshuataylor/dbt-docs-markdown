@@ -248,7 +248,7 @@ After you have moved everything into CTEs, you'll want to write a `select * from
 
 This allows anyone after us to easily step through the CTEs when troubleshooting, rather than having to untangle nested queries.
 
-> For more background on CTEs, check out the [dbt Labs style guide](../best-practices/how-we-style/0-how-we-style-our-dbt-projects.md).
+> For more background on CTEs, check out the [dbt style guide](../best-practices/how-we-style/0-how-we-style-our-dbt-projects.md).
 
 ## Port CTEs to individual data models
 

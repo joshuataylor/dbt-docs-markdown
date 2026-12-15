@@ -12,7 +12,7 @@ The dashboard displays your full run history, including job name, status, associ
 
 dbt developers can access their run history for the last 365 days through the dbt user interface (UI) and API.
 
-dbt Labs limits self-service retrieval of run history metadata to 365 days to improve dbt's performance.
+dbt limits self-service retrieval of run history metadata to 365 days to improve dbt's performance.
 
 ![Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more.](/img/docs/dbt-platform/deployment/run-history.png?v=2 "Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more.")Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more.
 

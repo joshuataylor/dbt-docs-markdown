@@ -4,7 +4,7 @@ dbt v2 provides a comprehensive observability system that replaces [dbt v1's str
 
 For shared CLI logging configs such as `--log-format` and `--log-level`, refer to [Logs](./global-configs/logs.md).
 
-This system is separate from the anonymous usage statistics that dbt sends to dbt Labs. To configure anonymous usage statistics, refer to [Anonymous usage stats](./global-configs/usage-stats.md).
+This system is separate from the anonymous usage statistics that dbt sends to dbt. To configure anonymous usage statistics, refer to [Anonymous usage stats](./global-configs/usage-stats.md).
 
 This uses the same integration that dbt platform relies on for orchestration and monitoring, providing proven and production-ready features that work at scale.
 
@@ -382,7 +382,7 @@ This makes dbt v2 telemetry a reliable foundation for production integrations, o
 
 ## Official client library
 
-dbt Labs provides an official open-source client library. Built in Rust for performance, it is available as:
+dbt provides an official open-source client library. Built in Rust for performance, it is available as:
 
 * A standalone Rust crate and CLI (`dbt-telemetry-export-cli`).
 * A fully typed Python package wrapping the Rust core, installable via `uv tool install`.

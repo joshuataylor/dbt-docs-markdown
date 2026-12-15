@@ -103,7 +103,7 @@ Explore these additional configurations for performance and reliability improvem
 
 This section outlines the considerations and methods to connect your data platform to the dbt platform.
 
-1. In the dbt platform, set up your [data platform connections](../docs/platform/connect-data-platform/about-connections.md) and [environment variables](../docs/build/environment-variables.md). The dbt platform can connect with a variety of data platform providers including:
+1. In the dbt platform, set up your [data platform connections](../docs/platform/connect-data-platform/about-connections.md) and [environment variables](../docs/environment-variables.md). The dbt platform can connect with a variety of data platform providers including:
 
    * [AlloyDB](../docs/platform/connect-data-platform/connect-postgresql-alloydb.md)
    * [Amazon Athena](../docs/platform/connect-data-platform/connect-amazon-athena.md)
@@ -181,7 +181,7 @@ The most common data environments are production, staging, and development. The 
 
 Explore these additional configurations to optimize your developer setup further:
 
-1. **Custom target names** — Using [`custom target.names`](../docs/build/custom-target-names.md) in your dbt projects helps identify different environments (like development, staging, and production). While you can specify the `custom target.name` values in your development credentials or orchestration setup, we recommend using [environment variables](../docs/build/environment-variables.md) as the preferred method. They offer a clearer way to handle different environments and are better supported by dbt's partial parsing feature, unlike using [`{{ target }}` logic](../reference/dbt-jinja-functions/target.md) which is meant for defining the data warehouse connection.
+1. **Custom target names** — Using [`custom target.names`](../docs/build/custom-target-names.md) in your dbt projects helps identify different environments (like development, staging, and production). While you can specify the `custom target.name` values in your development credentials or orchestration setup, we recommend using [environment variables](../docs/environment-variables.md) as the preferred method. They offer a clearer way to handle different environments and are better supported by dbt's partial parsing feature, unlike using [`{{ target }}` logic](../reference/dbt-jinja-functions/target.md) which is meant for defining the data warehouse connection.
 
 ### dbt commands
 
@@ -195,7 +195,7 @@ This section will help you understand how to set up and manage dbt platform envi
 * [dbt platform environment variables order of precedence](./dbt-migration-1.md?step=7#dbt-cloud-environment-variables-order-of-precedence)
 * [Set environment variables in the dbt platform](./dbt-migration-1.md?step=7#set-environment-variables-in-dbt-cloud)
 
-In the dbt platform, you can set [environment variables](../docs/build/environment-variables.md) in the dbt platform user interface (UI). Read [Set up environment variables](#set-environment-variables-in-dbt-cloud) for more info.
+In the dbt platform, you can set [environment variables](../docs/environment-variables.md) in the dbt platform user interface (UI). Read [Set up environment variables](#set-environment-variables-in-dbt-cloud) for more info.
 
 In self-hosted dbt, environment variables, or the [`env_var` function](../reference/dbt-jinja-functions/env_var.md), are defined manually by the developer or within the external application running dbt.
 
@@ -209,7 +209,7 @@ In self-hosted dbt, environment variables, or the [`env_var` function](../refere
 
 ### dbt environment variables order of precedence
 
-Environment variables in the dbt platform are managed with a clear [order of precedence](../docs/build/environment-variables.md#setting-and-overriding-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
+Environment variables in the dbt platform are managed with a clear [order of precedence](../docs/environment-variables.md#setting-and-overriding-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
 
 * The job level (job override) or in the Studio IDE for an individual developer (personal override). *Highest precedence*
 * The environment level, which can be overridden by the job level or personal override.

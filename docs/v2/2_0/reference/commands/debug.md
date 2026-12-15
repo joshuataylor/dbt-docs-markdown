@@ -251,7 +251,7 @@ Options:
 
  --send-anonymous-usage-stats / --no-send-anonymous-usage-stats
 
-                Send anonymous usage stats to dbt Labs.
+                Send anonymous usage stats to dbt.
 
 
 

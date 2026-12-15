@@ -186,7 +186,7 @@ We provide different support levels for different versions, which may include ne
 * **[Active](../dbt-versions.md#current-version-support)**: In the first few months after a minor version's initial release, we patch it with bugfix releases. These include fixes for regressions, new bugs, and older bugs / quality-of-life improvements. We implement these changes when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
 * **[Critical](../dbt-versions.md#current-version-support)**: When a newer minor version ships, the previous one transitions to "Critical Support" for the remainder of its one-year window. Patches during this period are limited to critical security and installation fixes. After the one-year window ends, the version reaches end of life.
 * **[End of Life](../dbt-versions.md#end-of-life-versions)**: Minor versions that have reached EOL no longer receive new patch releases.
-* **Deprecated**: dbt v1 versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
+* **Deprecated**: dbt v1 versions that are no longer maintained by dbt, nor supported in the dbt platform.
 
 We'll continue to update the following release table so that users know when we plan to stop supporting different versions of dbt v1 in dbt.
 

@@ -37,7 +37,7 @@ You need dbt admin permissions to change account settings and configure provider
 
 dbt Copilot supports fewer providers than dbt Wizard, including bring your own key (BYOK) on Starter, Enterprise, and Enterprise+ plans:
 
-* dbt Labs-managed OpenAI API key
+* dbt managed OpenAI API key
 * BYOK OpenAI API key
 * BYOK Azure OpenAI API key
 
@@ -54,7 +54,7 @@ dbt Copilot is available for inline assistance in Studio IDE. Configure it separ
 
 ### dbt Labs OpenAI
 
-1. Select the toggle for **dbt Labs** to use dbt Labs' managed OpenAI key.
+1. Select the toggle for **dbt Labs** to use dbt's managed OpenAI key.
 2. Click **Save**.
 
 ![Example of the dbt Labs integration page](/img/docs/dbt-platform/account-integration-dbtlabs.png?v=2 "Example of the dbt Labs integration page")Example of the dbt Labs integration page

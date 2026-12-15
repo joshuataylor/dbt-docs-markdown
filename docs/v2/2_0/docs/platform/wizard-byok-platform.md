@@ -2,13 +2,13 @@
 
 dbt platform | Starter, Enterprise, Enterprise+
 
-Use bring-your-own-key (BYOK) to connect dbt Wizard in dbt platform to your own AI provider account instead of using dbt Labs' managed infrastructure.
+Use bring-your-own-key (BYOK) to connect dbt Wizard in dbt platform to your own AI provider account instead of using dbt's managed infrastructure.
 
 The following BYOK instructions apply to dbt platform only. For CLI BYOK setup, refer to [Configure BYOK for dbt Wizard](../dbt-ai/wizard-byok.md).
 
 When you configure a provider with your own key, usage costs appear on your provider account instead of your dbt Labs account, and token costs are billed by whichever provider you choose.
 
-If you'd rather skip that upkeep, the [dbt Labs-managed option](./manage-dbt-ai.md#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](../dbt-ai/pricing-billing/trial-and-billing.md).
+If you'd rather skip that upkeep, the [dbt managed option](./manage-dbt-ai.md#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](../dbt-ai/pricing-billing/trial-and-billing.md).
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ You can also connect a personal OpenAI ChatGPT subscription instead of a key.
 
 ## Things to know before you start
 
-* When Key management is set to Your own keys, Wizard uses your keys instead of dbt Labs managed models."
+* When Key management is set to Your own keys, Wizard uses your keys instead of dbt-managed models."
 
 * You'll incur API calls and charges from your provider.
 

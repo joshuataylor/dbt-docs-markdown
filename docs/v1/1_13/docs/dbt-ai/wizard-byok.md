@@ -2,11 +2,11 @@
 
 Local development
 
-You can use the dbt Wizard CLI with bring-your-own-key (BYOK), which means you supply your own credentials from a supported AI provider instead of using dbt Labs' infrastructure.
+You can use the dbt Wizard CLI with bring-your-own-key (BYOK), which means you supply your own credentials from a supported AI provider instead of using dbt's infrastructure.
 
 The following BYOK instructions on this page apply to the CLI only. For dbt Wizard Desktop, refer to [Configure BYOK in Wizard Desktop](./wizard-desktop-byok.md). For dbt platform BYOK setup, refer to [Configure BYOK for dbt Wizard in dbt platform](../platform/wizard-byok-platform.md).
 
-If you'd rather skip that upkeep, the [dbt Labs-managed option](../platform/manage-dbt-ai.md#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](./pricing-billing/trial-and-billing.md).
+If you'd rather skip that upkeep, the [dbt managed option](../platform/manage-dbt-ai.md#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](./pricing-billing/trial-and-billing.md).
 
 The "key" in BYOK is whatever credential your chosen provider uses to authenticate API requests — an API key for OpenAI or Anthropic, a bearer token for AWS Bedrock, or a token/PAT for Snowflake Cortex. When you configure a provider with that credential, dbt Wizard calls the provider's API directly using it, so:
 
@@ -241,7 +241,7 @@ To persist provider credentials, use one of the following options:
 
 ## Choose an AI model
 
-dbt Wizard CLI uses dbt Labs-managed models out of the box. You can switch to a BYOK model in the following ways:
+dbt Wizard CLI uses dbt-managed models out of the box. You can switch to a BYOK model in the following ways:
 
 | Method              | Description                                                                                                                                                     | Example                                                                     |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |

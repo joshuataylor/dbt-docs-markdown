@@ -12,7 +12,7 @@ $ export DBT_ENGINE_<THIS-CONFIG>=True
 dbt run
 ```
 
-For more detailed information, read our [environment variables page](../../docs/build/environment-variables.md).
+For more detailed information, read our [environment variables page](../../docs/environment-variables.md).
 
 ## Config precedence
 

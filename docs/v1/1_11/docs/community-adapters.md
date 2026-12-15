@@ -6,7 +6,7 @@ note
 
 The Trusted Adapter Program for v1 has ended. All dbt, partner, and community maintained adapters are listed together on this page.
 
-Adapters connect dbt to data platforms. They are maintained by dbt Labs, partners, and community members.
+Adapters connect dbt to data platforms. They are maintained by dbt, partners, and community members.
 
 We welcome [contributions to an existing adapter](./contribute-dbt-adapters.md#contribute-to-a-pre-existing-adapter). Many adapters are maintained by volunteers, so be kind and help where you can.
 

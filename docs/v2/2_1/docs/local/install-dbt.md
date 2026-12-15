@@ -131,7 +131,7 @@ Common issues and resolutions:
 
 ## Next steps
 
-* Configure [environment variables](./configure-environment-variables.md) to manage credentials.
+* Configure [environment variables](../environment-variables.md#local-environment-variables) to manage credentials.
 * Configure your [profiles.yml](./profiles.yml.md#location-of-profilesyml) file.
 * Configure your [data platform connection](./connect-data-platform/about-dbt-connections.md).
 * Create your first [dbt project](../build/projects.md) using the [`dbt init`](../../reference/commands/init.md) command.

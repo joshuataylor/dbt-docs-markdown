@@ -4,7 +4,7 @@ dbt platform | Usage-based
 
 Skills are reusable instructions that help dbt Wizard follow your team's SQL conventions, naming rules, modeling patterns, and workflows without repeating them in every prompt.
 
-dbt Wizard also includes built-in skills from [dbt Agent skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt Labs. These are always available, no setup needed.
+dbt Wizard also includes built-in skills from [dbt Agent skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt. These are always available, no setup needed.
 
 You don't need a skill for general project context. dbt Wizard reads `AGENTS.md` and `CLAUDE.md` out of the box.
 
@@ -100,7 +100,7 @@ In the dbt Wizard chat panel:
 
 ## Built-in dbt skills
 
-dbt Wizard ships with skills from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt Labs and the community. These capture analytics engineering knowledge for common workflows and all ship bundled with dbt Wizard. You don't call them directly as the agent loads whichever one matches your prompt.
+dbt Wizard ships with skills from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt and the community. These capture analytics engineering knowledge for common workflows and all ship bundled with dbt Wizard. You don't call them directly as the agent loads whichever one matches your prompt.
 
 For the latest catalog, refer to the [dbt Agent Skills repository](https://github.com/dbt-labs/dbt-agent-skills).
 

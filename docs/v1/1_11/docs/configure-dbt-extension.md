@@ -42,7 +42,7 @@ In this section, we'll walk you through the steps to prepare your local setup fo
    * dbt platform users: Ensure your laptop/VPN is allowed; dbt platform IPs no longer apply. Check with your admin if you have any issues.
    * dbt v1 users: This has likely already been configured.
 
-6. (Optional) If your project uses environment variables, [find them](./build/environment-variables.md#setting-and-overriding-environment-variables) in the dbt platform and [set them](#set-environment-variables-locally) in VS Code or Cursor.
+6. (Optional) If your project uses environment variables, [find them](./environment-variables.md#setting-and-overriding-environment-variables) in the dbt platform and [set them](#set-environment-variables-locally) in VS Code or Cursor.
 
    * dbt platform users: Copy any environment variables from **Deploy → Environments → Environment variables** tab in dbt platform. Masked secrets are hidden. Work with your admin to get those values.
 
@@ -158,11 +158,11 @@ Here are some considerations when defining environment variables in the `.env` f
 * We recommend placing your `.env` file in the project root and running dbt commands from that location because the file is loaded *only* from your current working directory. It doesn't support the `--project-dir` flag or `DBT_ENGINE_PROJECT_DIR` environment variable, and dbt won't search your project root if you're running commands from a different directory location.
 * Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to your repository. `.gitignore` only applies to files that Git isn't tracking yet. If `.env` is already committed, Git keeps tracking it and dbt still reads it. To stop that, delete `.env` from your repo and commit the deletion.
 * Environment variables set directly in your shell (such as `export DBT_ENV_VAR=value`) take precedence over values defined in the `.env` file.
-* dbt platform job runs also load a `.env` file that's already committed to your repo. If dbt platform sets a variable, its value wins over `.env`. If it leaves the variable empty, dbt platform uses the value from the `.env` file. Refer to [special environment variables](./build/environment-variables.md#special-environment-variables).
+* dbt platform job runs also load a `.env` file that's already committed to your repo. If dbt platform sets a variable, its value wins over `.env`. If it leaves the variable empty, dbt platform uses the value from the `.env` file. Refer to [special environment variables](./environment-variables.md#special-environment-variables).
 
 ### Configure in the VS Code extension settings
 
-To use the dbt extension menu actions/buttons, you can configure environment variables directly in the [VS Code User Settings](vscode://settings/dbt.environmentVariables) interface or in a `.env` file in your current working directory. This includes both your custom variables and any automatic [dbt platform variables](./build/environment-variables.md) (like `DBT_CLOUD_ENVIRONMENT_NAME`) that your project depends on.
+To use the dbt extension menu actions/buttons, you can configure environment variables directly in the [VS Code User Settings](vscode://settings/dbt.environmentVariables) interface or in a `.env` file in your current working directory. This includes both your custom variables and any automatic [dbt platform variables](./environment-variables.md) (like `DBT_CLOUD_ENVIRONMENT_NAME`) that your project depends on.
 
 * Configure variables in the VS Code **User Settings** or in a `.env` file to have them recognized by the extension. For example, when using LSP -powered features, "Show build menu," and more.
 * VS Code does not inherit variables set by the VS Code terminal or external shells.

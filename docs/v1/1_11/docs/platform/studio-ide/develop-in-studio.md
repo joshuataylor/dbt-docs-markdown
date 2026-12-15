@@ -140,7 +140,7 @@ Nice job, you're ready to start developing and building models 🎉!
 
   * If a model or test fails, dbt makes it easy for you to view and download the run logs for your dbt invocations to fix the issue.
   * Use dbt's [rich model selection syntax](../../../reference/node-selection/syntax.md) to [run dbt commands](../../../reference/dbt-commands.md) directly within dbt.
-  * Leverage [environments variables](../../build/environment-variables.md#special-environment-variables) to dynamically use the Git branch name. For example, using the branch name as a prefix for a development schema.
+  * Leverage [environments variables](../../environment-variables.md#special-environment-variables) to dynamically use the Git branch name. For example, using the branch name as a prefix for a development schema.
   * Run [MetricFlow commands](../../build/metricflow-commands.md) to create and manage metrics in your project with the [Semantic Layer](../../use-dbt-semantic-layer/dbt-sl.md).
 
 * **Develop with dbt Wizard:** [dbt Wizard](../wizard-platform.md) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster.

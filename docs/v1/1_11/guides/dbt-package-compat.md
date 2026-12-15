@@ -102,7 +102,7 @@ Only update the [`require-dbt-version` config](../reference/project-configs/requ
    require-dbt-version: [">=1.10.0,<3.0.0"] 
    ```
 
-   This signals that your package supports both dbt v1 and dbt v2. dbt Labs uses this release metadata to mark your package with a dbt v2-compatible badge in the [dbt package hub](https://hub.getdbt.com/). Packages without this metadata don't display the dbt v2-compatible badge.
+   This signals that your package supports both dbt v1 and dbt v2. dbt uses this release metadata to mark your package with a dbt v2-compatible badge in the [dbt package hub](https://hub.getdbt.com/). Packages without this metadata don't display the dbt v2-compatible badge.
 
 2. Commit and push your changes to your repository.
 

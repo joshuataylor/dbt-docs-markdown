@@ -2,7 +2,7 @@
 
 Local development
 
-Bring your own key (BYOK) means you use credentials from your own AI provider instead of dbt Labs-managed models. Add them in dbt Wizard Desktop under **Settings** → **AI providers**.
+Bring your own key (BYOK) means you use credentials from your own AI provider instead of dbt-managed models. Add them in dbt Wizard Desktop under **Settings** → **AI providers**.
 
 With BYOK, dbt Wizard calls your provider directly, so usage costs show up on your provider account, not your dbt account.
 
@@ -80,7 +80,7 @@ Under **Managed by dbt Labs**, select **Configure** on the `dbt` provider to:
 * [Wizard Desktop settings](./wizard-desktop-settings.md)
 * [Get started with Wizard Desktop](./wizard-desktop.md)
 * [Configure BYOK for the CLI](./wizard-byok.md)
-* [dbt Labs-managed providers and billing](./pricing-billing/overview.md#dbt-managed-providers)
+* [dbt-managed providers and billing](./pricing-billing/overview.md#dbt-managed-providers)
 
 See it in action and share your feedback
 

@@ -99,7 +99,7 @@ In non-interactive environments (such as CI/CD jobs, scheduled jobs, or external
 
 Unlike interactive `dbt login`, service tokens don't expire, so there's nothing to refresh. Rotate them yourself in dbt platform when you need to.
 
-Set the following [environment variables](../../docs/build/environment-variables.md#special-environment-variables) so dbt can authenticate and provide that access:
+Set the following [environment variables](../../docs/environment-variables.md#special-environment-variables) so dbt can authenticate and provide that access:
 
 | Environment variable     | Description                                                                                                                                                                                      |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

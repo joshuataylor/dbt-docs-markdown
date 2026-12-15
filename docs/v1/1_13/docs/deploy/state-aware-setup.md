@@ -79,7 +79,7 @@ To create a state-aware job:
 
 6. (Optional) Options in the **Advanced settings** section:
 
-   * **Environment variables**: Define [environment variables](../build/environment-variables.md) to customize the behavior of your project when the deploy job runs.
+   * **Environment variables**: Define [environment variables](../environment-variables.md) to customize the behavior of your project when the deploy job runs.
    * **Target name**: Define the [target name](../build/custom-target-names.md) to customize the behavior of your project when the deploy job runs. Environment variables and target names are often used interchangeably.
    * **Run timeout**: Cancel the deploy job if the run time exceeds the timeout value.
    * **Compare changes against**: By default, it’s set to **No deferral**. Select either **Environment** or **This Job** to let dbt know what it should compare the changes against.

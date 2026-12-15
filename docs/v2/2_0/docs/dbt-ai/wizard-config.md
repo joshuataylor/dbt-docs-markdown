@@ -76,7 +76,7 @@ You can view more by running `wizard config --help`.
 
 #### AI model and API
 
-New dbt Wizard CLI installs use dbt Labs-managed models out of the box. Refer to [Configure BYOK](./wizard-byok.md) to use a different provider.
+New dbt Wizard CLI installs use dbt-managed models out of the box. Refer to [Configure BYOK](./wizard-byok.md) to use a different provider.
 
 | Key     | Type   | Default | Description                                                                                                                                 |
 | ------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
