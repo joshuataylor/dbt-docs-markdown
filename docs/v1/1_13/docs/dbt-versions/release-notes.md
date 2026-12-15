@@ -301,6 +301,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 #### Catalog
 
 * **Enhancement:** You can use the new transformation type badge on column cards to see how each column is derived.
+* **Fix:** Catalog now formats timestamps as readable dates and times in the **Last executed** column on the **Models** page and in the **Freshness checked at** and **Last loaded at** columns on the **Sources tables** section.. Previously they used to show a raw timestamp.
 
 #### Orchestration and run status
 
