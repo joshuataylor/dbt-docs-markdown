@@ -1,4 +1,4 @@
-# dbt Quickstarts
+# Quickstarts
 
 Begin your dbt journey by choosing how you want to develop:
 

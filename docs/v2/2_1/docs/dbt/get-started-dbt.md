@@ -2,11 +2,11 @@
 
 Once you've caught up on everything [dbt has to offer](../introduction.md), start with the path that matches how you want to use dbt.
 
-[![](/img/icons/dbt-bit.svg)](../local/install-dbt.md)
+[![](/img/icons/dbt-bit.svg)](https://www.getdbt.com/signup)
 
-#### [Install dbt](../local/install-dbt.md)
+#### [Sign up for the dbt platform](https://www.getdbt.com/signup)
 
-[Install dbt from your command line.](../local/install-dbt.md)
+[Create a dbt platform account to access dbt platform-based capabilities.](https://www.getdbt.com/signup)
 
 [![](/img/icons/dbt-bit.svg)](../about-dbt-extension.md)
 
@@ -14,11 +14,11 @@ Once you've caught up on everything [dbt has to offer](../introduction.md), star
 
 [Get dbt's performance plus autocomplete, inline errors, and lineage in your editor.](../about-dbt-extension.md)
 
-[![](/img/icons/dbt-bit.svg)](https://www.getdbt.com/signup)
+[![](/img/icons/dbt-bit.svg)](../local/install-dbt.md)
 
-#### [Sign up for the dbt platform](https://www.getdbt.com/signup)
+#### [Install dbt](../local/install-dbt.md)
 
-[Create a dbt platform account to access dbt platform-based capabilities.](https://www.getdbt.com/signup)
+[Install dbt from your command line.](../local/install-dbt.md)
 
 ### Already using dbt? Start here
 
@@ -36,8 +36,8 @@ Upgrade your existing projects to v2 and learn about the tools available to you 
 
 [Learn how to upgrade your eligible projects on the dbt platform to v2.](../../guides/upgrade-to-v2.md)
 
-[![](/img/icons/dbt-bit.svg)](../../guides/dbt-platform-local-workflow.md)
+[![](/img/icons/dbt-bit.svg)](../dbt-versions/release-notes.md)
 
-#### [Hybrid dbt platform and local workflows](../../guides/dbt-platform-local-workflow.md)
+#### [Release notes](../dbt-versions/release-notes.md)
 
-[Learn how to keep credentials, environment variables, and dbt versions in sync between dbt platform and local development.](../../guides/dbt-platform-local-workflow.md)
+[See what's new and what's changed in dbt, including new features, enhancements, and fixes.](../dbt-versions/release-notes.md)

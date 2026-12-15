@@ -60,9 +60,9 @@ dbt system update --version 2.0.0     # Install a specific version
 
 #### Stable
 
-[`v2.0.19`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this version in the dbt v2 changelog")
+[`v2.0.20`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this version in the dbt v2 changelog")
 
-2026-12-10
+2026-12-15
 
 #### Preview
 
@@ -264,11 +264,11 @@ Released by: **github-merge-queue**Dec 10, 2026, 09:03 AM
 
 Automated promotion
 
-[v2.0.20](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this release in the dbt v2 changelog")GoodDevCanary
+[v2.0.20](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
-Released by: **itsannbat**Dec 11, 2026, 11:56 PM
+Released by: **fa-assistant**Dec 15, 2026, 12:08 AM
 
-Planned promotion
+Auto-mirror: stable rollout completed at v2.0.20 by itsannbat (https\://github.com/dbt-labs/fs/actions/runs/49425711504)
 
 [v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stable
 

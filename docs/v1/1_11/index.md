@@ -8,13 +8,13 @@ Quickstart
 
 ## New to dbt? Start here.
 
-[![](/img/icons/settings.svg)](./docs/get-started-dbt.md)
+[![](/img/icons/settings.svg)](./docs/quickstarts.md)
 
-[Guide](./docs/get-started-dbt.md)
+[Guide](./docs/quickstarts.md)
 
-### [Get started with dbt](./docs/get-started-dbt.md)
+### [Get started with dbt](./docs/quickstarts.md)
 
-[Get up and running quickly with our dbt quickstart guides.](./docs/get-started-dbt.md)
+[Get up and running quickly with our dbt quickstart guides.](./docs/quickstarts.md)
 
 [![](/img/icons/zap.svg)](./docs/introduction.md)
 

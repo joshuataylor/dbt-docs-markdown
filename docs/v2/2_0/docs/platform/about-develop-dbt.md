@@ -6,7 +6,7 @@ You can develop in your browser using a dbt-powered command line interface (CLI)
 
 ## Getting started
 
-To get started, you'll need a [dbt](https://www.getdbt.com/signup) account and a developer license. For a more comprehensive guide about developing in dbt, refer to the [quickstart guides](../get-started-dbt.md).
+To get started, you'll need a [dbt](https://www.getdbt.com/signup) account and a developer license. For a more comprehensive guide about developing in dbt, refer to the [quickstart guides](../quickstarts.md).
 
 Choose the option that best fits your needs:
 

@@ -109,5 +109,5 @@ Track warehouse compute costs and understand the impact of optimizations across 
 ## Related docs
 
 * [dbt plans and pricing](https://www.getdbt.com/pricing/)
-* [Quickstart guides](../../get-started-dbt.md)
+* [Quickstart guides](../../quickstarts.md)
 * [Studio IDE](../studio-ide/develop-in-studio.md)

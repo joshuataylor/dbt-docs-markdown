@@ -27,5 +27,5 @@ Some features are only available on [selected plans](https://www.getdbt.com/pric
 ## Related docs
 
 * [dbt plans and pricing](https://www.getdbt.com/pricing/)
-* [Quickstart guides](../get-started-dbt.md)
+* [Quickstart guides](../quickstarts.md)
 * [Reference material](../../reference/references-overview.md)
