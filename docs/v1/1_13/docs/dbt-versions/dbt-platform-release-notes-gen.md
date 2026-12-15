@@ -405,6 +405,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### APIs, Identity, and Administration
 
+* **Default license changes appear in the audit log**: The [audit log](../platform/manage-access/audit-log.md) now records changes to the the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users, including both the previous and updated settings.
 * **Default license for new users**: Admins can now set the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. Admins should check their settings and update the default as needed. This is available for all single-tenant accounts.
 
 ## October 14, 2026
