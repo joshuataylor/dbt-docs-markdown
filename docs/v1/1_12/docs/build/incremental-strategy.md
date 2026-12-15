@@ -29,7 +29,7 @@ Click the name of the adapter in the following table for more information about 
 | [dbt-bigquery](../../reference/resource-configs/bigquery-configs.md#merge-behavior-incremental-models)                  |          | ✅      |                 | ✅                 | ✅           |
 | [dbt-spark](../../reference/resource-configs/spark-configs.md#incremental-models)                                       | ✅       | ✅      |                 | ✅                 | ✅           |
 | [dbt-databricks](../../reference/resource-configs/databricks-configs.md#incremental-models)                             | ✅       | ✅      | ✅              | ✅                 | ✅           |
-| [dbt-snowflake](../../reference/resource-configs/snowflake-configs.md#merge-behavior-incremental-models)                | ✅       | ✅      | ✅              | ✅                 | ✅           |
+| [dbt-snowflake](../../reference/resource-configs/snowflake-merge-behavior.md)                                           | ✅       | ✅      | ✅              | ✅                 | ✅           |
 | [dbt-trino](../../reference/resource-configs/trino-configs.md#incremental)                                              | ✅       | ✅      | ✅              |                    | ✅           |
 | [dbt-fabric](../../reference/resource-configs/fabric-configs.md#incremental)                                            | ✅       | ✅      | ✅              |                    | ✅           |
 | [dbt-athena](../../reference/resource-configs/athena-configs.md#incremental-models)                                     | ✅       | ✅      |                 | ✅                 | ✅           |

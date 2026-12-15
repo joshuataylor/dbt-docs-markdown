@@ -28,7 +28,7 @@ Materialized views are now an out of the box materialization in your dbt project
 
 * [dbt-postgres](../reference/resource-configs/postgres-configs.md#materialized-views)
 * [dbt-redshift](../reference/resource-configs/redshift-configs.md#materialized-views)
-* [dbt-snowflake](../reference/resource-configs/snowflake-configs.md#dynamic-tables)
+* [dbt-snowflake](../reference/resource-configs/snowflake-dynamic-tables.md)
 * [dbt-databricks](../reference/resource-configs/databricks-configs.md#materialized-views-and-streaming-tables)
 * [dbt-materialize\*](../reference/resource-configs/materialize-configs.md#incremental-models-materialized-views)
 * [dbt-trino\*](../reference/resource-configs/trino-configs.md#materialized-view)

@@ -42,7 +42,7 @@ Specific transformation approaches include:
 * [Incremental models](../../docs/build/incremental-models-overview.md) with merge or append strategies
 * [Microbatch incremental strategy](../../docs/build/incremental-microbatch.md) for large time-series tables
 * Jobs scheduled very frequently (like every 5 minutes)
-* [Dynamic tables](../../reference/resource-configs/snowflake-configs.md#dynamic-tables) or [materialized views](../../docs/build/materializations.md#materialized-view) with short refresh intervals
+* [Dynamic tables](../../reference/resource-configs/snowflake-dynamic-tables.md) or [materialized views](../../docs/build/materializations.md#materialized-view) with short refresh intervals
 
 ## Key recommendations
 

@@ -499,7 +499,7 @@ Two other things moved:
 
 #### Integrations
 
-* **Beta:** The Snowflake adapter now supports the `interactive_table` materialization in beta on dbt v2 and `dbt-snowflake` v1.12+, covering both static and dynamic (auto-refreshing) interactive tables. For more information, see [Interactive tables](../../reference/resource-configs/snowflake-configs.md).
+* **Beta:** The Snowflake adapter now supports the `interactive_table` materialization in beta on dbt v2 and `dbt-snowflake` v1.12+, covering both static and dynamic (auto-refreshing) interactive tables. For more information, see [Interactive tables](../../reference/resource-configs/snowflake-interactive-tables.md).
 
 #### dbt platform
 
@@ -925,7 +925,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 #### Integrations
 
 * **Beta**: The `dbt-salesforce` adapter available in the dbt v2 CLI is now in beta. For more information, refer to [Salesforce Data 360 setup](../local/connect-data-platform/salesforce-data-cloud-setup.md).
-* **New**: The `immutable_where` configuration is now supported for Snowflake dynamic tables. For more information, refer to [Snowflake configurations](../../reference/resource-configs/snowflake-configs.md#immutable-where).
+* **New**: The `immutable_where` configuration is now supported for Snowflake dynamic tables. For more information, refer to [Snowflake configurations](../../reference/resource-configs/snowflake-dynamic-tables.md#immutable-where).
 
 #### dbt v2
 

@@ -223,7 +223,7 @@ Platform-specific parameters are documented on each adapter's page:
 
 * [BigQuery](../../reference/resource-configs/bigquery-configs.md#additional-parameters)
 * [Databricks](../../reference/resource-configs/databricks-configs.md#python-submission-methods)
-* [Snowflake](../../reference/resource-configs/snowflake-configs.md#additional-parameters)
+* [Snowflake](../../reference/resource-configs/snowflake-python-model-configuration.md#additional-parameters)
 
 #### Accessing project context
 

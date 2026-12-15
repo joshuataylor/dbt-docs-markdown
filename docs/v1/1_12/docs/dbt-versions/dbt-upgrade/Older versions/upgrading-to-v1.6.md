@@ -64,7 +64,7 @@ Supported on:
 
 * [Postgres](../../../../reference/resource-configs/postgres-configs.md#materialized-view)
 * [Redshift](../../../../reference/resource-configs/redshift-configs.md#materialized-view)
-* [Snowflake](../../../../reference/resource-configs/snowflake-configs.md#dynamic-tables)
+* [Snowflake](../../../../reference/resource-configs/snowflake-dynamic-tables.md)
 * [Databricks](../../../../reference/resource-configs/databricks-configs.md#materialized-views-and-streaming-tables)
 
 ### New commands for mature deployment

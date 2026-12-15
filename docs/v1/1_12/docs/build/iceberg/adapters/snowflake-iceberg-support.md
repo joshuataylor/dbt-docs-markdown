@@ -11,7 +11,7 @@ dbt supports creating Iceberg tables for three of the Snowflake materializations
 
 * [Table](../../materializations.md#table)
 * [Incremental](../../materializations.md#incremental)
-* [Dynamic Table](../../../../reference/resource-configs/snowflake-configs.md#dynamic-tables)
+* [Dynamic Table](../../../../reference/resource-configs/snowflake-dynamic-tables.md)
 
 ## Iceberg catalogs
 

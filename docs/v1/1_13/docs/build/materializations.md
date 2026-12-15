@@ -202,9 +202,9 @@ In the context of a `dbt run` command, materialized views should be thought of a
 
 info
 
-`dbt-snowflake` *does not* support materialized views, it uses Dynamic Tables instead. For details, refer to [Snowflake specific configurations](../../reference/resource-configs/snowflake-configs.md#dynamic-tables).
+`dbt-snowflake` *does not* support materialized views, it uses Dynamic Tables instead. For details, refer to [Dynamic tables](../../reference/resource-configs/snowflake-dynamic-tables.md).
 
-Beginning in v1.12, `dbt-snowflake` supports interactive tables, which are optimized for low-latency, interactive queries and can refresh automatically like dynamic tables. For details, refer to [Interactive tables](../../reference/resource-configs/snowflake-configs.md#interactive-tables).
+Beginning in v1.12, `dbt-snowflake` supports interactive tables, which are optimized for low-latency, interactive queries and can refresh automatically like dynamic tables. For details, refer to [Interactive tables](../../reference/resource-configs/snowflake-interactive-tables.md).
 
 ## Python materializations
 

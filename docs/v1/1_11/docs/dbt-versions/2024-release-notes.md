@@ -80,7 +80,7 @@ Release notes are grouped by month for both multi-tenant and virtual private clo
 
 Documentation for new features and functionality announced at Coalesce 2024:
 
-* Iceberg table support for [Snowflake](../../reference/resource-configs/snowflake-configs.md#iceberg-table-format)
+* Iceberg table support for [Snowflake](../build/iceberg/adapters/snowflake-iceberg-support.md)
 * [Athena](../../reference/resource-configs/athena-configs.md) and [Teradata](../../reference/resource-configs/teradata-configs.md) adapter support in dbt Cloud
 * dbt Cloud now hosted on [Azure](../platform/about-platform/access-regions-ip-addresses.md)
 * Get comfortable with [dbt Cloud Release Tracks](./dbt-release-tracks.md) that keep your project up-to-date, automatically — on a cadence appropriate for your team

@@ -38,4 +38,4 @@ It's important that your freshness jobs run frequently enough to measure data la
 ## Further reading
 
 * Refer to [Artifacts](./artifacts.md) for more info on how to create dbt artifacts, share links to the latest documentation, and share source freshness reports with your team.
-* Source freshness for Snowflake is calculated using the `LAST_ALTERED` column. Read about the limitations in [Snowflake configs](../../reference/resource-configs/snowflake-configs.md#source-freshness-known-limitation).
+* Source freshness for Snowflake is calculated using the `LAST_ALTERED` column. Read about the limitations in [Snowflake configs](../../reference/resource-configs/snowflake-source-freshness.md).

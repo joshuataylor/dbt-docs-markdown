@@ -9,7 +9,7 @@ A lambda view pattern combines a batch / incremental fact table with a small nea
 ## When to use lambda views
 
 * You need fresher reads than your normal incremental schedule, but
-* You can't (or don't want to) use [dynamic tables](../../reference/resource-configs/snowflake-configs.md#dynamic-tables) or [materialized views](../../docs/build/materializations.md#materialized-view), or you want to keep logic entirely in dbt SQL. The examples used in this page assume the following setup:
+* You can't (or don't want to) use [dynamic tables](../../reference/resource-configs/snowflake-dynamic-tables.md) or [materialized views](../../docs/build/materializations.md#materialized-view), or you want to keep logic entirely in dbt SQL. The examples used in this page assume the following setup:
 
 ### Assumptions
 
@@ -232,7 +232,7 @@ Take the following into consideration when using this pattern:
 
 * **Complexity vs alternatives**
 
-  * For many modern Snowflake implementations, a [dynamic table](../../reference/resource-configs/snowflake-configs.md#dynamic-tables) or [materialized view](../../docs/build/materializations.md#materialized-view) with a small `target_lag` can provide similar "always within X minutes" service level agreements with less custom SQL and warehouse‑managed incremental logic.
+  * For many modern Snowflake implementations, a [dynamic table](../../reference/resource-configs/snowflake-dynamic-tables.md) or [materialized view](../../docs/build/materializations.md#materialized-view) with a small `target_lag` can provide similar "always within X minutes" service level agreements with less custom SQL and warehouse‑managed incremental logic.
 
   * Lambda views are best positioned as an *advanced / legacy pattern* you can still use for when you:
 
