@@ -43,6 +43,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### Catalog
 
+* **Preview:** dbt Wizard summarizes top matches above the full keyword search results in Catalog. Use the **Continue asking about** topic buttons to follow up in dbt Wizard with your search context. Refer to [Wizard summary](../explore/explore-projects.md#wizard-summary).
 * **New:** [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
 * **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 

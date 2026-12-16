@@ -65,6 +65,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### Catalog
 
+* **Wizard summary in Catalog search results**: Now in public preview, dbt Wizard can summarize the top matches above the full keyword search results. Select a **Continue asking about** topic button to follow up in dbt Wizard with your search context. Refer to [Wizard summary](../explore/explore-projects.md#wizard-summary).
 * **See public models across projects**: [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
 
 #### APIs, Identity, and Administration

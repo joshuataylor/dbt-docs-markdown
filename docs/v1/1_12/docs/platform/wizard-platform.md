@@ -22,6 +22,7 @@ Refer to [Trial and billing](../dbt-ai/pricing-billing/trial-and-billing.md) for
 * **[Studio IDE](../dbt-ai/wizard-ide.md):** Work with dbt Wizard alongside the code editor, console, and file explorer.
 * **[Terminal (CLI)](../dbt-ai/wizard-cli.md):** Use the same agent from your terminal, with or without a dbt platform account.
 * **[Wizard Desktop](../dbt-ai/wizard-desktop.md):** A native app for building and validating data, with rich data visualizations, data diffs, and lineage rendered alongside the chat.
+* **[Catalog search](../explore/explore-projects.md#wizard-summary):** Open the full Catalog search results page to see the **Wizard summary** based on your search. To follow up in dbt Wizard, select a topic under **Continue asking about**.
 
 You can teach dbt Wizard your team's conventions with [skills](../dbt-ai/wizard-platform-skills.md), hand off bigger jobs to [subagents](../dbt-ai/wizard-platform-subagents.md), or connect your project to other AI tools with the [dbt platform MCP server](../dbt-ai/wizard-platform-mcp.md).
 
@@ -127,6 +128,20 @@ If you're working in the Studio IDE or home tab, you can open dbt Wizard directl
 * "Fix the job failure."
 
 dbt Wizard will explain the likely root cause, suggested next steps to try, and more. The agent notes when your local project state may differ from the job — for example, if you're on a different branch or have uncommitted changes — so you have full context before acting on any suggested fixes.
+
+## Wizard summary in Catalog [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+
+Run a keyword search in Catalog and open the full results page to see a **dbt Wizard** summary above the results. It highlights what the top matches have in common in your search terms and offers **Continue asking about** topic buttons. Click a topic to open dbt Wizard with your search context already filled in, so you can keep the conversation going without retyping your question.
+
+To try it:
+
+1. Open Catalog and enter a keyword in the search bar.
+2. Press **Enter** or click **View all results** so you land on the full results page (the typeahead dropdown alone does not show the summary).
+3. Under **Wizard summary**, click a **Continue asking about** topic to open dbt Wizard.
+
+![Wizard summary on Catalog search results, then Continue asking about opens Wizard with that search context](/img/docs/collaborate/dbt-explorer/wizard-summary-catalog-search.gif?v=2 "Wizard summary on Catalog search results, then Continue asking about opens Wizard with that search context")Wizard summary on Catalog search results, then Continue asking about opens Wizard with that search context
+
+For search filters and other Catalog search features, refer to [Discover data with Catalog](../explore/explore-projects.md#search-resources).
 
 ## Trial and usage credits
 

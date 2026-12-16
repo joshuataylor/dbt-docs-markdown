@@ -248,6 +248,20 @@ Under the **Models** option, you can filter on model properties (access or mater
 
 Catalog builds on the functionality of the old navigation and introduces exciting new capabilities to enhance your experience. For more information, refer to [Global navigation](./global-navigation.md).
 
+### Wizard summary [Public preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")
+
+Run a keyword search in Catalog and open the full results page to see a **dbt Wizard** summary above the results. It highlights what the top matches have in common in your search terms and offers **Continue asking about** topic buttons. Click a topic to open dbt Wizard with your search context already filled in, so you can keep the conversation going without retyping your question.
+
+To try it:
+
+1. Open Catalog and enter a keyword in the search bar.
+2. Press **Enter** or click **View all results** so you land on the full results page (the typeahead dropdown alone does not show the summary).
+3. Under **Wizard summary**, click a **Continue asking about** topic to open dbt Wizard.
+
+![Wizard summary on Catalog search results, then Continue asking about opens Wizard with that search context](/img/docs/collaborate/dbt-explorer/wizard-summary-catalog-search.gif?v=2 "Wizard summary on Catalog search results, then Continue asking about opens Wizard with that search context")Wizard summary on Catalog search results, then Continue asking about opens Wizard with that search context
+
+For more information about dbt Wizard, refer to [About dbt Wizard in dbt platform](../platform/wizard-platform.md#wizard-summary-in-catalog).
+
 ### Example of keyword search
 
 Example of results from searching on the keyword `customers` and applying the filters models, description, and code. [Data health signals](./data-health-signals.md) are visible to the right of the model name in the search results.
