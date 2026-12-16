@@ -54,9 +54,9 @@ dbt system update --version 2.0.0     # Install a specific version
 
 #### Nightly
 
-[`v2.1.0.dev20261215`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261215 "View this version in the dbt v2 changelog")
+[`v2.1.0.dev20261216`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261216 "View this version in the dbt v2 changelog")
 
-2026-12-15
+2026-12-16
 
 #### Stable
 
@@ -275,6 +275,12 @@ Automated promotion
 Released by: **kczimm**Dec 15, 2026, 11:05 PM
 
 FS beta release 2.1.0b2
+
+[v2.1.0.dev20261216](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261216 "View this release in the dbt v2 changelog")GoodDevNightly
+
+Released by: **github-merge-queue**Dec 16, 2026, 08:36 AM
+
+Automated promotion
 
 [v2.0.20](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
