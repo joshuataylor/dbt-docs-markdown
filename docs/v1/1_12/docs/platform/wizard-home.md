@@ -43,13 +43,14 @@ Refer to [How to use dbt Wizard in your dbt project](../../best-practices/how-to
 
 ## Agent modes
 
-The dbt Wizard operates in three modes:
+The dbt Wizard operates in four modes:
 
-| Mode                           | Behavior                                                                                                                                                                                                                                                                                    |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Explore only**               | The agent queries and explains data but can't edit files or run builds. Best when you want to analyze data or validate a model's output without the agent proposing changes. Every answer comes with the SQL or metric definition behind it. Available for read-only users in the home tab. |
-| **Ask for approval** (default) | The agent drafts edits to files. You approve each file change before it is persisted. Best when you want tight control over what gets saved to your branch.                                                                                                                                 |
-| **Edit files automatically**   | The agent drafts and automatically saves file edits without per-file approval. Best for faster iteration when you're confident in the prompt.                                                                                                                                               |
+| Mode                           | Behavior                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Explore only**               | The agent explores project metadata and queries your warehouse, but can't edit files or run builds. It asks before using MCP tools it doesn't recognize as read-only. Best when you want to analyze data or validate a model's output without the agent proposing changes. Every answer comes with the SQL or metric definition behind it. Available for read-only users in the home tab. |
+| **Ask for approval** (default) | The agent drafts edits to files, and you approve each file change before it's saved. It also asks before dbt, Git, or MCP actions it doesn't recognize as read-only. Best when you want tight control over what gets saved to your branch.                                                                                                                                                |
+| **Edit automatically**         | The agent saves file edits without asking. It still asks before dbt, Git, or MCP actions it doesn't recognize as read-only. Best for faster iteration when you're confident in the prompt.                                                                                                                                                                                                |
+| **Bypass approvals**           | The agent edits files, runs dbt and Git commands, and uses MCP tools automatically. Best for tasks you trust the agent to finish on its own, like a well-scoped change on a dev branch. We highly recommend reviewing the results before you merge.                                                                                                                                       |
 
 Switch between modes anytime with the **Agent mode** button (bottom-left). The authoring modes keep the analytical tools available, so switching out of **Explore only** doesn't cost you anything.
 
@@ -140,7 +141,7 @@ dbt Wizard chats keep running in the background. If you start a chat, then switc
 
 ## Choose a model
 
-With dbt managed inference, you can switch between the supported managed models at any time using the model picker dropdown next to the **Agent mode** control (where you choose **Ask for approval** or **Edit files automatically**).
+With dbt managed inference, you can switch between the supported managed models at any time using the model picker dropdown next to the **Agent mode** control (where you choose a mode like **Ask for approval** or **Edit automatically**).
 
 * In [Studio IDE](../dbt-ai/wizard-ide.md) and the [dbt Wizard home tab](./wizard-home.md), open the model picker dropdown next to the **Agent mode** control in the dbt Wizard panel, then select a model.
 * The picker lists the managed models available to you. Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the available models and their token rates.

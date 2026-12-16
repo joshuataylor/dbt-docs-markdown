@@ -32,7 +32,7 @@ You can teach dbt Wizard your team's conventions with [skills](../dbt-ai/wizard-
 * Generate documentation, semantic models, tests, and metrics
 * Build or refactor models from plain-language prompts
 * Review file changes as diffs before you save them
-* Run end-to-end tasks in [agent mode](../dbt-ai/wizard-ide.md#agent-modes), either approving each file change or letting dbt Wizard edit automatically
+* Run end-to-end tasks in [agent mode](../dbt-ai/wizard-ide.md#agent-modes), from approving each file change to allowing dbt Wizard edit files and run commands automatically without prompts.
 * Ask questions of production data in [Explore mode](../dbt-ai/wizard-ide.md#agent-modes), including [read-only users](./wizard-read-only-users.md) with no development access
 * Follow along in the wayfinder bar, which shows your current project and branch and guides you through Git tasks like committing files or creating a branch
 * [Debug job failures](#debug-job-failures) by clicking **Debug with Wizard** on a failed [run](../deploy/run-visibility.md), or by asking in chat

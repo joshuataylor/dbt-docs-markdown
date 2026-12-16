@@ -25,10 +25,10 @@ A read-only user can't:
 * Use dbt Wizard in the [Studio IDE](../dbt-ai/wizard-ide.md). Read-only users work in the [dbt Wizard home tab](./wizard-home.md) only.
 * Edit files, commit, or open pull requests.
 * Run dbt commands or trigger builds.
-* Switch to **Ask for approval** or **Edit files automatically** mode. Those options are disabled.
+* Switch to **Ask for approval**, **Edit automatically**, or **Bypass approvals** mode. Those options are disabled.
 * Access data their [analytics credentials permissions](#set-up-analytics-credentials) don't already allow.
 
-Read-only users only have access to Explore mode and see a simpler UI. The only tools available are analytics tools: project metadata and Semantic Layer definitions. Tools that need filesystem or development access, like the context panel and the branch picker, don't appear. Users with development access still see all three [agent modes](../dbt-ai/wizard-ide.md#agent-modes) and choose between them.
+Read-only users only have access to Explore mode and see a simpler UI. The only tools available are analytics tools: project metadata and Semantic Layer definitions. Tools that need filesystem or development access, like the context panel and the branch picker, don't appear. Users with development access still see all four [agent modes](../dbt-ai/wizard-ide.md#agent-modes) and choose between them.
 
 ## FAQs
 
