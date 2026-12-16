@@ -29,22 +29,27 @@ Only one `profiles.yml` file is required and it can manage multiple projects and
 dbt v2 searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
 
 1. `--profiles-dir` flag — Override for CI/CD or testing.
-2. Project root directory — Project-specific credentials.
-3. `~/.dbt/` directory (Recommended location) — Shared across all projects.
+2. (Applies to dbt v1.11 and later) `DBT_ENGINE_PROFILES_DIR` environment variable
+3. Current working directory — Project-specific credentials.
+4. `~/.dbt/profiles.yml` (Recommended location) — Shared across all projects.
+
+The current working directory is the directory you run dbt from, not the directory set by `--project-dir`. For example, if you run `dbt debug --project-dir subdir_project` from `root_dir`, dbt uses `root_dir/profiles.yml` and ignores `subdir_project/profiles.yml`.
 
 ### dbt v1
 
 dbt v1 searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
 
+(Applies to dbt v1.11 and later)
+
 1. `--profiles-dir` flag
 2. `DBT_ENGINE_PROFILES_DIR` environment variable
 3. `DBT_PROFILES_DIR` environment variable (legacy variable but supported for backward compatibility)
 4. Current working directory
-5. `~/.dbt/` directory (Recommended location)
+5. `~/.dbt/profiles.yml` (Recommended location)
 
 **Note:** dbt v1 prefers `DBT_ENGINE_PROFILES_DIR` for the profiles directory, which aligns with the `DBT_ENGINE_*` env var naming in v1.11. Use `DBT_ENGINE_PROFILES_DIR` going forward; `DBT_PROFILES_DIR` remains supported for compatibility.
 
-Note: dbt v1 supports using the `DBT_ENGINE_PROFILES_DIR` environment variable or a `profiles.yml` file in the current working directory. These options aren't currently supported in dbt v2.
+Note: dbt v1 supports using the (Applies to dbt v1.11 and later) `DBT_ENGINE_PROFILES_DIR` environment variable.
 
 `~/.dbt/profiles.yml` is the recommended location for the following reasons:
 
@@ -52,9 +57,9 @@ Note: dbt v1 supports using the `DBT_ENGINE_PROFILES_DIR` environment variable o
 * **Reusability** — A single file for all dbt projects on the machine.
 * **Separation** — Connection details don't travel with project code.
 
-#### When should I use project root?
+#### When should I use the current working directory?
 
-Place your `profiles.yml` file in the project root directory for:
+Place your `profiles.yml` file in the directory you run dbt from (typically the project root) for:
 
 * Self-contained demo or tutorial projects.
 * Docker containers with baked-in credentials.

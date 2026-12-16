@@ -223,10 +223,9 @@ For more information, check out [using threads](../running-a-dbt-project/using-t
 dbt v2 determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
-2. Project root directory
-3. `~/.dbt/` directory
-
-Note that dbt v2 doesn't currently support the `DBT_ENGINE_PROFILES_DIR` environment variable or setting the `profiles.yml` in the current working directory.
+2. (Applies to dbt v1.11 and later) `DBT_ENGINE_PROFILES_DIR` environment variable
+3. Current working directory
+4. `~/.dbt/profiles.yml`
 
 ### dbt v1
 
@@ -272,8 +271,6 @@ Setting this environment variable tells dbt v1 to look for your `profiles.yml` f
 ```text
 $ export DBT_ENGINE_PROFILES_DIR=path/to/directory
 ```
-
-Note: This environment variable isn't supported in dbt v2.
 
 ## Advanced: Using environment variables
 
