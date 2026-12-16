@@ -288,11 +288,11 @@ Released by: **fa-assistant**Dec 15, 2026, 12:08 AM
 
 Auto-mirror: stable rollout completed at v2.0.20 by itsannbat (https\://github.com/dbt-labs/fs/actions/runs/49425711504)
 
-[v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stable
+[v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesday
 
-Released by: **johnchappelledbt**Dec 14, 2026, 06:22 PM
+Released by: **ddk-dbt**Dec 16, 2026, 10:09 PM
 
-Automated ST snapshot
+Automated ST promotion
 
 [v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
