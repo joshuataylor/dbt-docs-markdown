@@ -27,9 +27,9 @@ That’s where dbt’s Model Timing visualization comes in extremely handy. If w
 
 ![Resource details table showing each model’s start time, end time, duration, execution phase, critical path status, type, and folder](/img/docs/dbt-platform/deployment/model-timing-resource-details.png?v=2 "Resource details table showing each model’s start time, end time, duration, execution phase, critical path status, type, and folder")Resource details table showing each model’s start time, end time, duration, execution phase, critical path status, type, and folder
 
-If you aren’t using dbt, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the dbt v1 CLI to check our model times, and it’s a great opportunity to become familiar with that output.
+If you aren’t using dbt, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the self-hosted dbt v1 CLI to check our model times, and it’s a great opportunity to become familiar with that output.
 
-### dbt v1 CLI output
+### Self-hosted dbt v1 CLI output
 
 If you’ve ever run dbt, whether `build`, `test`, `run` or something else, you’ve seen some output like below. Let’s take a closer look at how to read this.
 

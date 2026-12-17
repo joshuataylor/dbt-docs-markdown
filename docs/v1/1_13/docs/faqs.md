@@ -71,7 +71,7 @@ Our Frequently Asked Questions (FAQs) section is a space where you can find an a
 
 ## [Warehouse](../category/warehouse.md)
 
-[8 items](../category/warehouse.md)
+[9 items](../category/warehouse.md)
 
 ## [dbt MCP](../category/dbt-mcp.md)
 
