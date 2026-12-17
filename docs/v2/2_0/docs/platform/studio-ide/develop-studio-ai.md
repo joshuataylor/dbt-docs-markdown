@@ -19,17 +19,7 @@ Use [dbt Wizard](../../dbt-ai/wizard-ide.md) for autonomous model generation, re
 
 dbt Wizard is accessible from the sidebar panel or in the Console section of the Studio IDE.
 
- Availability and considerations
-
-* **Where it runs:** Supported in the [Studio IDE](./develop-in-studio.md) only, all [deployment types](../about-platform/tenancy.md?version=2.0). Not supported in VS Code or the dbt platform CLI.
-* **Engines:** Works with dbt v2 and dbt v1.
-* **Conversations:** In the conversation list, open **More actions** menu (three dots) of the conversation you want to delete, then click **Delete** to remove one thread. Deleting the open thread clears the panel.
-* **Sessions:** Chats keep running in the background. You can refresh, switch tabs, or close the tab, then reopen the chat from your conversation list. Refer to [Background chats](../../dbt-ai/wizard-ide.md#background-chats).
-* **Chat history:** Retained for 90 days only. Chat history isn't supported yet on single-tenant deployments, so save anything important before closing.
-* **Plan mode:** Not supported yet. The agent doesn't show a separate plan before applying changes, however you can use the **Ask for approval** mode to approve each file.
-* **New chat:** Click **Start new dbt Wizard chat** (top right of the dbt Wizard panel) to begin a new session.
-
-### Using dbt Wizard
+## Use dbt Wizard in Studio
 
 Use the dbt Wizard panel to generate resources with quick actions, or use the agent to build and refactor models end-to-end with natural language prompts.
 
@@ -39,13 +29,13 @@ To use the dbt Wizard, follow these steps:
 
 2. Start a prompt in several ways in the [dbt Wizard panel](../../dbt-ai/wizard-ide.md?version=2#panel-controls):
 
-   * **Quick actions**: Use [quick-action resource generation](../../dbt-ai/wizard-ide.md#quick-action-resource-generation) at the top of the panel for quick action prompts.
+   * **Quick actions**: Use the quick-action buttons at the top of the panel to pre-fill a prompt.
    * **Plain text**: Type directly into the text field to describe what you want to build or change.
    * **File context**: Type `@` to select a file, such as a model, as context. It displays a chip with a file icon. Press `Tab` or `Enter` to pick a suggestion, and backspace into a chip to edit it as text. This scopes the agent's changes to that resource.
 
 3. Select the [**Agent mode** button](../../dbt-ai/wizard-ide.md#agent-modes) to specify the mode for the dbt Wizard. Available modes are **Explore only**, **Ask for approval** (default), **Edit automatically**, and **Bypass approvals**.
 
-4. Select the dbt managed model you'd like to work with from the [model picker](../../dbt-ai/pricing-billing/overview.md#choose-a-model) next to the **Agent mode** button.
+4. Select the dbt managed model you'd like to work with from the [model picker](../../dbt-ai/wizard-ide.md#choose-a-model) next to the **Agent mode** button.
 
 5. [Review the agent's suggestions](../../dbt-ai/wizard-ide.md#reviewing-agent-suggestions) and approve or reject the changes. You can also use the **Start new dbt Wizard chat** button to start a new chat session.
 
@@ -61,9 +51,7 @@ The following images show how dbt Wizard displays its work and outcome:
 
 ![Wizard final refactor result displayed as a diff](/img/docs/dbt-platform/wizard-ide-refactor-diff.png?v=2 "Wizard final refactor result displayed as a diff")Wizard final refactor result displayed as a diff
 
-For more details on the dbt Wizard and how it works, expand the following sections to open additional information.
-
- Panel controls
+### Panel controls
 
 The dbt Wizard panel contains:
 
@@ -79,22 +67,7 @@ The dbt Wizard panel contains:
 
 dbt Wizard also has a simplified wayfinder bar above the text input field. The wayfinder bar shows your current project and branch and guides you through Git tasks, such as committing files or creating a branch.
 
- Agent modes
-
-The dbt Wizard operates in four modes:
-
-| Mode                           | Behavior                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Explore only**               | The agent explores project metadata and queries your warehouse, but can't edit files or run builds. It asks before using MCP tools it doesn't recognize as read-only. Best when you want to analyze data or validate a model's output without the agent proposing changes. Every answer comes with the SQL or metric definition behind it. Available for read-only users in the home tab. |
-| **Ask for approval** (default) | The agent drafts edits to files, and you approve each file change before it's saved. It also asks before dbt, Git, or MCP actions it doesn't recognize as read-only. Best when you want tight control over what gets saved to your branch.                                                                                                                                                |
-| **Edit automatically**         | The agent saves file edits without asking. It still asks before dbt, Git, or MCP actions it doesn't recognize as read-only. Best for faster iteration when you're confident in the prompt.                                                                                                                                                                                                |
-| **Bypass approvals**           | The agent edits files, runs dbt and Git commands, and uses MCP tools automatically. Best for tasks you trust the agent to finish on its own, like a well-scoped change on a dev branch. We highly recommend reviewing the results before you merge.                                                                                                                                       |
-
-Switch between modes anytime with the **Agent mode** button (bottom-left). The authoring modes keep the analytical tools available, so switching out of **Explore only** doesn't cost you anything.
-
-![The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals.](/img/docs/dbt-platform/wizard-agent-modes.png?v=2 "The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals.")The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals.
-
- Reviewing agent suggestions
+### Review agent suggestions
 
 When the dbt Wizard proposes code changes, you can review them before they are saved to your project:
 
@@ -102,7 +75,7 @@ When the dbt Wizard proposes code changes, you can review them before they are s
 * **Line indicators**: Added and removed lines are highlighted with line number indicators so you can see exactly what changed.
 * **Copy or open in editor**: Use the options in the top-right corner of the diff view to copy the suggestion or open it directly in the editor.
 
- Granting command permissions
+### Approve dbt commands
 
 To validate or run models during a session, the agent may request to run dbt commands such as `dbt compile` or `dbt build`. You'll be prompted to approve each request before it executes, unless you're in [**Bypass approvals** mode](../../dbt-ai/wizard-ide.md#agent-modes), which runs commands automatically. For example, the agent might request to run:
 
@@ -120,15 +93,75 @@ You can select one of the following options:
 
 After you run a command, dbt Wizard adds an icon and a tooltip to the Studio IDE [**Commands** tab](./ide-user-interface.md#console-section) results. This helps you distinguish agent-run commands from manually run commands in the run results and logs.
 
-### Lineage in chat
+### Choose a model
 
-When dbt Wizard looks up lineage, for example when you ask about model dependencies, it shows the result as a lineage graph in the chat.
+With dbt managed inference, you can switch between the supported managed models at any time using the model picker dropdown next to the **Agent mode** button (where you choose a mode like **Ask for approval** or **Edit automatically**).
 
-In the Studio IDE, dbt Wizard reads lineage from your development session. The graph includes models you just created or changed, even before you commit them.
+* In [Studio IDE](../../dbt-ai/wizard-ide.md) and the [dbt Wizard home tab](../wizard-home.md), open the model picker dropdown next to the **Agent mode** button in the dbt Wizard panel, then select a model.
+* The picker lists the managed models available to you. Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the available models and their token rates.
+* In dbt platform, you only see models from the model families your admin turned on. If a model you used before disappears from the picker, your admin might have turned off its model family. Refer to [Manage AI providers and access](../manage-dbt-ai.md#configure-ai-provider).
+* If you [bring your own key (BYOK)](../../dbt-ai/wizard-byok.md), dbt Wizard uses the provider and model you configured with your key rather than the managed model picker.
 
-### Bringing your own skills
+![The model picker dropdown next to the Agent mode button in the Wizard panel.](/img/docs/dbt-platform/wizard-model-picker.png?v=2 "The model picker dropdown next to the Agent mode button in the Wizard panel.")The model picker dropdown next to the Agent mode button in the Wizard panel.
 
-You can extend dbt Wizard with custom skills to encode your team's SQL conventions, naming rules, and modeling workflows — so you don't repeat them in every prompt. See [Skills](../../dbt-ai/wizard-platform-skills.md) for the full reference, including how to create, structure, and invoke skills.
+### Background chats
+
+dbt Wizard chats keep running in the background. If you start a chat, then switch tabs, open another page, or close your laptop, dbt Wizard keeps working, and your results are ready when you're back.
+
+* Pick up where you left off: Open any chat from your chat history to see its full conversation and current state. If it's still running, you see it live.
+* Check status at a glance: Each active chat displays a color badge telling you if a chat is running, unread, idle, done, waiting for input, or failed.
+* Run multiple chats at once: Start more than one chat across tabs and windows. Chats using any mode keep running in the background while you work in another.
+
+## Agent modes
+
+The dbt Wizard operates in four modes:
+
+| Mode                           | Behavior                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Explore only**               | The agent explores project metadata and queries your warehouse, but can't edit files or run builds. It asks before using MCP tools it doesn't recognize as read-only. Best when you want to analyze data or validate a model's output without the agent proposing changes. Available for read-only users in the home tab. |
+| **Ask for approval** (default) | The agent drafts edits to files, and you approve each file change before it's saved. It also asks before dbt, Git, or MCP actions it doesn't recognize as read-only. Best when you want tight control over what gets saved to your branch.                                                                                |
+| **Edit automatically**         | The agent saves file edits without asking. It still asks before dbt, Git, or MCP actions it doesn't recognize as read-only. Best for faster iteration when you're confident in the prompt.                                                                                                                                |
+| **Bypass approvals**           | The agent edits files, runs dbt and Git commands, and uses MCP tools automatically. Best for tasks you trust the agent to finish on its own, like a well-scoped change on a dev branch. We highly recommend reviewing the results before you merge.                                                                       |
+
+Switch between modes anytime with the **Agent mode** button (bottom-left). The authoring modes keep the analytical tools available, so switching out of **Explore only** doesn't cost you anything.
+
+![The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals.](/img/docs/dbt-platform/wizard-agent-modes.png?v=2 "The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals.")The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals.
+
+**Explore only** works differently from the other three modes and the [next section](#ask-questions-in-explore-mode) explains it in a bit more detail.
+
+### Ask about your data
+
+Explore mode queries with your personal warehouse credentials.
+
+To ask a question of your production data:
+
+1. Open dbt Wizard and set the **Agent mode** button (bottom-left) to **Explore only** if needed.
+
+2. Type your question and press **Enter**. Make sure you're specific and include the time period, grouping, and filter you care about:
+
+   * `what was total revenue in Q2 2026, by month?`
+   * `how many new customers signed up in July?`
+   * `which regions grew fastest this year?`
+
+3. dbt Wizard summarizes what it did, then shows the result. Switch between **Chart**, **Table**, and **SQL** to see the data your way. The **SQL** view shows the query or governed metric behind the answer, which you can copy but not edit.
+
+4. Keep going by asking a follow-up in the same conversation. For example, `now break that out by region` works after your first question.
+
+Explore mode uses dbt-managed inference, so questions draw from your account's dbt Wizard [consumption pool](../../dbt-ai/wizard-billing-faqs.md) like any other dbt Wizard usage.
+
+In the Studio IDE, the answer and its visualization appear inline in the dbt Wizard panel alongside your project.
+
+![Explore mode in the Studio IDE, showing a chart and Chart/Table/SQL toggles in the dbt Wizard panel.](/img/docs/dbt-platform/wizard-ide-explore-viz.png?v=2 "Explore mode in the Studio IDE, showing a chart and Chart/Table/SQL toggles in the dbt Wizard panel.")Explore mode in the Studio IDE, showing a chart and Chart/Table/SQL toggles in the dbt Wizard panel.
+
+## Common workflows
+
+Here are some common tasks you can do with dbt Wizard:
+
+* [Debug job failures](#debug-job-failures): Find out why a job run failed and how to fix it.
+* [Lineage in chat](#lineage-in-chat): See model dependencies as a lineage graph in the chat.
+* [dbt v2 migration workflow](#fusion-migration-workflow): Fix dbt v2 compatibility errors with the migration skill.
+* [Bring your own skills](#bringing-your-own-skills): Teach dbt Wizard your team's conventions with custom skills.
+* [Write effective prompts](#writing-effective-prompts): Get better results by including scope, intent, and constraints.
 
 ### Debug job failures
 
@@ -155,13 +188,11 @@ If you're working in the Studio IDE or home tab, you can open dbt Wizard directl
 
 dbt Wizard will explain the likely root cause, suggested next steps to try, and more. The agent notes when your local project state may differ from the job — for example, if you're on a different branch or have uncommitted changes — so you have full context before acting on any suggested fixes.
 
-### Timeout handling
+### Lineage in chat
 
-When a dbt command run by dbt Wizard runs for more than 5 minutes, the agent automatically attempts to stop the command on the server before returning control to you.
+When dbt Wizard looks up lineage, for example when you ask about model dependencies, it shows the result as a lineage graph in the chat.
 
-Instead of hanging or showing a generic error, the agent returns a clear message that explains the command timed out and was aborted. The message also tells you whether the cancellation request succeeded. If cancellation fails, it's possible the command may still be running on the server.
-
-You can then choose whether to retry the command, narrow the request, or take another action.
+In the Studio IDE, dbt Wizard reads lineage from your development session. The graph includes models you just created or changed, even before you commit them.
 
 ### dbt v2 migration workflow
 
@@ -186,9 +217,13 @@ The dbt v2 migration workflow is accessible through the dbt Wizard in the Studio
 
 ![The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.](/img/docs/dbt-platform/v2-migration-workflow.gif?v=2 "The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.")The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.
 
-For more on how to prepare your project for dbt v2 and what to do when you hit compatibility errors, see the [dbt v2 readiness checklist](../../dbt/dbt-readiness.md) and the [Upgrade to dbt v2 guides](../../../guides/prepare-v2-upgrade.md).
+For more on how to prepare your project for dbt v2 and what to do when you hit compatibility errors, refer to the [dbt v2 readiness checklist](../../dbt/dbt-readiness.md) and the [Upgrade to dbt v2 guides](../../../guides/prepare-v2-upgrade.md).
 
-### Writing effective prompts
+### Bring your own skills
+
+You can extend dbt Wizard with custom skills to encode your team's SQL conventions, naming rules, and modeling workflows — so you don't repeat them in every prompt. Refer to [Skills](../../dbt-ai/wizard-platform-skills.md) for the full reference, including how to create, structure, and invoke skills.
+
+### Write effective prompts
 
 Good prompts include the *scope* (which models or area of the project), the *intent* (the transformation or business logic you want), and any *constraints* (naming conventions, materialization, tests). Here are a few examples:
 
@@ -198,4 +233,22 @@ Good prompts include the *scope* (which models or area of the project), the *int
 | Refactor an existing model | "Refactor `fct_orders` to use incremental materialization. Keep existing tests and follow our naming conventions."                              |
 | Generate tests and docs    | "Add `not_null` and `unique` tests to the primary key of `dim_customers`, and generate documentation for all columns."                          |
 
-For detailed guidance, patterns, and more examples across SQL, documentation, tests, and semantic models, see the [Prompt cookbook](../../../guides/prompt-cookbook.md).
+For detailed guidance, patterns, and more examples across SQL, documentation, tests, and semantic models, refer to the [Prompt cookbook](../../../guides/prompt-cookbook.md).
+
+## Availability and limits
+
+* **Where it runs:** Supported in the [Studio IDE](./develop-in-studio.md) only, all [deployment types](../about-platform/tenancy.md?version=2.0). Not supported in VS Code or the dbt platform CLI.
+* **Engines:** Works with dbt v2 and dbt v1.
+* **Conversations:** In the conversation list, open **More actions** menu (three dots) of the conversation you want to delete, then click **Delete** to remove one thread. Deleting the open thread clears the panel.
+* **Sessions:** Chats keep running in the background. You can refresh, switch tabs, or close the tab, then reopen the chat from your conversation list. Refer to [Background chats](../../dbt-ai/wizard-ide.md#background-chats).
+* **Chat history:** Retained for 90 days only. Chat history isn't supported yet on single-tenant deployments, so save anything important before closing.
+* **Plan mode:** Not supported yet. The agent doesn't show a separate plan before applying changes, however you can use the **Ask for approval** mode to approve each file.
+* **New chat:** Click **Start new dbt Wizard chat** (top right of the dbt Wizard panel) to begin a new session.
+
+### Timeout handling
+
+When a dbt command run by dbt Wizard runs for more than 5 minutes, the agent automatically attempts to stop the command on the server before returning control to you.
+
+Instead of hanging or showing a generic error, the agent returns a clear message that explains the command timed out and was aborted. The message also tells you whether the cancellation request succeeded. If cancellation fails, it's possible the command may still be running on the server.
+
+You can then choose whether to retry the command, narrow the request, or take another action.
