@@ -63,7 +63,7 @@ macros:
 From dbt v1.10, when you use the [`validate_macro_args`](../global-configs/behavior-flags/validate_macro_args.md) flag, dbt supports the following types for macro arguments:
 
 * `string` or `str`
-* `bool` (`boolean` isn't supported and triggers an invalid type warning)
+* `bool`, or `boolean` from dbt v1.13 (earlier versions treat `boolean` as an invalid type and log a warning)
 * `integer` or `int`
 * `float`
 * `any`

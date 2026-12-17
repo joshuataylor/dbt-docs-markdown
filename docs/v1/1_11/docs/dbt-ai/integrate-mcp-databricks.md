@@ -8,6 +8,10 @@ To get started, install the server from [Databricks Marketplace](https://marketp
 
 The connection uses OAuth with Dynamic Client Registration (DCR), so you don't need to manage a client secret. You authorize access from the MCP service page after installation.
 
+info
+
+Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts.
+
 ## Prerequisites
 
 * A dbt platform account with access to the remote dbt MCP server. Refer to [Set up the remote MCP server](./setup-remote-mcp.md).

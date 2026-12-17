@@ -95,7 +95,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 ##### Wizard
 
 * **New:** dbt Wizard chats in the home tab and Studio IDE now run in the background. Switch tabs or close the page and dbt Wizard keeps working. Reopen the chat from your chat history to see the result. Each chat shows a status indicator (running, unread, idle, done, waiting for input, or failed), so you can run several chats at once in any mode. Refer to [Background chats](../platform/wizard-home.md#background-chats).
-* **New:** In the Studio IDE, dbt Wizard Desktop, and the Wizard CLI, dbt Wizard uses [MetricFlow](../build/about-metricflow.md) to build the SQL for a metric from the metric definition, including its filters. In the dbt Wizard CLI and Wizard Desktop, it runs that SQL in your warehouse. The SQL is written in that warehouse's syntax on Snowflake, BigQuery, Redshift, Databricks, and DuckDB. On other warehouses, such as Postgres, the SQL is written for DuckDB and may not run unchanged. Refer to [How dbt Wizard queries metrics](../dbt-ai/wizard-how-it-works.md#how-dbt-wizard-queries-metrics).
+* **New:** In the Studio IDE, dbt Wizard Desktop, and the dbt Wizard CLI, dbt Wizard uses [MetricFlow](../build/about-metricflow.md) to build the SQL for a metric from the metric definition, including its filters. In the dbt Wizard CLI and dbt Wizard Desktop, it runs that SQL in your warehouse. The SQL is written in that warehouse's syntax on Snowflake, BigQuery, Redshift, Databricks, and DuckDB. On other warehouses, such as Postgres, the SQL is written for DuckDB and may not run unchanged. Refer to [How dbt Wizard queries metrics](../dbt-ai/wizard-how-it-works.md#how-dbt-wizard-queries-metrics).
 * **New:** Use the **Legacy dbt versions** dashboard in **Account settings** to find every project, environment, and job still on a legacy dbt version, upgrade a project's code with **Upgrade with dbt Wizard** when dbt Wizard is available to you, and move environments and jobs to the **v1 Latest** release track. You can also export the environment list as a CSV file and see when each environment and job last ran. Refer to [Migrate off legacy dbt versions](../../guides/migrate-off-legacy-dbt-versions.md).
 * **New:** Use Claude Haiku 5.5 and Claude Sonnet 5.5 through Databricks in dbt Wizard.
 * **New:** dbt Wizard now automatically switches to AWS Bedrock if an AI model provider (OpenAI, Anthropic, or Fireworks) has an outage, so you can keep working. Available for dbt platform accounts hosted on AWS that use dbt managed models. Learn more about [automatic backup during outages](../dbt-ai/pricing-billing/overview.md#automatic-backup-during-outages).
@@ -561,7 +561,7 @@ Two other things moved:
 
 #### APIs, Identity, and Administration
 
-* **Beta:** You can now request a Redshift PrivateLink endpoint in dbt platform in dbt platform without contacting dbt Support. For more information, refer to [Configure AWS PrivateLink for Redshift](../platform/secure/private-connectivity/aws/aws-redshift.md#self-serve-private-endpoints).
+* **Beta:** You can now request a Redshift PrivateLink endpoint in dbt platform without contacting dbt Support. For more information, refer to [Configure AWS PrivateLink for Redshift](../platform/secure/private-connectivity/aws/aws-redshift.md#self-serve-private-endpoints).
 * **Enhancement:** System for Cross-domain Identity Management (SCIM) API errors for seat or licensing failures now include email addresses so you can identify which users are blocking provisioning.
 
 #### Cost Insights
