@@ -288,11 +288,11 @@ Released by: **fa-assistant**Dec 15, 2026, 12:08 AM
 
 Auto-mirror: stable rollout completed at v2.0.20 by itsannbat (https\://github.com/dbt-labs/fs/actions/runs/49425711504)
 
-[v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesday
+[v2.0.19](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2019 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stable
 
 Released by: **ddk-dbt**Dec 16, 2026, 10:09 PM
 
-Automated ST promotion
+Automated ST snapshot
 
 [v2.0.18](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2018 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatest
 
@@ -326,7 +326,7 @@ Automated ST snapshot
 
 [v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extendedST Wednesdayst-wednesday-stablest-wednesday-extendedST Thursdayst-thursday-stablest-thursday-extended
 
-Released by: **johnchappelledbt**Dec 14, 2026, 06:22 PM
+Released by: **ddk-dbt**Dec 16, 2026, 10:09 PM
 
 Automated ST snapshot
 
@@ -458,7 +458,7 @@ planned
 
 [v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#200-preview212 "View this release in the dbt v2 changelog")GoodDevNightlyCanaryStablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-Released by: **johnchappelledbt**Dec 14, 2026, 06:22 PM
+Released by: **ddk-dbt**Dec 16, 2026, 10:09 PM
 
 Automated ST snapshot
 
