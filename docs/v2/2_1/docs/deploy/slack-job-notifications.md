@@ -10,6 +10,10 @@ Get job run updates from dbt platform in Slack. Choose which jobs to follow and 
 
 You need a dbt platform account and a Slack workspace that allows app installation. A dbt account admin connects the workspace. Your workspace may also require approval from a Slack admin.
 
+The official dbt platform app in the Slack Marketplace
+
+The integration uses the official [dbt platform app in the Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform), where you can review its permissions before you connect.
+
 1. [Sign in to your dbt platform account](../platform/about-platform/login.md).
 2. Open **Account settings** and select **Integrations**.
 3. In the **OAuth** section, select **Link** next to **Slack**.

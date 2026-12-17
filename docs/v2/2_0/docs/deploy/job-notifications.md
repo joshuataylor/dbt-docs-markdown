@@ -190,7 +190,7 @@ IT licenses can receive job notifications but can't [configure them](../platform
 
 ### Set up the Slack integration
 
-The account-level Slack integration uses the official dbt platform Slack app, which is separate from the [user-linked Slack integration](#slack-notifications).
+The account-level Slack integration uses the official [dbt platform Slack app](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform), which is separate from the [user-linked Slack integration](#slack-notifications).
 
 To use Slack notifications, you must unlink the old Slack app and then connect the official app:
 

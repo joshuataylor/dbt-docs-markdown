@@ -40,6 +40,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### dbt State
 
+* **Enhancement:** Decision details for each resource in the [**Explain** tab](../deploy/dbt-state-interface.md#explain-tab) are now retained for 35 days instead of 7.
 * **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](./dbt-upgrade/upgrading-to-v1.9.md) to keep using dbt State.
 
 #### Catalog
@@ -47,6 +48,10 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **Preview:** dbt Wizard summarizes top matches above the full keyword search results in Catalog. Use the **Continue asking about** topic buttons to follow up in dbt Wizard with your search context. Refer to [Wizard summary](../explore/explore-projects.md#wizard-summary).
 * **New:** [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
 * **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
+
+#### Orchestration and run status
+
+* **New:** The official dbt platform app for Slack job notifications is now listed in the [Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform). Review the app and its permissions and then connect your workspace to dbt platform. Refer to [dbt job notifications for Slack](../deploy/slack-job-notifications.md).
 
 #### APIs, Identity, and Administration
 
