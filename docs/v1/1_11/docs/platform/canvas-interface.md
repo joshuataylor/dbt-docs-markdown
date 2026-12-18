@@ -65,7 +65,7 @@ When you click on each operator, it opens a configuration panel. The configurati
 
 ![The Canvas interface that contains a node toolbar and canvas.](/img/docs/dbt-platform/canvas/canvas.png?v=2 "The Canvas interface that contains a node toolbar and canvas.")The Canvas interface that contains a node toolbar and canvas.
 
-If you have any feedback on additional operators that you might need, we'd love to hear it! Please contact your dbt Labs account team and share your thoughts.
+If you have any feedback on additional operators that you might need, we'd love to hear it! Please contact your Fivetran account team and share your thoughts.
 
 ## Canvas
 

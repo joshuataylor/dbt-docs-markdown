@@ -10,10 +10,10 @@ If you'd rather skip that upkeep, the [dbt managed option](../platform/manage-db
 
 The "key" in BYOK is whatever credential your chosen provider uses to authenticate API requests — an API key for OpenAI or Anthropic, a bearer token for AWS Bedrock, or a token/PAT for Snowflake Cortex. When you configure a provider with that credential, dbt Wizard calls the provider's API directly using it, so:
 
-* Usage costs appear on your provider account, not your dbt Labs account.
+* Usage costs appear on your provider account, not your dbt account.
 * Token costs are billed by whichever provider you choose.
 
-dbt Wizard supports [managed models](./pricing-billing/overview.md#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](./wizard-byok.md) models (billed directly by your provider).
+dbt Wizard supports [managed models](./pricing-billing/overview.md#dbt-managed-providers) (billed by Fivetran, no key to manage) and [bring-your-own-key (BYOK)](./wizard-byok.md) models (billed directly by your provider).
 
 Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models.
 

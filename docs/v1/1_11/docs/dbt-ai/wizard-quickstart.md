@@ -23,7 +23,7 @@ dbt Wizard is data warehouse agnostic and works on both v1 and v2.
 
 ## Supported AI providers
 
-dbt Wizard supports [managed models](./pricing-billing/overview.md#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](./wizard-byok.md) models (billed directly by your provider).
+dbt Wizard supports [managed models](./pricing-billing/overview.md#dbt-managed-providers) (billed by Fivetran, no key to manage) and [bring-your-own-key (BYOK)](./wizard-byok.md) models (billed directly by your provider).
 
 Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models.
 

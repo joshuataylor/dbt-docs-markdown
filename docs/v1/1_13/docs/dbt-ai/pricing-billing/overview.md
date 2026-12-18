@@ -6,12 +6,12 @@ This page covers which AI models dbt Wizard can use and how usage is priced. To 
 
 Get started with free dbt-managed usage credits. Every credit balance is *per account, not per user*, which means everyone on your account shares the same pool. Enterprise and Enterprise+ accounts get monthly usage credits, and all other plans get a 30-day free trial with $100 in credits.
 
-There are two ways to pay for AI usage: let dbt Labs handle the models and the billing, or bring your own provider key. Here's how they compare:
+There are two ways to pay for AI usage: let dbt handle the models and the billing, or bring your own provider key. Here's how they compare:
 
 |                    | [dbt managed](#dbt-managed-providers)                          | [Bring your own key (BYOK)](#bring-your-own-key-byok)                                     |
 | ------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | **Choose it when** | You want to start now, with no AI provider account of your own | You already have provider credits, or your company requires a specific vendor             |
-| **Who bills you**  | dbt Labs, through your dbt account                             | Your AI provider, directly                                                                |
+| **Who bills you**  | Fivetran, through your dbt account                             | Your AI provider, directly                                                                |
 | **Spend controls** | Consumption pool and spend limits in **Billing & Usage**       | Managed with your provider                                                                |
 | **Setup**          | Nothing to configure                                           | [Configure a provider key](../../platform/wizard-byok-platform.md) |
 
@@ -62,7 +62,7 @@ To set up BYOK, refer to [Configure BYOK for dbt platform](../../platform/wizard
 
 ## Supported AI providers
 
-dbt Wizard supports [managed models](./overview.md#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](../wizard-byok.md) models (billed directly by your provider).
+dbt Wizard supports [managed models](./overview.md#dbt-managed-providers) (billed by Fivetran, no key to manage) and [bring-your-own-key (BYOK)](../wizard-byok.md) models (billed directly by your provider).
 
 Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models.
 

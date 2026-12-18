@@ -195,7 +195,7 @@ To connect dbt to Databricks using Partner Connect, do the following:
 
 7. Click **Next**.
 
-   The **Email** box displays the email address for your Databricks account. dbt Labs uses this email address to prompt you to create a trial dbt account.
+   The **Email** box displays the email address for your Databricks account. Fivetran uses this email address to prompt you to create a trial dbt account.
 
 8. Click **Connect to dbt**.
 

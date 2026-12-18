@@ -51,7 +51,7 @@ Before using Canvas, you should:
 
 Please note, always review AI-generated code and content as it may produce incorrect results.
 
-To give feedback, please reach out to your dbt Labs account team. We appreciate your feedback and suggestions as we improve Canvas.
+To give feedback, please reach out to your Fivetran account team. We appreciate your feedback and suggestions as we improve Canvas.
 
 ## Resources
 

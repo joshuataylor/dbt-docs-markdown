@@ -88,7 +88,7 @@ Yes. The consumption pool and usage credits will be shared across all users with
 
  Which AI models are available for use through dbt managed inference?
 
-Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for the models available as of September 1, 2026. dbt Labs bills usage of these models through your dbt account.
+Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for the models available as of September 1, 2026. Fivetran bills usage of these models through your dbt account.
 
 ### Developer and Starter plan (self-serve free trial)
 
@@ -120,7 +120,7 @@ dbt-managed Wizard usage pauses unless paid access is configured by purchasing a
 
 Self-serve accounts will be able to add a payment method and choose a monthly spend limit.
 
-Enterprise and Enterprise+ accounts should contact their dbt Labs account team. BYOK usage remains separate and is billed by your provider.
+Enterprise and Enterprise+ accounts should contact their Fivetran account team. BYOK usage remains separate and is billed by your provider.
 
  Will dbt automatically charge me when my trial ends?
 
@@ -225,13 +225,13 @@ Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-tok
 
  Why use dbt-managed inference instead of bringing my own key?
 
-With dbt-managed inference, there's nothing to configure or maintain. dbt Labs selects and maintains the underlying models for cost, speed, and accuracy, so your team focuses on data work, not agent upkeep.
+With dbt-managed inference, there's nothing to configure or maintain. dbt selects and maintains the underlying models for cost, speed, and accuracy, so your team focuses on data work, not agent upkeep.
 
 Usage is billed through your existing dbt account and covered by your consumption pool, so there's one bill instead of a second vendor relationship to manage.
 
  Which models are available with dbt-managed inference, and who picks them?
 
-dbt-managed inference includes several frontier models, including models from OpenAI and Anthropic, plus a set of open weight models. dbt Labs maintains and updates this list, so new models become available without you having to evaluate or configure a new provider yourself.
+dbt-managed inference includes several frontier models, including models from OpenAI and Anthropic, plus a set of open weight models. dbt maintains and updates this list, so new models become available without you having to evaluate or configure a new provider yourself.
 
 Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for more information.
 

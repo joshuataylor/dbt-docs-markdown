@@ -33,9 +33,9 @@ BYOK allows users to provide and manage their own encryption or API keys, rather
 
 BYOK means users can bring and configure their own OpenAI, Anthropic, or Azure AI Foundry credentials. With BYOK, users have more control over privacy, observability, and security for their data and metadata. Take note of the following when using BYOK:
 
-* When you use your own API key, your contract with the LLM provider (not dbt Labs') applies. You are responsible for managing costs, usage limits, and data handling. This means ownership and liability for API use rests with the user, not dbt Labs.
+* When you use your own API key, your contract with the LLM provider (not Fivetran's) applies. You are responsible for managing costs, usage limits, and data handling. This means ownership and liability for API use rests with the user, not Fivetran.
 
-* dbt Labs does not impose usage limits on the user's key, as it does with internally managed keys.
+* Fivetran does not impose usage limits on the user's key, as it does with internally managed keys.
 
 * OpenAI projects with [data residency controls](https://platform.openai.com/docs/guides/your-data#data-residency-controls) enabled and configured for the United States (project region set to US) don't currently support BYOK. These projects can only use the API key in the dbt platform configuration. Specifying custom endpoints required for data residency isn’t yet supported, and we’re evaluating a solution for this.
 

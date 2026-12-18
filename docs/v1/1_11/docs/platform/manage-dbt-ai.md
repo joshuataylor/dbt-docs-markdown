@@ -32,7 +32,7 @@ Turning AI features off applies to the whole account, including dbt Wizard. The 
 
 ## Supported AI providers
 
-dbt Wizard supports [managed models](../dbt-ai/pricing-billing/overview.md#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](../dbt-ai/wizard-byok.md) models (billed directly by your provider).
+dbt Wizard supports [managed models](../dbt-ai/pricing-billing/overview.md#dbt-managed-providers) (billed by Fivetran, no key to manage) and [bring-your-own-key (BYOK)](../dbt-ai/wizard-byok.md) models (billed directly by your provider).
 
 Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models.
 
@@ -70,7 +70,7 @@ Choose which AI providers and model families your account can use on the **AI pr
 
 The **AI model families** section has three settings:
 
-* **Key management**: Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key).
+* **Key management**: Choose **Managed by dbt** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key).
 * **New model family availability**: Choose what happens when dbt adds a new model family: **Enable new model families automatically** or **Enable new model families manually**.
 * **Enabled model families**: Choose which models users can see and use in dbt Wizard. You turn models on or off by model family. Your choices also apply in dbt Wizard Desktop when users sign in with their dbt platform account. This setting is available only with dbt-managed keys.
 
@@ -82,10 +82,10 @@ The **AI model families** section has three settings:
 
 2. Click **AI providers** and under **Key management**, choose how keys are managed:
 
-   * **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](../dbt-ai/pricing-billing/trial-and-billing.md#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt manages keys.
+   * **Managed by dbt**: No setup required. Usage draws from your [usage credits](../dbt-ai/pricing-billing/trial-and-billing.md#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt manages keys.
    * **Your own keys**: Use bring-your-own-key (BYOK), and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](./wizard-byok-platform.md).
 
-   ![The Key management dropdown with Managed by dbt Labs and Your own keys](/img/docs/dbt-ai/wizard-ai-key-management.png?v=2 "The Key management dropdown with Managed by dbt Labs and Your own keys")The Key management dropdown with Managed by dbt Labs and Your own keys
+   ![The Key management dropdown with Managed by dbt and Your own keys](/img/docs/dbt-ai/wizard-ai-key-management.png?v=2 "The Key management dropdown with Managed by dbt and Your own keys")The Key management dropdown with Managed by dbt and Your own keys
 
 3. Under **New model family availability**, choose what happens when dbt adds a new model family:
 
@@ -101,7 +101,7 @@ The **AI model families** section has three settings:
 A few things to know:
 
 * Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](../dbt-ai/pricing-billing/overview.md#choose-a-model).
-* If you switch to **Your own keys**, dbt Wizard uses your keys and the **Enabled model families** toggles are hidden because they only apply to **Managed by dbt Labs**. dbt platform keeps your toggle settings if you switch back. To switch back, keep at least one model family on.
+* If you switch to **Your own keys**, dbt Wizard uses your keys and the **Enabled model families** toggles are hidden because they only apply to **Managed by dbt**. dbt platform keeps your toggle settings if you switch back. To switch back, keep at least one model family on.
 * These settings apply to dbt Wizard and dbt Copilot.
 * For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 

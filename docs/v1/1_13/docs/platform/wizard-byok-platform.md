@@ -6,7 +6,7 @@ Use bring-your-own-key (BYOK) to connect dbt Wizard in dbt platform to your own 
 
 The following BYOK instructions apply to dbt platform only. For CLI BYOK setup, refer to [Configure BYOK for dbt Wizard](../dbt-ai/wizard-byok.md).
 
-When you configure a provider with your own key, usage costs appear on your provider account instead of your dbt Labs account, and token costs are billed by whichever provider you choose.
+When you configure a provider with your own key, usage costs appear on your provider account instead of your dbt account, and token costs are billed by whichever provider you choose.
 
 If you'd rather skip that upkeep, the [dbt managed option](./manage-dbt-ai.md#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](../dbt-ai/pricing-billing/trial-and-billing.md).
 
@@ -18,7 +18,7 @@ If you'd rather skip that upkeep, the [dbt managed option](./manage-dbt-ai.md#co
 
  See the full list of supported AI providers
 
-dbt Wizard supports [managed models](../dbt-ai/pricing-billing/overview.md#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](../dbt-ai/wizard-byok.md) models (billed directly by your provider).
+dbt Wizard supports [managed models](../dbt-ai/pricing-billing/overview.md#dbt-managed-providers) (billed by Fivetran, no key to manage) and [bring-your-own-key (BYOK)](../dbt-ai/wizard-byok.md) models (billed directly by your provider).
 
 Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models.
 

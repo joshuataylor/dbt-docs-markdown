@@ -61,7 +61,7 @@ Subject: New Azure Multi-Tenant Private Link Request
 - dbt Azure multi-tenant environment (US or EMEA):
 ```
 
-dbt Labs will work on your behalf to complete the private connection setup. Please allow 3-5 business days for this process to complete. Support will contact you when the endpoint is available.
+Fivetran will work on your behalf to complete the private connection setup. Please allow 3-5 business days for this process to complete. Support will contact you when the endpoint is available.
 
 3. dbt Support will provide the `private endpoint resource_id` of our `private_endpoint` for you to complete the [PrivateLink configuration](https://community.snowflake.com/s/article/HowtosetupPrivatelinktoSnowflakefromCloudServiceVendors) by contacting the Snowflake Support team.
 

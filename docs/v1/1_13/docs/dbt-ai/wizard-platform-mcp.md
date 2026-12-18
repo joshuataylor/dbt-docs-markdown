@@ -8,7 +8,7 @@ In dbt platform, dbt Wizard can use dbt project context, dbt metadata, and built
 
 Although custom MCP server connections aren't supported yet for dbt Wizard in dbt platform, you can use the [dbt Wizard CLI](./wizard-mcp.md) if you need custom MCP servers for development workflows.
 
-To discuss dbt platform MCP support, contact your dbt Labs account representative.
+To discuss dbt platform MCP support, contact your Fivetran account representative.
 
 ## Related docs
 

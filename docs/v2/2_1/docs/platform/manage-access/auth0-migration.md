@@ -2,7 +2,7 @@
 
 dbt platform | Enterprise, Enterprise+
 
-dbt Labs is partnering with Auth0 to bring enhanced features to dbt's single sign-on (SSO) capabilities. Auth0 is an identity and access management (IAM) platform with advanced security features, and it will be leveraged by dbt. These changes will require some action from customers with SSO configured in dbt today, and this guide will outline the necessary changes for each environment.
+dbt is partnering with Auth0 to bring enhanced features to dbt's single sign-on (SSO) capabilities. Auth0 is an identity and access management (IAM) platform with advanced security features, and it will be leveraged by dbt. These changes will require some action from customers with SSO configured in dbt today, and this guide will outline the necessary changes for each environment.
 
 If you have not yet configured SSO in dbt, refer instead to our setup guides for [SAML](./set-up-sso-saml-2.0.md), [Okta](./set-up-sso-okta.md), [Google Workspace](./set-up-sso-google-workspace.md), or [Microsoft Entra ID (formerly Azure AD)](./set-up-sso-microsoft-entra-id.md) single sign-on services.
 

@@ -17,7 +17,7 @@ Single-tenant only, provisioned by dbt
 
 Ingress PrivateLink is available only for single-tenant deployments — the Virtual Private tier; multi-tenant (Enterprise+) deployments aren't currently supported (refer to the [AWS private connectivity matrix](./aws-overview.md)).
 
-dbt provisions it for your instance. To scope it and receive your endpoint service name, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
+dbt provisions it for your instance. To scope it and receive your endpoint service name, contact your **Fivetran account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
 
 ## Roles
 
@@ -32,7 +32,7 @@ Single-tenant ingress uses the domain convention `<customer_name>.private.dbt.co
 
 The provider must verify your custom domain first
 
-Private DNS on the endpoint only works once dbt (the provider) has verified the custom domain on the endpoint service. Confirm with your dbt Labs account team or Solutions Architect that your instance is ready for ingress PrivateLink before you begin.
+Private DNS on the endpoint only works once dbt (the provider) has verified the custom domain on the endpoint service. Confirm with your Fivetran account team that your instance is ready for ingress PrivateLink before you begin.
 
 ## Prerequisites
 

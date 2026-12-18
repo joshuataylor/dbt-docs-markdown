@@ -6,7 +6,7 @@ The following sections describe how to generate HAR files using common browsers 
 
 info
 
-Remove or hide any confidential or personally identifying information before you send the HAR file to dbt Labs. You can edit the file using a text editor.
+Remove or hide any confidential or personally identifying information before you send the HAR file to Fivetran. You can edit the file using a text editor.
 
 ### Google Chrome
 

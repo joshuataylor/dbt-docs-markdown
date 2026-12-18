@@ -39,7 +39,7 @@ Choose the next steps based on your preferred enrollment selection:
 
 ![Example of the user generated QR code.](/img/docs/dbt-platform/scan-qr.png?v=2 "Example of the user generated QR code.")Example of the user generated QR code.
 
-3. Enter the code provided for "dbt Labs: YOUR_EMAIL_ADDRESS" from your authenticator app into the field in dbt.
+3. Enter the code provided for "dbt: YOUR_EMAIL_ADDRESS" from your authenticator app into the field in dbt.
 
  Webauthn-compliant security key
 
@@ -59,9 +59,9 @@ If possible, it's recommended to configure multiple MFA methods so that if one f
 
 ## Disclaimer
 
-The terms below apply to dbt’s MFA via SMS program, that dbt Labs (“dbt Labs”, “we”, or “us”) uses to facilitate auto sending of authorization codes to users via SMS for dbt log-in requests.
+The terms below apply to dbt’s MFA via SMS program, that Fivetran (“Fivetran”, “we”, or “us”) uses to facilitate auto sending of authorization codes to users via SMS for dbt log-in requests.
 
-Any clients of dbt Labs that use dbt Labs 2FA via SMS program (after password is input) are subject to the dbt Labs privacy policy, the client warranty in TOU Section 5.1 second paragraph that Client's use will comply with the Documentation (or similar language in the negotiated service agreement between the parties) and these terms:
+Any clients of Fivetran that use dbt 2FA via SMS program (after password is input) are subject to the Fivetran privacy policy, the client warranty in TOU Section 5.1 second paragraph that Client's use will comply with the Documentation (or similar language in the negotiated service agreement between the parties) and these terms:
 
 (1) The message frequency is a maximum of 1 message per user login;
 

@@ -481,7 +481,7 @@ Here are some useful FAQs to help you debug your dbt project:
 
   info
 
-  Remove or hide any confidential or personally identifying information before you send the HAR file to dbt Labs. You can edit the file using a text editor.
+  Remove or hide any confidential or personally identifying information before you send the HAR file to Fivetran. You can edit the file using a text editor.
 
   ### Google Chrome
 

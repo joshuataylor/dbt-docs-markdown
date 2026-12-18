@@ -4,7 +4,7 @@ Answers to common questions about dbt AI features, including dbt Wizard.
 
 dbt Wizard is an AI-powered assistant fully integrated into your dbt experience that handles the tedious tasks, speeds up workflows, and ensures consistency, helping you deliver exceptional data products faster.
 
-dbt Labs is committed to protecting your privacy and data. This page provides information about how dbt Wizard handles your data. For more information, check out the [dbt Labs AI development principles](https://www.getdbt.com/legal/ai-principles) page.
+Fivetran is committed to protecting your privacy and data. This page provides information about how dbt Wizard handles your data. For more information, check out our [AI development principles](https://www.getdbt.com/legal/ai-principles) page.
 
 ## Overview
 
@@ -76,7 +76,7 @@ Yes, dbt Wizard is deployed everywhere, including [multi-tenant and single-tenan
 
  What data/code is used to train the AI model supporting dbt Wizard?
 
-dbt Wizard is supported by dbt-managed models (OpenAI, Anthropic, or open weight models), or by several third-party pre-trained AI models at your discretion (BYOK OpenAI, BYOK Anthropic, BYOK Azure AI Foundry, and so on). When using managed OpenAI, our agreement with OpenAI prohibits OpenAI from retaining your data persistently. Refer to our [dbt Labs AI principles page](https://www.getdbt.com/legal/ai-principles) for more information.
+dbt Wizard is supported by dbt-managed models (OpenAI, Anthropic, or open weight models), or by several third-party pre-trained AI models at your discretion (BYOK OpenAI, BYOK Anthropic, BYOK Azure AI Foundry, and so on). When using managed OpenAI, our agreement with OpenAI prohibits OpenAI from retaining your data persistently. Refer to our [dbt AI principles page](https://www.getdbt.com/legal/ai-principles) for more information.
 
  Which AI model providers does dbt Wizard use?
 
@@ -100,7 +100,7 @@ This section covers dbt Wizard in the dbt platform. For what the CLI collects an
 
 ![How data flows when dbt Wizard runs in the dbt platform, and what is and isn't shared with the AI provider.](/img/docs/dbt-platform/wizard-architecture-platform.png?v=2 "How data flows when dbt Wizard runs in the dbt platform, and what is and isn't shared with the AI provider.")How data flows when dbt Wizard runs in the dbt platform, and what is and isn't shared with the AI provider.
 
-Your prompt, project metadata, and any query results you approve are sent to the AI provider over TLS. Warehouse credentials are not shared, queries run only after you approve them, and dbt Labs-managed providers can't persistently retain your data or train on it.
+Your prompt, project metadata, and any query results you approve are sent to the AI provider over TLS. Warehouse credentials are not shared, queries run only after you approve them, and dbt-managed providers can't persistently retain your data or train on it.
 
  Does dbt Wizard access my warehouse data?
 
@@ -114,7 +114,7 @@ Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-tok
 
 dbt Wizard stores your conversation history — including your prompts, responses, and any query results returned during your session — so you can revisit past chats. Conversation history is retained for 90 days; feedback you submit on a dbt Wizard conversation is retained for 400 days. You can delete your conversation history or feedback at any time in the product.
 
-You control the information you submit to dbt Wizard. dbt Labs does not use your prompts, conversation history, command results, or feedback to train AI models.
+You control the information you submit to dbt Wizard. dbt does not use your prompts, conversation history, command results, or feedback to train AI models.
 
  How does dbt Wizard use embeddings?
 
@@ -126,27 +126,27 @@ To find related models, dbt Wizard creates embeddings of your project metadata.
 * Region: Embeddings are stored in the same region as the rest of your project metadata. Requests to generate them go to OpenAI’s global API, so generation isn’t restricted to a specific region.
 * Turning off embeddings: Embeddings use your AI features setting and don’t have a separate control. To turn them off, turn off AI features. Refer to [Manage AI features in dbt platform](../platform/manage-dbt-ai.md).
 
- Is my data used by dbt Labs to train AI models?
+ Is my data used by dbt to train AI models?
 
-No. dbt Labs does not use customer content processed by dbt Wizard — including warehouse query results, prompts, or conversation history — for AI model training. Our terms with AI providers prevent training on the provider side as well.
+No. dbt does not use customer content processed by dbt Wizard — including warehouse query results, prompts, or conversation history — for AI model training. Our terms with AI providers prevent training on the provider side as well.
 
- Does dbt Labs share my personal data with third parties?
+ Does Fivetran share my personal data with third parties?
 
-dbt Labs only shares client personal information as needed to perform the services, under client instructions, or for legal, tax, or compliance reasons.
+Fivetran only shares client personal information as needed to perform the services, under client instructions, or for legal, tax, or compliance reasons.
 
  Can dbt Wizard data be deleted upon client written request?
 
-Yes. dbt Wizard conversation history is retained for 90 days by default, feedback you submit on a dbt Wizard conversation is retained for 400 days, and you can delete this information in the product at any time. To the extent a client identifies personal or sensitive information uploaded to dbt Labs systems, that data can be deleted within 30 days of written request.
+Yes. dbt Wizard conversation history is retained for 90 days by default, feedback you submit on a dbt Wizard conversation is retained for 400 days, and you can delete this information in the product at any time. To the extent a client identifies personal or sensitive information uploaded to dbt systems, that data can be deleted within 30 days of written request.
 
- Does dbt Labs own the output generated by dbt Wizard?
+ Does Fivetran own the output generated by dbt Wizard?
 
-dbt Labs will not dispute your ownership of any output (e.g., code or artifacts) that are unique to your company generated when you use dbt Wizard. Your code will not be used to train AI models for the benefit of dbt Labs or other third parties, including other dbt Labs customers.
+Fivetran will not dispute your ownership of any output (e.g., code or artifacts) that are unique to your company generated when you use dbt Wizard. Your code will not be used to train AI models for the benefit of Fivetran or other third parties, including other Fivetran customers.
 
- Does dbt Labs have terms in place?
+ Does Fivetran have terms in place?
 
-dbt Wizard is governed by our [Terms of Use](https://www.getdbt.com/terms-of-use). In the event clients prefer additional terms, clients may enter into the presigned AI & Beta Addendum (the dbt Labs signature will be dated as of the date the client signs). Contact your account manager for more information.
+dbt Wizard is governed by our [Terms of Use](https://www.getdbt.com/terms-of-use). In the event clients prefer additional terms, clients may enter into the presigned AI & Beta Addendum (the Fivetran signature will be dated as of the date the client signs). Contact your account manager for more information.
 
-Clients who signed with terms after January 2024 don't need additional terms prior to enabling dbt Wizard. Longer term clients have also protected their data through confidentiality and data deletion obligations. In the event clients prefer additional terms, clients may enter into the presigned AI & Beta Addendum (the dbt Labs signature will be dated as of the date the client signs).
+Clients who signed with terms after January 2024 don't need additional terms prior to enabling dbt Wizard. Longer term clients have also protected their data through confidentiality and data deletion obligations. In the event clients prefer additional terms, clients may enter into the presigned AI & Beta Addendum (the Fivetran signature will be dated as of the date the client signs).
 
 ## Considerations
 
