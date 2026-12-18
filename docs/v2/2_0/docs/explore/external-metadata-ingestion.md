@@ -47,7 +47,7 @@ External metadata ingestion is now set per connection, under the **Platform meta
 
 6. In the **Features** section, choose which features use these credentials:
 
-* External metadata ingestion: Brings non-dbt tables, views, and other metadta into Catalog. This option appears only if the connection already had ingestion turned on.
+* External metadata ingestion: Brings non-dbt tables, views, and other metadata into Catalog. This option appears only if the connection already had ingestion turned on.
 * Cost insights (optional): Shows warehouse cost and performance data in dbt platform.
 
 7. Under **Catalog filters**, apply filters to restrict which metadata is ingested:

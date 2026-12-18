@@ -114,7 +114,7 @@ In addition to Amazon S3, Starburst Galaxy supports many other data sources. To 
    * **Allow creating external tables** — Enable this option.
    * **Allow writing to external tables** — Enable this option.
 
-   The **Amazon S3** page should look similar to this, except for the **Authentication to S3** section which is dependant on your setup:
+   The **Amazon S3** page should look similar to this, except for the **Authentication to S3** section which is dependent on your setup:
 
    ![Amazon S3 connection settings in Starburst Galaxy](/img/quickstarts/dbt-platform/starburst-galaxy-config-s3.png?v=2 "Amazon S3 connection settings in Starburst Galaxy")Amazon S3 connection settings in Starburst Galaxy
 
