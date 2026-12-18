@@ -491,6 +491,10 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * **Faster webhook job picker on large accounts**: The webhook subscription job picker now searches and paginates server-side. You see a search box with debounced filtering and scroll-to-load pagination instead of a slow or frozen dropdown when your account has many jobs.
 
+#### APIs, Identity, and Administration
+
+* **OpenAPI specs mark API IDs as 64-bit integers**: ID parameters and ID fields in the [Administrative API](../dbt-apis/admin-api.md) v2 and v3 OpenAPI specs now use `format: int64`. If you generate a client from those specs, regenerate it so ID values use a 64-bit integer type.
+
 #### dbt platform
 
 * **dbt State no longer in preview**: The dbt State navigation option no longer carries a "Preview" badge. Incomplete projects (those without a repository or skipped setup) are also excluded from automatic project selection on the dbt State home page.
