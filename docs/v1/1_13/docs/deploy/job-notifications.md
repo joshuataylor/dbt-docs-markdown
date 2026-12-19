@@ -192,15 +192,12 @@ IT licenses can receive job notifications but can't [configure them](../platform
 
 The account-level Slack integration uses the official [dbt platform Slack app](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform), which is separate from the [user-linked Slack integration](#slack-notifications).
 
-To use Slack notifications, you must unlink the old Slack app and then connect the official app:
+1. In **Account settings**, open **Integrations**.
+2. In the **OAuth** section, click **Link** next to Slack. If Slack is marked **Legacy**, follow the [migration steps](#migrating-legacy-slack-notification-settings).
 
-1. Go to **Account settings** > **Integrations** > **OAuth**.
-2. Click the **X** icon next to Slack and select **Unlink**.
-3. In the same OAuth section, click **Link** to connect the official Slack app.
-
-Until you do this, the account-level Slack option will not appear.
-
-![Link for the Slack app](/img/docs/dbt-platform/Link-your-Slack-Profile.png?v=2 "Link for the Slack app")Link for the Slack app
+   ![Link for the Slack app](/img/docs/dbt-platform/Link-your-Slack-Profile.png?v=2 "Link for the Slack app")Link for the Slack app
+3. In Slack, choose your workspace, review the permissions, and click **Allow**.
+4. When you return to **Integrations**, confirm that Slack shows your workspace name.
 
 ### Logged in to Slack
 
@@ -249,6 +246,8 @@ That's it! Your Slack channel is now set up to receive dbt job notifications at 
 
 ### Migrating legacy Slack notification settings
 
+If Slack is marked **Legacy** in **Account settings** > **Integrations** > **OAuth**, confirm that your Slack admin can approve the account-level app. Click the **X** icon next to the legacy connection, select **Unlink**, and then [connect the account-level app](#set-up-the-slack-integration-1).
+
 If you previously configured Slack notifications with the legacy integration, you may see a migration banner on the **Slack notifications** page.
 
 ![Example of the Slack migration banner](/img/docs/deploy/migrating-legacy-slack-notifications.png?v=2 "Example of the Slack migration banner")Example of the Slack migration banner
@@ -258,8 +257,6 @@ The banner appears when all of the following are true:
 * You have notification settings from a previous Slack integration.
 * Your account is connected to the dbt platform app.
 * You have not yet configured Slack notifications with the dbt platform app.
-
-Before migrating, you must unlink the legacy Slack integration and link the dbt platform app. Unlinking the legacy integration is a manual step, and only one Slack app can be linked at a time.
 
 info
 
