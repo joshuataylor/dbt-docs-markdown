@@ -324,7 +324,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### APIs, Identity, and Administration
 
-* **New:** The [audit log](../platform/manage-access/audit-log.md) now records changes to the the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users, including both the previous and updated settings.
+* **New:** The [audit log](../platform/manage-access/audit-log.md) now records changes to the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users, including both the previous and updated settings.
 * **New:** Admins can now set the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 * **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
 * **New:** You can now specify `clickhouse_v0` as the adapter_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.

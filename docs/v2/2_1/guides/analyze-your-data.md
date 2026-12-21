@@ -28,7 +28,7 @@ Before you begin, make sure:
 
 * You have access to and credentials configured for a dbt project
 * Your team has already run a successful dbt job, so models are built and ready
-* You have a a git provider connected and authenticated
+* You have a git provider connected and authenticated
 
 ## Analyst workflows
 
