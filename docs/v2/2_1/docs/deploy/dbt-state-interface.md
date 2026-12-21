@@ -19,7 +19,7 @@ When you go to **Account settings** > **Billing & Usage** > **Usage-based featur
 
 The **State** tab also displays the following charts:
 
-* **DATT** — Shows the target tables processed by dbt State, split into **Billable** and **Free**. Daily active target tables (DATTs) are the [billable units](../platform/billing/dbt-state-usage.md#daily-active-target-tables) for dbt State. During a trial, all DATTs are counted as free.
+* **DATT** — Shows the target tables processed by dbt State, split into **Billable** and **Free**. Daily active target tables (DATTs) are the [billable units](../platform/billing/dbt-state-usage.md#daily-active-target-tables) for dbt State. During a trial, all DATTs are counted as **Free**. After your trial ends, all DATTs appear as **Billable** — both those within your [free monthly allowance](../platform/billing/dbt-state-usage.md#free-monthly-datt-allowance) and any usage beyond it. Only DATTs that exceed your monthly allowance appear on your invoice.
 * **Asset builds** — Shows all model builds for the month, including models reused and cloned.
 
 ## Lag tolerance recommendations
