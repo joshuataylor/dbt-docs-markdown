@@ -1,6 +1,6 @@
 # Writing custom generic data tests
 
-dbt ships with [Not Null](../reference/resource-properties/data-tests.md#not-null), [Unique](../reference/resource-properties/data-tests.md#unique), [Relationships](../reference/resource-properties/data-tests.md#relationships), and [Accepted Values](../reference/resource-properties/data-tests.md#accepted-values) generic data tests. (These used to be called "schema tests," and you'll still see that name in some places.) Under the hood, these generic data tests are defined as `test` blocks (like macros).
+dbt ships with [Not Null](../reference/resource-properties/data-tests.md#not_null), [Unique](../reference/resource-properties/data-tests.md#unique), [Relationships](../reference/resource-properties/data-tests.md#relationships), and [Accepted Values](../reference/resource-properties/data-tests.md#accepted_values) generic data tests. (These used to be called "schema tests," and you'll still see that name in some places.) Under the hood, these generic data tests are defined as `test` blocks (like macros).
 
 info
 

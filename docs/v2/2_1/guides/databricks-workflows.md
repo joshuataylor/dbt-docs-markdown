@@ -23,7 +23,7 @@ Using Databricks workflows to call the dbt job API can be useful for several rea
 
 ## Set up a Databricks secret scope
 
-1. Retrieve \*\*[personal access token](../docs/dbt-apis/user-tokens.md) \*\*or \*\*[Service account token](../docs/dbt-apis/service-tokens.md#generating-service-account-tokens) \*\*from dbt
+1. Retrieve \*\*[personal access token](../docs/dbt-apis/user-tokens.md) \*\*or \*\*[Service account token](../docs/dbt-apis/service-tokens.md#generate-service-account-tokens) \*\*from dbt
 
 2. Set up a **Databricks secret scope**, which is used to securely store your dbt API key.
 

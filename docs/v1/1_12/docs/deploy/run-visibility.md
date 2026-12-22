@@ -26,7 +26,7 @@ From the **Run history** dashboard, select a run to view complete details about 
 
 Click **Rerun now** to rerun the job immediately.
 
-An example of a completed run with a configuration for a [job completion trigger](./deploy-jobs.md#trigger-on-job-completion):
+An example of a completed run with a configuration for a [job completion trigger](./deploy-jobs.md#trigger-on-job-completion--):
 
 ![Example of run details](/img/docs/dbt-platform/deployment/example-job-details.png?v=2 "Example of run details")Example of run details
 

@@ -4,7 +4,7 @@ dbt platform | Enterprise, Enterprise+
 
 SCIM available for Okta
 
-System for Cross-Domain Identity Management (SCIM) [license mapping](./scim-manage-user-licenses.md) is currently only supported for Okta. For other providers, license types must be [managed](./seats-and-users.md#mapped-configuration) within the dbt platform user interface.
+System for Cross-Domain Identity Management (SCIM) [license mapping](./scim-manage-user-licenses.md) is currently only supported for Okta. For other providers, license types must be [managed](./seats-and-users.md#mapped-configuration-) within the dbt platform user interface.
 
 ## Prerequisites
 

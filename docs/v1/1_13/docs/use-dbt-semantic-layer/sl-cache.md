@@ -148,6 +148,6 @@ In the future, we plan to clone credentials, identify the minimum access level n
 
 ## Related docs
 
-* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci)
+* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-)
 * [Saved queries](../build/saved-queries.md)
 * [Semantic Layer FAQs](./sl-faqs.md)

@@ -8,7 +8,7 @@ docs-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [docs blocks](../../docs/build/documentation.md#docs-blocks) are located.
+Optionally specify a custom list of directories where [docs blocks](../../docs/build/documentation.md#using-docs-blocks) are located.
 
 ## Default
 

@@ -78,4 +78,4 @@ We run the following checks:
 * Underlying tables for data sources exist
 * Generated SQL for metrics will execute
 
-You can run semantic validations (against your semantic layer) in a CI job to guarantee any code changes made to dbt models don't break these metrics. For more information, refer to [semantic validation in CI](../deploy/ci-jobs.md#semantic-validations-in-ci).
+You can run semantic validations (against your semantic layer) in a CI job to guarantee any code changes made to dbt models don't break these metrics. For more information, refer to [semantic validation in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-).

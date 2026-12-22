@@ -93,6 +93,6 @@ As with most other configurations, `store_failures_as` is "clobbered" when appli
 Additional resources:
 
 * [Data test configurations](../data-test-configs.md#related-documentation)
-* [Data test-specific configurations](../data-test-configs.md#test-data-specific-configurations)
+* [Data test-specific configurations](../data-test-configs.md#data-test-specific-configurations)
 * [Configuring directories of models in dbt_project.yml](../model-configs.md#configuring-directories-of-models-in-dbt_projectyml)
 * [Config inheritance](../define-configs.md#config-inheritance)

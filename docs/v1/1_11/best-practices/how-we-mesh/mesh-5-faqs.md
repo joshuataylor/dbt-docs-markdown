@@ -126,7 +126,7 @@ This is not currently possible, but something we hope to enable in the near futu
 
  Is it possible to orchestrate job runs across multiple different projects?
 
-Yes. You can configure dbt to trigger a job when another job completes, including jobs in different projects. This is one way to execute a pipeline end to end across projects. For details, refer to [Trigger on job completion](../../docs/deploy/deploy-jobs.md#trigger-on-job-completion).
+Yes. You can configure dbt to trigger a job when another job completes, including jobs in different projects. This is one way to execute a pipeline end to end across projects. For details, refer to [Trigger on job completion](../../docs/deploy/deploy-jobs.md#trigger-on-job-completion--).
 
  Integrations available between the dbt Discovery API and other tools for cross-project lineage?
 

@@ -59,7 +59,7 @@ Release notes are grouped by month for both multi-tenant and virtual private clo
 
 * **Enhancement**: For users that have Advanced CI's [compare changes](../deploy/advanced-ci.md#compare-changes) feature enabled, you can optimize performance when running comparisons by using custom dbt syntax to customize deferral usage, exclude specific large models (or groups of models with tags), and more. Refer to [Compare changes custom commands](../deploy/job-commands.md#compare-changes-custom-commands) for examples of how to customize the comparison command.
 
-* **New**: SQL linting in CI jobs is now generally available in dbt. You can enable SQL linting in your CI jobs, using [SQLFluff](https://sqlfluff.com/), to automatically lint all SQL files in your project as a run step before your CI job builds. SQLFluff linting is available on [dbt release tracks](./dbt-release-tracks.md) and to dbt [Team or Enterprise](https://www.getdbt.com/pricing/) accounts. Refer to [SQL linting](../deploy/continuous-integration.md#sql-linting) for more information.
+* **New**: SQL linting in CI jobs is now generally available in dbt. You can enable SQL linting in your CI jobs, using [SQLFluff](https://sqlfluff.com/), to automatically lint all SQL files in your project as a run step before your CI job builds. SQLFluff linting is available on [dbt release tracks](./dbt-release-tracks.md) and to dbt [Team or Enterprise](https://www.getdbt.com/pricing/) accounts. Refer to [SQL linting](../deploy/continuous-integration.md#sql-linting-) for more information.
 
 * **New**: Use the [`dbt_valid_to_current`](../../reference/resource-configs/dbt_valid_to_current.md) config to set a custom indicator for the value of `dbt_valid_to` in current snapshot records (like a future date). By default, this value is `NULL`. When configured, dbt will use the specified value instead of `NULL` for `dbt_valid_to` for current records in the snapshot table. This feature is available in [the dbt Cloud **Latest** release track](./dbt-release-tracks.md) (formerly called `Versionless`) and dbt Core v1.9 and later.
 
@@ -86,22 +86,22 @@ Documentation for new features and functionality announced at Coalesce 2024:
 * Get comfortable with [dbt Cloud Release Tracks](./dbt-release-tracks.md) that keep your project up-to-date, automatically — on a cadence appropriate for your team
 * Scalable [microbatch incremental models](../build/incremental-microbatch.md)
 * Advanced CI [features](../deploy/advanced-ci.md)
-* [Linting with CI jobs](../deploy/continuous-integration.md#sql-linting)
+* [Linting with CI jobs](../deploy/continuous-integration.md#sql-linting-)
 * dbt Assist is now [dbt Copilot](../platform/wizard-platform.md)
 * Developer blog on [Snowflake Feature Store and dbt: A bridge between data pipelines and ML](https://docs.getdbt.com/blog/snowflake-feature-store)
 * [Downstream exposures with Tableau](../explore/view-downstream-exposures.md)
 * Semantic Layer integration with [Excel desktop and M365](../platform-integrations/semantic-layer/excel.md)
 * [Data health tiles](../explore/data-tile.md)
 * [Semantic Layer and Cloud IDE integration](../build/metricflow-commands.md#metricflow-commands)
-* Query history in [Explorer](../explore/model-query-history.md#view-query-history-in-explorer)
-* Semantic Layer Metricflow improvements, including [improved granularity and custom calendar](../build/metricflow-time-spine.md#custom-calendar)
+* Query history in [Explorer](../explore/model-query-history.md#view-query-history-in-catalog)
+* Semantic Layer Metricflow improvements, including [improved granularity and custom calendar](../build/metricflow-time-spine.md#custom-calendar-)
 * [Python SDK](../dbt-apis/sl-python.md) is now generally available
 
 - **Behavior change:** [Multi-factor authentication](../platform/manage-access/mfa.md) is now enforced on all users who log in with username and password credentials.
 
-- **Enhancement**: The dbt Semantic Layer JDBC now allows users to paginate `semantic_layer.metrics()` and `semantic_layer.dimensions()` for metrics and dimensions using `page_size` and `page_number` parameters. Refer to [Paginate metadata calls](../dbt-apis/sl-jdbc.md#querying-the-api-for-metric-metadata) for more information.
+- **Enhancement**: The dbt Semantic Layer JDBC now allows users to paginate `semantic_layer.metrics()` and `semantic_layer.dimensions()` for metrics and dimensions using `page_size` and `page_number` parameters. Refer to [Paginate metadata calls](../dbt-apis/sl-jdbc.md#querying-the-api-for-metadata) for more information.
 
-- **Enhancement**: The dbt Semantic Layer JDBC now allows you to filter your metrics to include only those that contain a specific substring, using the `search` parameter. If no substring is provided, the query returns all metrics. Refer to [Fetch metrics by substring search](../dbt-apis/sl-jdbc.md#querying-the-api-for-metric-metadata) for more information.
+- **Enhancement**: The dbt Semantic Layer JDBC now allows you to filter your metrics to include only those that contain a specific substring, using the `search` parameter. If no substring is provided, the query returns all metrics. Refer to [Fetch metrics by substring search](../dbt-apis/sl-jdbc.md#querying-the-api-for-metadata) for more information.
 
 - **Fix**: The [Semantic Layer Excel integration](../platform-integrations/semantic-layer/excel.md) now correctly surfaces errors when a query fails to execute. Previously, it was not clear why a query failed to run.
 
@@ -123,7 +123,7 @@ Documentation for new features and functionality announced at Coalesce 2024:
 
 - **New**: Introducing the [microbatch incremental model strategy](../build/incremental-microbatch.md) (beta), available now in [dbt Cloud Latest](./dbt-release-tracks.md) and will soon be supported in dbt Core v1.9. The microbatch strategy allows for efficient, batch-based processing of large time-series datasets for improved performance and resiliency, especially when you're working with data that changes over time (like new records being added daily). To enable this feature in dbt Cloud, set the `DBT_EXPERIMENTAL_MICROBATCH` environment variable to `true` in your project.
 
-- **New**: The dbt Semantic Layer supports custom calendar configurations in MetricFlow, available in [Preview](./product-lifecycles.md). Custom calendar configurations allow you to query data using non-standard time periods like `fiscal_year` or `retail_month`. Refer to [custom calendar](../build/metricflow-time-spine.md#custom-calendar) to learn how to define these custom granularities in your MetricFlow timespine YAML configuration.
+- **New**: The dbt Semantic Layer supports custom calendar configurations in MetricFlow, available in [Preview](./product-lifecycles.md). Custom calendar configurations allow you to query data using non-standard time periods like `fiscal_year` or `retail_month`. Refer to [custom calendar](../build/metricflow-time-spine.md#custom-calendar-) to learn how to define these custom granularities in your MetricFlow timespine YAML configuration.
 
 - **New**: In the **Latest** release track in dbt, [Snapshots](../build/snapshots.md) have been updated to use YAML configuration files instead of SQL snapshot blocks. This new feature simplifies snapshot management and improves performance, and will soon be released in dbt v1 version 1.9.
 
@@ -138,7 +138,7 @@ Documentation for new features and functionality announced at Coalesce 2024:
 
 - **New**: In the **Latest** release track in dbt Cloud, the `snapshot_meta_column_names` config allows for customizing the snapshot metadata columns. This feature allows an organization to align these automatically-generated column names with their conventions, and will be included in the upcoming dbt Core 1.9 release.
 
-- **Enhancement**: the **Latest** release track in dbt Cloud infers a model's `primary_key` based on configured data tests and/or constraints within `manifest.json`. The inferred `primary_key` is visible in dbt Explorer and utilized by the dbt Cloud [compare changes](../deploy/run-visibility.md#compare-tab) feature. This will also be released in dbt Core 1.9. Read about the [order dbt infers columns can be used as primary key of a model](https://github.com/dbt-labs/dbt/blob/7940ad5c7858ff11ef100260a372f2f06a86e71f/core/dbt/contracts/graph/nodes.py#L534-L541).
+- **Enhancement**: the **Latest** release track in dbt Cloud infers a model's `primary_key` based on configured data tests and/or constraints within `manifest.json`. The inferred `primary_key` is visible in dbt Explorer and utilized by the dbt Cloud [compare changes](../deploy/run-visibility.md#compare-tab-) feature. This will also be released in dbt Core 1.9. Read about the [order dbt infers columns can be used as primary key of a model](https://github.com/dbt-labs/dbt/blob/7940ad5c7858ff11ef100260a372f2f06a86e71f/core/dbt/contracts/graph/nodes.py#L534-L541).
 
 - **New:** dbt Explorer now includes trust signal icons, which is currently available as a [Preview](./product-lifecycles.md). Trust signals offer a quick, at-a-glance view of data health when browsing your dbt models in dbt Explorer. These icons indicate whether a model is **Healthy**, **Caution**, **Degraded**, or **Unknown**. For accurate health data, ensure the resource is up-to-date and has had a recent job run. Refer to [Data health signals](../explore/data-health-signals.md) for more information.
 
@@ -184,7 +184,7 @@ Documentation for new features and functionality announced at Coalesce 2024:
 #### dbt Semantic Layer
 
 * **New**: Introduced the [`dbt-sl-sdk` Python software development kit (SDK)](https://github.com/dbt-labs/semantic-layer-sdk-python) Python library, which provides you with easy access to the dbt Semantic Layer with Python. It allows developers to interact with the dbt Semantic Layer APIs and query metrics and dimensions in downstream tools. Refer to the [dbt Semantic Layer Python SDK](../dbt-apis/sl-python.md) for more information.
-* **New**: Introduced Semantic validations in CI pipelines. Automatically test your semantic nodes (metrics, semantic models, and saved queries) during code reviews by adding warehouse validation checks in your CI job using the `dbt sl validate` command. You can also validate modified semantic nodes to guarantee code changes made to dbt models don't break these metrics. Refer to [Semantic validations in CI](../deploy/ci-jobs.md#semantic-validations-in-ci) to learn about the additional commands and use cases.
+* **New**: Introduced Semantic validations in CI pipelines. Automatically test your semantic nodes (metrics, semantic models, and saved queries) during code reviews by adding warehouse validation checks in your CI job using the `dbt sl validate` command. You can also validate modified semantic nodes to guarantee code changes made to dbt models don't break these metrics. Refer to [Semantic validations in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-) to learn about the additional commands and use cases.
 * **New**: We now expose the `meta` field within the [config property](../../reference/resource-configs/meta.md) for dbt Semantic Layer metrics in the [JDBC and GraphQL APIs](../dbt-apis/sl-api-overview.md) under the `meta` field.
 * **New**: Added a new command in the dbt CLI called `export-all`, which allows you to export multiple or all of your saved queries. Previously, you had to explicitly specify the [list of saved queries](../build/metricflow-commands.md#list-saved-queries).
 * **Enhancement**: The Semantic Layer now offers more granular control by supporting multiple data platform credentials, which can represent different roles or service accounts. Available for dbt Enterprise plans, you can map credentials to service tokens for secure authentication. Refer to [Set up Semantic Layer](../use-dbt-semantic-layer/setup-sl.md#set-up-dbt-semantic-layer) for more details.
@@ -450,7 +450,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
   * Native support for [partial parsing in dbt Cloud](../platform/account-settings.md#partial-parsing)
   * Updated guidance on using dots or underscores in the [Best practice guide for models](../../best-practices/how-we-style/1-how-we-style-our-dbt-models.md)
   * Updated [PrivateLink for VCS docs](../platform/secure/private-connectivity/aws/aws-self-hosted.md)
-  * Added a new `job_runner` role in our [Enterprise project role permissions docs](../platform/manage-access/enterprise-permissions.md#project-role-permissions)
+  * Added a new `job_runner` role in our [Enterprise project role permissions docs](../platform/manage-access/enterprise-permissions.md#project-permissions)
   * Added saved queries to [Metricflow commands](../build/metricflow-commands.md#list-saved-queries)
   * Removed [as_text docs](https://github.com/dbt-labs/docs.getdbt.com/pull/4726) that were wildly outdated
 

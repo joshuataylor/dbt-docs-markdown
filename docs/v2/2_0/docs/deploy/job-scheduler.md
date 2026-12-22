@@ -11,7 +11,7 @@ The job scheduler is the backbone of running jobs in dbt, bringing power and sim
 The scheduler enables both cron-based and event-driven execution of dbt commands in the user’s data platform. Specifically, it handles:
 
 * Cron-based execution of dbt jobs that run on a predetermined cadence
-* Event-driven execution of dbt jobs that run based on the completion of another job ([trigger on job completion](./deploy-jobs.md#trigger-on-job-completion))
+* Event-driven execution of dbt jobs that run based on the completion of another job ([trigger on job completion](./deploy-jobs.md#trigger-on-job-completion--))
 * Event-driven execution of dbt CI jobs triggered when a pull request is merged to the branch ([merge jobs](./merge-jobs.md))
 * Event-driven execution of dbt jobs triggered by API
 * Event-driven execution of dbt jobs manually triggered by a user to **Run now**
@@ -25,7 +25,7 @@ The scheduler handles various tasks including:
 
 The scheduler also:
 
-* Uses [dbt's Git repository caching](../platform/account-settings.md#git-repository-caching) to protect against third-party outages and improve job run reliability. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+* Uses [dbt's Git repository caching](../platform/account-settings.md#git-repository-caching-) to protect against third-party outages and improve job run reliability. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
 * Powers running dbt in staging and production environments, bringing ease and confidence to CI/CD workflows and enabling observability and governance in deploying dbt at scale.
 * Uses [Hybrid projects](./hybrid-projects.md) to upload dbt v1 artifacts into dbt for central visibility, cross-project referencing, and easier collaboration. [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles "Go to https://docs.getdbt.com/docs/dbt-versions/product-lifecycles")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
 * Uses [dbt State](./dbt-state-about.md) to decide what needs to be rebuilt based on upstream data freshness and code changes.
@@ -49,7 +49,7 @@ Familiarize yourself with these useful terms to help you understand how the job 
 
 ## Scheduler queue
 
-The scheduler queues a deployment job to be processed when it's triggered to run by a [set schedule](./deploy-jobs.md#schedule-days), [a job completed](./deploy-jobs.md#trigger-on-job-completion), an API call, or manual action.
+The scheduler queues a deployment job to be processed when it's triggered to run by a [set schedule](./deploy-jobs.md#schedule-days), [a job completed](./deploy-jobs.md#trigger-on-job-completion--), an API call, or manual action.
 
 Before the job starts executing, the scheduler checks these conditions to determine if the run can start executing:
 
@@ -77,7 +77,7 @@ When triggered by a *merged* Git pull request, the scheduler queues a [merge job
 
 ## Job memory
 
-In dbt, the setting to provision memory available to a job is defined at the account-level and applies to each job running in the account; the memory limit cannot be customized per job. If a running job reaches its memory limit, the run is terminated with a "memory limit error" message.
+In dbt, the setting to provision memory available to a job is defined at the project-level and applies to each job running in the project; the memory limit cannot be customized per job. If a running job reaches its memory limit, the run is terminated with a "memory limit error" message.
 
 Jobs consume a lot of memory in the following situations:
 
@@ -117,7 +117,7 @@ To reactivate jobs deactivated because the account is inactive, either log out a
 
 I'm receiving a 'This run exceeded your account's run memory limits' error in my failed job
 
-If you're receiving a `This run exceeded your account's run memory limits` error in your failed job, it means that the job exceeded the [memory limits](./job-scheduler.md#job-memory) set for your account. All dbt accounts have a pod memory of 600Mib and memory limits are on a per run basis. They're typically influenced by the amount of result data that dbt has to ingest and process, which is small but can become bloated unexpectedly by project design choices.
+If you're receiving a `This run exceeded your account's run memory limits` error in your failed job, it means that the job exceeded the [memory limits](./job-scheduler.md#job-memory) set for your project. All dbt accounts have a pod memory of 600Mib and memory limits are on a per run basis. They're typically influenced by the amount of result data that dbt has to ingest and process, which is small but can become bloated unexpectedly by project design choices.
 
 ### Common reasons
 
@@ -134,7 +134,7 @@ Video example
 
 As an additional resource, check out [this example video](https://www.youtube.com/watch?v=sTqzNaFXiZ8), which demonstrates how to refactor the sample code by reducing the number of rows returned.
 
-If you've tried the earlier suggestions and are still experiencing failed job runs with this error about hitting the memory limits of your account, please [reach out to support](mailto:support@getdbt.com). We're happy to help!
+If you've tried the earlier suggestions and are still experiencing failed job runs with this error about hitting the memory limits of your project, please [reach out to support](mailto:support@getdbt.com). We're happy to help!
 
 ### Additional resources
 

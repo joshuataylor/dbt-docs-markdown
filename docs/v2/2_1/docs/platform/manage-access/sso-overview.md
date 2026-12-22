@@ -82,7 +82,7 @@ The diagram below explains the basic process by which users are provisioned in d
 
 License and permission mappings use IdP groups
 
-License type mappings and SSO group mappings are based on **IdP group** membership (groups in your identity provider), not dbt platform group names. When configuring [license mappings](./seats-and-users.md#mapped-configuration) or group assignments, use the group names and memberships from your IdP.
+License type mappings and SSO group mappings are based on **IdP group** membership (groups in your identity provider), not dbt platform group names. When configuring [license mappings](./seats-and-users.md#mapped-configuration-) or group assignments, use the group names and memberships from your IdP.
 
 ## SSO enforcement
 

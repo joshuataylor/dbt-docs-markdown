@@ -103,7 +103,7 @@ Archived release notes for dbt from 2023
 
   Now available for dbt Cloud Enterprise plans is a new option to enable Git repository caching for your job runs. When enabled, dbt Cloud caches your dbt project's Git repository and uses the cached copy instead if there's an outage with the Git provider. This feature improves the reliability and stability of your job runs.
 
-  To learn more, refer to [Repo caching](../platform/account-settings.md#git-repository-caching).
+  To learn more, refer to [Repo caching](../platform/account-settings.md#git-repository-caching-).
 
   ![Example of the Repository caching option](/img/docs/deploy/account-settings-repository-caching.png?v=2 "Example of the Repository caching option")Example of the Repository caching option
 
@@ -248,7 +248,7 @@ Archived release notes for dbt from 2023
 
   * If you had set up a CI job before October 2, 2023, the job might've been misclassified as a deploy job with this update. Below describes how to fix the job type:
 
-  If you used the [Create Job](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Create%20Job) API endpoint but didn't set `"triggers":triggers.git_provider_webhook`, the job was misclassified as a deploy job and you must re-create it as described in [Trigger a CI job with the API](../deploy/ci-jobs.md#trigger-a-ci-job-with-the-api).
+  If you used the [Create Job](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Create%20Job) API endpoint but didn't set `"triggers":triggers.git_provider_webhook`, the job was misclassified as a deploy job and you must re-create it as described in [Trigger a CI job with the API](../deploy/ci-jobs.md#trigger-a-ci-job-with-the-api-).
 
   If you used the dbt UI but didn't enable the **Run on Pull Requests** option that was in the **Continuous Integration** (CI) tab, the job was misclassified as a deploy job and you must re-create it as described in [Set up CI jobs](../deploy/ci-jobs.md#set-up-ci-jobs).
 
@@ -263,7 +263,7 @@ Archived release notes for dbt from 2023
   However, temporary schemas will not be automatically deleted if:
 
   * Your project overrides the [generate_schema_name macro](../build/custom-schemas.md) but it doesn't contain the required prefix `dbt_cloud_pr_`. For details, refer to [Troubleshooting](../deploy/ci-jobs.md#troubleshooting).
-  * You're using a [non-native Git integration](../deploy/ci-jobs.md#trigger-a-ci-job-with-the-api). This is because automatic deletion relies on incoming webhooks from Git providers, which is only available through the native integrations.
+  * You're using a [non-native Git integration](../deploy/ci-jobs.md#trigger-a-ci-job-with-the-api-). This is because automatic deletion relies on incoming webhooks from Git providers, which is only available through the native integrations.
 
 *  Product docs updates
 
@@ -291,7 +291,7 @@ Archived release notes for dbt from 2023
   * To improve discoverability, the docs team made changes to the [deploy dbt sidebar](../deploy/deployments.md). We added cards and aligned better with the dbt Cloud UI and the way it’s used.
   * Deprecated legacy job schemas in the [Discovery API](../dbt-apis/discovery-api.md).
   * Added a page to describe [experimental and beta features](./experimental-features.md) in dbt Cloud and what you need to know about them.
-  * Added a section to introduce a new beta feature [**Extended Attributes**](../dbt-platform-environments.md#extended-attributes-beta), which allows users to set a flexible `profiles.yml` snippet in their dbt Cloud Environment settings.
+  * Added a section to introduce a new beta feature [**Extended Attributes**](../dbt-platform-environments.md#extended-attributes), which allows users to set a flexible `profiles.yml` snippet in their dbt Cloud Environment settings.
 
   ## 🎯 Core projects
 

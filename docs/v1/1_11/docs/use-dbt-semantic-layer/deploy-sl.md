@@ -38,10 +38,10 @@ After you've executed a job and deployed your Semantic Layer:
 
 * [Set up your Semantic Layer](./setup-sl.md) in dbt.
 * Discover the [available integrations](../platform-integrations/avail-sl-integrations.md), such as Tableau, Google Sheets, Microsoft Excel, and more.
-* Start querying your metrics with the [API query syntax](../dbt-apis/sl-jdbc.md#querying-the-api-for-metric-metadata).
+* Start querying your metrics with the [API query syntax](../dbt-apis/sl-jdbc.md#querying-the-api-for-metadata).
 
 ## Related docs
 
 * [Optimize querying performance](./sl-cache.md) using declarative caching.
-* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.
+* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 * If you haven't already, learn how to [build your metrics and semantic models](../build/build-metrics-intro.md) in your development tool of choice.

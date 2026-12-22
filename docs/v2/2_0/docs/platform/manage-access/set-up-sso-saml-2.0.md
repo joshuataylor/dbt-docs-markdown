@@ -8,7 +8,7 @@ dbt Enterprise-tier plans support single-sign on (SSO) for any SAML 2.0-complian
 * SP-initiated SSO
 * Just-in-time provisioning
 
-This document details the steps to integrate dbt with an identity provider in order to configure Single Sign On and [role-based access control](./about-user-access.md#role-based-access-control).
+This document details the steps to integrate dbt with an identity provider in order to configure Single Sign On and [role-based access control](./about-user-access.md#role-based-access-control-).
 
 ## Auth0 URIs
 
@@ -82,7 +82,7 @@ Additionally, you may configure the IdP attributes passed from your identity pro
 
 `NameID` values can be persistent (`urn:oasis:names:tc:SAML:2.0:nameid-format:persistent`) rather than unspecified if your IdP supports these values. Using an email address for `NameID` will work, but dbt creates an entirely new user if that email address changes. Configuring a value that will not change, even if the user's email address does, is a best practice.
 
-dbt's [role-based access control](./about-user-access.md#role-based-access-control) relies on group mappings from the IdP to assign dbt users to dbt groups. To use role-based access control in dbt, also configure your identity provider to provide group membership information in user attribute called `groups`:
+dbt's [role-based access control](./about-user-access.md#role-based-access-control-) relies on group mappings from the IdP to assign dbt users to dbt groups. To use role-based access control in dbt, also configure your identity provider to provide group membership information in user attribute called `groups`:
 
 | name   | name format | value            | description                             |
 | ------ | ----------- | ---------------- | --------------------------------------- |
@@ -287,7 +287,7 @@ Expected **Attributes**:
 | `Last name`     | Unspecified | `last_name`  | The user's last name.     |
 | `Primary email` | Unspecified | `email`      | The user's email address. |
 
-9. To use [role-based access control](./about-user-access.md#role-based-access-control) in dbt, enter the groups in the **Group membership** field during configuration:
+9. To use [role-based access control](./about-user-access.md#role-based-access-control-) in dbt, enter the groups in the **Group membership** field during configuration:
 
 | Google groups  | App attributes |
 | -------------- | -------------- |
@@ -438,7 +438,7 @@ We recommend using the following values:
 | first_name | Unspecified | First Name  |
 | last_name  | Unspecified | Last Name   |
 
-dbt's [role-based access control](./about-user-access.md#role-based-access-control) relies on group mappings from the IdP to assign dbt users to dbt groups. To use role-based access control in dbt, also configure OneLogin to provide group membership information in user attribute called `groups`:
+dbt's [role-based access control](./about-user-access.md#role-based-access-control-) relies on group mappings from the IdP to assign dbt users to dbt groups. To use role-based access control in dbt, also configure OneLogin to provide group membership information in user attribute called `groups`:
 
 | name   | name format | value                                             | description                             |
 | ------ | ----------- | ------------------------------------------------- | --------------------------------------- |

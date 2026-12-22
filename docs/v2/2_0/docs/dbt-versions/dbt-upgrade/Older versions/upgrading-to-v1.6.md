@@ -62,8 +62,8 @@ For more detailed information and to ask questions, please read and comment on t
 
 Supported on:
 
-* [Postgres](../../../../reference/resource-configs/postgres-configs.md#materialized-view)
-* [Redshift](../../../../reference/resource-configs/redshift-configs.md#materialized-view)
+* [Postgres](../../../../reference/resource-configs/postgres-configs.md#materialized-views)
+* [Redshift](../../../../reference/resource-configs/redshift-configs.md#materialized-views)
 * [Snowflake](../../../../reference/resource-configs/snowflake-dynamic-tables.md)
 * [Databricks](../../../../reference/resource-configs/databricks-configs.md#materialized-views-and-streaming-tables)
 

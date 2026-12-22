@@ -130,7 +130,7 @@ Discover how the dbt platform can help simplify development, orchestration, and 
 * **Orchestration**: Create custom schedules to run your production jobs. Schedule jobs by day of the week, time of day, or a recurring interval.
 
   * Set up [a CI job](../docs/deploy/ci-jobs.md) to ensure developer effectiveness, and CD jobs to deploy changes as soon as they're merged.
-  * Link deploy jobs together by [triggering a job](../docs/deploy/deploy-jobs.md#trigger-on-job-completion) when another one is completed.
+  * Link deploy jobs together by [triggering a job](../docs/deploy/deploy-jobs.md#trigger-on-job-completion--) when another one is completed.
   * For the most flexibility, use the [dbt platform API](https://docs.getdbt.com/dbt-cloud/api-v2#/) to trigger jobs. This makes sense when you want to integrate dbt execution with other data workflows.
 
 * **Continuous integration (CI)**: Use [CI jobs](../docs/deploy/ci-jobs.md) to run your dbt projects in a temporary schema when new commits are pushed to open pull requests. This build-on-PR functionality is a great way to catch bugs before deploying to production.

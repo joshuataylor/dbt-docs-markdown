@@ -55,7 +55,7 @@ Leverage these dbt packages to streamline your workflow:
 * Use the [--exclude flag](../../reference/node-selection/exclude.md) to remove a subset of models out of a selection.
 * Use the [--full-refresh](../../reference/commands/run.md#refresh-incremental-models) flag to rebuild an incremental model from scratch.
 * Use [seeds](./seeds.md) to create manual lookup tables, like zip codes to states or marketing UTMs to campaigns. `dbt seed` will build these from CSVs into your warehouse and make them `ref` able in your models.
-* Use [target.name](./custom-schemas.md#an-alternative-pattern-for-generating-schema-names) to pivot logic based on what environment you’re using. For example, to build into a single development schema while developing, but use multiple schemas in production.
+* Use [target.name](./custom-schemas.md#a-built-in-alternative-pattern-for-generating-schema-names) to pivot logic based on what environment you’re using. For example, to build into a single development schema while developing, but use multiple schemas in production.
 
 ## Related docs
 

@@ -223,7 +223,7 @@ The following are the additional flexible configurations for Semantic Layer cred
 * If you haven't created metrics yet, follow the [Quickstart for the Semantic Layer](../../guides/sl-qs.md).
 * Now that you've set up your credentials and tokens, start querying your metrics with the [available integrations](../platform-integrations/avail-sl-integrations.md).
 * [Optimize querying performance](./sl-cache.md) using declarative caching.
-* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.
+* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 * If you haven't already, learn how to [build you metrics and semantic models](../build/build-metrics-intro.md) in your development tool of choice.
 * Learn about commonly asked [Semantic Layer FAQs](./sl-faqs.md).
 

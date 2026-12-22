@@ -91,7 +91,7 @@ A web-based interface for building, testing, running, and version-controlling db
 
 * [Format or lint](../docs/platform/studio-ide/lint-format.md) your code with `sqlfluff` or `sqlfmt`. This includes support for adding your custom linting rules.
 
-* Allows users to natively [defer to production](../docs/platform/about-defer.md#defer-in-dbt-cli) metadata directly in their development workflows, reducing the number of objects.
+* Allows users to natively [defer to production](../docs/platform/about-defer.md#defer-in-dbt-platform-cli) metadata directly in their development workflows, reducing the number of objects.
 
 * Support running multiple dbt commands at the same time through [safe parallel execution](../reference/dbt-commands.md#parallel-execution), a [feature](../docs/platform/about-platform/dbt-platform-features.md) available in dbt platform's infrastructure. In contrast, local dbt *doesn't support* safe parallel execution for multiple invocations in the same process.
 
@@ -116,7 +116,7 @@ When moving from self-hosted dbt to the dbt platform, make sure you check the `.
 **Key features**
 
 * Allows users to run dbt commands against their dbt platform development environment from their local command line with minimal configuration.
-* Allows users to natively [defer to production](../docs/platform/about-defer.md#defer-in-dbt-cli) metadata directly in their development workflows, reducing the number of objects.
+* Allows users to natively [defer to production](../docs/platform/about-defer.md#defer-in-dbt-platform-cli) metadata directly in their development workflows, reducing the number of objects.
 * Support running multiple dbt commands at the same time through [safe parallel execution](../reference/dbt-commands.md#parallel-execution), a [feature](../docs/platform/about-platform/dbt-platform-features.md) available in dbt platform's infrastructure. In contrast, local dbt *doesn't support* safe parallel execution for multiple invocations in the same process.
 * Able to use Visual Studio (VS) Code extensions
 
@@ -129,8 +129,8 @@ The dbt platform provides robust orchestration that enables you to schedule, run
 * Enable [partial parsing](../docs/platform/account-settings.md#partial-parsing) between jobs in the dbt platform to significantly speed up project parsing by only processing changed files, optimizing performance for large projects.
 * [Run multiple CI/CD](../docs/deploy/continuous-integration.md) jobs at the same time which will not block production runs. The Job scheduler automatically cancels stale runs when a newer commit is pushed. This is because each PR will run in its own schema.
 * The dbt platform automatically [cancels](../docs/deploy/job-scheduler.md#run-cancellation-for-over-scheduled-jobs) a scheduled run if the existing run is still executing. This prevents unnecessary, duplicative executions.
-* Protect you and your data freshness from third-party outages by enabling dbt platform's [Git repository caching](../docs/platform/account-settings.md#git-repository-caching), which keeps a cache of the project's Git repository. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
-* [Link deploy jobs](../docs/deploy/deploy-jobs.md#trigger-on-job-completion) across dbt platform projects by configuring your job or using the [Create Job API](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Create%20Job) to do this. [Starter](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+* Protect you and your data freshness from third-party outages by enabling dbt platform's [Git repository caching](../docs/platform/account-settings.md#git-repository-caching-), which keeps a cache of the project's Git repository. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+* [Link deploy jobs](../docs/deploy/deploy-jobs.md#trigger-on-job-completion--) across dbt platform projects by configuring your job or using the [Create Job API](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Create%20Job) to do this. [Starter](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
 * [Rerun your jobs](../docs/deploy/retry-jobs.md) from the start or the point of failure if your dbt job run completed with a status of **`Error.`**
 
 ### Caveats

@@ -42,7 +42,7 @@ In dbt, each project can have one designated deployment environment, which serve
 
 For customers using the Semantic Layer, the next section of environment settings is the Semantic Layer configurations. [The Semantic Layer setup guide](../use-dbt-semantic-layer/setup-sl.md) has the most up-to-date setup instructions.
 
-You can also leverage the dbt Job scheduler to [validate your semantic nodes in a CI job](./ci-jobs.md#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.
+You can also leverage the dbt Job scheduler to [validate your semantic nodes in a CI job](./ci-jobs.md#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 
 ### dbt State
 

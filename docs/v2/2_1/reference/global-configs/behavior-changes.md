@@ -81,7 +81,7 @@ This table outlines which version of the dbt adapter contains the behavior chang
 | [use_replace_on_for_insert_overwrite](./databricks-changes.md#use-replace-on-for-insert_overwrite-strategy)                             | Databricks 1.11.0  | 1.11.0                | -       |
 | [use_describe_as_json_for_relation_metadata](./databricks-changes.md#use-describe-as-json-for-relation-metadata)                        | Databricks 1.12.0  | -                     | -       |
 | [redshift_skip_autocommit_transaction_statements](./redshift-changes.md#redshift_skip_autocommit_transaction_statements-flag)           | Redshift 1.12.0    | -                     | -       |
-| [bigquery_use_batch_source_freshness](./bigquery-changes.md#bigquery-use-batch-source-freshness)                                        | BigQuery 1.11.0rc2 | -                     | -       |
+| [bigquery_use_batch_source_freshness](./bigquery-changes.md#the-bigquery_use_batch_source_freshness-flag)                               | BigQuery 1.11.0rc2 | -                     | -       |
 | [bigquery_reject_wildcard_metadata_source_freshness](./bigquery-changes.md#the-bigquery_reject_wildcard_metadata_source_freshness-flag) | BigQuery 1.12.0    | -                     | -       |
 | [bigquery_use_standard_sql_for_partitions](./bigquery-changes.md#the-bigquery_use_standard_sql_for_partitions-flag)                     | BigQuery 1.12.0    | 1.12.0                | -       |
 | [snowflake_default_transient_dynamic_tables](./snowflake-changes.md#the-snowflake_default_transient_dynamic_tables-flag)                | Snowflake 1.12.0   | -                     | -       |

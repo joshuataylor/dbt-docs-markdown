@@ -111,7 +111,7 @@ changes as a diff. What happens next depends on your [permission mode](./wizard-
 * **Ask for approval**: dbt Wizard proposes each change and waits. Nothing is written until you accept.
 * **Auto**: dbt Wizard applies edits and shows a change indicator you can open to review them.
 
-Every change lands as a reviewable diff, and you can comment on an exact line, table cell, or chart to send feedback back into the chat. Refer to [Review changes](./wizard-desktop-use.md#review-what-changed).
+Every change lands as a reviewable diff, and you can comment on an exact line, table cell, or chart to send feedback back into the chat. Refer to [Review changes](./wizard-desktop-use.md#review-and-validate-changes).
 
 ## Update the app
 

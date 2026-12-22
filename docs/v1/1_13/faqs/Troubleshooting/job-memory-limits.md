@@ -1,6 +1,6 @@
 # I'm receiving a 'This run exceeded your account's run memory limits' error in my failed job
 
-If you're receiving a `This run exceeded your account's run memory limits` error in your failed job, it means that the job exceeded the [memory limits](../../docs/deploy/job-scheduler.md#job-memory) set for your account. All dbt accounts have a pod memory of 600Mib and memory limits are on a per run basis. They're typically influenced by the amount of result data that dbt has to ingest and process, which is small but can become bloated unexpectedly by project design choices.
+If you're receiving a `This run exceeded your account's run memory limits` error in your failed job, it means that the job exceeded the [memory limits](../../docs/deploy/job-scheduler.md#job-memory) set for your project. All dbt accounts have a pod memory of 600Mib and memory limits are on a per run basis. They're typically influenced by the amount of result data that dbt has to ingest and process, which is small but can become bloated unexpectedly by project design choices.
 
 ### Common reasons
 
@@ -17,7 +17,7 @@ Video example
 
 As an additional resource, check out [this example video](https://www.youtube.com/watch?v=sTqzNaFXiZ8), which demonstrates how to refactor the sample code by reducing the number of rows returned.
 
-If you've tried the earlier suggestions and are still experiencing failed job runs with this error about hitting the memory limits of your account, please [reach out to support](mailto:support@getdbt.com). We're happy to help!
+If you've tried the earlier suggestions and are still experiencing failed job runs with this error about hitting the memory limits of your project, please [reach out to support](mailto:support@getdbt.com). We're happy to help!
 
 ### Additional resources
 

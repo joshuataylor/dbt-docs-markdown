@@ -70,7 +70,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 * `dbt build` and `dbt run` now write the [dbt Information Schema](../build/dbt-information-schema.md) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 
-* **Enhancement:** You can use the `--limit` flag with [`dbt check`](../../reference/commands/check.md#--limit) to control how many violation rows are shown per check.
+* **Enhancement:** You can use the `--limit` flag with [`dbt check`](../../reference/commands/check.md#--limit-) to control how many violation rows are shown per check.
 
 * **Fix:** dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
 
@@ -214,7 +214,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **Fix:** More Snowflake functions now run correctly when dbt runs the SQL on your machine, including `ILIKE`, `LIKE ALL`, `INSERT`, `CORR`, `APPROX_PERCENTILE`, `RATIO_TO_REPORT`, and Base64 functions.
 * **Fix:** BigQuery [incremental models](../build/incremental-models.md) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
 * **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](../../reference/resource-configs/bigquery-configs.md#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
-* **Fix:** BigQuery Iceberg tables that use a [lakehouse catalog](../build/iceberg/adapters/bigquery-iceberg-support.md#lakehouse-runtime-catalog-lrc) no longer fail to build.
+* **Fix:** BigQuery Iceberg tables that use a [lakehouse catalog](../build/iceberg/adapters/bigquery-iceberg-support.md#lakehouse-runtime-catalog-lrc-) no longer fail to build.
 * **Fix:** Incremental and [snapshot](../build/snapshots.md) builds no longer overwrite an existing BigQuery table when dbt thinks the table is missing.
 * **Fix:** BigQuery [source freshness](../deploy/source-freshness.md) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
 * **Fix:** Updating [column tags](../../reference/resource-configs/databricks-configs.md#configuring-columns) on Databricks now changes only the tags you edited.
@@ -244,7 +244,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **Enhancement:** The rollback version section in **Account settings** now uses "dbt v2" instead of "Fusion" in all section headers, modal titles, button labels, and descriptive copy.
 * **Enhancement:** The "Preview" badge no longer appears next to dbt v2 Stable in job and environment version settings or the upgrade checklist for Databricks projects.
 * **Fix:** Sources and the links from those sources to models now appear in the run [**Lineage** tab](../deploy/run-visibility.md#lineage-tab), even when the source has no recorded run duration.
-* **Fix:** If your account moves to a plan that doesn't include the saved [default license type](../platform/manage-access/seats-and-users.md#default-license-for-new-users), that type now shows as disabled in settings with the label **Not available on your plan.** Users who sign in with Single Sign-On (SSO) or just-in-time (JIT) provisioning now see a message asking an admin to update the default license. Previously the sign in failed without explanation.
+* **Fix:** If your account moves to a plan that doesn't include the saved [default license type](../platform/manage-access/seats-and-users.md#default-license-for-new-users-), that type now shows as disabled in settings with the label **Not available on your plan.** Users who sign in with Single Sign-On (SSO) or just-in-time (JIT) provisioning now see a message asking an admin to update the default license. Previously the sign in failed without explanation.
 * **Fix:** On [job](../deploy/deploy-jobs.md#job-settings-history), [environment](../dbt-platform-environments.md#environment-settings-history), project, and connection pages, the **History** tab now shows recent changes correctly. Previously, accounts with a lot of activity could see **No recorded history** even after a recent change.
 * **Fix:** Model name search in the run step structured logs view is now case-insensitive and trims surrounding whitespace, so a search for `my_model` matches `My_Model`. Changing the search term also resets pagination to the first page, fixing an issue where narrowing results on a later page showed an empty list with no "No models found" message.
 * **Fix:** Untitled buffers switched to Markdown, JSON, or YAML using Change Language Mode now format with Prettier instead of the SQL formatter. The [Format](../platform/studio-ide/lint-format.md#format-yaml-markdown-json) button is also no longer hidden for these buffers when SQLFluff is selected as the linter.
@@ -271,7 +271,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ##### Wizard Desktop
 
-* **New:** dbt Wizard Desktop is now in public beta. [Download the app](../dbt-ai/wizard-desktop.md#install-and-open-wizard-desktop) for macOS, Windows, or Linux and start your first session.
+* **New:** dbt Wizard Desktop is now in public beta. [Download the app](../dbt-ai/wizard-desktop.md#install-wizard-desktop) for macOS, Windows, or Linux and start your first session.
 * **New:** In dbt Wizard Desktop, you can search the current chat and jump between matches, including text in code blocks.
 * **New:** In dbt Wizard Desktop, use `/new`, `/clear`, and `/rename` to manage conversations. `/new` accepts an optional starting prompt and works while another response is running.
 * **New:** In dbt Wizard Desktop, you can discard all uncommitted changes and remove new files in one confirmed action. Conflicted files are left alone.
@@ -329,8 +329,8 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### APIs, Identity, and Administration
 
-* **New:** The [audit log](../platform/manage-access/audit-log.md) now records changes to the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users, including both the previous and updated settings.
-* **New:** Admins can now set the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
+* **New:** The [audit log](../platform/manage-access/audit-log.md) now records changes to the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users-) for new users, including both the previous and updated settings.
+* **New:** Admins can now set the [default license](../platform/manage-access/seats-and-users.md#default-license-for-new-users-) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 * **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
 * **New:** You can now specify `clickhouse_v0` as the adapter_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
 * **Enhancement:** ID parameters and ID fields in the [Administrative API](../dbt-apis/admin-api.md) v2 and v3 OpenAPI specs now use `format: int64`. If you generate a client from those specs, regenerate it so ID values use a 64-bit integer type.
@@ -394,7 +394,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### Orchestration and run status
 
-* **Enhancement:** If a CI job can't find the commit for its deferral baseline, [SQL linting](../deploy/continuous-integration.md#sql-linting) no longer fails the run. Instead, dbt shows a warning with the commit SHA it couldn't resolve and lints the entire project. To refresh the baseline, rerun the job you defer to.
+* **Enhancement:** If a CI job can't find the commit for its deferral baseline, [SQL linting](../deploy/continuous-integration.md#sql-linting-) no longer fails the run. Instead, dbt shows a warning with the commit SHA it couldn't resolve and lints the entire project. To refresh the baseline, rerun the job you defer to.
 * **Enhancement:** Job settings now always show a dbt State mode dropdown with inherit, on, or off. This replaces the previous per-job checkbox. You can also set dbt State as the default for a deployment environment.
 * **Enhancement:** The model timing Gantt chart no longer limits groups to 2,000 rows. You can now see all models in the timing view for large runs.
 * **Fix:** Models with a "Warned" status now appear correctly in the [Execution timeline](../deploy/run-visibility.md#execution-timeline) Gantt chart. The [critical path, peak concurrency, average active, and longest model](../deploy/run-visibility.md#metric-tiles) summary tiles now include warned models in their calculations.
@@ -562,7 +562,7 @@ Two other things moved:
 
 #### Orchestration and run status
 
-* **New:** The [Model timing tab](../deploy/run-visibility.md#model-timing-tab) in job run details has been redesigned with a richer, scalable view that includes metric tiles, an execution timeline with grouping and highlight controls, a concurrency-over-time chart, and a searchable resource details table.
+* **New:** The [Model timing tab](../deploy/run-visibility.md#model-timing-tab-) in job run details has been redesigned with a richer, scalable view that includes metric tiles, an execution timeline with grouping and highlight controls, a concurrency-over-time chart, and a searchable resource details table.
 * **Enhancement:** After you trigger a run or rerun, the run history list now polls every 2.5 seconds until the new run appears, eliminating the need for a manual page reload. Polling stops automatically once the run is visible or after 45 seconds.
 * **Enhancement:** When compare results are larger than 50 MB, pull request comments now show a "too large to summarize" notice with a link to the full compare report, instead of failing with no message.
 

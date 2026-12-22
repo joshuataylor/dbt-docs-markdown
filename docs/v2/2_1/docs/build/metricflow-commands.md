@@ -19,7 +19,7 @@ This section applies to dbt platform users running either the v1 or v2 engine, w
 * Run MetricFlow commands using the `dbt sl` prefix in the [Studio IDE](../platform/studio-ide/develop-in-studio.md) or [dbt platform CLI](../platform/dbt-cli-installation.md) or using the [VS Code extension](../install-dbt-extension.md).
 * For CLI or VS Code/Cursor users, MetricFlow commands are embedded, which means you can immediately run them once you install the [dbt platform CLI](../platform/dbt-cli-installation.md) or [VS Code extension](../install-dbt-extension.md) and don't need to install MetricFlow separately.
 * Using MetricFlow with dbt platform doesn't require you to manage versioning — your dbt account will automatically manage the versioning.
-* dbt jobs support the `dbt sl validate` command to [automatically test your semantic nodes](../deploy/ci-jobs.md#semantic-validations-in-ci). You can also add MetricFlow validations with your Git provider (such as GitHub Actions) by installing MetricFlow (`python -m pip install metricflow`). This allows you to run MetricFlow commands as part of your continuous integration checks on PRs.
+* dbt jobs support the `dbt sl validate` command to [automatically test your semantic nodes](../deploy/ci-jobs.md#semantic-validations-in-ci-). You can also add MetricFlow validations with your Git provider (such as GitHub Actions) by installing MetricFlow (`python -m pip install metricflow`). This allows you to run MetricFlow commands as part of your continuous integration checks on PRs.
 
 ### MetricFlow with self-hosted dbt
 

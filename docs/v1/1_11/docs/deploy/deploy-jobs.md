@@ -8,7 +8,7 @@ You can use deploy jobs to build production data assets. Deploy jobs make it eas
 * Commit SHA
 * Environment name
 * Sources and documentation info, if applicable
-* Job run details, including run timing, [model timing data](./run-visibility.md#model-timing-tab), and [artifacts](./artifacts.md)
+* Job run details, including run timing, [model timing data](./run-visibility.md#model-timing-tab-), and [artifacts](./artifacts.md)
 * Detailed run steps with logs and their run step statuses. For dbt v2 runs, you can also download OpenTelemetry logs from individual steps. Refer to [Downloading logs](./run-visibility.md#access-logs).
 
 You can create a deploy job and configure it to run on [scheduled days and times](#schedule-days), enter a [custom cron schedule](#cron-schedule), or [trigger the job after another job completes](#trigger-on-job-completion).
@@ -145,7 +145,7 @@ To *chain* deploy jobs together:
 
 ![Example of Trigger on job completion on the Deploy job page](/img/docs/deploy/deploy-job-completion.png?v=2 "Example of Trigger on job completion on the Deploy job page")Example of Trigger on job completion on the Deploy job page
 
-5. You can set up a configuration where an upstream job triggers multiple downstream (child) jobs and jobs in other projects. You must have proper [permissions](../platform/manage-access/enterprise-permissions.md#project-role-permissions) to the project and job to configure the trigger.
+5. You can set up a configuration where an upstream job triggers multiple downstream (child) jobs and jobs in other projects. You must have proper [permissions](../platform/manage-access/enterprise-permissions.md#project-permissions) to the project and job to configure the trigger.
 
 If another job triggers your job to run, you can find a link to the upstream job in the [run details section](./run-visibility.md#job-run-details).
 

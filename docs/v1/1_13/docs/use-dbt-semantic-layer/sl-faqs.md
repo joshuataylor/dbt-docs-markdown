@@ -194,7 +194,7 @@ Yes, while [entities](../build/entities.md) must be defined under â€œentities,â€
 Yes! You can validate your semantic nodes (semantic models, metrics, saved queries) in a few ways:
 
 * [Query and validate you metrics](../build/metricflow-commands.md) in your development tool before submitting your code changes.
-* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.
+* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 
 ## Available integrations
 

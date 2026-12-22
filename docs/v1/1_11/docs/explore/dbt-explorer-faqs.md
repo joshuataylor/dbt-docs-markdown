@@ -127,4 +127,4 @@ The ability to embed and share views is being evaluated as a potential future ca
 
 Yes, you can [access Catalog from various dbt features](./access-from-dbt-platform.md), ensuring you have a seamless experience navigating between resources and lineage in your project.
 
-While the primary way to access Catalog is through the **Catalog** link in the navigation, you can also access it from the [Studio IDE](./access-from-dbt-platform.md#studio-ide), [the lineage tab in jobs](./access-from-dbt-platform.md#lineage-tab-in-jobs), and the [model timing tab in jobs](./access-from-dbt-platform.md#model-timing-tab-in-jobs).
+While the primary way to access Catalog is through the **Catalog** link in the navigation, you can also access it from the [Studio IDE](./access-from-dbt-platform.md#studio-ide), [the lineage tab in jobs](./access-from-dbt-platform.md#lineage-tab-in-jobs), and the [model timing tab in jobs](./access-from-dbt-platform.md#model-timing-tab-in-jobs-).

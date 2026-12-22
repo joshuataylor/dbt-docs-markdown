@@ -42,7 +42,7 @@ In this section, we'll walk you through the steps to prepare your local setup fo
    * dbt platform users: Ensure your laptop/VPN is allowed; dbt platform IPs no longer apply. Check with your admin if you have any issues.
    * dbt v1 users: This has likely already been configured.
 
-6. (Optional) If your project uses environment variables, [find them](./environment-variables.md#setting-and-overriding-environment-variables) in the dbt platform and [set them](#set-environment-variables-locally) in VS Code or Cursor.
+6. (Optional) If your project uses environment variables, [find them](./environment-variables.md#setting-environment-variables) in the dbt platform and [set them](#set-environment-variables-locally) in VS Code or Cursor.
 
    * dbt platform users: Copy any environment variables from **Deploy → Environments → Environment variables** tab in dbt platform. Masked secrets are hidden. Work with your admin to get those values.
 

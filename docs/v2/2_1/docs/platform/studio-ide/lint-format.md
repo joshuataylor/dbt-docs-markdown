@@ -277,4 +277,4 @@ To avoid this, break up your model into smaller models (files) so that they are 
 
 * [User interface](./ide-user-interface.md)
 * [Keyboard shortcuts](./keyboard-shortcuts.md)
-* [SQL linting in CI jobs](../../deploy/continuous-integration.md#sql-linting)
+* [SQL linting in CI jobs](../../deploy/continuous-integration.md#sql-linting-)

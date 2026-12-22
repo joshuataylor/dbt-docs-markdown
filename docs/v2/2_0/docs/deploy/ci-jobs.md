@@ -14,15 +14,15 @@ If you have a monorepo with several dbt projects, opening a single pull request 
 
 * CI features:
 
-  * For both the [concurrent CI checks](./continuous-integration.md#concurrent-ci-checks) and [smart cancellation of stale builds](./continuous-integration.md#smart-cancellation) features, your dbt account must be on the [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing/).
-  * [SQL linting](./continuous-integration.md#sql-linting) is available on [dbt release tracks](../dbt-versions/dbt-release-tracks.md) and to dbt [Starter, Enterprise, or Enterprise+](https://www.getdbt.com/pricing/) accounts. Refer to [Configure SQLFluff linting](./continuous-integration.md#to-configure-sqlfluff-linting) when you add SQLFluff to your project.
+  * For both the [concurrent CI checks](./continuous-integration.md#concurrent-ci-checks-) and [smart cancellation of stale builds](./continuous-integration.md#smart-cancellation) features, your dbt account must be on the [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing/).
+  * [SQL linting](./continuous-integration.md#sql-linting-) is available on [dbt release tracks](../dbt-versions/dbt-release-tracks.md) and to dbt [Starter, Enterprise, or Enterprise+](https://www.getdbt.com/pricing/) accounts. Refer to [Configure SQLFluff linting](./continuous-integration.md#to-configure-sqlfluff-linting) when you add SQLFluff to your project.
 
 Linting on dbt v2
 
 CI jobs that run on v2 automatically use the built-in [`dbt lint`](../../reference/commands/lint.md?version=2.0) command instead of SQLFluff. `dbt lint` is SQLFluff-compatible and it reads your existing `.sqlfluff` config, uses the same rule codes, and respects `-- noqa` suppression comments.
 
 * [Advanced CI](./advanced-ci.md) features:
-  * For the [compare changes](./advanced-ci.md#compare-changes) feature, your dbt account must be on an [Enterprise-tier plan](https://www.getdbt.com/pricing/) and have enabled Advanced CI features. Please ask your [dbt administrator to enable](../platform/account-settings.md#account-access-to-advanced-ci-features) this feature for you. After enablement, the **dbt compare** option becomes available in the CI job settings.
+  * For the [compare changes](./advanced-ci.md#compare-changes) feature, your dbt account must be on an [Enterprise-tier plan](https://www.getdbt.com/pricing/) and have enabled Advanced CI features. Please ask your [dbt administrator to enable](../platform/account-settings.md#enabling-advanced-ci-features-) this feature for you. After enablement, the **dbt compare** option becomes available in the CI job settings.
 * Set up a [connection with your Git provider](../platform/git/configure-git.md). This integration lets dbt run jobs on your behalf for job triggering.
   * If you're using a native [GitLab](../platform/git/connect-gitlab.md) integration, you need a paid or self-hosted account that includes support for GitLab webhooks and [project access tokens](https://docs.gitlab.com/ee/user/project/settings/project_access_tokens.html). If you're using GitLab Free, merge requests will trigger CI jobs but CI job status updates (success or failure of the job) will not be reported back to GitLab.
 
@@ -68,11 +68,11 @@ To make CI job creation easier, many options on the **CI job** page are set to d
 
    * **Commands** — By default, this includes the `dbt build --select state:modified+` command. This informs dbt to build only new or changed models and their downstream dependents. Importantly, state comparison can only happen when there is a deferred environment selected to compare state to. Click **Add command** to add more [commands](./job-commands.md) that you want to be invoked when this job runs.
 
-   * **Linting** — Enable this option for dbt to [lint the SQL files](./continuous-integration.md#sql-linting) in your project as the first step in `dbt run`. If this check runs into an error, dbt can either **Stop running on error** or **Continue running on error**.
+   * **Linting** — Enable this option for dbt to [lint the SQL files](./continuous-integration.md#sql-linting-) in your project as the first step in `dbt run`. If this check runs into an error, dbt can either **Stop running on error** or **Continue running on error**.
 
    * **dbt compare**[Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing") — Enable this option to compare the last applied state of the production environment (if one exists) with the latest changes from the pull request, and identify what those differences are. To enable record-level comparison and primary key analysis, you must add a [primary key constraint](../../reference/resource-properties/constraints.md) or [uniqueness test](../../reference/resource-properties/data-tests.md#unique). Otherwise, you'll receive a "Primary key missing" error message in dbt.
 
-     To review the comparison report, navigate to the [Compare tab](./run-visibility.md#compare-tab) in the job run's details. A summary of the report is also available from the pull request in your Git provider (refer to the [CI report example](#example-ci-report)).
+     To review the comparison report, navigate to the [Compare tab](./run-visibility.md#compare-tab-) in the job run's details. A summary of the report is also available from the pull request in your Git provider (refer to the [CI report example](#example-ci-report)).
 
      Optimization tip
 
@@ -123,7 +123,7 @@ If you instead need workflows that run after a merge (not CI checks on an open p
 
 * You have a dbt account.
 * You have a dbt [Enterprise or Enterprise+ plan](https://www.getdbt.com/pricing/). Legacy Team plans also retain access.
-  * For the [Concurrent CI checks](./continuous-integration.md#concurrent-ci-checks) and [Smart cancellation of stale builds](./continuous-integration.md#smart-cancellation) features, your dbt account must be on the [Enterprise or Enterprise+ plan](https://www.getdbt.com/pricing/), and legacy Team plans. Starter plans do not have access to these features when triggering a CI job with the API.
+  * For the [Concurrent CI checks](./continuous-integration.md#concurrent-ci-checks-) and [Smart cancellation of stale builds](./continuous-integration.md#smart-cancellation) features, your dbt account must be on the [Enterprise or Enterprise+ plan](https://www.getdbt.com/pricing/), and legacy Team plans. Starter plans do not have access to these features when triggering a CI job with the API.
 
 1. Set up a CI job with the [Create Job](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Create%20Job) API endpoint using `"job_type": ci` or from the [dbt UI](#set-up-ci-jobs).
 

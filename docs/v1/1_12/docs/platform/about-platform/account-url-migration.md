@@ -50,7 +50,7 @@ The managed dbt GitHub application, the Slack application, and GitLab webhooks a
 | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | [SAML 2.0 SSO](../manage-access/set-up-sso-saml-2.0.md)                                      | No change to your identity provider application. Update any identity provider-initiated sign-in links to your new access URL. |
 | [Google Workspace SSO](../manage-access/set-up-sso-google-workspace.md#creating-credentials) | Update or add an OAuth client                                                                                                 |
-| [SCIM (Okta)](../manage-access/scim.md#set-up-dbt-cloud)                                     | Update the SCIM base URL in Okta                                                                                              |
+| [SCIM (Okta)](../manage-access/scim.md#set-up-dbt)                                           | Update the SCIM base URL in Okta                                                                                              |
 
 ### Git providers
 

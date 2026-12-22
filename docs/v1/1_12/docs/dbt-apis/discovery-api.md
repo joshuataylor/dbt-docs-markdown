@@ -6,7 +6,7 @@ Every time dbt runs a project, it generates and stores information about the pro
 
 By leveraging the metadata in dbt, you can create systems for data monitoring and alerting, lineage exploration, and automated reporting. This can help you improve data discovery, data quality, and pipeline operations within your organization.
 
-You can access the Discovery API through [ad hoc queries](./discovery-querying.md), custom applications, a wide range of [partner ecosystem integrations](https://www.getdbt.com/product/integrations/) (like BI/analytics, catalog and governance, and quality and observability), and by using dbt features like [model timing](../deploy/run-visibility.md#model-timing-tab) and [data health tiles](../explore/data-tile.md).
+You can access the Discovery API through [ad hoc queries](./discovery-querying.md), custom applications, a wide range of [partner ecosystem integrations](https://www.getdbt.com/product/integrations/) (like BI/analytics, catalog and governance, and quality and observability), and by using dbt features like [model timing](../deploy/run-visibility.md#model-timing-tab-) and [data health tiles](../explore/data-tile.md).
 
 For request quotas and throttling behavior, refer to [API rate limits](./rate-limits.md).
 
@@ -33,7 +33,7 @@ To use the API directly or integrate your tool with it, refer to [Uses case and 
 
 Use the API to look at historical information like model build time to determine the health of your dbt projects. Finding inefficiencies in orchestration configurations can help decrease infrastructure costs and improve timeliness. To learn more about how to do this, refer to [Performance](./discovery-use-cases-and-examples.md#performance).
 
-You can use, for example, the [model timing](../deploy/run-visibility.md#model-timing-tab) tab to help identify and optimize bottlenecks in model builds:
+You can use, for example, the [model timing](../deploy/run-visibility.md#model-timing-tab-) tab to help identify and optimize bottlenecks in model builds:
 
 ![Model timing visualization in dbt](/img/docs/dbt-platform/discovery-api/model-timing.png?v=2 "Model timing visualization in dbt")Model timing visualization in dbt
 

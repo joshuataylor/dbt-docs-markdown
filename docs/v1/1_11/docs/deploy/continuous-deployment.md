@@ -14,7 +14,7 @@ You can also implement continuous integration (CI) in dbt, which can further red
 
 To start the same merge or deployment job from your own tooling, use the [Administrative API](../dbt-apis/admin-api.md) and [Trigger Job Run](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Trigger%20Job%20Run). Configure and validate the job in dbt first, note the account and job identifiers from the deployment URL or job settings, authenticate with [service tokens](../dbt-apis/service-tokens.md) or [personal access tokens](../dbt-apis/user-tokens.md), assemble the HTTPS request headers and JSON body from [Trigger Job Run](https://docs.getdbt.com/dbt-cloud/api-v2#/operations/Trigger%20Job%20Run), then monitor the resulting run alongside any webhook-triggered executions in job history.
 
-* **CI triggered through Administrative API payloads** behaves differently than rerunning deployment or merge jobs. Follow [Trigger a CI job with the API](./ci-jobs.md#trigger-a-ci-job-with-the-api) on the [CI jobs](./ci-jobs.md) page.
+* **CI triggered through Administrative API payloads** behaves differently than rerunning deployment or merge jobs. Follow [Trigger a CI job with the API](./ci-jobs.md#trigger-a-ci-job-with-the-api-) on the [CI jobs](./ci-jobs.md) page.
 * **Integrations** with schedulers and platforms (for example [Airflow and dbt](../../guides/airflow-and-dbt-cloud.md), Prefect, Databricks) are collected on [Deployment tools](./deployment-tools.md).
 
 ## How merge jobs work

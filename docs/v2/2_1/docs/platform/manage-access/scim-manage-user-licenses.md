@@ -23,7 +23,7 @@ Without this group, your users could be removed from the default dbt 'Owner' gro
 
 Before you enable SCIM license mapping:
 
-* **Default license**: New users are assigned a Developer license unless you change it manually using [SSO license mappings](./seats-and-users.md#mapped-configuration), or using SCIM.
+* **Default license**: New users are assigned a Developer license unless you change it manually using [SSO license mappings](./seats-and-users.md#mapped-configuration-), or using SCIM.
 * **Best practice**: Use one source of truth for license assignment (either dbt platform or SCIM). Don't mix SCIM license management with manual or single sign-on (SSO) mapping changes.
 * **Analyst license**: Only available on [select plans](./seats-and-users.md). Assigning this license using SCIM will return an error if that license type isn't available for your account. The [Analyst license type](./about-user-access.md?version=1.12#licenses) is not available for new purchase.
 
@@ -58,7 +58,7 @@ After creating and syncing your specific IdP groups, remove users from these def
 
 ## Automated license mapping
 
-Automating license assignments is available for Okta only. It's a common strategy to reduce administrative overhead. For SSO-based license mapping (for example, Entra ID), see [Mapped configuration](./seats-and-users.md#mapped-configuration).
+Automating license assignments is available for Okta only. It's a common strategy to reduce administrative overhead. For SSO-based license mapping (for example, Entra ID), see [Mapped configuration](./seats-and-users.md#mapped-configuration-).
 
 #### Define IdP groups
 

@@ -8,7 +8,7 @@ By analyzing the data changes that code changes produce, you can ensure you're a
 
 How to enable this feature
 
-You can opt into Advanced CI in dbt. Please refer to [Account access to Advanced CI features](../platform/account-settings.md#account-access-to-advanced-ci-features) to learn how enable it in your dbt account.
+You can opt into Advanced CI in dbt. Please refer to [Account access to Advanced CI features](../platform/account-settings.md#enabling-advanced-ci-features-) to learn how enable it in your dbt account.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ You can also compare changes in development. For more details, see [Compare chan
 
 dbt reports the comparison differences in:
 
-* **dbt** — Shows the changes (if any) to the data's primary keys, rows, and columns in the [Compare tab](./run-visibility.md#compare-tab) from the [Job run details](./run-visibility.md#job-run-details) page.
+* **dbt** — Shows the changes (if any) to the data's primary keys, rows, and columns in the [Compare tab](./run-visibility.md#compare-tab-) from the [Job run details](./run-visibility.md#job-run-details) page.
 * **The pull request from your Git provider** — Shows a summary of the changes as a Git comment.
 
 ![Example of the Compare tab](/img/docs/dbt-platform/example-ci-compare-changes-tab.png?v=2 "Example of the Compare tab")Example of the Compare tab

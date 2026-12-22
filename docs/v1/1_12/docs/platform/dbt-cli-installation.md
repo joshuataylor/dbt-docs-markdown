@@ -57,15 +57,35 @@ pip uninstall dbt
 2. Install the dbt platform CLI with Homebrew:
 
    * First, remove the `dbt-labs` tap, the separate repository for packages, from Homebrew. This prevents Homebrew from installing packages from that repository:
+
      ```bash
      brew untap dbt-labs/dbt
      ```
+
    * Then, add and install the dbt platform CLI as a package:
+
      ```bash
      brew tap dbt-labs/dbt-cli
 
      brew install dbt
      ```
+
+     If `brew install dbt` fails with `Refusing to load formula dbt-labs/dbt-cli/dbt from untrusted tap`, your version of Homebrew requires an explicit trust step first.
+
+     To trust only this formula:
+
+     ```bash
+     brew trust --formula dbt-labs/dbt-cli/dbt
+     ```
+
+     Alternatively, to trust the whole tap:
+
+     ```bash
+     brew trust dbt-labs/dbt-cli
+     ```
+
+     Then run `brew install dbt` again.
+
      If you have multiple taps, use `brew install dbt-labs/dbt-cli/dbt`.
 
 3. Verify your installation by running `dbt --help` in the command line. If you see the following output, you installed it correctly:

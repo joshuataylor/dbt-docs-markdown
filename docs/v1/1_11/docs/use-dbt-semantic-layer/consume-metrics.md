@@ -2,7 +2,7 @@
 
 dbt platform | Starter, Enterprise, Enterprise+
 
-After [deploying](./deploy-sl.md) your Semantic Layer, the next important (and fun!) step is querying and consuming the metrics you’ve defined. This page links to key resources that guide you through the process of consuming metrics across different integrations, APIs, and tools, using various different [query syntaxes](../dbt-apis/sl-jdbc.md#querying-the-api-for-metric-metadata).
+After [deploying](./deploy-sl.md) your Semantic Layer, the next important (and fun!) step is querying and consuming the metrics you’ve defined. This page links to key resources that guide you through the process of consuming metrics across different integrations, APIs, and tools, using various different [query syntaxes](../dbt-apis/sl-jdbc.md#querying-the-api-for-metadata).
 
 Connect your AI to your metrics
 
@@ -22,7 +22,7 @@ To leverage the full power of the Semantic Layer, you can use the Semantic Layer
 
 * [Semantic Layer APIs](../dbt-apis/sl-api-overview.md) — Learn how to use the Semantic Layer APIs to query metrics in downstream tools, ensuring consistent and reliable data metrics.
 
-  * [JDBC API query syntax](../dbt-apis/sl-jdbc.md#querying-the-api-for-metric-metadata) — Dive into the syntax for querying metrics with the JDBC API, with examples and detailed instructions.
+  * [JDBC API query syntax](../dbt-apis/sl-jdbc.md#querying-the-api-for-metadata) — Dive into the syntax for querying metrics with the JDBC API, with examples and detailed instructions.
   * [GraphQL API query syntax](../dbt-apis/sl-graphql.md#querying) — Learn the syntax for querying metrics via the GraphQL API, including examples and detailed instructions.
   * [Python SDK](../dbt-apis/sl-python.md#usage-examples) — Use the Python SDK library to query metrics programmatically with Python.
 
@@ -37,5 +37,5 @@ For developers working within the dbt ecosystem, it’s essential to understand 
 After understanding the basics of querying metrics, consider optimizing your setup and ensuring the integrity of your metric definitions:
 
 * [Optimize querying performance](./sl-cache.md) — Improve query speed and efficiency by using declarative caching techniques.
-* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci) — Ensure that any changes to dbt models don’t break your metrics by validating semantic nodes in Continuous Integration (CI) jobs.
+* [Validate semantic nodes in CI](../deploy/ci-jobs.md#semantic-validations-in-ci-) — Ensure that any changes to dbt models don’t break your metrics by validating semantic nodes in Continuous Integration (CI) jobs.
 * [Build your metrics and semantic models](../build/build-metrics-intro.md) — If you haven’t already, learn how to define and build your metrics and semantic models using your preferred development tool.

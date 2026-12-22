@@ -18,7 +18,7 @@ You can also assign permission sets to [service principals](../../dbt-apis/servi
 
 Read-Only users
 
-If you have users with a Read-Only license, you can [enable granular permissions](./about-user-access.md#enable-granular-permissions-for-read-only-users) for your account. This is a one-time, irreversible setting. After you enable it, Read-Only users keep their project access only if they're in a group with a Read-Only permission set that covers all projects.
+If you have users with a Read-Only license, you can [enable granular permissions](./about-user-access.md#enable-granular-permissions-for-read-only-users-) for your account. This is a one-time, irreversible setting. After you enable it, Read-Only users keep their project access only if they're in a group with a Read-Only permission set that covers all projects.
 
  Account admin
 

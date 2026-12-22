@@ -87,7 +87,7 @@ This section outlines the steps to set up your dbt platform account and configur
 
 2. Provide user [access](../docs/platform/manage-access/about-user-access.md) and [invite users](../docs/platform/manage-access/about-user-access.md) to your dbt platform account and project.
 
-3. Configure [Single Sign-On (SSO)](../docs/platform/manage-access/sso-overview.md) or [Role-based access control (RBAC)](../docs/platform/manage-access/about-user-access.md#role-based-access-control) for easy and secure access. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+3. Configure [Single Sign-On (SSO)](../docs/platform/manage-access/sso-overview.md) or [Role-based access control (RBAC)](../docs/platform/manage-access/about-user-access.md#role-based-access-control-) for easy and secure access. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
 
    * This removes the need to save passwords and secret environment variables locally.
 
@@ -97,7 +97,7 @@ Explore these additional configurations for performance and reliability improvem
 
 1. In **Account settings**, enable [partial parsing](../docs/platform/account-settings.md#partial-parsing) to only reparse changed files, saving time.
 
-2. In **Account settings**, enable [Git repo caching](../docs/platform/account-settings.md#git-repository-caching) for job reliability & third-party outage protection. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+2. In **Account settings**, enable [Git repo caching](../docs/platform/account-settings.md#git-repository-caching-) for job reliability & third-party outage protection. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
 
 ## Data platform setup
 
@@ -159,7 +159,7 @@ The most common data environments are production, staging, and development. The 
 * Streamlining the process of switching between development, staging, and production contexts.
 * Making it easy to configure environments through the dbt platform UI instead of manually editing the `profiles.yml` file. You can also [set up](../reference/dbt-jinja-functions/target.md) or [customize](../docs/build/custom-target-names.md) target names in the dbt platform.
 * Adding `profiles.yml` attributes with [Extended attributes](../docs/dbt-platform-environments.md#extended-attributes), which explains where to configure them for deployment and development environments.
-* Using [Git repo caching](../docs/platform/account-settings.md#git-repository-caching) to protect you from third-party outages, Git auth failures, and more. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
+* Using [Git repo caching](../docs/platform/account-settings.md#git-repository-caching-) to protect you from third-party outages, Git auth failures, and more. [Enterprise](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")[Enterprise +](https://www.getdbt.com/pricing "Go to https://www.getdbt.com/pricing")
 
 ### Initial setup steps
 
@@ -209,7 +209,7 @@ In self-hosted dbt, environment variables, or the [`env_var` function](../refere
 
 ### dbt environment variables order of precedence
 
-Environment variables in the dbt platform are managed with a clear [order of precedence](../docs/environment-variables.md#setting-and-overriding-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
+Environment variables in the dbt platform are managed with a clear [order of precedence](../docs/environment-variables.md#setting-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
 
 * The job level (job override) or in the Studio IDE for an individual developer (personal override). *Highest precedence*
 * The environment level, which can be overridden by the job level or personal override.

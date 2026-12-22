@@ -225,5 +225,5 @@ To include all saved queries in the dbt build run, use the [`--resource-type` fl
 
 ## Related docs
 
-* [Validate semantic nodes in a CI job](../deploy/ci-jobs.md#semantic-validations-in-ci)
+* [Validate semantic nodes in a CI job](../deploy/ci-jobs.md#semantic-validations-in-ci-)
 * Configure [caching](../use-dbt-semantic-layer/sl-cache.md)

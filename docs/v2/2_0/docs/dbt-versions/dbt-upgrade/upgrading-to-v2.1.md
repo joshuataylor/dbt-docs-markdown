@@ -39,7 +39,7 @@ Enable the [`use_v2_empty_sql_rewrite`](../../../reference/global-configs/behavi
 
 ### `--limit` flag for `dbt check`
 
-You can use the `--limit` flag with [`dbt check`](../../../reference/commands/check.md#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
+You can use the `--limit` flag with [`dbt check`](../../../reference/commands/check.md#--limit-) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
 
 ### dbt Information Schema updates
 

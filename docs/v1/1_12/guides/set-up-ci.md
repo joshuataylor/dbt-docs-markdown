@@ -50,7 +50,7 @@ If you point CI at a non-production environment (staging, QA, UAT, or similar) t
 
 Use CI to test your metrics
 
-If you've [built semantic nodes](../docs/build/build-metrics-intro.md) in your dbt project, you can [validate them in a CI job](../docs/deploy/ci-jobs.md#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.
+If you've [built semantic nodes](../docs/build/build-metrics-intro.md) in your dbt project, you can [validate them in a CI job](../docs/deploy/ci-jobs.md#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 
 ### 3. Test your process
 
@@ -118,13 +118,13 @@ If you create a seed to exclude groups of models from a specific test, remember 
 
 By [linting](../docs/platform/studio-ide/lint-format.md#lint) your project during CI, you can ensure that code styling standards are consistently enforced, without spending human time nitpicking comma placement.
 
-Seamlessly enable [SQL linting for your CI job](../docs/deploy/continuous-integration.md#sql-linting) in dbt to invoke [SQLFluff](https://docs.sqlfluff.com/en/stable/), a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors.
+Seamlessly enable [SQL linting for your CI job](../docs/deploy/continuous-integration.md#sql-linting-) in dbt to invoke [SQLFluff](https://docs.sqlfluff.com/en/stable/), a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors.
 
 SQL linting in CI lints all the changed SQL files in your project (compared to the last deferred production state). Available on dbt [Starter, Enterprise, or Enterprise+ accounts](https://www.getdbt.com/pricing) using [release tracks](../docs/dbt-versions/dbt-release-tracks.md).
 
 ### Manually set up SQL linting in CI
 
-You can run SQLFluff as part of your pipeline even if you don't have access to [SQL linting in CI](../docs/deploy/continuous-integration.md#sql-linting). The following steps walk you through setting up a CI job using SQLFluff to scan your code for linting errors. If you're new to SQLFluff rules in dbt, check out [our recommended config file](../best-practices/how-we-style/2-how-we-style-our-sql.md).
+You can run SQLFluff as part of your pipeline even if you don't have access to [SQL linting in CI](../docs/deploy/continuous-integration.md#sql-linting-). The following steps walk you through setting up a CI job using SQLFluff to scan your code for linting errors. If you're new to SQLFluff rules in dbt, check out [our recommended config file](../best-practices/how-we-style/2-how-we-style-our-sql.md).
 
 ### 1. Create a YAML file to define your pipeline
 

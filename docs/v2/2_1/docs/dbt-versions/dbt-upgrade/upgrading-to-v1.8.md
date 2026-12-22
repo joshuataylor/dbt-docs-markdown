@@ -53,7 +53,7 @@ Historically, dbt's test coverage was confined to [“data” tests](../../build
 
 In v1.8, we're introducing native support for [unit testing](../../build/unit-tests.md). Unit tests validate your SQL modeling logic on a small set of static inputs **before** you materialize your full model in production. They support a test-driven development approach, improving both the efficiency of developers and the reliability of code.
 
-Starting from v1.8, when you execute the `dbt test` command, it will run both unit and data tests. Use the [`test_type`](../../../reference/node-selection/methods.md#test_type) method to run only unit or data tests:
+Starting from v1.8, when you execute the `dbt test` command, it will run both unit and data tests. Use the [`test_type`](../../../reference/node-selection/methods.md#the-test_type) method to run only unit or data tests:
 
 ```shell
 
@@ -89,7 +89,7 @@ models:
 
 #### The `--empty` flag
 
-The [`run`](../../../reference/commands/run.md#the-%60--empty%60-flag) and [`build`](../../../reference/commands/build.md#the---empty-flag) commands now support the `--empty` flag for building schema-only dry runs. The `--empty` flag limits the refs and sources to zero rows. dbt will still execute the model SQL against the target data warehouse but will avoid expensive reads of input data. This validates dependencies and ensures your models will build properly.
+The [`run`](../../../reference/commands/run.md#the---empty-flag) and [`build`](../../../reference/commands/build.md#the---empty-flag) commands now support the `--empty` flag for building schema-only dry runs. The `--empty` flag limits the refs and sources to zero rows. dbt will still execute the model SQL against the target data warehouse but will avoid expensive reads of input data. This validates dependencies and ensures your models will build properly.
 
 ### dbt-core and adapters are decoupled
 
