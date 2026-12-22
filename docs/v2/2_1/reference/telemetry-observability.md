@@ -8,6 +8,10 @@ This system is separate from the anonymous usage statistics that dbt sends to db
 
 This uses the same integration that dbt platform relies on for orchestration and monitoring, providing proven and production-ready features that work at scale.
 
+`dbt` or `dbtf`?
+
+Use the `dbt` command. If you have another dbt command-line tool installed, for example while you're moving from dbt v1 to dbt v2, `dbt` runs whichever one comes first in your `PATH`. The `dbtf` alias, which the [installation script](../docs/local/install-dbt.md) adds to your shell profile, always runs dbt v2.
+
 ## Available output formats
 
 dbt v2 telemetry supports three output formats, which you can enable independently:
@@ -25,31 +29,31 @@ The following are some examples of options for enabling telemetry output (You ca
 Write JSONL to a file (saves to the `logs/` directory):
 
 ```bash
-dbtf build --otel-file-name telemetry.jsonl
+dbt build --otel-file-name telemetry.jsonl
 ```
 
 Stream JSONL to stdout:
 
 ```bash
-dbtf build --log-format otel
+dbt build --log-format otel
 ```
 
 Write a Parquet file (saves to `target/metadata/` directory):
 
 ```bash
-dbtf build --otel-parquet-file-name telemetry.parquet
+dbt build --otel-parquet-file-name telemetry.parquet
 ```
 
 Write a Parquet file with full trace-level logs (recommended for debugging):
 
 ```bash
-dbtf build --log-level-file trace --otel-parquet-file-name telemetry.parquet
+dbt build --log-level-file trace --otel-parquet-file-name telemetry.parquet
 ```
 
 Export to an OpenTelemetry collector:
 
 ```bash
-OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318" dbtf build --export-to-otlp
+OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318" dbt build --export-to-otlp
 ```
 
 ### Download telemetry from platform job runs
@@ -102,7 +106,7 @@ dbt v2 telemetry contains two types of records:
 Every dbt command creates a hierarchy of spans:
 
 ```text
-Invocation (dbtf build)
+Invocation (dbt build)
 
 ├── Phase (Parse)
 
@@ -290,7 +294,7 @@ The following example configures the OTLP export:
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
 
-dbtf build --export-to-otlp
+dbt build --export-to-otlp
 ```
 
 ## Mapping to dbt v1 concepts

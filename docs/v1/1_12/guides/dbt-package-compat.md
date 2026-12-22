@@ -39,7 +39,7 @@ Before you begin, make sure you meet the following:
 * `dbt-autofix` installed — [Install `dbt-autofix`](https://github.com/dbt-labs/dbt-autofix?tab=readme-ov-file#installation) to automatically update the package's YAML files to align with the latest dbt updates and best practices. We recommend [using/installing uv/uvx](https://docs.astral.sh/uv/getting-started/installation/) to run the tool.
   * Run the command `uvx dbt-autofix` for the latest version of the tool. For more installation options, see the [official `dbt-autofix` doc](https://github.com/dbt-labs/dbt-autofix?tab=readme-ov-file#installation).
 * Repository access — You’ll need permission to create a branch and release updates/a new version of your package. You’ll need to tag a new version of your package once it’s dbt v2-compatible.
-* A dbt v2 installation or test environment — You can use dbt v2 locally (using the `dbtf` binary) or in your CI pipeline to validate compatibility.
+* A dbt v2 installation or test environment — You can use dbt v2 locally or in your CI pipeline to validate compatibility.
 * CLI and Git usage — You’re comfortable using the command line and Git to update the repository.
 
 ## Upgrade the package
@@ -76,12 +76,16 @@ Now that you've run `dbt-autofix`, let's test your package with dbt v2 to ensure
 * [Running your integration tests with dbt v2](#running-your-integration-tests-with-v2) — Use if your package has [integration tests](https://docs.getdbt.com/guides/building-packages?step=4) using an `integration_tests/` folder.
 * [Manually validating your package](#manually-validating-your-package) — Use if your package doesn't have [integration tests](https://docs.getdbt.com/guides/building-packages?step=4). Consider creating one to help validate your package.
 
+`dbt` or `dbtf`?
+
+Use the `dbt` command. If you have another dbt command-line tool installed, for example while you're moving from dbt v1 to dbt v2, `dbt` runs whichever one comes first in your `PATH`. The `dbtf` alias, which the [installation script](../docs/local/install-dbt.md) adds to your shell profile, always runs dbt v2.
+
 #### Running your integration tests with v2
 
 If your package includes an `integration_tests/` folder ([like `dbt-utils`](https://github.com/dbt-labs/dbt-utils/tree/main/integration_tests)), follow these steps:
 
 1. Navigate to the folder (`cd integration_tests`) to run your tests. If you don't have an `integration_tests/` folder, you can either [create one](https://docs.getdbt.com/guides/building-packages?step=4) or navigate to the folder that contains your tests.
-2. Then, run your tests with dbt v2 by running the following `dbtf build` command (or whatever dbt v2 executable is available in your environment).
+2. Then, run your tests with dbt v2 by running the `dbt build` command (or whatever dbt v2 executable is available in your environment).
 3. If there are no errors, your package likely supports dbt v2 and you're ready to [update your `require-dbt-version`](https://docs.getdbt.com//guides/dbt-package-compat?step=5#update-your-require-dbt-version). If there are errors, you'll need to fix them first before updating your `require-dbt-version`.
 
 #### Manually validating your package
@@ -89,7 +93,7 @@ If your package includes an `integration_tests/` folder ([like `dbt-utils`](http
 If your package doesn't have integration tests, follow these steps:
 
 1. Create a small, dbt v2-compatible dbt project that installs your package and has a `packages.yml` or `dependencies.yml` file.
-2. Run it with dbt v2 using the `dbtf run` command.
+2. Run it with dbt v2 using the `dbt run` command.
 3. Confirm that models build successfully and that there are no warnings. If there are errors/warnings, you'll need to fix them first. If you still have issues, reach out to the [#package-ecosystem channel](https://getdbt.slack.com/archives/CU4MRJ7QB) on Slack for help.
 
 ## Update `require-dbt-version`
@@ -114,7 +118,7 @@ Only update the [`require-dbt-version` config](../reference/project-configs/requ
 
 CI dbt v2 testing
 
-When possible, add a step to your CI pipeline that runs `dbtf build` or equivalent to ensure ongoing dbt v2 compatibility.
+When possible, add a step to your CI pipeline that runs `dbt build` or equivalent to ensure ongoing dbt v2 compatibility.
 
 Your package is now dbt v2-compatible and the dbt package hub reflects these changes. To summarize, you've now:
 
@@ -153,7 +157,7 @@ If a package excludes `2.0.0`, dbt v2 will warn today and error in a future rele
 
  How do I test v2 in CI?
 
-Add a separate job that installs dbt v2 (`dbtf`) and runs `dbtf build`. See this [PR](https://github.com/godatadriven/dbt-date/pull/31) for a working example.
+Add a separate job that installs dbt v2 and runs `dbt build`. See this [PR](https://github.com/godatadriven/dbt-date/pull/31) for a working example.
 
 You want to do this to ensure any changes to your package remain compatible with dbt v2.
 

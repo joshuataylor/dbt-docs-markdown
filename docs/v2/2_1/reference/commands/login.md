@@ -139,7 +139,7 @@ If your access expires, run `dbt login` to sign back in.
 * No dbt account yet? Create a free one with `dbt login` to use dbt platform-based capabilities, such as the **Catalog** tab. Refer to [feature availability](../../docs/dbt-extension-features.md#feature-availability) for details.
 * Not ready to run `dbt login`? No worries — LSP and other editor features work without a login.
 
-If you're not sure where you stand, run [`dbt license info`](#troubleshooting) to check your status.
+If you're not sure where you stand, run (Applies to dbt v2.0 and later) [`dbt license info`](#troubleshooting) to check your status.
 
 ## Usage
 
@@ -148,6 +148,9 @@ This page lists the commands and output you can use with `dbt login`:
 * [`dbt login`](#dbt-login)
 * [`dbt login --help`](#dbt-login---help)
 * [`dbt login status`](#dbt-login-status)
+
+(Applies to dbt v2.0 and later)
+
 * [`dbt license info`](#dbt-license-info)
 
 ### dbt login
@@ -231,6 +234,8 @@ If dbt is not authenticated, the CLI shows:
 Status: unauthenticated
 ```
 
+(Applies to dbt v2.0 and later)
+
 ### dbt license info
 
 dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by dbt v2. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
@@ -242,9 +247,7 @@ dbt license info
 The output should look like this:
 
 ```shell
-dbtf license info
-
-...
+dbt license info
 
 status: valid
 
@@ -252,7 +255,7 @@ licensing_enabled: true
 
 license_type: developer
 
-features: compare, state-aware-orchestration, strict-static-analysis
+features: compare, state-aware-orchestration, dbt-wizard, strict-static-analysis
 
 issued_at: June 17, 2026 10:55 UTC
 
@@ -268,6 +271,8 @@ dbt license info --json
 For how to interpret each status, refer to [Troubleshooting](#troubleshooting).
 
 ## Troubleshooting
+
+(Applies to dbt v2.0 and later)
 
 If a dbt platform-based capability isn't working, or you're not sure whether you're still signed in, run `dbt license info` to check your access:
 
@@ -302,7 +307,10 @@ Check your inbox for the verification email, or [contact dbt Support](../../docs
 ## Related commands
 
 * [`dbt login status`](#dbt-login-status) — Shows your current dbt authentication status.
-* [`dbt license info`](#dbt-license-info) — Shows your current access status and helps diagnose feature availability.
 * [`dbt init`](./init.md) — Use during first-time project setup; prompts you to run `dbt login` to access authenticated dbt platform-based capabilities.
 * [`dbt deps`](./deps.md) — Installs packages for a dbt project.
 * [`dbt debug`](./debug.md) — Tests your dbt project and connection configuration.
+
+(Applies to dbt v2.0 and later)
+
+* [`dbt license info`](#dbt-license-info) — Shows your current access status and helps diagnose feature availability.

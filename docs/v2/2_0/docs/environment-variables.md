@@ -111,10 +111,10 @@ dbt v2 and v1.12 or later automatically load environment variables from a `.env`
          schema: "{{ env_var('DBT_MY_SCHEMA') }}"
    ```
 
-3. Run dbt commands as usual. dbt automatically loads the variables from the `.env` file. For example, running `dbtf debug` shows your connection using the values from `.env`:
+3. Run dbt commands as usual. dbt automatically loads the variables from the `.env` file. For example, running `dbt debug` shows your connection using the values from `.env`:
 
    ```shell
-   dbtf debug
+   dbt debug
 
    ...
 
@@ -130,6 +130,12 @@ dbt v2 and v1.12 or later automatically load environment variables from a `.env`
 
    "schema": "my_schema",            # Loaded from DBT_MY_SCHEMA in .env
    ```
+
+(Applies to dbt v2.0 and later)
+
+`dbt` or `dbtf`?
+
+Use the `dbt` command. If you have another dbt command-line tool installed, for example while you're moving from dbt v1 to dbt v2, `dbt` runs whichever one comes first in your `PATH`. The `dbtf` alias, which the [installation script](./local/install-dbt.md) adds to your shell profile, always runs dbt v2.
 
 ### Placing a `.env` file
 

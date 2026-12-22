@@ -111,10 +111,10 @@ dbt v2 and v1.12 or later automatically load environment variables from a `.env`
          schema: "{{ env_var('DBT_MY_SCHEMA') }}"
    ```
 
-3. Run dbt commands as usual. dbt automatically loads the variables from the `.env` file. For example, running `dbtf debug` shows your connection using the values from `.env`:
+3. Run dbt commands as usual. dbt automatically loads the variables from the `.env` file. For example, running `dbt debug` shows your connection using the values from `.env`:
 
    ```shell
-   dbtf debug
+   dbt debug
 
    ...
 

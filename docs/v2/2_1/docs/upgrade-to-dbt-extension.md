@@ -25,13 +25,17 @@ The **Get started** panel has an upgrade assistant that guides you through the u
 
 ![The dbt extension Get started panel and upgrade assistant.](/img/docs/extension/vsce-manual-upgrade.png?v=2 "The dbt extension Get started panel and upgrade assistant.")The dbt extension Get started panel and upgrade assistant.
 
+`dbt` or `dbtf`?
+
+Use the `dbt` command. If you have another dbt command-line tool installed, for example while you're moving from dbt v1 to dbt v2, `dbt` runs whichever one comes first in your `PATH`. The `dbtf` alias, which the [installation script](./local/install-dbt.md) adds to your shell profile, always runs dbt v2.
+
 You can start manual onboarding in either of the following ways:
 
 ### From the Get started panel
 
 * From the **Get started** panel, select **Start manually in CLI** in the **Check dbt v2 compatibility** step.
 * Follow the prompts in the upgrade assistant to complete the upgrade.
-* Run `dbtf compile` to verify your project is ready for dbt v2.
+* Run `dbt compile` to verify your project is ready for dbt v2.
 
 ![The message received when you have completed upgrading your project to v2.](/img/docs/extension/v2-onboarding-complete.png?v=2 "The message received when you have completed upgrading your project to v2.")The message received when you have completed upgrading your project to v2.
 
