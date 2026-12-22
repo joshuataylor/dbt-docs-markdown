@@ -14,6 +14,8 @@ The following permission sets are available for assignment in all dbt Enterprise
 
 Access to dbt features and functionality is split into `account-level` and `project-level` permission sets. Account-level permissions are primarily for account administration (inviting users, configuring SSO, and creating groups). Project-level permissions are for the configuration and maintenance of the projects themselves (configuring environments, accessing IDE, and running jobs). Account permission sets may have access to project features, and project permission sets may have access to account features. Check out the [permissions tables](./enterprise-permissions.md#account-permissions) to compare sets and their access.
 
+You can also assign permission sets to [service principals](../../dbt-apis/service-principals.md), which are identities for automated tools, like CI pipelines.
+
 Read-Only users
 
 If you have users with a Read-Only license, you can [enable granular permissions](./about-user-access.md#enable-granular-permissions-for-read-only-users) for your account. This is a one-time, irreversible setting. After you enable it, Read-Only users keep their project access only if they're in a group with a Read-Only permission set that covers all projects.

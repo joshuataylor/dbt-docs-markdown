@@ -7,7 +7,7 @@ models/schema.yml
 ```yml
 
 
- - name: test_my_model_overrides
+  - name: test_my_model_overrides
 
     model: my_model
 

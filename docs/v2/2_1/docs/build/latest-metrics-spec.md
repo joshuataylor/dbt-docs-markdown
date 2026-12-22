@@ -48,7 +48,7 @@ semantic_models:
 
   - name: orders
 
-     model: ref('orders')
+    model: ref('orders')
 ```
 
 Cross-project refs unsupported in latest SL YAML spec

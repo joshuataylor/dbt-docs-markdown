@@ -773,7 +773,7 @@ def model(dbt, spark_session):
 
         spark_cross_account_catalog=True,
 
-        spark_requester_pays=True
+        spark_requester_pays=True,
 
         polling_interval=15,
 

@@ -129,11 +129,11 @@ catalogs:
 
       - name: databricks_glue_write_integration
 
-          external_volume: databricks_external_volume_prod
+        external_volume: databricks_external_volume_prod
 
-          table_format: iceberg
+        table_format: iceberg
 
-          catalog_type: unity 
+        catalog_type: unity 
 ```
 
 The implementation for the model would look like this:

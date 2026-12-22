@@ -8,19 +8,24 @@ dbt platform | Starter, Enterprise, Enterprise+
 
 [Learn about user tokens and how to use them to execute queries against the dbt API.](./user-tokens.md)
 
-[![](/img/icons/dbt-bit.svg)](./service-tokens.md)
+[![](/img/icons/dbt-bit.svg)](./service-principals.md)
 
-#### [Service account tokens](./service-tokens.md)
+#### [Service principals](./service-principals.md)
 
-[Learn how to use service account tokens to securely authenticate with dbt APIs for system-level integrations.](./service-tokens.md)
+[Give automated tools their own identity and permissions. A service principal logs in with service tokens, which you can revoke without losing the permissions.](./service-principals.md)
 
-## Types of API access tokens
+## Who is calling the API?
+
+* **A person:** use a [personal access token](./user-tokens.md). It acts as you and has your permissions.
+* **A tool, like a CI pipeline or a script:** use a [service token](./service-tokens.md). Each service token is tied to a [service principal](./service-principals.md), which is the identity that holds the permissions.
+
+## Types of API access
 
 **Personal access tokens:** Preferred and secure way of accessing dbt APIs on behalf of a user. PATs are scoped to an account and can be enhanced with more granularity and control.
 
-**Service tokens:** Service tokens are similar to service accounts and are the preferred method to enable access on behalf of the dbt account.
+**Service tokens:** The preferred method to enable access on behalf of the dbt account. Each service token is tied to a [service principal](./service-principals.md), which holds its permissions.
 
-### Which token type should you use
+### Which one should you use
 
 You should use service tokens broadly for any production workflow where you need a service account. You should use PATs only for developmental workflows *or* dbt client workflows that require user context. The following examples show you when to use a personal access token (PAT) or a service token:
 

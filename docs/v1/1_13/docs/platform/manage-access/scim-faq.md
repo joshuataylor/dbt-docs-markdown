@@ -145,4 +145,6 @@ If your dbt platform account has **IP restrictions** enabled, Entra's SCIM provi
 1. Filter to the `AzureActiveDirectory` service tag in [Azure's published IP ranges JSON](https://www.microsoft.com/en-us/download/details.aspx?id=56519) rather than allowlisting all Azure IPs.
 2. Use the dbt platform Admin API with a service token to update your IP allowlist on a schedule — for example, a weekly script that pulls the current `AzureActiveDirectory` ranges and updates your allowlist through the API.
 
+You can also use a [service principal](../../dbt-apis/service-principals.md) to own the credential for this script.
+
 Contact <support@getdbt.com> for guidance on using the Admin API for allowlist management.

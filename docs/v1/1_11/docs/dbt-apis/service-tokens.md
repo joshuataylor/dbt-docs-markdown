@@ -1,10 +1,10 @@
-# Service account tokens
+# Service tokens
 
 dbt platform | Starter, Enterprise, Enterprise+
 
-Service account tokens enable you to securely authenticate with the dbt API by assigning each token a narrow set of permissions that more precisely manages access to the API. While similar to [personal access tokens](./user-tokens.md), service account tokens belong to an account rather than a user.
+A service token is a credential used by a [service principal](./service-principals.md) to authenticate with dbt APIs. The service principal holds the permissions, and the token is the credential your tool sends. While similar to [personal access tokens](./user-tokens.md), service tokens belong to an account rather than a user.
 
-You can use service account tokens for system-level integrations that do not run on behalf of any one user. Assign any permission sets available in dbt to your service account token, which can vary slightly depending on your plan:
+You can use service tokens for system-level integrations that do not run on behalf of any one user. The permission sets available can vary slightly depending on your plan:
 
 * Enterprise and Enterprise+ plans can apply any permission sets available to service tokens.
 * Developer and Starter plans can apply Semantic Layer permissions set to service tokens.
@@ -12,7 +12,7 @@ You can use service account tokens for system-level integrations that do not run
 
 You can assign as many permission sets as needed to one token. For more on permissions sets, see "[Enterprise Permissions](../platform/manage-access/enterprise-permissions.md)."
 
-## Generate service account tokens
+## Generate service tokens
 
 You can generate service tokens if you have a Developer [license](../platform/manage-access/seats-and-users.md) and account admin [permissions](../platform/manage-access/about-user-access.md#permission-sets). To create a service token in dbt, follow these steps:
 
@@ -47,13 +47,13 @@ The **Expires** column on the **Service tokens** page shows the date and time ea
 
 After the expiration date, requests that use the token will fail. Create a new token with the same permissions and update your systems before then.
 
-## Permissions for service account tokens
+## Permissions for service tokens
 
-You can assign service account tokens to any permission set available in dbt. When you assign a permission set to a token, you will also be able to choose whether to grant those permissions to all projects in the account or to specific projects.
+You can assign any permission set available in dbt. When you assign a permission set to a token, you will also be able to choose whether to grant those permissions to all projects in the account or to specific projects.
 
-### Team plans using service account tokens
+### Team plans using service tokens
 
-The following permissions can be assigned to a service account token on a Team plan. Refer to [Enterprise permissions](../platform/manage-access/enterprise-permissions.md) for more information about these roles.
+The following permissions can be assigned to a service token on a Team plan. Refer to [Enterprise permissions](../platform/manage-access/enterprise-permissions.md) for more information about these roles.
 
 * Account Admin — Account Admin service tokens have full `read + write` access to an account, so please use them with caution. A Team plan refers to this permission set as an "Owner role."
 * Billing Admin
@@ -63,7 +63,7 @@ The following permissions can be assigned to a service account token on a Team p
 * Read-only
 * Semantic Layer Only
 
-### Enterprise plans using service account tokens
+### Enterprise plans using service tokens
 
 Refer to [Enterprise permissions](../platform/manage-access/enterprise-permissions.md) for more information about these roles.
 

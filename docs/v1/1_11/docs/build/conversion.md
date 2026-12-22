@@ -416,7 +416,7 @@ You can change the default to display the number of conversions by setting the `
 (Applies to dbt v1.11 and earlier)
 
 ```yaml
-- name: visit_to_buy_conversions_1_week_window
+  - name: visit_to_buy_conversions_1_week_window
 
     description: "Visit to Buy Conversions"
 

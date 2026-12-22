@@ -55,6 +55,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### APIs, Identity, and Administration
 
+* **New:** Create [service principals](../dbt-apis/service-principals.md) to give automated tools, like CI pipelines, their own identity and permissions. Add multiple service tokens to one service principal, and revoke a token without losing the permissions behind it. Scope a service principal to your account or to a single project. Available on Starter, Enterprise, and Enterprise+ plans.
 * **New:** dbt platform emails the token owners seven days before a [personal access token (PAT)](../dbt-apis/user-tokens.md) or [service token](../dbt-apis/service-tokens.md) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
 * **New:** The [audit logs API](../platform/manage-access/audit-log.md#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 * **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](../platform/git/connect-github.md#custom-github-application) with the [Administrative API](../dbt-apis/admin-api.md) v3 (`/api/v3/accounts/{account_id}/github-applications`).
@@ -79,6 +80,10 @@ This is a first version and we're still shaping it. Tell us what works and what 
   * The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 
 * **Fix:** `models.config` in the [dbt Information Schema](../../reference/info-schema.md) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](../build/checks.md). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
+
+#### dbt platform
+
+* **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](../../reference/resource-configs/bigquery-configs.md#pseudocolumns) for more information.
 
 ## November 2026
 

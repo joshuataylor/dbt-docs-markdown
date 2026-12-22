@@ -256,7 +256,7 @@ models:
 
     semantic_model:
 
-    enabled: true | false
+      enabled: true | false
 
       group: some_group
 

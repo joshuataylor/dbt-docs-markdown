@@ -21,7 +21,7 @@ class Relation:
 
              type=None):
 
-  """
+    """
 
     database (optional): The name of the database for this relation
 
@@ -31,7 +31,7 @@ class Relation:
 
     type (optional): Metadata about this relation, eg: "table", "view", "cte"
 
-  """
+    """
 ```
 
 ### Using relations

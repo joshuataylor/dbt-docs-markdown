@@ -246,7 +246,7 @@ models/marts/order_items.yml
 ```yml
 semantic_models:
 
-   - name: order_item
+    - name: order_item
 
       defaults:
 

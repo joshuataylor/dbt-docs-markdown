@@ -430,11 +430,11 @@ Update your `packages.yml` or `dependencies.yml` file with the latest compatible
 
    - package: dbt-labs/dbt_utils
 
-      version: 0.9.6
+     version: 0.9.6
 
    - package: dbt-labs/codegen
 
-      version: 0.9.0
+     version: 0.9.0
    ```
 
    After update:
@@ -444,11 +444,11 @@ Update your `packages.yml` or `dependencies.yml` file with the latest compatible
 
    - package: dbt-labs/dbt_utils
 
-      version: [">=1.0.0", "<2.0.0"]
+     version: [">=1.0.0", "<2.0.0"]
 
    - package: dbt-labs/codegen
 
-      version: [">=0.12.0", "<1.0.0"]
+     version: [">=0.12.0", "<1.0.0"]
    ```
 
 ### Step 4: Install updated packages

@@ -201,7 +201,7 @@ unit_tests:
 
     model: model_name 
 
-    given: ts
+    given:
 
       - input: ref_or_source_call
 
