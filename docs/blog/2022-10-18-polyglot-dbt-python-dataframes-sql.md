@@ -4,9 +4,9 @@ On this page
 
 October 18, 2022 · 14 min read
 
-[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
+[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](https://docs.getdbt.com/blog/authors/doug-beatty)
 
-[Doug Beatty](./authors/doug-beatty.md)
+[Doug Beatty](https://docs.getdbt.com/blog/authors/doug-beatty)
 
 Senior Developer Experience Advocate at dbt Labs
 
@@ -55,7 +55,7 @@ Gaining **your own** sense of these differences will empower you to create your 
 
 ## Comparing dataframe libraries
 
-Before we get into our hands-on example, let’s take a look at the nuts and bolts of getting your project working with different dataframe types. Multiple data platforms and dataframe libraries are supported in dbt Core as of version 1.3, but not uniformly (see compatibility table below). See [here](../docs/build/python-models.md) for platform-specific setup instructions.
+Before we get into our hands-on example, let’s take a look at the nuts and bolts of getting your project working with different dataframe types. Multiple data platforms and dataframe libraries are supported in dbt Core as of version 1.3, but not uniformly (see compatibility table below). See [here](https://docs.getdbt.com/docs/build/python-models) for platform-specific setup instructions.
 
 | **Type of data frame**     | **Snowflake** | **Databricks** | **BigQuery** |
 | -------------------------- | ------------- | -------------- | ------------ |
@@ -67,7 +67,7 @@ Before we get into our hands-on example, let’s take a look at the nuts and bol
 
 More detailed comparisons and trade-offs
 
-Snowpark DataFrames are only supported in Snowflake, while Spark DataFrames are only available on Databricks and BigQuery. It’s also worth keeping in mind that different types of dataframes use [different syntax](../docs/build/python-models.md#dataframe-api-and-syntax).
+Snowpark DataFrames are only supported in Snowflake, while Spark DataFrames are only available on Databricks and BigQuery. It’s also worth keeping in mind that different types of dataframes use [different syntax](https://docs.getdbt.com/docs/build/python-models#dataframe-api-and-syntax).
 
 We’ve intentionally not included Jinja within Python models: a primary use of Jinja is for control flow and accessing dynamic-esque variables both of which you can just do within Python! The other main use for Jinja within dbt is for creating abstractions across differing database syntaxes. At this time, there’s no unified syntax abstraction across the different types of dataframes. (But someone will probably [make one](https://xkcd.com/927/)!)
 
@@ -379,7 +379,7 @@ We are excited to hear what you discover and build! Please share with us in the 
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2022-11-04-demystifying-event-streams.md)
 

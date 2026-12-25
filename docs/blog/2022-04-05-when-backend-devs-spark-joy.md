@@ -4,9 +4,9 @@ On this page
 
 April 5, 2022 · 5 min read
 
-[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
+[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
-[Kira Furuichi](./authors/kira-furuichi.md)
+[Kira Furuichi](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
 Technical Writer at dbt Labs
 
@@ -62,7 +62,7 @@ Analytics engineers can catch release changes that may break their models prior 
 
 **Don’t forget the documentation.**
 
-Regularly maintained and well-written documentation for backend application database tables helps analytics engineers and backend developers alike unpack complex data and data models. Documentation for backend application database tables might look like an entity relationship diagram (ERD) or an ERD supplemented with a living text-document providing greater detail into tables and fields. Furthermore, strong documentation helps analytics engineers write more descriptive [documentation for source models in dbt](../docs/build/sources.md#testing-and-documenting-sources).
+Regularly maintained and well-written documentation for backend application database tables helps analytics engineers and backend developers alike unpack complex data and data models. Documentation for backend application database tables might look like an entity relationship diagram (ERD) or an ERD supplemented with a living text-document providing greater detail into tables and fields. Furthermore, strong documentation helps analytics engineers write more descriptive [documentation for source models in dbt](https://docs.getdbt.com/docs/build/sources#testing-and-documenting-sources).
 
 ## A match made in heaven
 
@@ -72,7 +72,7 @@ Want to read more about what makes data modeling a joy? Make sure to join the [d
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-05-03-making-dbt-cloud-api-calls-using-dbt-cloud-cli.md)
 

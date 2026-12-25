@@ -4,9 +4,9 @@ On this page
 
 August 22, 2022 · 15 min read
 
-[![Ian Fahey](/img/blog/authors/ian-fahey.png)](./authors/ian-fahey.md)
+[![Ian Fahey](/img/blog/authors/ian-fahey.png)](https://docs.getdbt.com/blog/authors/ian-fahey)
 
-[Ian Fahey](./authors/ian-fahey.md)
+[Ian Fahey](https://docs.getdbt.com/blog/authors/ian-fahey)
 
 Analytics Engineer at dbt Labs
 
@@ -247,7 +247,7 @@ And so, in the face of battalions of business questions, we can become a host un
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-08-24-managing-surrogate-keys.md)
 

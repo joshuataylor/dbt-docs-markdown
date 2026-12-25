@@ -2,15 +2,15 @@
 
 July 3, 2023 · 16 min read
 
-[![Rastislav Zdechovan](/img/blog/authors/rastislav-zdechovan.png)](./authors/rastislav-zdechovan.md)
+[![Rastislav Zdechovan](/img/blog/authors/rastislav-zdechovan.png)](https://docs.getdbt.com/blog/authors/rastislav-zdechovan)
 
-[Rastislav Zdechovan](./authors/rastislav-zdechovan.md)
+[Rastislav Zdechovan](https://docs.getdbt.com/blog/authors/rastislav-zdechovan)
 
 Analytics Engineer at Infinite Lambda
 
-[![Sean McIntyre](/img/blog/authors/sean_mcintyre.jpg)](./authors/sean-mcintyre.md)
+[![Sean McIntyre](/img/blog/authors/sean_mcintyre.jpg)](https://docs.getdbt.com/blog/authors/sean-mcintyre)
 
-[Sean McIntyre](./authors/sean-mcintyre.md)
+[Sean McIntyre](https://docs.getdbt.com/blog/authors/sean-mcintyre)
 
 Senior Solutions Architect at dbt Labs
 
@@ -153,8 +153,8 @@ Choosing the right methodology for building your data warehouse is crucial for y
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2023-07-18-create-dbt-documentation-10x-faster-with-ChatGPT.md)
 

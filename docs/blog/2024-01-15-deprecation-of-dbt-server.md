@@ -4,9 +4,9 @@ On this page
 
 January 15, 2024 · 2 min read
 
-[![Roxi Dahlke](/img/blog/authors/roxi-dahlke.png)](./authors/roxi-dahlke.md)
+[![Roxi Dahlke](/img/blog/authors/roxi-dahlke.png)](https://docs.getdbt.com/blog/authors/roxi-dahlke)
 
-[Roxi Dahlke](./authors/roxi-dahlke.md)
+[Roxi Dahlke](https://docs.getdbt.com/blog/authors/roxi-dahlke)
 
 Product Manager at dbt Labs
 
@@ -26,7 +26,7 @@ The deprecation of dbt Server and updates to the Semantic Layer signify the evol
 
 **Tags:**
 
-* [dbt Server](./tags/dbt-server.md)
+* [dbt Server](https://docs.getdbt.com/blog/tags/dbt-server)
 
 [Newer post](./2024-01-15-serverless-dlt-dbt-stack.md)
 

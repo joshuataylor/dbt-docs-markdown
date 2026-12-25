@@ -4,27 +4,27 @@ On this page
 
 March 10, 2025 · 34 min read
 
-[![Christine Berger](/img/blog/authors/christine-berger.jpeg)](./authors/christine-berger.md)
+[![Christine Berger](/img/blog/authors/christine-berger.jpeg)](https://docs.getdbt.com/blog/authors/christine-berger)
 
-[Christine Berger](./authors/christine-berger.md)
-
-Resident Architect at dbt Labs
-
-[![Carol Ohms](/img/blog/authors/carol-ohms.jpeg)](./authors/carol-ohms.md)
-
-[Carol Ohms](./authors/carol-ohms.md)
+[Christine Berger](https://docs.getdbt.com/blog/authors/christine-berger)
 
 Resident Architect at dbt Labs
 
-[![Taylor Dunlap](/img/blog/authors/taylor-dunlap.jpeg)](./authors/taylor-dunlap.md)
+[![Carol Ohms](/img/blog/authors/carol-ohms.jpeg)](https://docs.getdbt.com/blog/authors/carol-ohms)
 
-[Taylor Dunlap](./authors/taylor-dunlap.md)
+[Carol Ohms](https://docs.getdbt.com/blog/authors/carol-ohms)
+
+Resident Architect at dbt Labs
+
+[![Taylor Dunlap](/img/blog/authors/taylor-dunlap.jpeg)](https://docs.getdbt.com/blog/authors/taylor-dunlap)
+
+[Taylor Dunlap](https://docs.getdbt.com/blog/authors/taylor-dunlap)
 
 Senior Solutions Architect at dbt Labs
 
-[![Steve Dowling](/img/blog/authors/steve-dowling.jpeg)](./authors/steve-dowling.md)
+[![Steve Dowling](/img/blog/authors/steve-dowling.jpeg)](https://docs.getdbt.com/blog/authors/steve-dowling)
 
-[Steve Dowling](./authors/steve-dowling.md)
+[Steve Dowling](https://docs.getdbt.com/blog/authors/steve-dowling)
 
 Senior Solutions Architect at dbt Labs
 
@@ -525,7 +525,7 @@ Here’s the additional setup steps in a nutshell (using the name `qa` for our m
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2025-04-17-dbt-cloud-sso-rbac.md)
 

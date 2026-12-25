@@ -4,9 +4,9 @@ On this page
 
 November 29, 2021 · 7 min read
 
-[![Seth Rosen](/img/blog/authors/seth-rosen.jpeg)](./authors/seth-rosen.md)
+[![Seth Rosen](/img/blog/authors/seth-rosen.jpeg)](https://docs.getdbt.com/blog/authors/seth-rosen)
 
-[Seth Rosen](./authors/seth-rosen.md)
+[Seth Rosen](https://docs.getdbt.com/blog/authors/seth-rosen)
 
 Co-Founder & CEO at TopCoat Data
 
@@ -110,7 +110,7 @@ I encourage you to explore these new tools as much as possible and to work desig
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2021-11-29-open-source-community-growth-analysis.md)
 

@@ -2,15 +2,15 @@
 
 May 4, 2025 · 7 min read
 
-[![Kyle Dempsey](/img/blog/authors/kyle_dempsey.png)](./authors/kyle-dempsey.md)
+[![Kyle Dempsey](/img/blog/authors/kyle_dempsey.png)](https://docs.getdbt.com/blog/authors/kyle-dempsey)
 
-[Kyle Dempsey](./authors/kyle-dempsey.md)
+[Kyle Dempsey](https://docs.getdbt.com/blog/authors/kyle-dempsey)
 
 Senior Director, Partner Engineering
 
-[![Luis Leon](/img/blog/authors/luis-leon.png)](./authors/luis-leon.md)
+[![Luis Leon](/img/blog/authors/luis-leon.png)](https://docs.getdbt.com/blog/authors/luis-leon)
 
-[Luis Leon](./authors/luis-leon.md)
+[Luis Leon](https://docs.getdbt.com/blog/authors/luis-leon)
 
 Partner Solutions Architect at dbt Labs
 
@@ -58,7 +58,7 @@ We chose to define our prompt as a Jinja variable as opposed to listing it direc
 
 ![dbt Testing evaluates AI accuracry along side data quality](/img/blog/2025-04-04-ai-evaluation-and-how-dbt-can-help/ai_eval_blog_image_four.png?v=2 "dbt Testing evaluates AI accuracry along side data quality")dbt Testing evaluates AI accuracry along side data quality
 
-The final step here is writing a dbt [custom test](../best-practices/writing-custom-generic-tests.md) to find any responses failing to meet our accuracy threshold. By creating this dbt test we can ensure issues with AI accuracy are caught and flagged as part of our standard dbt runs and quality checks. We can also easily leverage dbt’s ability to [store test failures](../reference/resource-configs/store_failures.md) to record quality issues found in AI processes for further investigation and triage.
+The final step here is writing a dbt [custom test](https://docs.getdbt.com/best-practices/writing-custom-generic-tests) to find any responses failing to meet our accuracy threshold. By creating this dbt test we can ensure issues with AI accuracy are caught and flagged as part of our standard dbt runs and quality checks. We can also easily leverage dbt’s ability to [store test failures](https://docs.getdbt.com/reference/resource-configs/store_failures) to record quality issues found in AI processes for further investigation and triage.
 
 As a final benefit of capturing AI evaluations as part of your dbt project is just that - your AI quality information becomes part of your dbt project meaning quality results are available in all the same ways as any other dbt test result. You can view this information in Catalog, feed it into your data catalog of choice, use the test results to trigger additional downstream processes or visualize the information as quality dashboards through BI. As AI workflows become more commonplace, businesses need a systematic way to evaluate and monitor AI outputs, just as they do with traditional data products. Fortunately, the same principles and tools within dbt can be easily applied to AI evaluation as well. With dbt, data teams can bridge the gap between AI experimentation and AI in production, by ensuring trust, reliability, and governance to AI workflows.
 
@@ -66,7 +66,7 @@ Ready to bring AI evaluation into your dbt workflow? Get started with the dbt MC
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2025-05-28-dbt-fusion-engine.md)
 

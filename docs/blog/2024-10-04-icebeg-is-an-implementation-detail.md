@@ -4,9 +4,9 @@ On this page
 
 October 4, 2024 · 7 min read
 
-[![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
+[![Amy Chen](/img/blog/authors/achen.png)](https://docs.getdbt.com/blog/authors/amy-chen)
 
-[Amy Chen](./authors/amy-chen.md)
+[Amy Chen](https://docs.getdbt.com/blog/authors/amy-chen)
 
 Product Manager at dbt Labs
 
@@ -80,8 +80,8 @@ And this work doesn’t stop at Iceberg. The framework we are building is also c
 
 **Tags:**
 
-* [table formats](./tags/table-formats.md)
-* [iceberg](./tags/iceberg.md)
+* [table formats](https://docs.getdbt.com/blog/tags/table-formats)
+* [iceberg](https://docs.getdbt.com/blog/tags/iceberg)
 
 [Newer post](./2024-10-08-snowflake-feature-store.md)
 

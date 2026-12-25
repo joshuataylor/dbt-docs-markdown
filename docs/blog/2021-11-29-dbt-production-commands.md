@@ -4,9 +4,9 @@ On this page
 
 November 29, 2021 · 6 min read
 
-[![Andrew Escay](/img/blog/authors/aescay.jpeg)](./authors/andrew-escay.md)
+[![Andrew Escay](/img/blog/authors/aescay.jpeg)](https://docs.getdbt.com/blog/authors/andrew-escay)
 
-[Andrew Escay](./authors/andrew-escay.md)
+[Andrew Escay](https://docs.getdbt.com/blog/authors/andrew-escay)
 
 Analytics Engineer at dbt Labs
 
@@ -19,7 +19,7 @@ It's been a few years since dbt-core turned 1.0! Since then, we've committed to 
 In 2024, we're taking this promise further by:
 
 * Stabilizing interfaces for everyone — adapter maintainers, metadata consumers, and (of course) people writing dbt code everywhere — as discussed in [our November 2023 roadmap update](https://github.com/dbt-labs/dbt/blob/main/docs/roadmap/2023-11-dbt-tng.md).
-* Introducing [Release tracks](../docs/dbt-versions/dbt-release-tracks.md) (formerly known as Versionless) to dbt Cloud. No more manual upgrades and no need for *a second sandbox project* just to try out new features in development. For more details, refer to [Upgrade Core version in Cloud](../docs/dbt-versions/upgrade-dbt-platform-version.md).
+* Introducing [Release tracks](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks) (formerly known as Versionless) to dbt Cloud. No more manual upgrades and no need for *a second sandbox project* just to try out new features in development. For more details, refer to [Upgrade Core version in Cloud](https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version).
 
 We're leaving the rest of this post as is, so we can all remember how it used to be. Enjoy a stroll down memory lane.
 
@@ -126,7 +126,7 @@ As long as you remember the core principles I shared earlier (mostly keep things
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2021-11-29-analytics-pull-request-template.md)
 

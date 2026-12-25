@@ -4,9 +4,9 @@ On this page
 
 March 10, 2023 · 8 min read
 
-[![Christophe Oudar](/img/blog/authors/christophe-oudar.png)](./authors/christophe-oudar.md)
+[![Christophe Oudar](/img/blog/authors/christophe-oudar.png)](https://docs.getdbt.com/blog/authors/christophe-oudar)
 
-[Christophe Oudar](./authors/christophe-oudar.md)
+[Christophe Oudar](https://docs.getdbt.com/blog/authors/christophe-oudar)
 
 Staff Software Engineer at Teads
 
@@ -16,7 +16,7 @@ Back then, only ingestion-time partitioning was available on BQ and only at a da
 
 We built an internal SQL query executor tool to wrap the execution of our BigQuery jobs while dbt Labs (formerly known as Fishtown Analytics) was creating its own product: dbt. After a successful experiment in 2021, dbt is now part of our go-to solution to create new BigQuery jobs at Teads. Though it misses a few custom features, it has become a superset of our former tool for everyday usage.
 
-As column partitioning was released on BQ, and dbt favored [incremental materialization](../docs/build/incremental-models.md), we identified one case that wasn’t well supported: [ingestion-time partitioned tables using incremental materialization](https://github.com/dbt-labs/dbt-bigquery/issues/75).
+As column partitioning was released on BQ, and dbt favored [incremental materialization](https://docs.getdbt.com/docs/build/incremental-models), we identified one case that wasn’t well supported: [ingestion-time partitioned tables using incremental materialization](https://github.com/dbt-labs/dbt-bigquery/issues/75).
 
 🎉 **We’ve been drafting a technical solution since the end of 2021 and finally managed to [merge our contribution](https://github.com/dbt-labs/dbt-bigquery/pull/136) during Coalesce 2022!**
 
@@ -40,7 +40,7 @@ As a rule of thumb, you can consider that if your table partition length is less
 
 When we designed ingestion partitioning table support with the dbt Labs team, we focused on ease of use and how to have seamless integration with incremental materialization.
 
-One of the great features of incremental materialization is to be able to proceed with a full refresh. We added support for that feature and, luckily, `MERGE` statements are working as intended for ingestion-time partitioning tables. This is also the approach used by the [dbt BigQuery connector](../docs/local/connect-data-platform/bigquery-setup.md).
+One of the great features of incremental materialization is to be able to proceed with a full refresh. We added support for that feature and, luckily, `MERGE` statements are working as intended for ingestion-time partitioning tables. This is also the approach used by the [dbt BigQuery connector](https://docs.getdbt.com/docs/local/connect-data-platform/bigquery-setup).
 
 The complexity is hidden in the connector and it’s very intuitive to use. For example, if you have a model with the following SQL:
 
@@ -256,7 +256,7 @@ Lastly, I wanted to share [Jeremy Cohen’s post](https://discourse.getdbt.com/
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-03-24-audit-helper-for-migration.md)
 

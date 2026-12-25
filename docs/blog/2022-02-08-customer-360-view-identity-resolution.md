@@ -4,9 +4,9 @@ On this page
 
 February 8, 2022 · 17 min read
 
-[![Donny Flynn](/img/blog/authors/dflynn.jpeg)](./authors/donny-flynn.md)
+[![Donny Flynn](/img/blog/authors/dflynn.jpeg)](https://docs.getdbt.com/blog/authors/donny-flynn)
 
-[Donny Flynn](./authors/donny-flynn.md)
+[Donny Flynn](https://docs.getdbt.com/blog/authors/donny-flynn)
 
 Customer Data Architect at Census
 
@@ -86,7 +86,7 @@ The data structure breaks down as follows:
 
 Let’s get rolling.
 
-> Builder Beware! If this was an actual event stream, it would be much better to leverage [incremental models based on timestamp](../docs/build/incremental-models.md), but because it’s a playground project, I did not.
+> Builder Beware! If this was an actual event stream, it would be much better to leverage [incremental models based on timestamp](https://docs.getdbt.com/docs/build/incremental-models), but because it’s a playground project, I did not.
 
 ## Step 1: Define our entities
 
@@ -148,7 +148,7 @@ For this step, take a look at a snippet from [`models/staging/stg_users.sql`](ht
     from source
 ```
 
-We defined the email domain extraction as a [macro](../docs/build/jinja-macros.md) called [`extract_email_domain`](https://github.com/dflynn20/jaffle_gaggle/blob/main/macros/extract_email_domain.sql), which we call in line 18 (which you can find in the pullout below).
+We defined the email domain extraction as a [macro](https://docs.getdbt.com/docs/build/jinja-macros) called [`extract_email_domain`](https://github.com/dflynn20/jaffle_gaggle/blob/main/macros/extract_email_domain.sql), which we call in line 18 (which you can find in the pullout below).
 
 This uses a regex to capture the text to the right of the ‘@’ character and makes sure to only use the lowercase email parameter before extracting the domain. This is because email domains aren’t case sensitive, but SQL is (see users 2954 and 3140 in the [seed data](https://github.com/dflynn20/jaffle_gaggle/blob/main/data/raw_user.csv) for an example).
 
@@ -488,7 +488,7 @@ PS: @clrclr don’t hate me. 🙏🏻
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-03-02-founding-an-analytics-engineering-team-smartsheet.md)
 

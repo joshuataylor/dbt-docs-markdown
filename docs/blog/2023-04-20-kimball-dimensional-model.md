@@ -4,9 +4,9 @@ On this page
 
 April 20, 2023 · 20 min read
 
-[![Jonathan Neo](/img/blog/authors/jonathan-neo.png)](./authors/jonathan-neo.md)
+[![Jonathan Neo](/img/blog/authors/jonathan-neo.png)](https://docs.getdbt.com/blog/authors/jonathan-neo)
 
-[Jonathan Neo](./authors/jonathan-neo.md)
+[Jonathan Neo](https://docs.getdbt.com/blog/authors/jonathan-neo)
 
 Data Engineer at Canva & Data Engineer Camp
 
@@ -965,8 +965,8 @@ If you have any questions about the material, please reach out to me on the dbt 
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2023-04-25-framework-refactor-alteryx-dbt.md)
 

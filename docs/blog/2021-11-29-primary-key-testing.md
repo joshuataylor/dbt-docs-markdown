@@ -4,21 +4,21 @@ On this page
 
 November 29, 2021 · 6 min read
 
-[![Sanjana Sen](/img/blog/authors/sanjana.png)](./authors/sanjana-sen.md)
+[![Sanjana Sen](/img/blog/authors/sanjana.png)](https://docs.getdbt.com/blog/authors/sanjana-sen)
 
-[Sanjana Sen](./authors/sanjana-sen.md)
+[Sanjana Sen](https://docs.getdbt.com/blog/authors/sanjana-sen)
 
 Analytics Engineer at dbt Labs
 
-[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
+[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](https://docs.getdbt.com/blog/authors/jason-ganz)
 
-[Jason Ganz](./authors/jason-ganz.md)
+[Jason Ganz](https://docs.getdbt.com/blog/authors/jason-ganz)
 
 Director of Community, Developer Experience & AI at dbt Labs
 
-[![David Krevitt](/img/blog/authors/dkrevitt.jpg)](./authors/david-krevitt.md)
+[![David Krevitt](/img/blog/authors/dkrevitt.jpg)](https://docs.getdbt.com/blog/authors/david-krevitt)
 
-[David Krevitt](./authors/david-krevitt.md)
+[David Krevitt](https://docs.getdbt.com/blog/authors/david-krevitt)
 
 Marketing at dbt Labs
 
@@ -57,7 +57,7 @@ In the days before testing your data was commonplace, you often found out that y
 
 ## How to test primary keys with dbt
 
-Today, you can add two simple [dbt tests](../docs/build/data-tests.md) onto your primary keys and feel secure that you are going to catch the vast majority of problems in your data.
+Today, you can add two simple [dbt tests](https://docs.getdbt.com/docs/build/data-tests) onto your primary keys and feel secure that you are going to catch the vast majority of problems in your data.
 
 Not surprisingly, these two tests correspond to the two most common errors found on your primary keys, and are usually the first tests that teams testing data with dbt implement:
 
@@ -152,7 +152,7 @@ If you’re looking for a deeper dive on testing primary keys, definitely check 
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2021-11-29-dbt-production-commands.md)
 

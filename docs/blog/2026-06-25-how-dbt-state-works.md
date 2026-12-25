@@ -4,15 +4,15 @@ On this page
 
 June 25, 2026 · 9 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
-[![Toby Mao](/img/blog/authors/toby-mao.png)](./authors/toby-mao.md)
+[![Toby Mao](/img/blog/authors/toby-mao.png)](https://docs.getdbt.com/blog/authors/toby-mao)
 
-[Toby Mao](./authors/toby-mao.md)
+[Toby Mao](https://docs.getdbt.com/blog/authors/toby-mao)
 
 Director, Engineering at Fivetran
 
@@ -20,7 +20,7 @@ When building a dbt project, you start with the simplest strategy and only add c
 
 dbt State provides more speed, reduced cost, and less complexity all in one. It works wherever you do: dbt Core or Fusion, locally or on any orchestrator you choose. Since it's backed by a new paid service (with a 30 day free trial), you don't need to adopt the whole dbt platform to get these savings. dbt State supersedes state-aware orchestration, which required a dbt platform subscription and moving to Fusion.
 
-The most technically interesting part of this is the query normalization process[1](#user-content-fn-1-689c97) which means running the new [`dbt lint` command](../reference/commands/lint.md?version=2.0) doesn't instantly sign you up for a full rebuild. But before getting into the depths of syntax trees, let's recap what dbt State actually does for an end user.
+The most technically interesting part of this is the query normalization process[1](#user-content-fn-1-689c97) which means running the new [`dbt lint` command](https://docs.getdbt.com/reference/commands/lint?version=2.0) doesn't instantly sign you up for a full rebuild. But before getting into the depths of syntax trees, let's recap what dbt State actually does for an end user.
 
 ## The basic dbt State workflow
 
@@ -67,7 +67,7 @@ dbt State finds the right version of an object, wherever it is. Failing tests ar
 Let's go a bit deeper into how dbt State decides what to do with each node in the DAG. The three big questions are:
 
 * Is there a logic change in the node or any of its parents?
-* Is there fresh data that exceeds the configured [`lag_tolerance`](../reference/resource-configs/lag-tolerance.md)?
+* Is there fresh data that exceeds the configured [`lag_tolerance`](https://docs.getdbt.com/reference/resource-configs/lag-tolerance)?
 * Is there a config change in the node?
 
 ### Query normalization
@@ -89,7 +89,7 @@ Of those options, setting the config is normally the better choice (it applies t
 
 ### Freshness checks
 
-dbt State fetches the last modified time for each [Relation](../reference/dbt-classes.md#relation) in the query. It defaults to using the warehouse's metadata for efficiency, but you can also specify a `loaded_at_field`/`loaded_at_query`.
+dbt State fetches the last modified time for each [Relation](https://docs.getdbt.com/reference/dbt-classes#relation) in the query. It defaults to using the warehouse's metadata for efficiency, but you can also specify a `loaded_at_field`/`loaded_at_query`.
 
 If any of the input Relations are views without a `loaded_at_field`/`loaded_at_query` specified, then State will traverse further upstream until it finds a real table and will use that timestamp.
 
@@ -99,7 +99,7 @@ It sends the freshness information and the query text to the dbt State server to
 
 In a development environment, you probably don't need to re-clone from elsewhere every time fresh data lands. As fast and cheap as it is to clone a model compared to building it from scratch, it's faster and cheaper to do nothing at all.
 
-Put another way, there's a certain amount of *lag* you're willing to *tolerate*, and it's different for different environments. You can express that [`lag_tolerance`](../reference/resource-configs/lag-tolerance.md) as an environment-specific model config:
+Put another way, there's a certain amount of *lag* you're willing to *tolerate*, and it's different for different environments. You can express that [`lag_tolerance`](https://docs.getdbt.com/reference/resource-configs/lag-tolerance) as an environment-specific model config:
 
 ```yaml
 # dbt_project.yml
@@ -117,7 +117,7 @@ By doing that, dbt State won’t consider cloning models until there’s fresh d
 
 ### Configuration changes
 
-Some configs on a model don’t change anything about it in the database, like `meta` or `tags`. Others, like `on_schema_change`, `severity` or `materialization` directly impact the way your model is built when changed. dbt State will only pay attention to the subset of relevant configs. If you have a custom post-hook which updates your tables based on ignored fields ([like this](https://github.com/Montreal-Analytics/dbt-snowflake-utils#snowflake_utilsapply_meta_as_tags-source)), set [`execute_hooks_on_any_reuse`](../reference/resource-configs/execute-hooks-on-any-reuse.md) to true.
+Some configs on a model don’t change anything about it in the database, like `meta` or `tags`. Others, like `on_schema_change`, `severity` or `materialization` directly impact the way your model is built when changed. dbt State will only pay attention to the subset of relevant configs. If you have a custom post-hook which updates your tables based on ignored fields ([like this](https://github.com/Montreal-Analytics/dbt-snowflake-utils#snowflake_utilsapply_meta_as_tags-source)), set [`execute_hooks_on_any_reuse`](https://docs.getdbt.com/reference/resource-configs/execute-hooks-on-any-reuse) to true.
 
 ## Tips for setting up dbt State
 
@@ -139,7 +139,7 @@ flags:
 
 ## Shape the development of dbt State
 
-Using dbt State feels very familiar to the normal way of developing with dbt, but it's also a new way of thinking. The best way to start is by following the [dbt State setup](../docs/deploy/dbt-state-setup.md) guide. After that, if you want to talk about how it's going, share feedback or ask questions, come and find us in [`#dbt-state` on Slack](https://www.getdbt.com/community/join-the-community).
+Using dbt State feels very familiar to the normal way of developing with dbt, but it's also a new way of thinking. The best way to start is by following the [dbt State setup](https://docs.getdbt.com/docs/deploy/dbt-state-setup) guide. After that, if you want to talk about how it's going, share feedback or ask questions, come and find us in [`#dbt-state` on Slack](https://www.getdbt.com/community/join-the-community).
 
 ## Footnotes
 
@@ -147,7 +147,7 @@ Using dbt State feels very familiar to the normal way of developing with dbt, bu
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2026-06-30-wizard-use-cases.md)
 

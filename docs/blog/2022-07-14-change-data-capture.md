@@ -4,9 +4,9 @@ On this page
 
 July 14, 2022 · 15 min read
 
-[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](./authors/grace-goheen.md)
+[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](https://docs.getdbt.com/blog/authors/grace-goheen)
 
-[Grace Goheen](./authors/grace-goheen.md)
+[Grace Goheen](https://docs.getdbt.com/blog/authors/grace-goheen)
 
 Product Manager, dbt Core at dbt Labs
 
@@ -444,7 +444,7 @@ When deciding between the two solutions, you should consider the following:
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-07-20-migrating-from-stored-procs.md)
 

@@ -4,15 +4,15 @@ On this page
 
 March 10, 2022 · 12 min read
 
-[![Sung Won Chung](/img/blog/authors/sung.jpeg)](./authors/sung-chung.md)
+[![Sung Won Chung](/img/blog/authors/sung.jpeg)](https://docs.getdbt.com/blog/authors/sung-chung)
 
-[Sung Won Chung](./authors/sung-chung.md)
+[Sung Won Chung](https://docs.getdbt.com/blog/authors/sung-chung)
 
 Solutions Architect at dbt Labs
 
-[![Izzy Erekson](/img/blog/authors/izzy.jpeg)](./authors/izzy-erekson.md)
+[![Izzy Erekson](/img/blog/authors/izzy.jpeg)](https://docs.getdbt.com/blog/authors/izzy-erekson)
 
-[Izzy Erekson](./authors/izzy-erekson.md)
+[Izzy Erekson](https://docs.getdbt.com/blog/authors/izzy-erekson)
 
 Solutions Architect at dbt Labs
 
@@ -51,7 +51,7 @@ The ML engineer stepped in from here. She was used to doing her statistics and p
 
 ![Image of table with macro names and connector compatibility](/img/blog/2022-02-18-machine-learning-dbt-baton-pass/macro-names.png?v=2 "Image of table with macro names and connector compatibility")Image of table with macro names and connector compatibility
 
-The ML engineer got the preprocessing steps (think: one-hot encoding, feature scaling, imputation) finalized. She used SQL to read the dbt models (tables) into a Jupyter notebook to perform model training. After iterating on the machine learning models and tracking model fit (think: AUC/Precision/Recall (for classification)), she ran the model over dbt-created tables and output the predicted results as a table in the database. To keep documentation clean, she [configured a source](../docs/build/sources.md) within the dbt project to reflect this predicted results table. It wasn’t intuitive, but it was better than leaving it out of dbt docs.
+The ML engineer got the preprocessing steps (think: one-hot encoding, feature scaling, imputation) finalized. She used SQL to read the dbt models (tables) into a Jupyter notebook to perform model training. After iterating on the machine learning models and tracking model fit (think: AUC/Precision/Recall (for classification)), she ran the model over dbt-created tables and output the predicted results as a table in the database. To keep documentation clean, she [configured a source](https://docs.getdbt.com/docs/build/sources) within the dbt project to reflect this predicted results table. It wasn’t intuitive, but it was better than leaving it out of dbt docs.
 
 Finally, she created a dashboard on top of this table to publicize model accuracy over time to end users. To schedule this, we went to the data engineer to string together the above in [Airflow](https://discourse.getdbt.com/t/orchestrating-fivetran-and-dbt-with-airflow/2079) everyday at 8am and called it done.
 
@@ -99,7 +99,7 @@ Gluing together notebooks and dbt isn’t the most elegant experience today. It�
 
 #### How would this change my story?
 
-My ML engineer would know the quality of input data created by dbt before starting machine learning development. I could schedule this notebook in sync with my dbt jobs and know instantly if my **ML model drift is caused by data quality vs. model logic.** Also, I would create a data app (in Hex) where users plug in different input scenarios that feed into the predictive model. Even better, I could track versions of my ML models deployed over time in Modelbit + Hex and deploy ML external functions as [dbt macros](../docs/build/jinja-macros.md) (by the way: how is this not more normal?!).
+My ML engineer would know the quality of input data created by dbt before starting machine learning development. I could schedule this notebook in sync with my dbt jobs and know instantly if my **ML model drift is caused by data quality vs. model logic.** Also, I would create a data app (in Hex) where users plug in different input scenarios that feed into the predictive model. Even better, I could track versions of my ML models deployed over time in Modelbit + Hex and deploy ML external functions as [dbt macros](https://docs.getdbt.com/docs/build/jinja-macros) (by the way: how is this not more normal?!).
 
 ![Image showing the notebook and dbt synchronization](/img/blog/2022-02-18-machine-learning-dbt-baton-pass/notebook-dbt-sync.png?v=2 "Image showing the notebook and dbt synchronization")Image showing the notebook and dbt synchronization
 
@@ -167,7 +167,7 @@ I’m less interested in the tools than understanding if this problem is one we 
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2022-04-05-when-backend-devs-spark-joy.md)
 

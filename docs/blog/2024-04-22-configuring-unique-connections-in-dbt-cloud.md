@@ -4,15 +4,15 @@ On this page
 
 April 22, 2024 · 7 min read
 
-[![Gwen Windflower](/img/blog/authors/gwen-windflower.jpeg)](./authors/gwen-windflower.md)
+[![Gwen Windflower](/img/blog/authors/gwen-windflower.jpeg)](https://docs.getdbt.com/blog/authors/gwen-windflower)
 
-[Gwen Windflower](./authors/gwen-windflower.md)
+[Gwen Windflower](https://docs.getdbt.com/blog/authors/gwen-windflower)
 
 Senior Developer Experience Advocate
 
-dbt Cloud now includes a suite of new features that enable configuring precise and unique connections to data platforms at the environment and user level. These enable more sophisticated setups, like connecting a project to multiple warehouse accounts, first-class support for [staging environments](../docs/deploy/deploy-environments.md#staging-environment), and user-level [overrides for specific dbt versions](../docs/dbt-versions/upgrade-dbt-platform-version.md#override-dbt-version). This gives dbt Cloud developers the features they need to tackle more complex tasks, like Write-Audit-Publish (WAP) workflows and safely testing dbt version upgrades. While you still configure a default connection at the project level and per-developer, you now have tools to get more advanced in a secure way. Soon, dbt Cloud will take this even further allowing multiple connections to be set globally and reused with *global connections*.
+dbt Cloud now includes a suite of new features that enable configuring precise and unique connections to data platforms at the environment and user level. These enable more sophisticated setups, like connecting a project to multiple warehouse accounts, first-class support for [staging environments](https://docs.getdbt.com/docs/deploy/deploy-environments#staging-environment), and user-level [overrides for specific dbt versions](https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version#override-dbt-version). This gives dbt Cloud developers the features they need to tackle more complex tasks, like Write-Audit-Publish (WAP) workflows and safely testing dbt version upgrades. While you still configure a default connection at the project level and per-developer, you now have tools to get more advanced in a secure way. Soon, dbt Cloud will take this even further allowing multiple connections to be set globally and reused with *global connections*.
 
-The first new feature we’re going to look at is called [extended attributes](../docs/dbt-platform-environments.md#extended-attributes).
+The first new feature we’re going to look at is called [extended attributes](https://docs.getdbt.com/docs/dbt-platform-environments#extended-attributes).
 
 ## Profile pick
 
@@ -74,7 +74,7 @@ With this setup, we have a separate account for development work, using individu
 
 Production is then pointed to a *completely separate account* that's only writable from production environment builds and readable from the BI tool.
 
-It’s really that simple. This works with [private connections](../docs/platform/secure/private-connectivity/private-connectivity.md) handling the authentication as well! Again, while we have one project connection that's the *default*, you can now configure unique connections securely *per environment*.
+It’s really that simple. This works with [private connections](https://docs.getdbt.com/docs/platform/secure/private-connectivity/private-connectivity) handling the authentication as well! Again, while we have one project connection that's the *default*, you can now configure unique connections securely *per environment*.
 
 ## All the world a Stage
 
@@ -88,7 +88,7 @@ All you need to do is configure an environment as staging and enable the **Defer
 
 ## Upgrading on a curve
 
-Lastly, let’s consider a more specialized use case. Imagine we have a "tiger team" (consisting of a lone analytics engineer named Dave) tasked with upgrading from dbt version 1.6 to the new **[Latest release track](../docs/dbt-versions/dbt-release-tracks.md)**, to take advantage of new features and performance improvements. We want to keep the rest of the data team being productive in dbt 1.6 for the time being, while enabling Dave to upgrade and do his work with Latest (and greatest) dbt.
+Lastly, let’s consider a more specialized use case. Imagine we have a "tiger team" (consisting of a lone analytics engineer named Dave) tasked with upgrading from dbt version 1.6 to the new **[Latest release track](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks)**, to take advantage of new features and performance improvements. We want to keep the rest of the data team being productive in dbt 1.6 for the time being, while enabling Dave to upgrade and do his work with Latest (and greatest) dbt.
 
 ### Development environment
 
@@ -110,8 +110,8 @@ I encourage you to take these new features for a spin by creating a staging envi
 
 **Tags:**
 
-* [analytics_craft](./tags/analytics-craft.md)
-* [dbt_tutorials](./tags/dbt-tutorials.md)
+* [analytics_craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [dbt_tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2024-05-02-latest-dbt-stability.md)
 

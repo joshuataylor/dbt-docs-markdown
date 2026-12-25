@@ -4,9 +4,9 @@ On this page
 
 December 12, 2023 · 10 min read
 
-[![Jordan Stein](/img/blog/authors/jordan.jpeg)](./authors/jordan-stein.md)
+[![Jordan Stein](/img/blog/authors/jordan.jpeg)](https://docs.getdbt.com/blog/authors/jordan-stein)
 
-[Jordan Stein](./authors/jordan-stein.md)
+[Jordan Stein](https://docs.getdbt.com/blog/authors/jordan-stein)
 
 Product Manager at dbt Labs
 
@@ -90,7 +90,7 @@ The result is access to consistent and governed metrics in the tool our stakehol
 
 **Tags:**
 
-* [dbt Cloud](./tags/dbt-cloud.md)
+* [dbt Cloud](https://docs.getdbt.com/blog/tags/dbt-cloud)
 
 [Newer post](./2023-12-20-integrating-with-dbtcloud.md)
 

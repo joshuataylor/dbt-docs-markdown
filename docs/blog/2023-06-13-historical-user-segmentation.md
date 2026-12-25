@@ -4,9 +4,9 @@ On this page
 
 June 13, 2023 · 13 min read
 
-[![Santiago Jauregui](/img/blog/authors/santiago-jauregui.jpeg)](./authors/santiago-jauregui.md)
+[![Santiago Jauregui](/img/blog/authors/santiago-jauregui.jpeg)](https://docs.getdbt.com/blog/authors/santiago-jauregui)
 
-[Santiago Jauregui](./authors/santiago-jauregui.md)
+[Santiago Jauregui](https://docs.getdbt.com/blog/authors/santiago-jauregui)
 
 Data Analytics Leader at MODO
 
@@ -596,9 +596,9 @@ This design has trade-offs, notably longer build-time and harder explainability.
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [dbt tutorials](./tags/dbt-tutorials.md)
-* [sql magic](./tags/sql-magic.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2023-07-03-data-vault-with-dbt-cloud.md)
 

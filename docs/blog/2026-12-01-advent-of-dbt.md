@@ -4,9 +4,9 @@ On this page
 
 December 1, 2026 · 4 min read
 
-[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
+[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
-[Benoit Perigaud](./authors/benoit-perigaud.md)
+[Benoit Perigaud](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -30,7 +30,7 @@ You need to know a bit of dbt, but day 1 starts with a short tour of the vocabul
 
 ## Day 1: The Note in the Toastie Iron
 
-Today, you build the Old Toastmaster's project for the first time, and you see how dbt v2's [static analysis](../reference/resource-configs/static-analysis.md?version=2) catches a mistake before a single query reaches the database. Two crumbs to find, then the hunt is on.
+Today, you build the Old Toastmaster's project for the first time, and you see how dbt v2's [static analysis](https://docs.getdbt.com/reference/resource-configs/static-analysis?version=2) catches a mistake before a single query reaches the database. Two crumbs to find, then the hunt is on.
 
 [Start day 1](https://dbt-labs.github.io/advent-of-dbt/day-01.html), or read the [Start here](https://dbt-labs.github.io/advent-of-dbt/start-here.html) page first.
 
@@ -38,13 +38,13 @@ Today, you build the Old Toastmaster's project for the first time, and you see h
 
 While you follow Jairko on his quest for the Golden Jaffle, the puzzles also walk you through some of the newer (and less known) features in dbt.
 
-Each day covers one feature. After static analysis on day 1, you'll explore the [dbt Information Schema](../docs/build/dbt-information-schema.md?version=2) to analyze a project, and meet `dbt format` and `dbt lint`, unit tests, column lineage, `dbt check` and dbt-project-evaluator. Later on come the Semantic Layer, dbt Charts, OpenTelemetry, Iceberg catalogs, and more.
+Each day covers one feature. After static analysis on day 1, you'll explore the [dbt Information Schema](https://docs.getdbt.com/docs/build/dbt-information-schema?version=2) to analyze a project, and meet `dbt format` and `dbt lint`, unit tests, column lineage, `dbt check` and dbt-project-evaluator. Later on come the Semantic Layer, dbt Charts, OpenTelemetry, Iceberg catalogs, and more.
 
 ## What you need
 
 Each day has its own instructions. To start, make sure you have:
 
-* dbt v2 installed, version 2.0.13 or later ([how to install it](../docs/local/install-dbt.md?version=2)). Check it with `dbt --version`
+* dbt v2 installed, version 2.0.13 or later ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)). Check it with `dbt --version`
 * `git` installed so you can get the new challenges (or download each day's zip from its page)
 * an IDE where you can see your code and run commands. We recommend VS Code with [the dbt extension](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt) installed, or Cursor with [the same extension](https://open-vsx.org/extension/dbtLabsInc/dbt), but you can also use Zed, nvim etc…
 
@@ -64,7 +64,7 @@ Join #advent-of-dbt in the [dbt Community Slack](https://www.getdbt.com/communit
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2026-12-04-ai-function-guardrails.md)
 

@@ -4,29 +4,29 @@ On this page
 
 November 14, 2023 · 5 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
 You can now specify a Staging environment too!
 
-This blog post was written before dbt Cloud added full support for Staging environments. Now that they exist, you should mark your CI environment as Staging as well. Read more about [Staging environments](../docs/deploy/deploy-environments.md#staging-environment).
+This blog post was written before dbt Cloud added full support for Staging environments. Now that they exist, you should mark your CI environment as Staging as well. Read more about [Staging environments](https://docs.getdbt.com/docs/deploy/deploy-environments#staging-environment).
 
 The Bottom Line:
 
 You should [split your Jobs](#how) across Environments in dbt Cloud based on their purposes (e.g. Production and Staging/CI) and set one environment as Production. This will improve your CI experience and enable you to use dbt Explorer.
 
-[Environmental segmentation](../docs/environments-in-dbt.md) has always been an important part of the analytics engineering workflow:
+[Environmental segmentation](https://docs.getdbt.com/docs/environments-in-dbt) has always been an important part of the analytics engineering workflow:
 
-* When developing new models you can [process a smaller subset of your data](../reference/dbt-jinja-functions/target.md#use-targetname-to-limit-data-in-dev) by using `target.name` or an environment variable.
+* When developing new models you can [process a smaller subset of your data](https://docs.getdbt.com/reference/dbt-jinja-functions/target#use-targetname-to-limit-data-in-dev) by using `target.name` or an environment variable.
 * By building your production-grade models into [a different schema and database](https://docs.getdbt.com/docs/build/custom-schemas#managing-environments), you can experiment in peace without being worried that your changes will accidentally impact downstream users.
 * Using dedicated credentials for production runs, instead of an analytics engineer's individual dev credentials, ensures that things don't break when that long-tenured employee finally hangs up their IDE.
 
 Historically, dbt Cloud required a separate environment for *Development*, but was otherwise unopinionated in how you configured your account. This mostly just worked – as long as you didn't have anything more complex than a CI job mixed in with a couple of production jobs – because important constructs like deferral in CI and documentation were only ever tied to a single job.
 
-But as companies' dbt deployments have grown more complex, it doesn't make sense to assume that a single job is enough anymore. We need to exchange a job-oriented strategy for a more mature and scalable environment-centric view of the world. To support this, a recent change in dbt Cloud enables project administrators to [mark one of their environments as the Production environment](../docs/deploy/deploy-environments.md#set-as-production-environment-beta), just as has long been possible for the Development environment.
+But as companies' dbt deployments have grown more complex, it doesn't make sense to assume that a single job is enough anymore. We need to exchange a job-oriented strategy for a more mature and scalable environment-centric view of the world. To support this, a recent change in dbt Cloud enables project administrators to [mark one of their environments as the Production environment](https://docs.getdbt.com/docs/deploy/deploy-environments#set-as-production-environment-beta), just as has long been possible for the Development environment.
 
 Explicitly separating your Production workloads lets dbt Cloud be smarter with the metadata it creates, and is particularly important for two new features: dbt Explorer and the revised CI workflows.
 
@@ -44,7 +44,7 @@ To avoid this conflation, you need to mark an environment as the Production envi
 
 ## Run Slimmer CI than ever with environment-level deferral
 
-**The old way**: [Slim CI](../guides/set-up-ci.md?step=2) deferred to a single job, and would only detect changes as of that job's last build time.
+**The old way**: [Slim CI](https://docs.getdbt.com/guides/set-up-ci?step=2) deferred to a single job, and would only detect changes as of that job's last build time.
 
 **The new way**: Changes are detected regardless of the job they were deployed in, removing false positives and overbuilding of models in CI.
 
@@ -60,7 +60,7 @@ For most projects, changing from a job-centric to environment-centric approach t
 
 1. Create a new dbt Cloud environment called Staging
 2. For each job that belongs to the Staging environment, edit the job and update its environment
-3. Tick the ["Mark as Production environment" box](../docs/deploy/deploy-environments.md#set-as-production-environment-beta) in your original environment's settings
+3. Tick the ["Mark as Production environment" box](https://docs.getdbt.com/docs/deploy/deploy-environments#set-as-production-environment-beta) in your original environment's settings
 
 ## Conclusion
 
@@ -72,7 +72,7 @@ Take a few minutes to clean up your environments - it'll make all the difference
 
 **Tags:**
 
-* [dbt Cloud](./tags/dbt-cloud.md)
+* [dbt Cloud](https://docs.getdbt.com/blog/tags/dbt-cloud)
 
 [Newer post](./2023-12-12-product-analytics-pipeline-with-dbt-semantic-layer.md)
 

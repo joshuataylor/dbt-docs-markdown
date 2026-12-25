@@ -4,9 +4,9 @@ On this page
 
 May 15, 2022 · 5 min read
 
-[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
+[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
-[Kira Furuichi](./authors/kira-furuichi.md)
+[Kira Furuichi](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
 Technical Writer at dbt Labs
 
@@ -85,7 +85,7 @@ Extract is a consistent, helpful, and straightforward function–what more could
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2022-05-17-stakeholder-friendly-model-names.md)
 

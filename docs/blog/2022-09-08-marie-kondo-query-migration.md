@@ -4,9 +4,9 @@ On this page
 
 September 8, 2022 · 11 min read
 
-[![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](./authors/lauren-benezra.md)
+[![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](https://docs.getdbt.com/blog/authors/lauren-benezra)
 
-[Lauren Benezra](./authors/lauren-benezra.md)
+[Lauren Benezra](https://docs.getdbt.com/blog/authors/lauren-benezra)
 
 Analytics Engineer at dbt Labs
 
@@ -108,13 +108,13 @@ Here are a few things to look for:
 
 ## Steps 4 & 5: Tidy by category and follow the right order—upstream to downstream
 
-We are ready to unpack our kitchen. Use your design as a guideline for [modularization](../best-practices/how-we-structure/1-guide-overview.md).
+We are ready to unpack our kitchen. Use your design as a guideline for [modularization](https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview).
 
 * Build your staging tables first, and then your intermediate tables in your pre-planned buckets.
 * Important, reusable joins that are performed in the final query should be moved upstream into their own modular models, as well as any joins that are repeated in your query.
 * Remember that you don’t want to make these intermediate tables *too* specific. Don’t apply filters if it causes the model to be consumable by only one query downstream. If you do this, you aren’t creating a scalable project, you’re just recreating the same issue as your original query, but spread amongst multiple models, which will be hard to untangle later.
 
-Your final query should be concretely defined — is it a fact or dimension table? Is it a report table? What are the stepping stones to get there? What’s the most performant way to [materialize](../docs/build/materializations.md)?
+Your final query should be concretely defined — is it a fact or dimension table? Is it a report table? What are the stepping stones to get there? What’s the most performant way to [materialize](https://docs.getdbt.com/docs/build/materializations)?
 
 Build with the goal to scale — when might you need these intermediate models again? Will you need to repeat the same joins? Hopefully you’ve designed with enough intention to know the answer to that last one is “no.” Avoid repeating joins!
 
@@ -133,7 +133,7 @@ If your answer is yes to these questions, you’ve sparked JOY. Well done friend
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-09-13-the-case-against-git-cherry-picking.md)
 

@@ -4,15 +4,15 @@ On this page
 
 May 28, 2025 · 15 min read
 
-[![Jeremy Cohen](/img/blog/authors/jerco.png)](./authors/jeremy-cohen.md)
+[![Jeremy Cohen](/img/blog/authors/jerco.png)](https://docs.getdbt.com/blog/authors/jeremy-cohen)
 
-[Jeremy Cohen](./authors/jeremy-cohen.md)
+[Jeremy Cohen](https://docs.getdbt.com/blog/authors/jeremy-cohen)
 
 Principal Product Manager at dbt Labs
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -83,7 +83,7 @@ The short answer: Fusion's new adapter format could be extended to support commu
 
 The longer answer: Fusion now downloads necessary drivers (part of the adapter stack) on-demand. This dynamic linking requires the drivers to be signed by dbt Labs, meaning that we need to have a system in place to review contributions of new drivers and ensure their security.
 
-In the meantime, if you want to migrate a supported project to the dbt Fusion engine but have a dependency on another project using a custom adapter, you can use a [Hybrid project](../docs/deploy/hybrid-setup.md) to have dbt v1 execute the unsupported part of the pipeline and then publish artifacts for downstream projects to consume.
+In the meantime, if you want to migrate a supported project to the dbt Fusion engine but have a dependency on another project using a custom adapter, you can use a [Hybrid project](https://docs.getdbt.com/docs/deploy/hybrid-setup) to have dbt v1 execute the unsupported part of the pipeline and then publish artifacts for downstream projects to consume.
 
 ## Requirement for GA: Feature coverage
 
@@ -159,7 +159,7 @@ Invocations powered by the dbt Fusion engine are already significantly faster th
 If you do some benchmarking, we're particularly interested in any situations where Fusion "pauses" on a single file for a couple of seconds. Some other things to keep in mind:
 
 * Writing very large manifests is pretty slow, no matter what. Try including `--no-write-json`. We're wondering whether it makes sense to have a trimmed-down manifest by default. What do you think?
-* The `dbt compile` command involves more work in Fusion than in dbt Core, because it's doing full SQL validation. To compare *just* the SQL rendering step (the equivalent of dbt Core's `compile` command), you can try [turning off static analysis](../docs/build/about-static-analysis.md) with the CLI flag `--static-analysis off`.
+* The `dbt compile` command involves more work in Fusion than in dbt Core, because it's doing full SQL validation. To compare *just* the SQL rendering step (the equivalent of dbt Core's `compile` command), you can try [turning off static analysis](https://docs.getdbt.com/docs/build/about-static-analysis) with the CLI flag `--static-analysis off`.
 
 As a sign of what's possible, take note of the incremental recompilation used to provide real-time feedback in the VS Code extension.
 
@@ -186,7 +186,7 @@ The path to GA for Fusion is a Community-wide effort. We want to hear from you, 
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-05-28-dbt-fusion-engine-components.md)
 

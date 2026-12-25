@@ -4,15 +4,15 @@ On this page
 
 February 5, 2026 · 15 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
-[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
+[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](https://docs.getdbt.com/blog/authors/jason-ganz)
 
-[Jason Ganz](./authors/jason-ganz.md)
+[Jason Ganz](https://docs.getdbt.com/blog/authors/jason-ganz)
 
 Director of Community, Developer Experience & AI at dbt Labs
 
@@ -140,7 +140,7 @@ Skills can also evolve at a faster pace than frontier AI model releases, making 
 
 ### Skills protect against plausible but incorrect output
 
-If you ask an LLM to add some tests to your model, it might add an `accepted values` test. dbt’s documentation on `accepted_values` tests [contains an example](../reference/resource-properties/data-tests.md#accepted_values) saying that the right values on an `order_status` column are `['placed', 'shipped', 'completed', 'returned']`, and we’ve seen some models replicate this or otherwise hallucinate potential column values.
+If you ask an LLM to add some tests to your model, it might add an `accepted values` test. dbt’s documentation on `accepted_values` tests [contains an example](https://docs.getdbt.com/reference/resource-properties/data-tests#accepted_values) saying that the right values on an `order_status` column are `['placed', 'shipped', 'completed', 'returned']`, and we’ve seen some models replicate this or otherwise hallucinate potential column values.
 
 With a skill, you can instruct the agent to **preview the data before writing tests** to ensure that the output matches the real data in your warehouse.
 
@@ -238,8 +238,8 @@ The best way to stay involved is to share what you're discovering in [#topic-age
 
 **Tags:**
 
-* [ai](./tags/ai.md)
-* [data_ecosystem](./tags/data-ecosystem.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
+* [data_ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2026-03-26-catalog-linked-databases.md)
 

@@ -4,9 +4,9 @@ On this page
 
 January 21, 2025 Â· 4 min read
 
-[![Mark Wan](/img/blog/authors/mwan.png)](./authors/mark-wan.md)
+[![Mark Wan](/img/blog/authors/mwan.png)](https://docs.getdbt.com/blog/authors/mark-wan)
 
-[Mark Wan](./authors/mark-wan.md)
+[Mark Wan](https://docs.getdbt.com/blog/authors/mark-wan)
 
 Senior Solutions Architect at dbt Labs
 
@@ -65,8 +65,8 @@ dbt Cloud is like having that design-and-build firm for your data pipelines. Itâ
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [data_ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [data_ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-01-23-the-levels-of-sql-comprehension.md)
 

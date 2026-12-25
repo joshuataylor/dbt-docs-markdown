@@ -4,9 +4,9 @@ On this page
 
 January 15, 2024 · 8 min read
 
-[![Euan Johnston](/img/blog/authors/ejohnston.png)](./authors/euan-johnston.md)
+[![Euan Johnston](/img/blog/authors/ejohnston.png)](https://docs.getdbt.com/blog/authors/euan-johnston)
 
-[Euan Johnston](./authors/euan-johnston.md)
+[Euan Johnston](https://docs.getdbt.com/blog/authors/euan-johnston)
 
 Freelance Business Intelligence manager
 

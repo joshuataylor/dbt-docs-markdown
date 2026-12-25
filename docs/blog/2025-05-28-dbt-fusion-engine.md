@@ -4,9 +4,9 @@ On this page
 
 May 28, 2025 · 11 min read
 
-[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
+[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](https://docs.getdbt.com/blog/authors/jason-ganz)
 
-[Jason Ganz](./authors/jason-ganz.md)
+[Jason Ganz](https://docs.getdbt.com/blog/authors/jason-ganz)
 
 Director of Community, Developer Experience & AI at dbt Labs
 
@@ -14,9 +14,9 @@ Director of Community, Developer Experience & AI at dbt Labs
 
 * dbt’s familiar authoring layer remains unchanged, but the execution engine beneath it is completely new.
 * The new engine is called the dbt Fusion engine — rewritten from the ground up in Rust based on technology [from SDF](https://www.getdbt.com/blog/dbt-labs-acquires-sdf-labs). The dbt Fusion engine is substantially faster than dbt Core and has built in [SQL comprehension technology](./2025-01-23-the-levels-of-sql-comprehension.md) to power the next generation of analytics engineering workflows.
-* The dbt Fusion engine is currently in beta. You can try it today if you use Snowflake — with additional adapters coming starting in early June. Review our [path to general availability](./2025-05-28-dbt-fusion-engine-path-to-ga.md) (GA) and [try the quickstart](../guides/dbt.md).
+* The dbt Fusion engine is currently in beta. You can try it today if you use Snowflake — with additional adapters coming starting in early June. Review our [path to general availability](./2025-05-28-dbt-fusion-engine-path-to-ga.md) (GA) and [try the quickstart](https://docs.getdbt.com/guides/dbt).
 * **You do not need to be a dbt Labs customer to use Fusion - dbt Core users can adopt the dbt Fusion engine today for free in your local environment.**
-* You can use dbt v2 with the [new dbt VS Code extension](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt), [directly with the CLI](../docs/local/install-dbt.md?version=2), or [with dbt Studio](../docs/dbt-versions/upgrade-dbt-platform-version.md#dbt-fusion-engine).
+* You can use dbt v2 with the [new dbt VS Code extension](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt), [directly with the CLI](https://docs.getdbt.com/docs/local/install-dbt?version=2), or [with dbt Studio](https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version#dbt-fusion-engine).
 * This is the beginning of a new era for analytics engineering. For a glimpse into what the Fusion engine is going to enable over the next 1 to 2 years, [read this post](https://getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine).
 
 Since its introduction in 2016, dbt has paved the way for the analytics engineering revolution. Teams worldwide have moved from ad hoc processes running customized SQL scripts into a mature analytics workflow based on the [dbt viewpoint](https://docs.getdbt.com/community/resources/viewpoint). dbt enables data practitioners to *work like software engineers*, building their analytics code as an asset to ship trusted data products faster.
@@ -133,13 +133,13 @@ The VS Code extension is one of our first product experiences exclusively powere
 
 The dbt Fusion engine is currently in beta. We've written [a separate post](./2025-05-28-dbt-fusion-engine-path-to-ga.md) describing the path to Fusion's final release, and how you can see if your project is compatible today.
 
-Whether or not you can move your existing project to Fusion today, you can jump into the VS Code extension [using our quickstart](../guides/dbt.md) to try get a feeling for what's ahead.
+Whether or not you can move your existing project to Fusion today, you can jump into the VS Code extension [using our quickstart](https://docs.getdbt.com/guides/dbt) to try get a feeling for what's ahead.
 
-* **dbt customers:** Over the coming weeks, in projects eligible to start using Fusion, you’ll see a toggle in your account or receive a message from your account team. From there, [you can activate Fusion for your environments](../docs/dbt-versions/upgrade-dbt-platform-version.md#dbt-fusion-engine).
-* **To use the VS Code extension:** [Install the "dbt" extension](../docs/install-dbt-extension.md) directly from the marketplace for automated setup and head to the quickstart. This will also automatically install the Fusion-powered CLI for you.
-* **To use the dbt platform CLI powered by dbt v2:** Simply [install Fusion](../docs/local/install-dbt.md?version=2)
+* **dbt customers:** Over the coming weeks, in projects eligible to start using Fusion, you’ll see a toggle in your account or receive a message from your account team. From there, [you can activate Fusion for your environments](https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version#dbt-fusion-engine).
+* **To use the VS Code extension:** [Install the "dbt" extension](https://docs.getdbt.com/docs/install-dbt-extension) directly from the marketplace for automated setup and head to the quickstart. This will also automatically install the Fusion-powered CLI for you.
+* **To use the dbt platform CLI powered by dbt v2:** Simply [install Fusion](https://docs.getdbt.com/docs/local/install-dbt?version=2)
 
-*If you are looking to migrate an existing project to Fusion, see the [migration guide](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md) — as well as the [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) helper, which automatically addresses many of the changes needed to migrate to Fusion.*
+*If you are looking to migrate an existing project to Fusion, see the [migration guide](https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) — as well as the [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) helper, which automatically addresses many of the changes needed to migrate to Fusion.*
 
 ***
 
@@ -153,15 +153,15 @@ We’re excited to work with the Community on the evolution of Fusion. If you’
 
 So get involved!
 
-* Try out [the Fusion quickstart](../guides/dbt.md)
+* Try out [the Fusion quickstart](https://docs.getdbt.com/guides/dbt)
 * [Open up a GitHub issue in `dbt-fusion`](https://github.com/dbt-labs/dbt-fusion/issues) to report a bug or participate in the path to GA
 * Join us [on Slack](https://www.getdbt.com/community/join-the-community) in #dbt-fusion-engine and share your thoughts or questions
 * Head to an [in-person dbt Meetup](https://www.meetup.com/pro/dbt/) — we’re hosting the dbt World Circuit 🏎️ around the world where you can and come talk to one of us about Fusion!
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-05-28-dbt-fusion-engine-path-to-ga.md)
 

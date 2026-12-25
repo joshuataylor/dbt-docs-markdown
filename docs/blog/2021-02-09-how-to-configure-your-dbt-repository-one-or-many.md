@@ -4,9 +4,9 @@ On this page
 
 February 9, 2021 · 8 min read
 
-[![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
+[![Amy Chen](/img/blog/authors/achen.png)](https://docs.getdbt.com/blog/authors/amy-chen)
 
-[Amy Chen](./authors/amy-chen.md)
+[Amy Chen](https://docs.getdbt.com/blog/authors/amy-chen)
 
 Product Manager at dbt Labs
 
@@ -105,7 +105,7 @@ What doesn’t go into that shared repository?
 * Maintaining downstream dependencies of macros and models. There is a need to create a CI/CD process that assures changes in the shared repository will not negatively impact the downstream repositories. It’s possible that you will have to introduce [semantic versioning](https://en.wikipedia.org/wiki/Software_versioning) to mitigate miscommunication about breaking changes.
 * Incomplete lineage/documentation for objects not the shared repository
 
-This is the option I recommend the most when one must stray away from Option 2. This follows our [dbt viewpoint](../community/resources/viewpoint.md#analytics-is-collaborative) the best in terms of dry code and collaboration as opposed to Option 3 & 4.
+This is the option I recommend the most when one must stray away from Option 2. This follows our [dbt viewpoint](https://docs.getdbt.com/community/resources/viewpoint#analytics-is-collaborative) the best in terms of dry code and collaboration as opposed to Option 3 & 4.
 
 ## Option 3: Completely Separate Repositories
 
@@ -161,11 +161,11 @@ All of the above configurations “work”. And as detailed, they each solve for
 2. Figure out what may be a pain point in the future and try to plan for it from the beginning.
 3. Don’t over-complicate things until you have the right reason. As I said in my Coalesce talk: **don’t drag your skeletons from one closet to another** 💀!
 
-**Note:** Our attempt in writing guides like this and [How we structure our dbt projects](../best-practices/how-we-structure/1-guide-overview.md) aren’t to try to convince you that our way is right; it is to hopefully save you the hundreds of hours it has taken us to form those opinions!
+**Note:** Our attempt in writing guides like this and [How we structure our dbt projects](https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview) aren’t to try to convince you that our way is right; it is to hopefully save you the hundreds of hours it has taken us to form those opinions!
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2021-09-15-dbt-product-update-2021-september.md)
 

@@ -4,9 +4,9 @@ On this page
 
 May 8, 2022 · 5 min read
 
-[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
+[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
-[Kira Furuichi](./authors/kira-furuichi.md)
+[Kira Furuichi](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
 Technical Writer at dbt Labs
 
@@ -82,7 +82,7 @@ Thank you COALESCE for always finding our moments of emptiness, and filling them
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2022-05-11-lower-sql-love-letter.md)
 

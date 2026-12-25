@@ -4,9 +4,9 @@ On this page
 
 September 15, 2021 · 7 min read
 
-[![Lauren Craigie](/img/blog/authors/craigie.png)](./authors/lauren-craigie.md)
+[![Lauren Craigie](/img/blog/authors/craigie.png)](https://docs.getdbt.com/blog/authors/lauren-craigie)
 
-[Lauren Craigie](./authors/lauren-craigie.md)
+[Lauren Craigie](https://docs.getdbt.com/blog/authors/lauren-craigie)
 
 Product Marketing at dbt Labs
 
@@ -17,7 +17,7 @@ It's been a few years since dbt-core turned 1.0! Since then, we've committed to 
 In 2024, we're taking this promise further by:
 
 * Stabilizing interfaces for everyone — adapter maintainers, metadata consumers, and (of course) people writing dbt code everywhere — as discussed in [our November 2023 roadmap update](https://github.com/dbt-labs/dbt/blob/main/docs/roadmap/2023-11-dbt-tng.md).
-* Introducing [Release tracks](../docs/dbt-versions/dbt-release-tracks.md) (formerly known as Versionless) to dbt Cloud. No more manual upgrades and no need for *a second sandbox project* just to try out new features in development. For more details, refer to [Upgrade Core version in Cloud](../docs/dbt-versions/upgrade-dbt-platform-version.md).
+* Introducing [Release tracks](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks) (formerly known as Versionless) to dbt Cloud. No more manual upgrades and no need for *a second sandbox project* just to try out new features in development. For more details, refer to [Upgrade Core version in Cloud](https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version).
 
 We're leaving the rest of this post as is, so we can all remember how it used to be. Enjoy a stroll down memory lane.
 

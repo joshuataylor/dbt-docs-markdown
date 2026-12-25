@@ -4,9 +4,9 @@ On this page
 
 July 13, 2022 · 6 min read
 
-[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
+[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
-[Kira Furuichi](./authors/kira-furuichi.md)
+[Kira Furuichi](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
 Technical Writer at dbt Labs
 
@@ -90,7 +90,7 @@ Under the hood, this macro is taking your inputs and creating the appropriate SQ
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2022-07-13-date-trunc-sql.md)
 

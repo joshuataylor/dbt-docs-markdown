@@ -4,9 +4,9 @@ On this page
 
 November 29, 2021 · 20 min read
 
-[![Ross Turk](/img/blog/authors/ross-turk.png)](./authors/ross-turk.md)
+[![Ross Turk](/img/blog/authors/ross-turk.png)](https://docs.getdbt.com/blog/authors/ross-turk)
 
-[Ross Turk](./authors/ross-turk.md)
+[Ross Turk](https://docs.getdbt.com/blog/authors/ross-turk)
 
 VP Marketing at Datakin
 
@@ -666,7 +666,7 @@ To view the entire thing (including a Dockerfile I use to containerize it all) c
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2021-11-29-dbt-airflow-spiritual-alignment.md)
 

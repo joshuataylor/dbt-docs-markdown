@@ -4,9 +4,9 @@ On this page
 
 May 2, 2023 · 17 min read
 
-[![Sterling Paramore](/img/blog/authors/sterling-paramore.png)](./authors/sterling-paramore.md)
+[![Sterling Paramore](/img/blog/authors/sterling-paramore.png)](https://docs.getdbt.com/blog/authors/sterling-paramore)
 
-[Sterling Paramore](./authors/sterling-paramore.md)
+[Sterling Paramore](https://docs.getdbt.com/blog/authors/sterling-paramore)
 
 Sr Staff Data Engineer at Mainspring Energy
 
@@ -638,7 +638,7 @@ If you have any questions or comments, please reach out to me by commenting on t
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-05-17-generating-dynamic-docs-dbt.md)
 

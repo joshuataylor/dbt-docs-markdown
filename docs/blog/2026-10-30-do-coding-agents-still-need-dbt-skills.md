@@ -4,9 +4,9 @@ On this page
 
 October 30, 2026 · 20 min read
 
-[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](./authors/alex-noonan.md)
+[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](https://docs.getdbt.com/blog/authors/alex-noonan)
 
-[Alex Noonan](./authors/alex-noonan.md)
+[Alex Noonan](https://docs.getdbt.com/blog/authors/alex-noonan)
 
 Senior Developer Experience Advocate
 
@@ -194,7 +194,7 @@ Framework knowledge isn't worthless, and the dbt agent skills will keep covering
 
 **Tags:**
 
-* [ai](./tags/ai.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
 
 [Newer post](./2026-11-15-checklist-get-the-most-from-dbt-state.md)
 

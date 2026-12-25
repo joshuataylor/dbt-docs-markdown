@@ -4,9 +4,9 @@ On this page
 
 July 20, 2022 · 11 min read
 
-[![Matt Winkler](/img/blog/authors/matt-winkler.jpeg)](./authors/matt-winkler.md)
+[![Matt Winkler](/img/blog/authors/matt-winkler.jpeg)](https://docs.getdbt.com/blog/authors/matt-winkler)
 
-[Matt Winkler](./authors/matt-winkler.md)
+[Matt Winkler](https://docs.getdbt.com/blog/authors/matt-winkler)
 
 Senior Solutions Architect at dbt Labs
 
@@ -77,10 +77,10 @@ In general, we've found that the recipe presented below is an effective conversi
 1. Map data flows in the stored procedure
 2. Identify raw source data
 3. Create a staging layer on top of raw sources for initial data transformations such as data type casting, renaming, etc.
-4. Replace hard-coded table references with dbt [source()](../docs/build/sources.md) and [ref()](https://docs.getdbt.com/reference/dbt-jinja-functions/ref) statements. This enables 1) ensuring things are run in the right order and 2) automatic documentation!
+4. Replace hard-coded table references with dbt [source()](https://docs.getdbt.com/docs/build/sources) and [ref()](https://docs.getdbt.com/reference/dbt-jinja-functions/ref) statements. This enables 1) ensuring things are run in the right order and 2) automatic documentation!
 5. Map INSERTS and UPDATES in the stored procedure to SELECT in dbt models
 6. Map DELETES in the stored procedure to WHERE filters in dbt models
-7. If necessary, use [variables](../docs/build/project-variables.md) in dbt to dynamically assign values at runtime, similar to arguments passed to a stored procedure.
+7. If necessary, use [variables](https://docs.getdbt.com/docs/build/project-variables) in dbt to dynamically assign values at runtime, similar to arguments passed to a stored procedure.
 8. Iterate on your process to refine the dbt [DAG](https://docs.getdbt.com/docs/introduction#what-makes-dbt-so-powerful) further. You could continue optimizing forever, but typically we find a good stopping point when the outputs from the stored procedure and final dbt models are at parity.
 
 Sometimes, we find ourselves confronted with code that’s so complex, the end user isn’t able to understand exactly what it’s doing. In these cases, it may not be possible to perform an apples-to-apples mapping of the process embedded in the original stored procedure, and it’s actually more efficient to scrap the whole thing and focus on working backwards to reproduce the desired output in dbt. Note the section on auditing results below as a key success driver in this situation.
@@ -284,7 +284,7 @@ dbt Labs has developed a number of related resources you can use to learn more a
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-07-26-configuring-grants.md)
 

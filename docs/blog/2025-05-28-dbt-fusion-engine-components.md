@@ -4,15 +4,15 @@ On this page
 
 May 28, 2025 · 11 min read
 
-[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
+[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](https://docs.getdbt.com/blog/authors/jason-ganz)
 
-[Jason Ganz](./authors/jason-ganz.md)
+[Jason Ganz](https://docs.getdbt.com/blog/authors/jason-ganz)
 
 Director of Community, Developer Experience & AI at dbt Labs
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -64,7 +64,7 @@ As long as you comply with the [three restrictions in ELv2](http://www.getdbt.co
 
 Artifact type: Precompiled binary
 
-How to access: download following the instructions [here](../docs/local/install-dbt.md?version=2)
+How to access: download following the instructions [here](https://docs.getdbt.com/docs/local/install-dbt?version=2)
 
 License: ELv2
 
@@ -85,7 +85,7 @@ As long as you comply with the three restrictions in ELv2,
 
 Artifact type: Precompiled binary and managed service
 
-Available at: [Download binary](../docs/local/install-dbt.md?version=2) and [sign up for the service](http://getdbt.com/signup)
+Available at: [Download binary](https://docs.getdbt.com/docs/local/install-dbt?version=2) and [sign up for the service](http://getdbt.com/signup)
 
 License: ELv2 (binary) and Proprietary (service)
 
@@ -186,7 +186,7 @@ dbt-jinja is the most feature-complete implementation of Jinja in Rust, and is a
 
 ## How do I engage with these components?
 
-Our [Contributors' Principles](../community/resources/contributor-expectations.md) remain: Building dbt is a team sport!
+Our [Contributors' Principles](https://docs.getdbt.com/community/resources/contributor-expectations) remain: Building dbt is a team sport!
 
 * If you want to open a PR against publicly-viewable code, you can.
 * If you want to open issues describing bugs during the Fusion engine's beta period, you can. (This is probably one of the highest-leverage things you can do!)
@@ -199,8 +199,8 @@ If you need a hand wrapping your head around any of these new components, drop b
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-06-25-vscode-extension-experience.md)
 

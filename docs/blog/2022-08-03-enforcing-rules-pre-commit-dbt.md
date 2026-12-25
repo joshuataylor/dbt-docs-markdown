@@ -4,9 +4,9 @@ On this page
 
 August 3, 2022 · 14 min read
 
-[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
+[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
-[Benoit Perigaud](./authors/benoit-perigaud.md)
+[Benoit Perigaud](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -360,7 +360,7 @@ If you have any questions about this process or want to share how you are using 
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-08-18-how-we-shaved-90-minutes-off-model.md)
 

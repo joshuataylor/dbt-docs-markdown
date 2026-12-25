@@ -4,9 +4,9 @@ On this page
 
 September 16, 2026 · 14 min read
 
-[![Stephen Thibeault](/img/blog/authors/stephen-thibeault.png)](./authors/stephen-thibeault.md)
+[![Stephen Thibeault](/img/blog/authors/stephen-thibeault.png)](https://docs.getdbt.com/blog/authors/stephen-thibeault)
 
-[Stephen Thibeault](./authors/stephen-thibeault.md)
+[Stephen Thibeault](https://docs.getdbt.com/blog/authors/stephen-thibeault)
 
 Senior Resident Architect
 
@@ -200,9 +200,9 @@ The fastest way to shape where this goes is to get your hands on it. What have y
 
 **Tags:**
 
-* [ai](./tags/ai.md)
-* [context engineering](./tags/context-engineering.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
+* [context engineering](https://docs.getdbt.com/blog/tags/context-engineering)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2026-10-14-wizard-agent-harness.md)
 

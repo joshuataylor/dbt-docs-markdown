@@ -4,27 +4,27 @@ On this page
 
 October 14, 2026 · 17 min read
 
-[![Jason Lin](/img/blog/authors/jason-lin.jpg)](./authors/jason-lin.md)
+[![Jason Lin](/img/blog/authors/jason-lin.jpg)](https://docs.getdbt.com/blog/authors/jason-lin)
 
-[Jason Lin](./authors/jason-lin.md)
+[Jason Lin](https://docs.getdbt.com/blog/authors/jason-lin)
 
 Senior Software Engineer
 
-[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](./authors/alex-noonan.md)
+[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](https://docs.getdbt.com/blog/authors/alex-noonan)
 
-[Alex Noonan](./authors/alex-noonan.md)
+[Alex Noonan](https://docs.getdbt.com/blog/authors/alex-noonan)
 
 Senior Developer Experience Advocate
 
-[![Sam Ferguson](/img/blog/authors/sam-ferguson.jpg)](./authors/sam-ferguson.md)
+[![Sam Ferguson](/img/blog/authors/sam-ferguson.jpg)](https://docs.getdbt.com/blog/authors/sam-ferguson)
 
-[Sam Ferguson](./authors/sam-ferguson.md)
+[Sam Ferguson](https://docs.getdbt.com/blog/authors/sam-ferguson)
 
 Staff Product Designer
 
-Ask an analytics engineer to rename a column and they won't start with the SQL. They'll check what reads it downstream, which tests and dashboards will break, build only what changed, and compare the data before anyone reviews it. The [dbt MCP server](../docs/dbt-ai/about-mcp.md) and [agent skills](./2026-02-05-dbt-agent-skills.md) can teach a coding agent those steps, but they can't make sure it follows them every time, builds on what's changed, or shows you the data diff before you review the changes.
+Ask an analytics engineer to rename a column and they won't start with the SQL. They'll check what reads it downstream, which tests and dashboards will break, build only what changed, and compare the data before anyone reviews it. The [dbt MCP server](https://docs.getdbt.com/docs/dbt-ai/about-mcp) and [agent skills](./2026-02-05-dbt-agent-skills.md) can teach a coding agent those steps, but they can't make sure it follows them every time, builds on what's changed, or shows you the data diff before you review the changes.
 
-We built [dbt Wizard](../docs/platform/wizard-overview.md) around a different idea. Wizard works like an analytics engineer: it thinks in DAGs, tests and fixes its own work, and keeps you in flow, so you review a working change instead of a first draft. None of that comes from the model; it comes from the harness, workflows, and UX we built around it.
+We built [dbt Wizard](https://docs.getdbt.com/docs/platform/wizard-overview) around a different idea. Wizard works like an analytics engineer: it thinks in DAGs, tests and fixes its own work, and keeps you in flow, so you review a working change instead of a first draft. None of that comes from the model; it comes from the harness, workflows, and UX we built around it.
 
 Try Wizard Desktop
 
@@ -50,7 +50,7 @@ Wizard's harness is built in layers: metadata and context, tools, skills and mem
 
 ## Validation in the loop
 
-As agents generate more and more code, validating the correctness of code changes and outputs becomes paramount to building reliable systems quickly. That's why Wizard ships with a dbt-native [validation loop](../docs/dbt-ai/wizard-how-it-works.md#validation-loop-mechanics) out of the box.
+As agents generate more and more code, validating the correctness of code changes and outputs becomes paramount to building reliable systems quickly. That's why Wizard ships with a dbt-native [validation loop](https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works#validation-loop-mechanics) out of the box.
 
 ### Catching errors before you see them
 
@@ -60,14 +60,14 @@ Wizard validates in two stages.
 
 * When the change is ready, Wizard summarizes what it did and proposes a validation scope. How validation runs depends on where you use Wizard:
 
-  * [Wizard Desktop](https://www.getdbt.com/wizard-desktop-waitlist) and [CLI](../docs/dbt-ai/wizard-cli.md): Choose the validation depth, from a quick compile-and-test check to a full prod-vs-dev comparison. In Desktop, start from the **Validation** panel. A dedicated validation agent runs builds and tests only for the models you approved. It won't widen the selection, change targets, or do a [full refresh](../reference/resource-configs/full_refresh.md).
-  * [dbt platform](../docs/platform/wizard-platform.md): Wizard takes a simpler, more proactive approach. Wizard decides which commands to run to validate its changes and runs them automatically if you've already approved them.
+  * [Wizard Desktop](https://www.getdbt.com/wizard-desktop-waitlist) and [CLI](https://docs.getdbt.com/docs/dbt-ai/wizard-cli): Choose the validation depth, from a quick compile-and-test check to a full prod-vs-dev comparison. In Desktop, start from the **Validation** panel. A dedicated validation agent runs builds and tests only for the models you approved. It won't widen the selection, change targets, or do a [full refresh](https://docs.getdbt.com/reference/resource-configs/full_refresh).
+  * [dbt platform](https://docs.getdbt.com/docs/platform/wizard-platform): Wizard takes a simpler, more proactive approach. Wizard decides which commands to run to validate its changes and runs them automatically if you've already approved them.
 
 ![A Wizard validation plan at the Medium depth: compile and lint, materialize, test, and build downstream dependents for the models in scope, with automatic deferral.](/img/blog/2026-10-14-wizard-agent-harness/wizard-validation-plan.png?v=2 "A Wizard validation plan at the Medium depth: compile and lint, materialize, test, and build downstream dependents for the models in scope, with automatic deferral.")A Wizard validation plan at the Medium depth: compile and lint, materialize, test, and build downstream dependents for the models in scope, with automatic deferral.
 
 If any check fails, the harness routes that failure back into the model as context, the model revises, and the loop runs again.
 
-The core idea is that the model writes something, dbt gives it real compiler and test feedback (bonus if you're using [static analysis](../reference/resource-configs/static-analysis.md)), and the harness manages that feedback cycle before a human ever sees the result. Humans can then review output that has already survived compilation and validation, not a first draft.
+The core idea is that the model writes something, dbt gives it real compiler and test feedback (bonus if you're using [static analysis](https://docs.getdbt.com/reference/resource-configs/static-analysis)), and the harness manages that feedback cycle before a human ever sees the result. Humans can then review output that has already survived compilation and validation, not a first draft.
 
 ### Keeping warehouse costs down
 
@@ -77,9 +77,9 @@ Another reason the validation loop is a first-class citizen in the agent lifecyc
 
 To avoid this behavior, Wizard routes every dbt command through its own tools instead of the shell, applies deferral automatically, and keeps validation runs to the approved scope.
 
-[Deferral](../docs/platform/about-defer.md) is an extremely powerful feature, and Wizard gives it first-class support. If you're working on a model three layers deep in your DAG and the agent rebuilds every upstream dependency in your dev environment, you're burning warehouse compute and time for no reason, and running certain commands could end up doing that several times per task. Wizard builds only the dev objects it needs and defers unchanged upstream models to production state. Where it helps, it also compares dev and prod behavior and checks downstream impact.
+[Deferral](https://docs.getdbt.com/docs/platform/about-defer) is an extremely powerful feature, and Wizard gives it first-class support. If you're working on a model three layers deep in your DAG and the agent rebuilds every upstream dependency in your dev environment, you're burning warehouse compute and time for no reason, and running certain commands could end up doing that several times per task. Wizard builds only the dev objects it needs and defers unchanged upstream models to production state. Where it helps, it also compares dev and prod behavior and checks downstream impact.
 
-Wizard [handles deferral for you](../docs/dbt-ai/wizard-how-it-works.md#deferral-and-state) by default, and it also works with [dbt State](../docs/deploy/dbt-state-about.md) or a manual setup if you already have one. Either way, validation runs against realistic state without the cost of a full rebuild.
+Wizard [handles deferral for you](https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works#deferral-and-state) by default, and it also works with [dbt State](https://docs.getdbt.com/docs/deploy/dbt-state-about) or a manual setup if you already have one. Either way, validation runs against realistic state without the cost of a full rebuild.
 
 ![How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.](/img/blog/2026-10-14-wizard-agent-harness/wizard-deferral-animation.gif?v=2 "How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.")How Wizard uses deferral: after an agent edits fct_orders, rebuilding everything builds four models in dev, while deferring to prod reuses the upstream production copies, builds only the changed model, and adds a data diff and downstream impact check.
 
@@ -99,17 +99,17 @@ When a run errors, the defect is found fast, in a median of one day here. A run 
 
 The busiest week of the period, when an analytics agent was hooked up to the platform, had 104 merged PRs and kept run success at 98%. That same week produced 36 correctness fixes, a third of the month's total. Passing CI isn't the bar either: about 90% of agent-written PRs passed CI on the first try, whichever model wrote them. The defects that cost the most passed CI and code review.
 
-Since August, Wizard ([running GLM 5.3](../docs/dbt-ai/wizard-billing-faqs.md#dbt-managed-inference)) has taken an increased role in authoring any change that touches the platform. Our theory was that the validation loop and native project understanding would catch data quality issues earlier and introduce fewer errors. To test it, we analyzed every PR from that period by harness and model. Wizard running GLM had a 5% follow-up fix rate, lower than every other model and harness we measured, including frontier models with stronger reasoning. That's a huge benefit to developer throughput and stakeholder trust, and it lowers total AI token usage, CI minutes, and warehouse consumption.
+Since August, Wizard ([running GLM 5.3](https://docs.getdbt.com/docs/dbt-ai/wizard-billing-faqs#dbt-managed-inference)) has taken an increased role in authoring any change that touches the platform. Our theory was that the validation loop and native project understanding would catch data quality issues earlier and introduce fewer errors. To test it, we analyzed every PR from that period by harness and model. Wizard running GLM had a 5% follow-up fix rate, lower than every other model and harness we measured, including frontier models with stronger reasoning. That's a huge benefit to developer throughput and stakeholder trust, and it lowers total AI token usage, CI minutes, and warehouse consumption.
 
 ![PRs needing a follow-up fix within 14 days, by model and harness: Wizard had the lowest rate at 5%.](/img/blog/2026-10-14-wizard-agent-harness/follow-up-fix-rate-by-harness.png?v=2 "PRs needing a follow-up fix within 14 days, by model and harness: Wizard had the lowest rate at 5%.")PRs needing a follow-up fix within 14 days, by model and harness: Wizard had the lowest rate at 5%.
 
 ## Metadata-first, not file-first
 
-One key piece of tooling we introduce to aid Wizard with context discovery is the [dbt Information Schema](../docs/build/dbt-information-schema.md) for your dbt project. It's pre-built and ready before your first prompt, so instead of reading files to work out how your project fits together, Wizard queries the dbt Information Schema. It also checks upstream and downstream dependencies before it changes code.
+One key piece of tooling we introduce to aid Wizard with context discovery is the [dbt Information Schema](https://docs.getdbt.com/docs/build/dbt-information-schema) for your dbt project. It's pre-built and ready before your first prompt, so instead of reading files to work out how your project fits together, Wizard queries the dbt Information Schema. It also checks upstream and downstream dependencies before it changes code.
 
 ![dbt build artifacts (manifest, catalog, run results, and semantic manifest) feed the dbt Information Schema, a set of DuckDB views over parquet artifacts that Wizard queries for impact analysis, health checks, validation planning, and data profiling.](/img/blog/2026-10-14-wizard-agent-harness/dbt-index-metadata-engine.png?v=2 "dbt build artifacts (manifest, catalog, run results, and semantic manifest) feed the dbt Information Schema, a set of DuckDB views over parquet artifacts that Wizard queries for impact analysis, health checks, validation planning, and data profiling.")dbt build artifacts (manifest, catalog, run results, and semantic manifest) feed the dbt Information Schema, a set of DuckDB views over parquet artifacts that Wizard queries for impact analysis, health checks, validation planning, and data profiling.
 
-That metadata includes models, columns, refs, lineage (including [column-level lineage](../docs/explore/column-level-lineage.md)), tests, [contracts](../reference/resource-configs/contract.md), [semantic definitions](../docs/use-dbt-semantic-layer/dbt-sl.md), run results, and model health. When you ask Wizard "what breaks if I rename this column?", it can answer immediately from the project graph without needing to hunt down every model in the lineage and read all their contents.
+That metadata includes models, columns, refs, lineage (including [column-level lineage](https://docs.getdbt.com/docs/explore/column-level-lineage)), tests, [contracts](https://docs.getdbt.com/reference/resource-configs/contract), [semantic definitions](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl), run results, and model health. When you ask Wizard "what breaks if I rename this column?", it can answer immediately from the project graph without needing to hunt down every model in the lineage and read all their contents.
 
 First, this gives the model precise, structured context instead of raw file contents. When you ask it to add tests to `stg_customers`, it already knows which files to look at, which schema YAML the model lives in, where `stg_customers` sits in lineage, and what similar staging models in your project already test for.
 
@@ -117,21 +117,21 @@ Second, it saves on input tokens, both in cost and in the active context window.
 
 ## Tools built for agents
 
-dbt's console output is designed for people: per-node progress lines, colors, banners, and summaries. That's great in a terminal and mostly noise to an agent. So whenever Wizard runs a [tool](../docs/dbt-ai/wizard-how-it-works.md#tools-and-capabilities) or a dbt command, only the useful parts reach the model's context.
+dbt's console output is designed for people: per-node progress lines, colors, banners, and summaries. That's great in a terminal and mostly noise to an agent. So whenever Wizard runs a [tool](https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works#tools-and-capabilities) or a dbt command, only the useful parts reach the model's context.
 
-Wizard runs dbt with [structured JSON logging](../reference/global-configs/logs.md) and turns the result into a compact report: pass/fail/skip counts, then only the nodes that failed, each with its error. On a sample build with a failing test, the agent sees about 150 tokens instead of about 1,300 from plain dbt output, or worse, 21,000 from an interactive terminal session. A SQL error arrives as the exact database message, line, and suggested column, nothing else.
+Wizard runs dbt with [structured JSON logging](https://docs.getdbt.com/reference/global-configs/logs) and turns the result into a compact report: pass/fail/skip counts, then only the nodes that failed, each with its error. On a sample build with a failing test, the agent sees about 150 tokens instead of about 1,300 from plain dbt output, or worse, 21,000 from an interactive terminal session. A SQL error arrives as the exact database message, line, and suggested column, nothing else.
 
 The same idea applies across commands. During a long build, an agent doesn't need the status of each model as it finishes, so Wizard polls for a summary instead of streaming every line. Wizard also strips out the colors, loading bars, and other output meant for humans. For each dbt operation, we make sure Wizard returns only the most relevant information. When builds run, Wizard sees precisely which models were built and their status. When tests run, it only sees how many tests were executed, which tests failed, and how they failed.
 
 ## Skills: customizable and portable
 
-Wizard picks up many of your conventions from the project graph: how your models are named, tested, and materialized. [Skills](../docs/dbt-ai/wizard-skills.md) cover the rest, like a documentation template, a review checklist, or a naming rule older models don't follow yet.
+Wizard picks up many of your conventions from the project graph: how your models are named, tested, and materialized. [Skills](https://docs.getdbt.com/docs/dbt-ai/wizard-skills) cover the rest, like a documentation template, a review checklist, or a naming rule older models don't follow yet.
 
 Skills use the open Agent Skills format, so the ones your team already uses, including [dbt's agent skills](./2026-02-05-dbt-agent-skills.md), work in Wizard, and skills you write for Wizard work elsewhere. Wizard ships with built-in dbt skills, loads only the ones a task needs, and lets your project's skills override the defaults.
 
 ## Subagent orchestration
 
-Some tasks are too big for one context window. Wizard comes with a team of [subagents](../docs/dbt-ai/wizard-subagents.md) that can handle complex tasks like refactoring many models, updating whole suites of tests, large-scale documentation, and updating contracts. We do this by breaking down the work across focused helper subagents that work in parallel, freeing up the main agent's context to coordinate the task.
+Some tasks are too big for one context window. Wizard comes with a team of [subagents](https://docs.getdbt.com/docs/dbt-ai/wizard-subagents) that can handle complex tasks like refactoring many models, updating whole suites of tests, large-scale documentation, and updating contracts. We do this by breaking down the work across focused helper subagents that work in parallel, freeing up the main agent's context to coordinate the task.
 
 The built-in roles reflect how we think about analytics engineering workflows:
 
@@ -160,7 +160,7 @@ By default, Wizard:
 
 You control two things separately: what the agent can touch (from read-only up to full access) and how often it asks first (from every change to never).
 
-In Wizard Desktop, that's a simple choice between **Plan changes**, **Ask for approval**, and **Auto**. You can relax permissions for exploratory work and tighten them for production-adjacent changes. But the default posture is conservative: the agent proposes, the human approves. The [configuration docs](../docs/dbt-ai/wizard-config.md) and [approval and sandboxing](../docs/dbt-ai/wizard-how-it-works.md#approval-and-sandboxing) cover the full settings.
+In Wizard Desktop, that's a simple choice between **Plan changes**, **Ask for approval**, and **Auto**. You can relax permissions for exploratory work and tighten them for production-adjacent changes. But the default posture is conservative: the agent proposes, the human approves. The [configuration docs](https://docs.getdbt.com/docs/dbt-ai/wizard-config) and [approval and sandboxing](https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works#approval-and-sandboxing) cover the full settings.
 
 ### Seeing the impact before you approve
 
@@ -180,13 +180,13 @@ An agent with the dbt MCP server and skills can get you pretty far. It can read 
 
 That's the part we built Wizard for. It starts from your project graph, checks its own work against your warehouse with deferral on, and puts lineage and data diffs next to the code when it's your turn to review. You spend less time debugging first drafts and chasing numbers that quietly went wrong, and more time on the work your stakeholders are actually waiting for.
 
-dbt Wizard is available [in dbt platform](../docs/platform/wizard-platform.md), [as a CLI](../docs/dbt-ai/wizard-cli.md), and as Wizard Desktop ([join the waitlist](https://www.getdbt.com/wizard-desktop-waitlist)).
+dbt Wizard is available [in dbt platform](https://docs.getdbt.com/docs/platform/wizard-platform), [as a CLI](https://docs.getdbt.com/docs/dbt-ai/wizard-cli), and as Wizard Desktop ([join the waitlist](https://www.getdbt.com/wizard-desktop-waitlist)).
 
-To see Wizard work through real tasks on a personal project, read [No babysitting, not today](./2026-06-30-wizard-use-cases.md). To learn more about building custom skills for your team, check out the [dbt Wizard documentation](../docs/platform/wizard-overview.md).
+To see Wizard work through real tasks on a personal project, read [No babysitting, not today](./2026-06-30-wizard-use-cases.md). To learn more about building custom skills for your team, check out the [dbt Wizard documentation](https://docs.getdbt.com/docs/platform/wizard-overview).
 
 **Tags:**
 
-* [ai](./tags/ai.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
 
 [Newer post](./2026-10-30-do-coding-agents-still-need-dbt-skills.md)
 

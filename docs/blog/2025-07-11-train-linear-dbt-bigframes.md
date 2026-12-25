@@ -4,15 +4,15 @@ On this page
 
 July 11, 2025 · 5 min read
 
-[![Jialuo Chen](/img/blog/authors/jialuo_chen.jpg)](./authors/jialuo-chen.md)
+[![Jialuo Chen](/img/blog/authors/jialuo_chen.jpg)](https://docs.getdbt.com/blog/authors/jialuo-chen)
 
-[Jialuo Chen](./authors/jialuo-chen.md)
+[Jialuo Chen](https://docs.getdbt.com/blog/authors/jialuo-chen)
 
 Software Engineer at Google
 
 ## Introduction to dbt and BigFrames
 
-**dbt**: A framework for transforming data in modern data warehouses using modular SQL or Python. dbt enables data teams to develop analytics code collaboratively and efficiently by applying software engineering best practices such as version control, modularity, portability, CI/CD, testing, and documentation. For more information, refer to [What is dbt?](../docs/introduction.md#dbt)
+**dbt**: A framework for transforming data in modern data warehouses using modular SQL or Python. dbt enables data teams to develop analytics code collaboratively and efficiently by applying software engineering best practices such as version control, modularity, portability, CI/CD, testing, and documentation. For more information, refer to [What is dbt?](https://docs.getdbt.com/docs/introduction#dbt)
 
 **BigQuery DataFrames (BigFrames)**: An open-source Python library offered by Google. BigFrames scales Python data processing by transpiling common Python data science APIs (pandas and scikit-learn) to BigQuery SQL.
 
@@ -25,7 +25,7 @@ By combining dbt with BigFrames via the `dbt-bigquery` adapter (referred to as *
 
 `dbt-BigFrames` utilizes the **Colab Enterprise notebook executor service** in a GCP project to run Python models. These notebooks execute BigFrames code, which is translated into BigQuery SQL.
 
-> Refer to these guides to learn more: [Use BigQuery DataFrames in dbt](https://cloud.google.com/bigquery/docs/dataframes-dbt) or [Using BigQuery DataFrames with dbt Python models](../guides/dbt-python-bigframes.md?step=1).
+> Refer to these guides to learn more: [Use BigQuery DataFrames in dbt](https://cloud.google.com/bigquery/docs/dataframes-dbt) or [Using BigQuery DataFrames with dbt Python models](https://docs.getdbt.com/guides/dbt-python-bigframes?step=1).
 
 To illustrate the practical impact of combining dbt with BigFrames, the following sections explore how this integration can streamline and scale a common machine learning task: training a linear regression model on large datasets.
 
@@ -283,14 +283,14 @@ By integrating **BigFrames** into your **dbt workflows**, you can build scalable
 
 ## Feedback and support
 
-* 📚 [dbt Support](../docs/dbt-support.md)
+* 📚 [dbt Support](https://docs.getdbt.com/docs/dbt-support)
 * 📨 Email feedback on BigFrames: <bigframes-feedback@google.com>
 * 🛠 [File issues on GitHub](https://github.com/googleapis/python-bigquery-dataframes)
 * 📬 [Subscribe to BigFrames updates](https://docs.google.com/forms/d/10EnDyYdYUW9HvelHYuBRC8L3GdGVl3rX0aroinbRZyc/viewform?edit_requested=true)
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2025-08-26-building-the-remote-dbt-mcp-server.md)
 

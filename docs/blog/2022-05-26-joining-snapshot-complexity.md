@@ -4,9 +4,9 @@ On this page
 
 May 26, 2022 · 16 min read
 
-[![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](./authors/lauren-benezra.md)
+[![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](https://docs.getdbt.com/blog/authors/lauren-benezra)
 
-[Lauren Benezra](./authors/lauren-benezra.md)
+[Lauren Benezra](https://docs.getdbt.com/blog/authors/lauren-benezra)
 
 Analytics Engineer at dbt Labs
 
@@ -332,7 +332,7 @@ Friend, you're an absolute star. You’ve determined that you need to join sever
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-07-13-datediff-sql-love-letter.md)
 

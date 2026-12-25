@@ -4,9 +4,9 @@ On this page
 
 January 9, 2024 · 10 min read
 
-[![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
+[![Dave Connors](/img/blog/authors/dconnors.jpeg)](https://docs.getdbt.com/blog/authors/dave-connors)
 
-[Dave Connors](./authors/dave-connors.md)
+[Dave Connors](https://docs.getdbt.com/blog/authors/dave-connors)
 
 Product Manager at dbt Labs
 
@@ -179,7 +179,7 @@ Defer to prod is a powerful way to improve your development velocity with dbt, a
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2024-01-15-deprecation-of-dbt-server.md)
 

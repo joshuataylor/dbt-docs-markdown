@@ -4,15 +4,15 @@ On this page
 
 May 3, 2022 · 14 min read
 
-[![Simo Tumelius](/img/blog/authors/simo-tumelius.jpeg)](./authors/simo-tumelius.md)
+[![Simo Tumelius](/img/blog/authors/simo-tumelius.jpeg)](https://docs.getdbt.com/blog/authors/simo-tumelius)
 
-[Simo Tumelius](./authors/simo-tumelius.md)
+[Simo Tumelius](https://docs.getdbt.com/blog/authors/simo-tumelius)
 
 Freelance Data and Analytics Engineer
 
 Different from dbt Cloud CLI
 
-This blog explains how to use the `dbt-cloud-cli` Python library to create a data catalog app with dbt Cloud artifacts. This is different from the [dbt Cloud CLI](../docs/platform/dbt-cli-installation.md), a tool that allows you to run dbt commands against your dbt Cloud development environment from your local command line.
+This blog explains how to use the `dbt-cloud-cli` Python library to create a data catalog app with dbt Cloud artifacts. This is different from the [dbt Cloud CLI](https://docs.getdbt.com/docs/platform/dbt-cli-installation), a tool that allows you to run dbt commands against your dbt Cloud development environment from your local command line.
 
 dbt Cloud is a hosted service that many organizations use for their dbt deployments. Among other things, it provides an interface for creating and managing deployment jobs. When triggered (e.g., cron schedule, API trigger), the jobs generate various artifacts that contain valuable metadata related to the dbt project and the run results.
 
@@ -498,7 +498,7 @@ PS. There are still API endpoints that haven’t been implemented in the CLI. If
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2022-05-06-slim-ci-cd-with-bitbucket-pipelines.md)
 

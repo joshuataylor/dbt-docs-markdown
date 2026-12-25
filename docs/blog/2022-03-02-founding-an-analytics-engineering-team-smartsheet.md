@@ -4,9 +4,9 @@ On this page
 
 March 2, 2022 · 18 min read
 
-[![Nate Sooter](/img/blog/authors/nate-sooter.jpeg)](./authors/nate-sooter.md)
+[![Nate Sooter](/img/blog/authors/nate-sooter.jpeg)](https://docs.getdbt.com/blog/authors/nate-sooter)
 
-[Nate Sooter](./authors/nate-sooter.md)
+[Nate Sooter](https://docs.getdbt.com/blog/authors/nate-sooter)
 
 Manager of BI Operations at Smartsheet
 
@@ -208,7 +208,7 @@ We have some ideas - but that’s for another blog post.  What is certain is my
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-03-10-maching-learning-dbt-baton-pass.md)
 

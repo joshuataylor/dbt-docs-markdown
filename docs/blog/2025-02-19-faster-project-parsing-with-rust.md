@@ -4,9 +4,9 @@ On this page
 
 February 19, 2025 · 6 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -75,7 +75,7 @@ The teams are still hard at work integrating the two tools, and we'll have more 
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-03-10-git-branching-strategies-with-dbt.md)
 

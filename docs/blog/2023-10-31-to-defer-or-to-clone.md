@@ -4,15 +4,15 @@ On this page
 
 October 31, 2023 · 6 min read
 
-[![Kshitij Aranke](/img/blog/authors/kshitij-aranke.jpg)](./authors/kshitij-aranke.md)
+[![Kshitij Aranke](/img/blog/authors/kshitij-aranke.jpg)](https://docs.getdbt.com/blog/authors/kshitij-aranke)
 
-[Kshitij Aranke](./authors/kshitij-aranke.md)
+[Kshitij Aranke](https://docs.getdbt.com/blog/authors/kshitij-aranke)
 
 Senior Software Engineer at dbt Labs
 
-[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
+[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](https://docs.getdbt.com/blog/authors/doug-beatty)
 
-[Doug Beatty](./authors/doug-beatty.md)
+[Doug Beatty](https://docs.getdbt.com/blog/authors/doug-beatty)
 
 Senior Developer Experience Advocate at dbt Labs
 
@@ -98,7 +98,7 @@ Using the cheat sheet above, let’s explore a few common scenarios and explore 
 
 Use `dbt clone` in CI jobs to test incremental models
 
-Learn how to [use `dbt clone` in CI jobs](../best-practices/clone-incremental-models.md) to efficiently test modified incremental models, simulating post-merge behavior while avoiding full-refresh costs.
+Learn how to [use `dbt clone` in CI jobs](https://docs.getdbt.com/best-practices/clone-incremental-models) to efficiently test modified incremental models, simulating post-merge behavior while avoiding full-refresh costs.
 
 3. **[Blue/Green Deployments](https://discourse.getdbt.com/t/performing-a-blue-green-deploy-of-your-dbt-project-on-snowflake/1349)**
 
@@ -121,7 +121,7 @@ Thanks for reading, and I look forward to seeing what you build with `dbt clone`
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-11-14-specify-prod-environment.md)
 

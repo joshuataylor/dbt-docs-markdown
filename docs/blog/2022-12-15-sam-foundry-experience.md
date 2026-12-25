@@ -4,9 +4,9 @@ On this page
 
 December 15, 2022 · 9 min read
 
-[![Samuel Harting](/img/blog/authors/sam-harting.png)](./authors/sam-harting.md)
+[![Samuel Harting](/img/blog/authors/sam-harting.png)](https://docs.getdbt.com/blog/authors/sam-harting)
 
-[Samuel Harting](./authors/sam-harting.md)
+[Samuel Harting](https://docs.getdbt.com/blog/authors/sam-harting)
 
 Associate Analytics Engineer at dbt Labs
 
@@ -56,7 +56,7 @@ The best part is: I’m not alone. I was lucky to have [Wasila Quader](https://d
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-01-17-grouping-data-tests.md)
 

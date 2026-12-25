@@ -4,9 +4,9 @@ On this page
 
 September 29, 2022 · 11 min read
 
-[![Brittany Krauth](/img/blog/authors/brittany-krauth.png)](./authors/brittany-krauth.md)
+[![Brittany Krauth](/img/blog/authors/brittany-krauth.png)](https://docs.getdbt.com/blog/authors/brittany-krauth)
 
-[Brittany Krauth](./authors/brittany-krauth.md)
+[Brittany Krauth](https://docs.getdbt.com/blog/authors/brittany-krauth)
 
 Manager, Analytics & Insights at Degreed
 
@@ -36,7 +36,7 @@ Analysts are experts at taking broad statements and turning them into specific p
 2. Users with a session longer than a certain amount of time
 3. Users that interacted with a particular feature
 
-From there, the analyst will build out the initial documentation and write down what they want the final dataset to look like. If your analyst is not trained as an analytics engineer, this is the point that they will need to hand the project over to a data engineer to build the [model](../docs/build/models.md).
+From there, the analyst will build out the initial documentation and write down what they want the final dataset to look like. If your analyst is not trained as an analytics engineer, this is the point that they will need to hand the project over to a data engineer to build the [model](https://docs.getdbt.com/docs/build/models).
 
 The first time that a team of analysts and data engineers builds a curated dataset, they will often expect this process to be a straight line to completion. Expectations are that the process will look something like this:
 
@@ -109,7 +109,7 @@ The analyst caught the issue because they have the appropriate context to valida
 
 An analyst is able to identify which areas do *not* need to be 100% accurate, which means they can also identify which areas *do* need to be 100% accurate.
 
-> dbt makes it very quick to add [data quality tests](../docs/build/data-tests.md). In fact, it’s so quick, that it’ll take an analyst longer to write up what tests they want than it would take for an analyst to completely finish coding them.
+> dbt makes it very quick to add [data quality tests](https://docs.getdbt.com/docs/build/data-tests). In fact, it’s so quick, that it’ll take an analyst longer to write up what tests they want than it would take for an analyst to completely finish coding them.
 
 When data quality issues are identified by the business, we often see that analysts are the first ones to be asked:
 
@@ -160,7 +160,7 @@ Learn more on how to apply a fresh framework to existing analytics projects to u
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-10-18-polyglot-dbt-python-dataframes-sql.md)
 

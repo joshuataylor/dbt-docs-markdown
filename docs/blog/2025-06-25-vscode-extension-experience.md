@@ -4,9 +4,9 @@ On this page
 
 June 25, 2025 · 8 min read
 
-[![Bruno Souza de Lima](/img/blog/authors/bruno-lima.png)](./authors/bruno-lima.md)
+[![Bruno Souza de Lima](/img/blog/authors/bruno-lima.png)](https://docs.getdbt.com/blog/authors/bruno-lima)
 
-[Bruno Souza de Lima](./authors/bruno-lima.md)
+[Bruno Souza de Lima](https://docs.getdbt.com/blog/authors/bruno-lima)
 
 Lead Data Engineer at phData
 
@@ -20,13 +20,13 @@ Since the acquisition of SDF Labs by dbt Labs, I have been waiting for the day t
 
 ## The dbt developer experience in the pre-fusion-era
 
-If you've ever started a dbt project, chances are your journey began like mine did: cloning `jaffle_shop`, opening it in VS Code, and running [`dbt run`](../reference/commands/run.md) for the first time (actually the second time, because I know you forgot to run [`dbt deps`](../reference/commands/deps.md) in the first one). This is the dbt initiation process, our ‘hello-world’.
+If you've ever started a dbt project, chances are your journey began like mine did: cloning `jaffle_shop`, opening it in VS Code, and running [`dbt run`](https://docs.getdbt.com/reference/commands/run) for the first time (actually the second time, because I know you forgot to run [`dbt deps`](https://docs.getdbt.com/reference/commands/deps) in the first one). This is the dbt initiation process, our ‘hello-world’.
 
-You played around with [staging models](../best-practices/how-we-structure/2-staging.md#staging-models), the orders table, customers table. But let's be honest, the developer experience in that setup was always a bit... clunky.
+You played around with [staging models](https://docs.getdbt.com/best-practices/how-we-structure/2-staging#staging-models), the orders table, customers table. But let's be honest, the developer experience in that setup was always a bit... clunky.
 
-You wanted to check the lineage of your project, one of the coolest features of dbt, and you had to run [`dbt docs generate`](../reference/commands/cmd-docs.md#dbt-docs-generate), [`serve`](../reference/commands/cmd-docs.md#dbt-docs-serve), and open the docs in a browser. Made some updates? Do all the steps again.
+You wanted to check the lineage of your project, one of the coolest features of dbt, and you had to run [`dbt docs generate`](https://docs.getdbt.com/reference/commands/cmd-docs#dbt-docs-generate), [`serve`](https://docs.getdbt.com/reference/commands/cmd-docs#dbt-docs-serve), and open the docs in a browser. Made some updates? Do all the steps again.
 
-Did you want to check your project's metadata? You had to rely on [`dbt docs`](../reference/commands/cmd-docs.md) (that whole process again), or build some custom solution with the [`manifest.json`](../reference/artifacts/manifest-json.md).
+Did you want to check your project's metadata? You had to rely on [`dbt docs`](https://docs.getdbt.com/reference/commands/cmd-docs) (that whole process again), or build some custom solution with the [`manifest.json`](https://docs.getdbt.com/reference/artifacts/manifest-json).
 
 Moving to dbt Cloud (now called just dbt platform) made things smoother. It has a built-in Studio IDE with git integration, easier to compile and preview models. An auto-updating lineage tab below the model, a much better documentation with dbt Explorer, now renamed to Catalog. And a lot of other powerful features for orchestration, observability, CI/CD, and more.
 
@@ -42,7 +42,7 @@ That’s why this new release is such a big deal. It solves all the problems abo
 
 ## The new era of dbt development
 
-With the acquisition of SDF Labs and a renewed focus on developer experience, dbt Labs announced its new engine, [Fusion](../docs/introduction.md). This engine was built from zero with Rust, and its intelligence will power up dbt, no matter where you run it. There are different ways you can use the Fusion engine, and the best one is with the also announced VS Code extension.
+With the acquisition of SDF Labs and a renewed focus on developer experience, dbt Labs announced its new engine, [Fusion](https://docs.getdbt.com/docs/introduction). This engine was built from zero with Rust, and its intelligence will power up dbt, no matter where you run it. There are different ways you can use the Fusion engine, and the best one is with the also announced VS Code extension.
 
 The Fusion engine with the VS Code extension is how folks will want to develop with dbt moving forward. I can say this feels like the experience we’ve all been waiting for.
 
@@ -108,8 +108,8 @@ This new extension will be constantly updated, so stay tuned for more improvemen
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-07-11-train-linear-dbt-bigframes.md)
 

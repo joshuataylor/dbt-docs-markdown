@@ -4,15 +4,15 @@ On this page
 
 February 16, 2023 · 9 min read
 
-[![Callie White](/img/blog/authors/callie-white.jpg)](./authors/callie-white.md)
+[![Callie White](/img/blog/authors/callie-white.jpg)](https://docs.getdbt.com/blog/authors/callie-white)
 
-[Callie White](./authors/callie-white.md)
+[Callie White](https://docs.getdbt.com/blog/authors/callie-white)
 
 Analytics Consultant at Montreal Analytics
 
-[![Jade Milaney](/img/blog/authors/jade-milaney.jpg)](./authors/jade-milaney.md)
+[![Jade Milaney](/img/blog/authors/jade-milaney.jpg)](https://docs.getdbt.com/blog/authors/jade-milaney)
 
-[Jade Milaney](./authors/jade-milaney.md)
+[Jade Milaney](https://docs.getdbt.com/blog/authors/jade-milaney)
 
 Analytics Consultant at Montreal Analytics
 
@@ -84,7 +84,7 @@ You can learn more about the dbt Certification [here](https://www.getdbt.com/blo
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-03-10-bigquery-ingestion-time-partitioning-and-partition-copy-with-dbt.md)
 

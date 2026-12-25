@@ -4,9 +4,9 @@ On this page
 
 January 17, 2023 · 8 min read
 
-[![Emily Riederer](/img/blog/authors/emily-riederer.jpeg)](./authors/emily-riederer.md)
+[![Emily Riederer](/img/blog/authors/emily-riederer.jpeg)](https://docs.getdbt.com/blog/authors/emily-riederer)
 
-[Emily Riederer](./authors/emily-riederer.md)
+[Emily Riederer](https://docs.getdbt.com/blog/authors/emily-riederer)
 
 Senior Manager Analytics at Capital One
 
@@ -104,7 +104,7 @@ And what should you do if your new data tests fail? This actually reveals the fi
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-01-24-aggregating-test-failures-with-dbt.md)
 

@@ -4,9 +4,9 @@ On this page
 
 March 29, 2023 · 8 min read
 
-[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
+[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
-[Benoit Perigaud](./authors/benoit-perigaud.md)
+[Benoit Perigaud](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -187,7 +187,7 @@ I hope that this short guide gave you an idea of how `debug()` could help you de
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-04-17-dbt-squared.md)
 

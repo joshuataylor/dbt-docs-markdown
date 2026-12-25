@@ -4,15 +4,15 @@ On this page
 
 June 1, 2026 · 10 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
-[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](./authors/grace-goheen.md)
+[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](https://docs.getdbt.com/blog/authors/grace-goheen)
 
-[Grace Goheen](./authors/grace-goheen.md)
+[Grace Goheen](https://docs.getdbt.com/blog/authors/grace-goheen)
 
 Product Manager, dbt Core at dbt Labs
 
@@ -86,16 +86,16 @@ We think this is great for everyone in the dbt ecosystem, and a significant impr
 
 Whichever distribution of v2.0 you're upgrading to, it's a major version change and those come with some bumps where we break from the past to get ready for the future. Based on dbt's adoption curve over the last five years, most people reading this weren't part of the migration from dbt v0 to v1.0, so this could be your first time.
 
-It's easier this time: the [dbt-autofix](https://github.com/dbt-labs/dbt-autofix) package and our [agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-v2) for version upgrades mean you can get a long way very quickly. The best way to prepare to migrate is to first [upgrade to dbt v1.12](../docs/dbt-versions/dbt-upgrade/upgrading-to-v1.12.md) (or the ["Latest" release track](../docs/dbt-versions/dbt-release-tracks.md) in the dbt platform).
+It's easier this time: the [dbt-autofix](https://github.com/dbt-labs/dbt-autofix) package and our [agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-v2) for version upgrades mean you can get a long way very quickly. The best way to prepare to migrate is to first [upgrade to dbt v1.12](https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.12) (or the ["Latest" release track](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks) in the dbt platform).
 
-It enforces many of the behavior changes that are fully removed in v2.0 of the framework, and even ships with the Fusion-powered project parser so that you can check whether your project will parse correctly. Run `dbt parse --use-v2-parser` to try it out. If your project succeeds, you're good to go, and should check out the [installation guide](../docs/local/install-dbt.md?version=2.0) to switch over.
+It enforces many of the behavior changes that are fully removed in v2.0 of the framework, and even ships with the Fusion-powered project parser so that you can check whether your project will parse correctly. Run `dbt parse --use-v2-parser` to try it out. If your project succeeds, you're good to go, and should check out the [installation guide](https://docs.getdbt.com/docs/local/install-dbt?version=2.0) to switch over.
 
 If you have further questions, leaders from the newly-combined Fivetran + dbt Labs executive team will be holding a fireside chat on June 25th, 2026. [Register for the session here](https://www.getdbt.com/resources/webinars/fivetran-dbt-labs-the-merger-what-s-shipping-in-dbt-and-live-q-and-a), hosted by [Tristan Handy](https://www.linkedin.com/in/tristanhandy/) (Co-founder and President) and [Taylor Brown](https://www.linkedin.com/in/taylorwcbrown/) (Co-founder and COO).
 
 **Tags:**
 
-* [dbt platform](./tags/dbt-platform.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [dbt platform](https://docs.getdbt.com/blog/tags/dbt-platform)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2026-06-25-how-dbt-state-works.md)
 

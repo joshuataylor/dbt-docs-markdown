@@ -4,9 +4,9 @@ On this page
 
 January 24, 2023 · 8 min read
 
-[![Noah Kennedy](/img/blog/authors/noah-kennedy.png)](./authors/noah-kennedy.md)
+[![Noah Kennedy](/img/blog/authors/noah-kennedy.png)](https://docs.getdbt.com/blog/authors/noah-kennedy)
 
-[Noah Kennedy](./authors/noah-kennedy.md)
+[Noah Kennedy](https://docs.getdbt.com/blog/authors/noah-kennedy)
 
 Software Developer at Tempus
 
@@ -188,7 +188,7 @@ As with any framework, it’s always a work in progress — we still encounter i
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-02-16-tips-for-the-dbt-certification-exam.md)
 

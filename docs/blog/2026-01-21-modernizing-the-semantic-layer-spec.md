@@ -4,9 +4,9 @@ On this page
 
 January 21, 2026 · 5 min read
 
-[![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
+[![Dave Connors](/img/blog/authors/dconnors.jpeg)](https://docs.getdbt.com/blog/authors/dave-connors)
 
-[Dave Connors](./authors/dave-connors.md)
+[Dave Connors](https://docs.getdbt.com/blog/authors/dave-connors)
 
 Product Manager at dbt Labs
 
@@ -193,7 +193,7 @@ You may have heard some buzz that dbt joined the industry initiative called the 
 
 ### Get started today
 
-This new spec is **live on the Fusion engine today.** If you’ve [migrated](../guides/upgrade-to-v2.md?step=1) onto the engine, and are curious about getting started with the dbt Semantic Layer, [check out our docs](../docs/build/latest-metrics-spec.md) and get started defining your metrics! This new spec will also be released to dbt Core in version 1.12, coming in the near future. dbt platform users on the dbt Core engine will be able to migrate to the new spec as soon as they upgrade to the Latest dbt version!
+This new spec is **live on the Fusion engine today.** If you’ve [migrated](https://docs.getdbt.com/guides/upgrade-to-v2?step=1) onto the engine, and are curious about getting started with the dbt Semantic Layer, [check out our docs](https://docs.getdbt.com/docs/build/latest-metrics-spec) and get started defining your metrics! This new spec will also be released to dbt Core in version 1.12, coming in the near future. dbt platform users on the dbt Core engine will be able to migrate to the new spec as soon as they upgrade to the Latest dbt version!
 
 Additionally, if you’re an existing user of the semantic layer, our [`dbt-autofix` script](https://github.com/dbt-labs/dbt-autofix) now has support for migrating from the legacy metrics implementation to the new one! Simply run `dbt-autofix deprecations --semantic-layer`, locally or in dbt Studio on the platform, and the vast majority of the code will be migrated automatically!
 
@@ -201,8 +201,8 @@ We’re eager for feedback! Reach out in dbt Community Slack in the [`#dbt-seman
 
 **Tags:**
 
-* [ai](./tags/ai.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2026-02-05-dbt-agent-skills.md)
 

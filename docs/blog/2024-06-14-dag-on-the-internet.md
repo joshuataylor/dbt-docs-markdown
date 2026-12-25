@@ -4,21 +4,21 @@ On this page
 
 June 14, 2024 · 6 min read
 
-[![Ernesto Ongaro](/img/blog/authors/ernesto-ongaro.png)](./authors/ernesto-ongaro.md)
+[![Ernesto Ongaro](/img/blog/authors/ernesto-ongaro.png)](https://docs.getdbt.com/blog/authors/ernesto-ongaro)
 
-[Ernesto Ongaro](./authors/ernesto-ongaro.md)
+[Ernesto Ongaro](https://docs.getdbt.com/blog/authors/ernesto-ongaro)
 
 Senior Solutions Architect at dbt Labs
 
-[![Sebastian Stan](/img/blog/authors/sebastian-eqt.png)](./authors/sebastian-stan.md)
+[![Sebastian Stan](/img/blog/authors/sebastian-eqt.png)](https://docs.getdbt.com/blog/authors/sebastian-stan)
 
-[Sebastian Stan](./authors/sebastian-stan.md)
+[Sebastian Stan](https://docs.getdbt.com/blog/authors/sebastian-stan)
 
 Data Engineer at EQT Group
 
-[![Filip Byrén](/img/blog/authors/filip-eqt.png)](./authors/filip-byren.md)
+[![Filip Byrén](/img/blog/authors/filip-eqt.png)](https://docs.getdbt.com/blog/authors/filip-byren)
 
-[Filip Byrén](./authors/filip-byren.md)
+[Filip Byrén](https://docs.getdbt.com/blog/authors/filip-byren)
 
 VP and Software Architect at EQT Group
 
@@ -52,7 +52,7 @@ Next, to access network locations outside of Snowflake, you need to define an ex
 
 This API is open and if it requires an API key, handle it similarly to managing secrets. More information on API authentication in Snowflake is available [here](https://docs.snowflake.com/en/user-guide/api-authentication).
 
-For simplicity’s sake, we will show how to create them using [pre-hooks](../reference/resource-configs/pre-hook-post-hook.md) in a model configuration YAML file:
+For simplicity’s sake, we will show how to create them using [pre-hooks](https://docs.getdbt.com/reference/resource-configs/pre-hook-post-hook) in a model configuration YAML file:
 
 ```yml
 models:
@@ -154,15 +154,15 @@ Traditionally dbt is the T in ELT (dbt overview [here](https://docs.getdbt.com/t
 
 In order to get this functionality shipped quickly, EQT opened a pull request, Snowflake helped with some problems we had with CI and a member of dbt Labs helped write the tests and merge the code in!
 
-dbt now features this functionality in dbt 1.8+ and all [Release tracks](../docs/dbt-versions/dbt-release-tracks.md) in dbt Cloud.
+dbt now features this functionality in dbt 1.8+ and all [Release tracks](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks) in dbt Cloud.
 
 dbt Labs staff and community members would love to chat more about it in the [#db-snowflake](https://getdbt.slack.com/archives/CJN7XRF1B) slack channel.
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [APIs](./tags/ap-is.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [APIs](https://docs.getdbt.com/blog/tags/ap-is)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2024-07-10-semantic-layer-in-pieces.md)
 

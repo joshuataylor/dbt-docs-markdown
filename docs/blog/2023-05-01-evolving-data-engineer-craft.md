@@ -4,15 +4,15 @@ On this page
 
 May 1, 2023 · 11 min read
 
-[![Sung Won Chung](/img/blog/authors/sung.jpeg)](./authors/sung-chung.md)
+[![Sung Won Chung](/img/blog/authors/sung.jpeg)](https://docs.getdbt.com/blog/authors/sung-chung)
 
-[Sung Won Chung](./authors/sung-chung.md)
+[Sung Won Chung](https://docs.getdbt.com/blog/authors/sung-chung)
 
 Solutions Architect at dbt Labs
 
-[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
+[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
-[Kira Furuichi](./authors/kira-furuichi.md)
+[Kira Furuichi](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
 Technical Writer at dbt Labs
 

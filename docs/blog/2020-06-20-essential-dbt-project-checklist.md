@@ -4,15 +4,15 @@ On this page
 
 June 20, 2020 · 10 min read
 
-[![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
+[![Amy Chen](/img/blog/authors/achen.png)](https://docs.getdbt.com/blog/authors/amy-chen)
 
-[Amy Chen](./authors/amy-chen.md)
+[Amy Chen](https://docs.getdbt.com/blog/authors/amy-chen)
 
 Product Manager at dbt Labs
 
-[![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
+[![Dave Connors](/img/blog/authors/dconnors.jpeg)](https://docs.getdbt.com/blog/authors/dave-connors)
 
-[Dave Connors](./authors/dave-connors.md)
+[Dave Connors](https://docs.getdbt.com/blog/authors/dave-connors)
 
 Product Manager at dbt Labs
 
@@ -65,9 +65,9 @@ This post is the checklist I created to guide our internal work, and I’m shari
 
 **Useful links**:
 
-* [.yml files](../docs/build/sources.md#testing-and-documenting-sources)
-* [Materializations](../docs/build/materializations.md#configuring-materializations)
-* [YAML selectors](../reference/node-selection/yaml-selectors.md)
+* [.yml files](https://docs.getdbt.com/docs/build/sources#testing-and-documenting-sources)
+* [Materializations](https://docs.getdbt.com/docs/build/materializations#configuring-materializations)
+* [YAML selectors](https://docs.getdbt.com/reference/node-selection/yaml-selectors)
 
 ## ✅ Package Management
 
@@ -80,7 +80,7 @@ This post is the checklist I created to guide our internal work, and I’m shari
 
 **Useful links**
 
-* [Packages Docs](../docs/build/packages.md)
+* [Packages Docs](https://docs.getdbt.com/docs/build/packages)
 * [Package Hub](https://hub.getdbt.com/)
 * [dbt utils package](https://github.com/dbt-labs/dbt-utils)
 
@@ -171,10 +171,10 @@ This post is the checklist I created to guide our internal work, and I’m shari
 **Useful links**
 
 * [dbt release version](https://github.com/dbt-labs/dbt/releases)
-* [Sources](../docs/build/sources.md)
-* [Refs](../reference/dbt-jinja-functions/ref.md)
-* [tags](../reference/resource-configs/tags.md)
-* [Jinja docs](../guides/using-jinja.md)
+* [Sources](https://docs.getdbt.com/docs/build/sources)
+* [Refs](https://docs.getdbt.com/reference/dbt-jinja-functions/ref)
+* [tags](https://docs.getdbt.com/reference/resource-configs/tags)
+* [Jinja docs](https://docs.getdbt.com/guides/using-jinja)
 
 ## ✅ Testing & Continuous Integration
 
@@ -192,7 +192,7 @@ This post is the checklist I created to guide our internal work, and I’m shari
 
 **Useful links**
 
-* [Version control](../best-practices/best-practice-workflows.md#version-control-your-dbt-project)
+* [Version control](https://docs.getdbt.com/best-practices/best-practice-workflows#version-control-your-dbt-project)
 * [dbt Labs' PR Template](./2021-11-29-analytics-pull-request-template.md)
 
 ## ✅ Documentation
@@ -210,8 +210,8 @@ This post is the checklist I created to guide our internal work, and I’m shari
 
 Useful Links
 
-* [FAQs for documentation](../docs/build/documentation.md#faqs)
-* [Doc blocks](../docs/build/documentation.md#using-docs-blocks)
+* [FAQs for documentation](https://docs.getdbt.com/docs/build/documentation#faqs)
+* [Doc blocks](https://docs.getdbt.com/docs/build/documentation#using-docs-blocks)
 
 ## ✅ dbt Cloud specifics
 
@@ -238,7 +238,7 @@ Are you using the IDE and if so, how well?
 
 **Useful links**
 
-* [dbt Cloud as a CI tool](../docs/deploy/continuous-integration.md)
+* [dbt Cloud as a CI tool](https://docs.getdbt.com/docs/deploy/continuous-integration)
 
 ## ✅ DAG Auditing
 
@@ -295,16 +295,16 @@ Thanks to Christine Berger for her DAG diagrams!
 
 **Useful links**
 
-* [How we structure our dbt Project](../best-practices/how-we-structure/1-guide-overview.md)
+* [How we structure our dbt Project](https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview)
 * [Coalesce DAG Audit Talk](https://www.youtube.com/watch?v=5W6VrnHVkCA\&t=2s)
 * [Modular Data Modeling Technique](https://getdbt.com/analytics-engineering/modular-data-modeling-technique/)
-* [Understanding Threads](../docs/running-a-dbt-project/using-threads.md)
+* [Understanding Threads](https://docs.getdbt.com/docs/running-a-dbt-project/using-threads)
 
 This is a quick overview of things to think about in your project. We’ll keep this post updated as we continue to refine our best practices! Happy modeling!
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2020-07-01-how-to-create-near-real-time-models-with-just-dbt-sql.md)
 

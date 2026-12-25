@@ -4,9 +4,9 @@ On this page
 
 April 21, 2025 · 16 min read
 
-[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
+[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](https://docs.getdbt.com/blog/authors/jason-ganz)
 
-[Jason Ganz](./authors/jason-ganz.md)
+[Jason Ganz](https://docs.getdbt.com/blog/authors/jason-ganz)
 
 Director of Community, Developer Experience & AI at dbt Labs
 
@@ -207,8 +207,8 @@ To join the conversation, head over to #tools-dbt-mcp in the dbt Community Slack
 
 **Tags:**
 
-* [ai](./tags/ai.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-05-01-scaling-data-pipelines-fintech.md)
 

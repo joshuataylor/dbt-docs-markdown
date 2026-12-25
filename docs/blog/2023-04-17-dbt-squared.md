@@ -4,21 +4,21 @@ On this page
 
 April 17, 2023 · 12 min read
 
-[![João Antunes](/img/blog/authors/joao_antunes.jpg)](./authors/joao-antunes.md)
+[![João Antunes](/img/blog/authors/joao_antunes.jpg)](https://docs.getdbt.com/blog/authors/joao-antunes)
 
-[João Antunes](./authors/joao-antunes.md)
+[João Antunes](https://docs.getdbt.com/blog/authors/joao-antunes)
 
 Lead Data Engineer, Global Product Strategy at Roche
 
-[![Yannick Misteli](/img/blog/authors/yannick_misteli.jpg)](./authors/yannick-misteli.md)
+[![Yannick Misteli](/img/blog/authors/yannick_misteli.jpg)](https://docs.getdbt.com/blog/authors/yannick-misteli)
 
-[Yannick Misteli](./authors/yannick-misteli.md)
+[Yannick Misteli](https://docs.getdbt.com/blog/authors/yannick-misteli)
 
 Head of Engineering, Global Product Strategy at Roche
 
-[![Sean McIntyre](/img/blog/authors/sean_mcintyre.jpg)](./authors/sean-mcintyre.md)
+[![Sean McIntyre](/img/blog/authors/sean_mcintyre.jpg)](https://docs.getdbt.com/blog/authors/sean-mcintyre)
 
-[Sean McIntyre](./authors/sean-mcintyre.md)
+[Sean McIntyre](https://docs.getdbt.com/blog/authors/sean-mcintyre)
 
 Senior Solutions Architect at dbt Labs
 
@@ -126,7 +126,7 @@ While successful scaling requires good technology, it also requires empowering y
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-04-20-kimball-dimensional-model.md)
 

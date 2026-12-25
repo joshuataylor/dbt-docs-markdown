@@ -4,9 +4,9 @@ On this page
 
 May 23, 2022 · 3 min read
 
-[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](./authors/kira-furuichi.md)
+[![Kira Furuichi](/img/blog/authors/kira-furuichi.png)](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
-[Kira Furuichi](./authors/kira-furuichi.md)
+[Kira Furuichi](https://docs.getdbt.com/blog/authors/kira-furuichi)
 
 Technical Writer at dbt Labs
 
@@ -28,7 +28,7 @@ from {{ ref('table_a') }}
 
 At this point, you realize your will to continue typing out the next 52 columns has essentially dwindled down to nothing and you’re probably questioning the life choices that led you here.
 
-But what if there was a way to make these 56+ lines of code come down to a handful? Well, that’s where a handy [dbt macro](../docs/build/jinja-macros.md) comes into play.
+But what if there was a way to make these 56+ lines of code come down to a handful? Well, that’s where a handy [dbt macro](https://docs.getdbt.com/docs/build/jinja-macros) comes into play.
 
 ## The `star` dbt macro
 
@@ -92,7 +92,7 @@ Overall, the `star` macro is a great way to dip your toes into the dbt utils pac
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2022-05-26-joining-snapshot-complexity.md)
 

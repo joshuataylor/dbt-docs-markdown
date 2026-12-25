@@ -4,13 +4,13 @@ On this page
 
 July 10, 2024 · 10 min read
 
-[![Gwen Windflower](/img/blog/authors/gwen-windflower.jpeg)](./authors/gwen-windflower.md)
+[![Gwen Windflower](/img/blog/authors/gwen-windflower.jpeg)](https://docs.getdbt.com/blog/authors/gwen-windflower)
 
-[Gwen Windflower](./authors/gwen-windflower.md)
+[Gwen Windflower](https://docs.getdbt.com/blog/authors/gwen-windflower)
 
 Senior Developer Experience Advocate
 
-The [dbt Semantic Layer](../docs/use-dbt-semantic-layer/dbt-sl.md) is founded on the idea that data transformation should be both *flexible*, allowing for on-the-fly aggregations grouped and filtered by definable dimensions and *version-controlled and tested*. Like any other codebase, you should have confidence that your transformations express your organization’s business logic correctly. Historically, you had to choose between these options, but the dbt Semantic Layer brings them together. This has required new paradigms for *how* you express your transformations though.
+The [dbt Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl) is founded on the idea that data transformation should be both *flexible*, allowing for on-the-fly aggregations grouped and filtered by definable dimensions and *version-controlled and tested*. Like any other codebase, you should have confidence that your transformations express your organization’s business logic correctly. Historically, you had to choose between these options, but the dbt Semantic Layer brings them together. This has required new paradigms for *how* you express your transformations though.
 
 Because of this, we’ve noticed when talking to dbt users that they *want* to adopt the Semantic Layer, but feel daunted by the idea of migrating their transformations to this new paradigm. The good news is that you do *not* need to make a huge one-time migration.
 
@@ -76,9 +76,9 @@ This is the most **technical, detailed, and specific section of this article**, 
 
 1. **Start with the semantic model** going through column by column and putting all identified columns from Step 2 into the 3 semantic buckets:
 
-   1. [**Entities**](../docs/build/entities.md) — these are the spine of your semantic concepts or objects, you can think of them as roughly correlating to IDs or keys that form the grain.
-   2. [**Dimensions**](../docs/build/dimensions.md) — these are ways of grouping and bucketing these objects or concepts, such as time and categories.
-   3. [**Measures**](../docs/build/measures.md) — these are numeric values that you want to aggregate such as an order total or number of times a user clicked an ad.
+   1. [**Entities**](https://docs.getdbt.com/docs/build/entities) — these are the spine of your semantic concepts or objects, you can think of them as roughly correlating to IDs or keys that form the grain.
+   2. [**Dimensions**](https://docs.getdbt.com/docs/build/dimensions) — these are ways of grouping and bucketing these objects or concepts, such as time and categories.
+   3. [**Measures**](https://docs.getdbt.com/docs/build/measures) — these are numeric values that you want to aggregate such as an order total or number of times a user clicked an ad.
 
 2. **Create metrics for the aggregation columns** we didn’t encode into the semantic model.
 
@@ -86,14 +86,14 @@ This is the most **technical, detailed, and specific section of this article**, 
 
 4. **Repeat these steps for any** **other concepts** that you need to create that rollup e.g. `active_accounts_per_week` may need **both `customers` and `orders`.**
 
-5. **Create metrics for the aggregation columns present in the rollup**. If your rollup references multiple models, put metrics in the YAML file that is most closely related to the grain or key aggregation of the table. For example, `active_accounts_per_week` is aggregated at a weekly time grain, but the key metric counts customer accounts, so we’d want to put that metric in the `customers.yml` or `sem_customers.yml` file (depending on [the naming system](../best-practices/how-we-build-our-metrics/semantic-layer-7-semantic-structure.md) you prefer). If it also contained a metric aggregating total orders in a given week, we’d put that metric into `orders.yml` or `sem_orders.yml`.
+5. **Create metrics for the aggregation columns present in the rollup**. If your rollup references multiple models, put metrics in the YAML file that is most closely related to the grain or key aggregation of the table. For example, `active_accounts_per_week` is aggregated at a weekly time grain, but the key metric counts customer accounts, so we’d want to put that metric in the `customers.yml` or `sem_customers.yml` file (depending on [the naming system](https://docs.getdbt.com/best-practices/how-we-build-our-metrics/semantic-layer-7-semantic-structure) you prefer). If it also contained a metric aggregating total orders in a given week, we’d put that metric into `orders.yml` or `sem_orders.yml`.
 
-6. **Create [saved queries with exports](../docs/build/saved-queries.md)** configured to materialize your new Semantic Layer-based artifacts into the warehouse in parallel with the frozen rollup. This will allow us to shift consumption tools and audit results.
+6. **Create [saved queries with exports](https://docs.getdbt.com/docs/build/saved-queries)** configured to materialize your new Semantic Layer-based artifacts into the warehouse in parallel with the frozen rollup. This will allow us to shift consumption tools and audit results.
 
 ### 4. Connect external tools in parallel
 
 1. Now, **shift your external analysis tool to point at the Semantic Layer exports instead of the rollup**. Remember, we only want to shift the pointers for the rollup that we’ve migrated, everything else should stay pointing to frozen rollups. We’re migrating iteratively in pieces!
-   1. If your downstream tools have an integration with the Semantic Layer, you’ll want to set that up as well. This will allow not only [declarative caching](../docs/use-dbt-semantic-layer/sl-cache.md#declarative-caching) of common query patterns with exports but also easy, totally dynamic on-the-fly queries.
+   1. If your downstream tools have an integration with the Semantic Layer, you’ll want to set that up as well. This will allow not only [declarative caching](https://docs.getdbt.com/docs/use-dbt-semantic-layer/sl-cache#declarative-caching) of common query patterns with exports but also easy, totally dynamic on-the-fly queries.
 2. Once you’ve replicated the previous state of things, with the Semantic Layer providing the data instead of frozen rollups, now you’re ready to **shift the transformations happening in your BI tool into the Semantic Layer**, following the same process.
 3. Finally, to **feel the new speed and power you’ve unlocked**, ask a stakeholder for a dimension or metric that’s on their wishlist for the data product you’re working with. Then, bask in the glory of amazing them when you ship it an hour later!
 
@@ -109,7 +109,7 @@ dbt Labs’ mission is to create and disseminate organizational knowledge. This 
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2024-09-30-hybrid-mesh.md)
 

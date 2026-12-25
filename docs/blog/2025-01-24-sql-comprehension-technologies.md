@@ -4,9 +4,9 @@ On this page
 
 January 24, 2025 · 16 min read
 
-[![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
+[![Dave Connors](/img/blog/authors/dconnors.jpeg)](https://docs.getdbt.com/blog/authors/dave-connors)
 
-[Dave Connors](./authors/dave-connors.md)
+[Dave Connors](https://docs.getdbt.com/blog/authors/dave-connors)
 
 Product Manager at dbt Labs
 
@@ -241,7 +241,7 @@ That’s probably more about databases that you bargained for! I know this is a 
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2025-02-19-faster-project-parsing-with-rust.md)
 

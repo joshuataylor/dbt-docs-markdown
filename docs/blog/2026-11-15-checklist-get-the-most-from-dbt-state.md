@@ -4,9 +4,9 @@ On this page
 
 November 15, 2026 · 14 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -51,7 +51,7 @@ To measure your improvements, make sure you have control measurements for compar
 
 ### Self-hosted
 
-Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](../reference/resource-configs/bigquery-labels-and-tags.md#applying-labels-to-jobs), Snowflake's [query_tag](../reference/resource-configs/snowflake-query-tags.md?version=2), and Databricks' [automatically attached tags](../reference/resource-configs/databricks-query-tags.md#default-query-tags).
+Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](https://docs.getdbt.com/reference/resource-configs/bigquery-labels-and-tags#applying-labels-to-jobs), Snowflake's [query_tag](https://docs.getdbt.com/reference/resource-configs/snowflake-query-tags?version=2), and Databricks' [automatically attached tags](https://docs.getdbt.com/reference/resource-configs/databricks-query-tags#default-query-tags).
 
 To precisely track which models were reused or rebuilt, check `run_results.json`.
 
@@ -71,7 +71,7 @@ The `run_results.json` file is overwritten on every local invocation, so check t
 
 ### dbt platform
 
-Supported dbt platform plans have access to [Cost Insights](../docs/explore/cost-insights.md), which captures and tracks dbt's usage data for you.
+Supported dbt platform plans have access to [Cost Insights](https://docs.getdbt.com/docs/explore/cost-insights), which captures and tracks dbt's usage data for you.
 
 Remember to focus on dollars and/or seconds saved – a high reuse percentage doesn't matter if the reused nodes are cheap to execute. Removing a large volume of small queries can still be beneficial though, if preventing that resource contention allows you to downsize to a smaller warehouse.
 
@@ -81,11 +81,11 @@ You'll almost definitely never need to, but knowing that you *can* disable dbt S
 
 ### Self-hosted
 
-The easiest global switch is the `DBT_ENGINE_MANAGE_STATE=0` environment variable, because it can be added/removed without needing to deploy changes to your dbt project itself. Remember that [CLI flags take precedence over environment variables](../reference/global-configs/environment-variable-configs.md#config-precedence), so `dbt build --manage-state` won't be blocked by an environment variable.
+The easiest global switch is the `DBT_ENGINE_MANAGE_STATE=0` environment variable, because it can be added/removed without needing to deploy changes to your dbt project itself. Remember that [CLI flags take precedence over environment variables](https://docs.getdbt.com/reference/global-configs/environment-variable-configs#config-precedence), so `dbt build --manage-state` won't be blocked by an environment variable.
 
 ### dbt platform
 
-Disable dbt State by clearing the **Enable dbt State** option on an environment (assuming each job uses the Inherit from environment setting), or setting the **dbt State** dropdown to **Off** on an individual job ([full docs](../docs/deploy/dbt-state-enable-env-jobs.md)).
+Disable dbt State by clearing the **Enable dbt State** option on an environment (assuming each job uses the Inherit from environment setting), or setting the **dbt State** dropdown to **Off** on an individual job ([full docs](https://docs.getdbt.com/docs/deploy/dbt-state-enable-env-jobs)).
 
 ## 4. Have a couple of users kick the tires
 
@@ -95,7 +95,7 @@ Before putting dbt State into production, test it in a development environment. 
 
 #### Self-hosted
 
-Install (dbt v1.9-1.12) or enable (dbt v1.13 and v2.0+) [dbt State locally](../docs/deploy/dbt-state-setup.md). Then, activate your dbt State trial by creating a new dbt platform account. The easiest way to enter this flow is to invoke a dbt command like `dbt run` (dbt v1.9-1.12) or `dbt login` (dbt v1.13+), which will trigger an authentication prompt.
+Install (dbt v1.9-1.12) or enable (dbt v1.13 and v2.0+) [dbt State locally](https://docs.getdbt.com/docs/deploy/dbt-state-setup). Then, activate your dbt State trial by creating a new dbt platform account. The easiest way to enter this flow is to invoke a dbt command like `dbt run` (dbt v1.9-1.12) or `dbt login` (dbt v1.13+), which will trigger an authentication prompt.
 
 Remember
 
@@ -107,7 +107,7 @@ Check for a log line like `dbt State adapter: dbt-state <version> is enabled` be
 
 #### dbt platform
 
-Enable dbt State in the dbt Studio IDE by [following these directions](../docs/deploy/dbt-state-enable-studio.md).
+Enable dbt State in the dbt Studio IDE by [following these directions](https://docs.getdbt.com/docs/deploy/dbt-state-enable-studio).
 
 ### Workflows to test
 
@@ -116,7 +116,7 @@ Enable dbt State in the dbt Studio IDE by [following these directions](../docs/d
 3. **Reuse across users and branches**: Commit the change to a new branch, then have a colleague run the checked-out branch themselves. They should get a clone of your table instead of rebuilding it themselves. If they don't, check that their permissions allow them to see your development schema.
 4. **Detecting changed data**: Change an upstream source and see how the configured `lag_tolerance` prevents or triggers a rebuild. If you don't want to actually load fresh data, the easiest way to simulate it is to specify a custom `loaded_at_field` which is just `current_timestamp()`.
 
-If you get unexpected results from any of these experiments, use [the `explain` command](../reference/commands/state-explain.md).
+If you get unexpected results from any of these experiments, use [the `explain` command](https://docs.getdbt.com/reference/commands/state-explain).
 
 ## 5. Expand to dev and CI
 
@@ -128,7 +128,7 @@ If you need to prevent models from being cloned into a given environment, set th
 
 ## 6. Optimize reuse rates
 
-dbt State is conservative, and will prioritize accuracy over reuse rate when a model's eligibility is ambiguous. If your reuse rate is lower than you'd expect, here are some common causes and the ways to resolve them ([this FAQ page](../faqs/State/views-rebuilt.md) has more in-depth explanations).
+dbt State is conservative, and will prioritize accuracy over reuse rate when a model's eligibility is ambiguous. If your reuse rate is lower than you'd expect, here are some common causes and the ways to resolve them ([this FAQ page](https://docs.getdbt.com/faqs/State/views-rebuilt) has more in-depth explanations).
 
 * **Views with `select *`.** If the expected columns from an upstream table aren't enumerated in the query, views will be rebuilt to protect against schema drift causing a failing query. Fix this by listing the column names.
 
@@ -139,7 +139,7 @@ dbt State is conservative, and will prioritize accuracy over reuse rate when a m
 
 * **Inaccurate or missing freshness data.** External sources such as files stored in S3 or as Google Sheets do not provide native freshness metadata, so you need to specify `loaded_at_field` or `loaded_at_query` for best results.
 
-* **Unnecessarily short `lag_tolerance`.** Increasing lag tolerance is the most effective way to reduce build rates. The default is 45 minutes, but we recommend specifying a [different option in development and production](../reference/resource-configs/lag-tolerance.md#use-different-tolerances-per-environment) instead of keeping the same default everywhere.
+* **Unnecessarily short `lag_tolerance`.** Increasing lag tolerance is the most effective way to reduce build rates. The default is 45 minutes, but we recommend specifying a [different option in development and production](https://docs.getdbt.com/reference/resource-configs/lag-tolerance#use-different-tolerances-per-environment) instead of keeping the same default everywhere.
 
 * **Rebuilding on fresh data from `any` parent table.** The `require_fresh_data_from` config defaults to `any`. Switching to `all` will increase reuse rate by preventing executions until all input tables have received new data.
 
@@ -149,15 +149,15 @@ By this point, you should be confident that dbt State makes the decisions you ex
 
 ### Self-hosted
 
-To authenticate with dbt State in production, we recommend using a [service token](../docs/deploy/dbt-state-cicd.md) to avoid the browser login workflow. Also check that your network allows access to [dbt State's URLs](../docs/deploy/dbt-state-cicd.md#network-requirements).
+To authenticate with dbt State in production, we recommend using a [service token](https://docs.getdbt.com/docs/deploy/dbt-state-cicd) to avoid the browser login workflow. Also check that your network allows access to [dbt State's URLs](https://docs.getdbt.com/docs/deploy/dbt-state-cicd#network-requirements).
 
-Unexpected rebuilds stand out easily in logs, but make sure you also check for unexpected reuses. If a model is not rebuilt when you expect it to be, use the [`explain` command](../reference/commands/state-explain.md) to work out why. You can provide a specific invocation's log file at the CLI instead of simply checking the most recent invocation if you need to look back in time.
+Unexpected rebuilds stand out easily in logs, but make sure you also check for unexpected reuses. If a model is not rebuilt when you expect it to be, use the [`explain` command](https://docs.getdbt.com/reference/commands/state-explain) to work out why. You can provide a specific invocation's log file at the CLI instead of simply checking the most recent invocation if you need to look back in time.
 
 ### dbt platform
 
-Enable dbt State on [individual jobs](../docs/deploy/dbt-state-enable-env-jobs.md#enabling-dbt-state-on-individual-jobs) or by turning it on at the [environment level](../docs/deploy/dbt-state-enable-env-jobs.md#enabling-dbt-state-on-environments). Existing jobs default to having dbt State off, so also update them to **Inherited from environment**.
+Enable dbt State on [individual jobs](https://docs.getdbt.com/docs/deploy/dbt-state-enable-env-jobs#enabling-dbt-state-on-individual-jobs) or by turning it on at the [environment level](https://docs.getdbt.com/docs/deploy/dbt-state-enable-env-jobs#enabling-dbt-state-on-environments). Existing jobs default to having dbt State off, so also update them to **Inherited from environment**.
 
-Unexpected rebuilds stand out easily in logs, but make sure you also check for unexpected reuses. If a model is not rebuilt when you expect it to be, use the [Explain tab](../docs/deploy/dbt-state-interface.md#explain-tab) to work out why.
+Unexpected rebuilds stand out easily in logs, but make sure you also check for unexpected reuses. If a model is not rebuilt when you expect it to be, use the [Explain tab](https://docs.getdbt.com/docs/deploy/dbt-state-interface#explain-tab) to work out why.
 
 ## 8. Simplify orchestration by consolidating jobs
 
@@ -171,17 +171,17 @@ Alongside the conceptual simplicity, this also increases reuse potential because
 
 ### Self-hosted
 
-The best way to get started is with a 30-day unlimited usage trial. After the trial ends, you will not be charged; you will switch over to a [free plan](../docs/deploy/dbt-state-trial.md#free-monthly-datt-allowance) which includes 1000 DATTs per month. Additional invocations will return to standard dbt behavior, where all selected models execute from scratch every time.
+The best way to get started is with a 30-day unlimited usage trial. After the trial ends, you will not be charged; you will switch over to a [free plan](https://docs.getdbt.com/docs/deploy/dbt-state-trial#free-monthly-datt-allowance) which includes 1000 DATTs per month. Additional invocations will return to standard dbt behavior, where all selected models execute from scratch every time.
 
 ### dbt platform
 
-The best way to get started is with a 30-day unlimited usage trial. After the trial ends, you will switch over to your [plan's free monthly allowance](../docs/deploy/dbt-state-trial.md#free-monthly-datt-allowance), which includes at least 1000 DATTs per month. You will not be charged unless you have an existing paid platform account and exceed that allowance. Additional invocations will return to standard dbt behavior, where all selected models execute from scratch every time.
+The best way to get started is with a 30-day unlimited usage trial. After the trial ends, you will switch over to your [plan's free monthly allowance](https://docs.getdbt.com/docs/deploy/dbt-state-trial#free-monthly-datt-allowance), which includes at least 1000 DATTs per month. You will not be charged unless you have an existing paid platform account and exceed that allowance. Additional invocations will return to standard dbt behavior, where all selected models execute from scratch every time.
 
 If you run into questions or have your own advice to share, feel free to leave a comment below or in the `#dbt-state` channel on the dbt Community Slack.
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2026-12-01-advent-of-dbt.md)
 

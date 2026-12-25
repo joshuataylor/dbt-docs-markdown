@@ -4,9 +4,9 @@ On this page
 
 April 15, 2026 · 16 min read
 
-[![Benn Stancil](/img/blog/authors/benn-stancil.png)](./authors/benn-stancil.md)
+[![Benn Stancil](/img/blog/authors/benn-stancil.png)](https://docs.getdbt.com/blog/authors/benn-stancil)
 
-[Benn Stancil](./authors/benn-stancil.md)
+[Benn Stancil](https://docs.getdbt.com/blog/authors/benn-stancil)
 
 Founder at Mode
 
@@ -165,7 +165,7 @@ We're excited to keep working on that project, to keep experimenting with new wa
 
 **Tags:**
 
-* [ai](./tags/ai.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
 
 [Newer post](./2026-05-15-the-devil-in-the-docs.md)
 

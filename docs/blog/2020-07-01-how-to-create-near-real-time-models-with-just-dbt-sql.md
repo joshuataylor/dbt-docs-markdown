@@ -4,9 +4,9 @@ On this page
 
 July 1, 2020 · 9 min read
 
-[![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
+[![Amy Chen](/img/blog/authors/achen.png)](https://docs.getdbt.com/blog/authors/amy-chen)
 
-[Amy Chen](./authors/amy-chen.md)
+[Amy Chen](https://docs.getdbt.com/blog/authors/amy-chen)
 
 Product Manager at dbt Labs
 
@@ -194,7 +194,7 @@ As you start to create more lambda views, you will want to make the filter into 
     {% endmacro %}
 ```
 
-\*\* Note for the macro above, the timestamp is `var(lambda_timestamp, run_started_at)`. We want to default to the last time the historical models were run but allow for flexibility depending on the situation. It would be useful to note that we used [run_started_at timestamp](../reference/dbt-jinja-functions/run_started_at.md) rather than `current_timestamp()` to avoid any situations where there is a job failure and the historical table hasn’t been updated for the last 5 hours.
+\*\* Note for the macro above, the timestamp is `var(lambda_timestamp, run_started_at)`. We want to default to the last time the historical models were run but allow for flexibility depending on the situation. It would be useful to note that we used [run_started_at timestamp](https://docs.getdbt.com/reference/dbt-jinja-functions/run_started_at) rather than `current_timestamp()` to avoid any situations where there is a job failure and the historical table hasn’t been updated for the last 5 hours.
 
 ### Write idempotent models
 
@@ -238,7 +238,7 @@ I also want to give a special thanks to Ben from JetBlue who has been essential 
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2021-02-09-how-to-configure-your-dbt-repository-one-or-many.md)
 

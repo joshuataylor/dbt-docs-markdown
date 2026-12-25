@@ -4,9 +4,9 @@ On this page
 
 November 15, 2021 · 4 min read
 
-[![Lauren Craigie](/img/blog/authors/craigie.png)](./authors/lauren-craigie.md)
+[![Lauren Craigie](/img/blog/authors/craigie.png)](https://docs.getdbt.com/blog/authors/lauren-craigie)
 
-[Lauren Craigie](./authors/lauren-craigie.md)
+[Lauren Craigie](https://docs.getdbt.com/blog/authors/lauren-craigie)
 
 Product Marketing at dbt Labs
 

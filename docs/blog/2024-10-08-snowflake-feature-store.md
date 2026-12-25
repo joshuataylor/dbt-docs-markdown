@@ -4,15 +4,15 @@ On this page
 
 October 8, 2024 · 15 min read
 
-[![Randy Pettus](/img/blog/authors/randy-pettus.png)](./authors/randy-pettus.md)
+[![Randy Pettus](/img/blog/authors/randy-pettus.png)](https://docs.getdbt.com/blog/authors/randy-pettus)
 
-[Randy Pettus](./authors/randy-pettus.md)
+[Randy Pettus](https://docs.getdbt.com/blog/authors/randy-pettus)
 
 Senior Partner Sales Engineer at Snowflake
 
-[![Luis Leon](/img/blog/authors/luis-leon.png)](./authors/luis-leon.md)
+[![Luis Leon](/img/blog/authors/luis-leon.png)](https://docs.getdbt.com/blog/authors/luis-leon)
 
-[Luis Leon](./authors/luis-leon.md)
+[Luis Leon](https://docs.getdbt.com/blog/authors/luis-leon)
 
 Partner Solutions Architect at dbt Labs
 
@@ -50,7 +50,7 @@ dbt is a perfect tool to promote collaboration between data engineers, ML engine
 
 Additionally, dbt Mesh makes maintaining domain ownership extremely easy by breaking up portions of our data projects and pipelines into connected projects where critical models can be published for consumption by others with strict data contracts enforcing quality and governance. This paradigm supports rapid development as each project can be kept to a maintainable size for its contributors and developers. Contracting on published models used between these projects ensures the consistency of the integration points between them.
 
-Finally, dbt Cloud also provides [dbt Explorer](../docs/explore/explore-projects.md) — a perfect tool to catalog and share knowledge about organizational data across disparate teams. dbt Explorer provides a central place for information on data pipelines, including lineage information, data freshness, and quality. Best of all, dbt Explorer updates every time dbt jobs run, ensuring this information is always up-to-date and relevant.
+Finally, dbt Cloud also provides [dbt Explorer](https://docs.getdbt.com/docs/explore/explore-projects) — a perfect tool to catalog and share knowledge about organizational data across disparate teams. dbt Explorer provides a central place for information on data pipelines, including lineage information, data freshness, and quality. Best of all, dbt Explorer updates every time dbt jobs run, ensuring this information is always up-to-date and relevant.
 
 ## What tech is at play?
 
@@ -372,7 +372,7 @@ The code used in the examples above is publicly available on [GitHub](https://gi
 
 **Tags:**
 
-* [snowflake ML](./tags/snowflake-ml.md)
+* [snowflake ML](https://docs.getdbt.com/blog/tags/snowflake-ml)
 
 [Newer post](./2024-11-11-test-smarter-not-harder.md)
 

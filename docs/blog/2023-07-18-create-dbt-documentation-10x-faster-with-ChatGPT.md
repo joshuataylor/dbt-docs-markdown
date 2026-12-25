@@ -2,9 +2,9 @@
 
 July 18, 2023 · 8 min read
 
-[![Pedro Brito de Sa](/img/blog/authors/pedro_brito.jpeg)](./authors/pedro-brito-de-sa.md)
+[![Pedro Brito de Sa](/img/blog/authors/pedro_brito.jpeg)](https://docs.getdbt.com/blog/authors/pedro-brito-de-sa)
 
-[Pedro Brito de Sa](./authors/pedro-brito-de-sa.md)
+[Pedro Brito de Sa](https://docs.getdbt.com/blog/authors/pedro-brito-de-sa)
 
 Product Analyst at Sage
 
@@ -333,8 +333,8 @@ I hope that these simple tips help you be more motivated and efficient in creati
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2023-08-03-announcing-materialized-views.md)
 

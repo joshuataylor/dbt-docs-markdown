@@ -4,9 +4,9 @@ On this page
 
 May 7, 2024 · 10 min read
 
-[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
+[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](https://docs.getdbt.com/blog/authors/doug-beatty)
 
-[Doug Beatty](./authors/doug-beatty.md)
+[Doug Beatty](https://docs.getdbt.com/blog/authors/doug-beatty)
 
 Senior Developer Experience Advocate at dbt Labs
 
@@ -314,7 +314,7 @@ There's more details about the syntax which you can access in our [documentation
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2024-05-17-synapse-best-practices.md)
 

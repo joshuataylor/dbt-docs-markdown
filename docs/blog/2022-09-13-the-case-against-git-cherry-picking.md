@@ -4,15 +4,15 @@ On this page
 
 September 13, 2022 · 11 min read
 
-[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](./authors/grace-goheen.md)
+[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](https://docs.getdbt.com/blog/authors/grace-goheen)
 
-[Grace Goheen](./authors/grace-goheen.md)
+[Grace Goheen](https://docs.getdbt.com/blog/authors/grace-goheen)
 
 Product Manager, dbt Core at dbt Labs
 
 You can now use a Staging environment!
 
-This blog post was written before Staging environments. You can now use dbt Cloud can to support the patterns discussed here. Read more about [Staging environments](../docs/deploy/deploy-environments.md#staging-environment).
+This blog post was written before Staging environments. You can now use dbt Cloud can to support the patterns discussed here. Read more about [Staging environments](https://docs.getdbt.com/docs/deploy/deploy-environments#staging-environment).
 
 ## Why do people cherry pick into upper branches?
 
@@ -179,7 +179,7 @@ Don’t worry, a guide and training course are on the way ;)
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-09-29-analysts-make-the-best-aes.md)
 

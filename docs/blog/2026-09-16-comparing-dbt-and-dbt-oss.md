@@ -4,9 +4,9 @@ On this page
 
 September 16, 2026 · 11 min read
 
-[![Joel Labes](/img/blog/authors/jlabes.png)](./authors/joel-labes.md)
+[![Joel Labes](/img/blog/authors/jlabes.png)](https://docs.getdbt.com/blog/authors/joel-labes)
 
-[Joel Labes](./authors/joel-labes.md)
+[Joel Labes](https://docs.getdbt.com/blog/authors/joel-labes)
 
 Staff Developer Experience Advocate at dbt Labs
 
@@ -34,7 +34,7 @@ Both distributions share the same language spec; you can move between them witho
 
 ## The rise of local CLIs
 
-Local CLIs are having a moment. Agents love the structured input and output and tight iteration loops they enable. As I've said [before](./dbt-core-v2-is-here.md?version=2#better-defining-dbt-cores-role-in-the-ecosystem), an exciting part of the move from Python to Rust is that the best free version of dbt can now be a totally local experience.
+Local CLIs are having a moment. Agents love the structured input and output and tight iteration loops they enable. As I've said [before](./2026-06-01-dbt-core-v2-is-here.md?version=2#better-defining-dbt-cores-role-in-the-ecosystem), an exciting part of the move from Python to Rust is that the best free version of dbt can now be a totally local experience.
 
 Historically, it's been common to use "dbt Core" as a shorthand for any of "the free version of dbt," "the local version of dbt," or "the open source version of dbt." In the v2 era, only one of those remains a unique differentiator, and we think that the dbt OSS name will better explain each distribution's purpose.
 
@@ -67,7 +67,7 @@ Regardless of which distribution you use:
 
 ## What do I get if I use dbt OSS?
 
-If dbt OSS (the version built solely with Apache-licensed code) was the only distribution of dbt v2, it'd be a solid upgrade compared to dbt Core 1.12. It includes everything you need to execute your dbt project, and many developer experience improvements like the [new dbt docs site](../docs/build/view-documentation.md?version=2#dbt-docs-v2), increased speed, and the [dbt Information Schema](../docs/build/dbt-information-schema.md). Of course it also includes new language features like [checks](https://github.com/dbt-labs/dbt-core/discussions/15584).
+If dbt OSS (the version built solely with Apache-licensed code) was the only distribution of dbt v2, it'd be a solid upgrade compared to dbt Core 1.12. It includes everything you need to execute your dbt project, and many developer experience improvements like the [new dbt docs site](https://docs.getdbt.com/docs/build/view-documentation?version=2#dbt-docs-v2), increased speed, and the [dbt Information Schema](https://docs.getdbt.com/docs/build/dbt-information-schema). Of course it also includes new language features like [checks](https://github.com/dbt-labs/dbt-core/discussions/15584).
 
 But since it's *not* the only distribution of dbt v2, and the fully featured distribution can also be used locally for free, you should only install dbt OSS if you specifically know your company requires Apache 2.0 licensed software for specific situations, or if you're going to write custom code to change how dbt works.
 
@@ -81,11 +81,11 @@ Before switching over to either v2 distribution, you should move up to dbt Core 
 
 To streamline your upgrade process, use the [`dbt-autofix` package](https://github.com/dbt-labs/dbt-autofix) and our [agent skills for project migration](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills).
 
-At time of publishing, some adapters are not yet fully mature, so be sure to [check your adapter's status](../docs/local/connect-data-platform/about-dbt-connections.md?version=2) on the docs site before planning an upgrade.
+At time of publishing, some adapters are not yet fully mature, so be sure to [check your adapter's status](https://docs.getdbt.com/docs/local/connect-data-platform/about-dbt-connections?version=2) on the docs site before planning an upgrade.
 
 ## How do I install dbt v2 now?
 
-The [installation guide](../docs/local/install-dbt.md) contains all the details. For teams using pip today, switch from `pip install dbt-<adapter>` to `pip install dbt` (recommended) or `pip install dbt-oss` depending on the distribution you want.
+The [installation guide](https://docs.getdbt.com/docs/local/install-dbt) contains all the details. For teams using pip today, switch from `pip install dbt-<adapter>` to `pip install dbt` (recommended) or `pip install dbt-oss` depending on the distribution you want.
 
 You no longer need to install adapters separately, as the relevant driver is downloaded on-demand based on the project's target.
 
@@ -104,14 +104,14 @@ These FAQs are based on the questions we've received about the two v2 distributi
 * **What's the difference between dbt and dbt OSS?** They are both free-to-use implementations of v2 of the dbt framework. dbt is the default distribution with the full feature set, and a [license designed to permit broad adoption](https://www.getdbt.com/licenses-faq). dbt OSS is the subset distribution, with only Apache 2 open source code. The dbt language itself – the SQL and YAML files you write in your project – is the same across both distributions. The difference lies in what each distribution can do with the same input files.
 * **What happened to dbt Fusion?** It is now just called dbt.
 * **Why does dbt OSS exist if you recommend most people use dbt?** dbt OSS exists as a fallback option for teams who require Apache software in certain situations, and as a protection against vendor lock-in.
-* **Should I upgrade to a distribution of dbt v2?** Yes. Over time, we hope everyone will migrate to version 2, just like everyone switched away from version 0 to version 1 in 2021. Today, the main determinant is whether your [adapter is fully supported](../docs/local/connect-data-platform/about-dbt-connections.md?version=2) for your use case.
+* **Should I upgrade to a distribution of dbt v2?** Yes. Over time, we hope everyone will migrate to version 2, just like everyone switched away from version 0 to version 1 in 2021. Today, the main determinant is whether your [adapter is fully supported](https://docs.getdbt.com/docs/local/connect-data-platform/about-dbt-connections?version=2) for your use case.
 * **If I use dbt, do I have to pay dbt Labs anything?** No.
 * **If I use dbt, *can* I pay dbt Labs to get access to cool features?** Yes! If you want to adopt features like cross-project/cross-platform mesh or a richer Catalog experience, the full dbt binary you've already installed will work seamlessly.
 * **Who should choose dbt OSS over dbt?** Very few people. If you're building your own data transformation tool, you can fork and extend the dbt OSS codebase. If your company has a policy requiring Apache software, use dbt OSS. For everyone else, we recommend the full dbt distribution.
 * **How do I move from dbt 1.x to 2.0?** Use [dbt-autofix](https://github.com/dbt-labs/dbt-autofix) or our [agent skills](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills) to upgrade to dbt Core v1.12. Check your project's compatibility with the `--use-v2-parser` CLI flag, then replace your existing dbt installation with your choice of v2 distribution.
-* **Can I use dbt State with dbt OSS and dbt?** Yes, both distributions include support for dbt State, whether you're using the dbt platform or a different orchestrator. You can even use it with dbt Core v1 after [installing a separate plugin](../docs/deploy/dbt-state-setup.md?user-type=self-hosted\&version=1.12).
+* **Can I use dbt State with dbt OSS and dbt?** Yes, both distributions include support for dbt State, whether you're using the dbt platform or a different orchestrator. You can even use it with dbt Core v1 after [installing a separate plugin](https://docs.getdbt.com/docs/deploy/dbt-state-setup?user-type=self-hosted\&version=1.12).
 * **Can I continue contributing to dbt v2's development if I use the proprietary version?** Yes! Feature requests, bug reports, discussions and PRs relating to both distributions, along with all the Apache-licensed code, live in the [dbt repo on GitHub](https://github.com/dbt-labs/dbt). If you contribute a change to the OSS code, it will be available everywhere.
-* **For how long will dbt v1 receive security and compatibility patches?** When it's released, dbt Core 1.13 will be the final minor version of the 1.x vintage. 1.13 will continue to receive [critical support](../docs/dbt-versions.md#-versioning-1) (security and installation patch releases) beyond the normal 1 year window. We don't have a hard cutoff date defined, but we expect it to be many (3-5) years. We will monitor adoption of version 2 and provide ample notice before a final end-of-life date.
+* **For how long will dbt v1 receive security and compatibility patches?** When it's released, dbt Core 1.13 will be the final minor version of the 1.x vintage. 1.13 will continue to receive [critical support](https://docs.getdbt.com/docs/dbt-versions#-versioning-1) (security and installation patch releases) beyond the normal 1 year window. We don't have a hard cutoff date defined, but we expect it to be many (3-5) years. We will monitor adoption of version 2 and provide ample notice before a final end-of-life date.
 
 ## Footnotes
 
@@ -121,7 +121,7 @@ These FAQs are based on the questions we've received about the two v2 distributi
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2026-09-16-dbt-context-engineering.md)
 

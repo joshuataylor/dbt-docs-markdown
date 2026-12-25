@@ -4,9 +4,9 @@ On this page
 
 May 15, 2026 · 13 min read
 
-[![Mirna Wong](/img/blog/authors/mwong.png)](./authors/mirna-wong.md)
+[![Mirna Wong](/img/blog/authors/mwong.png)](https://docs.getdbt.com/blog/authors/mirna-wong)
 
-[Mirna Wong](./authors/mirna-wong.md)
+[Mirna Wong](https://docs.getdbt.com/blog/authors/mirna-wong)
 
 Staff Technical Writer at dbt Labs
 
@@ -20,13 +20,13 @@ This blog discusses how docs teams are trying to bring those decisions closer to
 
 Ready to try it?
 
-Get started with the [dbt MCP quickstart guide](../docs/dbt-ai/mcp-quickstart-oauth.md) or check out the [product docs tools reference](../docs/dbt-ai/mcp-available-tools.md#product-docs) if you're already connected.
+Get started with the [dbt MCP quickstart guide](https://docs.getdbt.com/docs/dbt-ai/mcp-quickstart-oauth) or check out the [product docs tools reference](https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools#product-docs) if you're already connected.
 
 ## The gap: docs were there, but not natively delivered
 
 Think of Andy in *The Devil Wears Prada* — constantly fielding requests for information she could theoretically find, but scrambling each time because it isn't at her fingertips. She's not uninformed. She's just not connected to the right source when it counts.
 
-That is a little similar to the relationship between the [dbt MCP server](../docs/dbt-ai/about-mcp.md) and the docs:
+That is a little similar to the relationship between the [dbt MCP server](https://docs.getdbt.com/docs/dbt-ai/about-mcp) and the docs:
 
 * The open source documentation at [docs.getdbt.com](https://docs.getdbt.com) is carefully maintained (by the docs team *and* our amazing dbt community), up-to-date, and formatted for humans and now, AI.
 
@@ -57,7 +57,7 @@ So we chatted about this and toyed with the idea of either:
 
 But that still left us with the question of how to get the docs closer to users in a way that is easy to use and maintain.
 
-We ran some SQL queries in our internal analytics project in dbt platform using Fusion in the [dbt VS Code extension](../docs/install-dbt-extension.md) and also used [Insights](../docs/explore/dbt-insights.md) for exploratory analysis.
+We ran some SQL queries in our internal analytics project in dbt platform using Fusion in the [dbt VS Code extension](https://docs.getdbt.com/docs/install-dbt-extension) and also used [Insights](https://docs.getdbt.com/docs/explore/dbt-insights) for exploratory analysis.
 
 We saw that the dbt MCP server had these benefits:
 
@@ -89,8 +89,8 @@ The dbt MCP server could already handle lineage lookups, test runs, Semantic Lay
 
 ✨ **The solution:** We added two tools to the dbt MCP server under a new **"Product Docs"** category — the ninth toolset✨:
 
-* **[`search_product_docs`](../docs/dbt-ai/mcp-available-tools.md?version=2.0#product-docs)** — searches docs.getdbt.com and returns titles, URLs, and relevance-ranked descriptions for pages matching your query.
-* **[`get_product_doc_pages`](../docs/dbt-ai/mcp-available-tools.md?version=2.0#product-docs)** — fetches the full Markdown content of one or more docs pages by path or URL.
+* **[`search_product_docs`](https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools?version=2.0#product-docs)** — searches docs.getdbt.com and returns titles, URLs, and relevance-ranked descriptions for pages matching your query.
+* **[`get_product_doc_pages`](https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools?version=2.0#product-docs)** — fetches the full Markdown content of one or more docs pages by path or URL.
 
 The workflow mirrors how a human would use the docs: Search first to find what's relevant, then fetch the full content. The difference is that it happens inside whatever AI tool you're already using, without a context switching headache.
 
@@ -101,7 +101,7 @@ Alongside this, [dbt agent skills](https://skills.sh/dbt-labs/dbt-agent-skills) 
 * Before: Write a macro, hit an unfamiliar function, alt-tab to a browser, search docs, read the page, return to your editor, try to remember where you were. Or ask AI and get an answer that may not be grounded in the canonical, current docs.
 * After: Ask Claude or your AI tool directly, get an answer grounded in the canonical, current documentation, keep coding! Docs 🤝 canonical source.
 
-We also added the product docs toolset to dbt's [Developer agent](../docs/dbt-ai/wizard-ide.md) experience — bringing the docs closer to users in dbt platform and the Studio IDE. 🎉
+We also added the product docs toolset to dbt's [Developer agent](https://docs.getdbt.com/docs/dbt-ai/wizard-ide) experience — bringing the docs closer to users in dbt platform and the Studio IDE. 🎉
 
 ![Developer agent using the product docs tools](/img/blog/2026-04-30-the-devil-is-in-the-docs/dwp-dev-agent.png?v=2 "Developer agent using the product docs tools")Developer agent using the product docs tools
 
@@ -130,9 +130,9 @@ This is the first page of many in this new chapter. But we're planning a few thi
 
 ## Give it a try!
 
-* If you're new to the MCP server, the [quickstart guide](../docs/dbt-ai/mcp-quickstart-oauth.md?version=2.0) walks through both local and remote configuration.
+* If you're new to the MCP server, the [quickstart guide](https://docs.getdbt.com/docs/dbt-ai/mcp-quickstart-oauth?version=2.0) walks through both local and remote configuration.
 
-* If you're already connected to the dbt MCP server, the product docs tools are available now. Check out the [MCP available tools reference](../docs/dbt-ai/mcp-available-tools.md?version=2.0#product-docs) for details.
+* If you're already connected to the dbt MCP server, the product docs tools are available now. Check out the [MCP available tools reference](https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools?version=2.0#product-docs) for details.
 
 We'd love to hear your feedback! Open an issue at [github.com/dbt-labs/docs.getdbt.com](https://github.com/dbt-labs/docs.getdbt.com/issues) to flag any bugs, typos, wrong info, etc. — or find me in the [dbt community Slack](https://www.getdbt.com/community/join-the-community).
 
@@ -148,9 +148,9 @@ We're no longer moving at a glacial pace. The current runs *fast*. And the devil
 
 **Tags:**
 
-* [ai](./tags/ai.md)
-* [docs](./tags/docs.md)
-* [mcp](./tags/mcp.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
+* [docs](https://docs.getdbt.com/blog/tags/docs)
+* [mcp](https://docs.getdbt.com/blog/tags/mcp)
 
 [Newer post](./2026-06-01-dbt-core-v2-is-here.md)
 

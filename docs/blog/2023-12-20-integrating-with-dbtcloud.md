@@ -4,9 +4,9 @@ On this page
 
 December 20, 2023 · 10 min read
 
-[![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
+[![Amy Chen](/img/blog/authors/achen.png)](https://docs.getdbt.com/blog/authors/amy-chen)
 
-[Amy Chen](./authors/amy-chen.md)
+[Amy Chen](https://docs.getdbt.com/blog/authors/amy-chen)
 
 Product Manager at dbt Labs
 
@@ -118,9 +118,9 @@ dbt Core only users will have no access to the above integration points. For dbt
 
 **Tags:**
 
-* [dbt Cloud](./tags/dbt-cloud.md)
-* [Integrations](./tags/integrations.md)
-* [APIs](./tags/ap-is.md)
+* [dbt Cloud](https://docs.getdbt.com/blog/tags/dbt-cloud)
+* [Integrations](https://docs.getdbt.com/blog/tags/integrations)
+* [APIs](https://docs.getdbt.com/blog/tags/ap-is)
 
 [Newer post](./2024-01-09-defer-to-prod.md)
 

@@ -4,15 +4,15 @@ On this page
 
 May 1, 2025 · 15 min read
 
-[![Adedamola Onabanjo](/img/blog/adedamola-onabanjo.png)](./authors/adedamola-onabanjo.md)
+[![Adedamola Onabanjo](/img/blog/adedamola-onabanjo.png)](https://docs.getdbt.com/blog/authors/adedamola-onabanjo)
 
-[Adedamola Onabanjo](./authors/adedamola-onabanjo.md)
+[Adedamola Onabanjo](https://docs.getdbt.com/blog/authors/adedamola-onabanjo)
 
 BI Manager at Kuda
 
 ## Introduction
 
-Building scalable data pipelines in a fast-growing fintech can feel like fixing a bike while riding it. You must keep insights flowing even as data volumes explode. At Kuda (a Nigerian neo-bank), we faced this problem as our user base surged. Traditional batch ETL (rebuilding entire tables each run) started to buckle; pipelines took hours, and costs ballooned. We needed to keep data fresh without reprocessing everything. Our solution was to leverage dbt’s [incremental models](../docs/build/incremental-models.md), which process only new or changed records. This dramatically cut run times and curbed our BigQuery costs, letting us scale efficiently.
+Building scalable data pipelines in a fast-growing fintech can feel like fixing a bike while riding it. You must keep insights flowing even as data volumes explode. At Kuda (a Nigerian neo-bank), we faced this problem as our user base surged. Traditional batch ETL (rebuilding entire tables each run) started to buckle; pipelines took hours, and costs ballooned. We needed to keep data fresh without reprocessing everything. Our solution was to leverage dbt’s [incremental models](https://docs.getdbt.com/docs/build/incremental-models), which process only new or changed records. This dramatically cut run times and curbed our BigQuery costs, letting us scale efficiently.
 
 ## Challenges in Scaling
 
@@ -26,7 +26,7 @@ Rapid growth brought some serious scaling challenges, and the most important wer
 
 ## Approach: Incremental Models & Key Strategies
 
-We tackled these issues by embracing dbt’s incremental models, which process only new or updated records since the last run. Instead of monolithic daily rebuilds, our models continuously ingested changes in small bites. Below, we outline our key [incremental strategies](../docs/build/incremental-strategy.md) —`append`, `insert_overwrite`, and `merge` — and how we tuned performance and cost.
+We tackled these issues by embracing dbt’s incremental models, which process only new or updated records since the last run. Instead of monolithic daily rebuilds, our models continuously ingested changes in small bites. Below, we outline our key [incremental strategies](https://docs.getdbt.com/docs/build/incremental-strategy) —`append`, `insert_overwrite`, and `merge` — and how we tuned performance and cost.
 
 ### Append Strategy
 
@@ -34,7 +34,7 @@ This is the simplest incremental approach: Each run adds new rows to the existin
 
 In dbt, using append is straightforward. We configure the model as incremental and specify `incremental_strategy='append'` (supported in some adapters like Snowflake).
 
-> **Note:** `append` is not currently supported in BigQuery. Always confirm [adapter support](../docs/build/incremental-strategy.md#supported-incremental-strategies-by-adapter) before choosing an incremental strategy.
+> **Note:** `append` is not currently supported in BigQuery. Always confirm [adapter support](https://docs.getdbt.com/docs/build/incremental-strategy#supported-incremental-strategies-by-adapter) before choosing an incremental strategy.
 
 In the SQL, we filter the source to only new records since the last load. For example, to incrementally load new transactions:
 
@@ -295,10 +295,10 @@ If you’re at a growing company struggling with slow or expensive data jobs, gi
 
 **Tags:**
 
-* [analytics](./tags/analytics.md)
-* [dbt Cloud](./tags/dbt-cloud.md)
-* [fintech](./tags/fintech.md)
-* [BigQuery](./tags/big-query.md)
+* [analytics](https://docs.getdbt.com/blog/tags/analytics)
+* [dbt Cloud](https://docs.getdbt.com/blog/tags/dbt-cloud)
+* [fintech](https://docs.getdbt.com/blog/tags/fintech)
+* [BigQuery](https://docs.getdbt.com/blog/tags/big-query)
 
 [Newer post](./2025-05-04-ai-eval-in-dbt.md)
 

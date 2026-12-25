@@ -4,9 +4,9 @@ On this page
 
 November 30, 2022 · 8 min read
 
-[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](./authors/grace-goheen.md)
+[![Grace Goheen](/img/blog/authors/grace-goheen.jpeg)](https://docs.getdbt.com/blog/authors/grace-goheen)
 
-[Grace Goheen](./authors/grace-goheen.md)
+[Grace Goheen](https://docs.getdbt.com/blog/authors/grace-goheen)
 
 Product Manager, dbt Core at dbt Labs
 
@@ -116,7 +116,7 @@ Together, we can ensure that dbt projects across the galaxy are set up for succe
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-12-15-sam-foundry-experience.md)
 

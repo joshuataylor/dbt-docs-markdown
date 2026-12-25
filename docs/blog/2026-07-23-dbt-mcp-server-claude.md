@@ -4,9 +4,9 @@ On this page
 
 July 23, 2026 · 8 min read
 
-[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](./authors/alex-noonan.md)
+[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](https://docs.getdbt.com/blog/authors/alex-noonan)
 
-[Alex Noonan](./authors/alex-noonan.md)
+[Alex Noonan](https://docs.getdbt.com/blog/authors/alex-noonan)
 
 Senior Developer Experience Advocate
 
@@ -18,7 +18,7 @@ This post walks through what the remote server brings to Claude, the types of wo
 
 ## The full feature set at a glance
 
-The server exposes a set of tools that operate on top of your dbt project. You ask questions in natural language, and Claude selects the right tool for each request. Here are the tools available today. For the complete list, refer to the [available tools documentation](../docs/dbt-ai/mcp-available-tools.md?version=2.0).
+The server exposes a set of tools that operate on top of your dbt project. You ask questions in natural language, and Claude selects the right tool for each request. Here are the tools available today. For the complete list, refer to the [available tools documentation](https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools?version=2.0).
 
 | Capability            | What you can ask for                                                                  | Representative tools                                                     |
 | --------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -29,7 +29,7 @@ The server exposes a set of tools that operate on top of your dbt project. You a
 | Column lineage        | Dependencies traced to the individual column with dbt v2                              | `get_column_lineage`                                                     |
 | Product docs          | Answers to dbt questions pulled from the official documentation                       | `search_product_docs`, `get_product_doc_pages`                           |
 
-The [dbt Semantic Layer](../docs/use-dbt-semantic-layer/dbt-sl.md) is the anchor of that list and has the greatest potential to unlock value for nontechnical stakeholders. Your metrics are defined explicitly, so when Claude answers a question about revenue or active users, it returns the trusted number. Everything else builds trustworthy context around that governed core, and each tool serves a person asking a question as readily as an agent taking an action.
+The [dbt Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl) is the anchor of that list and has the greatest potential to unlock value for nontechnical stakeholders. Your metrics are defined explicitly, so when Claude answers a question about revenue or active users, it returns the trusted number. Everything else builds trustworthy context around that governed core, and each tool serves a person asking a question as readily as an agent taking an action.
 
 This quick demo shows how I use the dbt MCP server to understand the capabilities and current state of my data, then answer questions using that context.
 
@@ -61,11 +61,11 @@ Targets and recurring updates lean on the same governed metrics, which makes the
 
 This one is closest to home for analytics engineers. We spend most of our days maintaining the platform, not necessarily building net-new models, and AI is most useful when combined with other data tooling. Use the dbt discovery, model health, lineage, and Administrative API tools alongside an observability connector like Datadog and an incident tool like incident.io. When a job fails or a dashboard looks off, Claude correlates the dbt run error and failing test with infrastructure signals, uses lineage to scope the blast radius, and drafts an incident summary in one place.
 
-*One more worth trying: safe change management.* Before you rename or drop a column, chain `get_column_lineage` and `get_model_details` with your issue tracker in Linear, Jira, or GitHub. Claude traces every downstream model, exposure, and dashboard that depends on the field, then opens tickets or creates a review checklist so the change ships with its full blast radius mapped. I would be remiss if I didn't mention that this is a perfect [Wizard](../docs/platform/wizard-overview.md) use case.
+*One more worth trying: safe change management.* Before you rename or drop a column, chain `get_column_lineage` and `get_model_details` with your issue tracker in Linear, Jira, or GitHub. Claude traces every downstream model, exposure, and dashboard that depends on the field, then opens tickets or creates a review checklist so the change ships with its full blast radius mapped. I would be remiss if I didn't mention that this is a perfect [Wizard](https://docs.getdbt.com/docs/platform/wizard-overview) use case.
 
 ## Getting started
 
-For detailed setup guidance, refer to [Integrate with Claude](../docs/dbt-ai/integrate-mcp-claude.md?version=2.0\&name=Fusion).
+For detailed setup guidance, refer to [Integrate with Claude](https://docs.getdbt.com/docs/dbt-ai/integrate-mcp-claude?version=2.0\&name=Fusion).
 
 1. In the dbt platform, copy your MCP endpoint URL from **Account settings** → **Access URLs** → **MCP Endpoint URL**.
 
@@ -105,8 +105,8 @@ Join the conversation in `#tools-dbt-mcp` in the dbt community Slack.
 
 **Tags:**
 
-* [ai](./tags/ai.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2026-09-16-dbt-v2-is-ga.md)
 

@@ -4,9 +4,9 @@ On this page
 
 May 19, 2022 · 18 min read
 
-[![Christine Berger](/img/blog/authors/christine-berger.jpeg)](./authors/christine-berger.md)
+[![Christine Berger](/img/blog/authors/christine-berger.jpeg)](https://docs.getdbt.com/blog/authors/christine-berger)
 
-[Christine Berger](./authors/christine-berger.md)
+[Christine Berger](https://docs.getdbt.com/blog/authors/christine-berger)
 
 Resident Architect at dbt Labs
 
@@ -322,7 +322,7 @@ Now get out there and optimize! 😊
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-05-23-star-sql-love-letter.md)
 

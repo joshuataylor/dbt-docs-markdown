@@ -4,9 +4,9 @@ On this page
 
 April 26, 2023 · 5 min read
 
-[![Callum McCann](/img/blog/authors/callum-mccann.jpg)](./authors/callum-mccann.md)
+[![Callum McCann](/img/blog/authors/callum-mccann.jpg)](https://docs.getdbt.com/blog/authors/callum-mccann)
 
-[Callum McCann](./authors/callum-mccann.md)
+[Callum McCann](https://docs.getdbt.com/blog/authors/callum-mccann)
 
 Senior Developer Experience Advocate at dbt Labs
 

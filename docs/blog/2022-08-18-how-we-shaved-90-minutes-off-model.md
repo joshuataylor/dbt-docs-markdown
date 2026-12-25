@@ -4,15 +4,15 @@ On this page
 
 August 18, 2022 · 16 min read
 
-[![Bennie Regenold](/img/blog/authors/bennie-regenold.png)](./authors/bennie-regenold.md)
+[![Bennie Regenold](/img/blog/authors/bennie-regenold.png)](https://docs.getdbt.com/blog/authors/bennie-regenold)
 
-[Bennie Regenold](./authors/bennie-regenold.md)
+[Bennie Regenold](https://docs.getdbt.com/blog/authors/bennie-regenold)
 
 Analytics Engineer at dbt Labs
 
-[![Barr Yaron](/img/blog/authors/barr-yaron.png)](./authors/barr-yaron.md)
+[![Barr Yaron](/img/blog/authors/barr-yaron.png)](https://docs.getdbt.com/blog/authors/barr-yaron)
 
-[Barr Yaron](./authors/barr-yaron.md)
+[Barr Yaron](https://docs.getdbt.com/blog/authors/barr-yaron)
 
 Product Manager at dbt Labs
 
@@ -453,7 +453,7 @@ Developing an analytic code base is an ever-evolving process. What worked well w
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-08-22-narrative-modeling.md)
 

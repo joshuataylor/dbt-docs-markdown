@@ -4,15 +4,15 @@ On this page
 
 April 7, 2026 · 11 min read
 
-[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](./authors/jason-ganz.md)
+[![Jason Ganz](/img/blog/authors/jasnonaz.jpeg)](https://docs.getdbt.com/blog/authors/jason-ganz)
 
-[Jason Ganz](./authors/jason-ganz.md)
+[Jason Ganz](https://docs.getdbt.com/blog/authors/jason-ganz)
 
 Director of Community, Developer Experience & AI at dbt Labs
 
-[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
+[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
-[Benoit Perigaud](./authors/benoit-perigaud.md)
+[Benoit Perigaud](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
 Staff Developer Experience Advocate at dbt Labs
 

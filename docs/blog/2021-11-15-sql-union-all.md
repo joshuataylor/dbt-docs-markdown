@@ -4,9 +4,9 @@ On this page
 
 November 15, 2021 · 4 min read
 
-[![David Krevitt](/img/blog/authors/dkrevitt.jpg)](./authors/david-krevitt.md)
+[![David Krevitt](/img/blog/authors/dkrevitt.jpg)](https://docs.getdbt.com/blog/authors/david-krevitt)
 
-[David Krevitt](./authors/david-krevitt.md)
+[David Krevitt](https://docs.getdbt.com/blog/authors/david-krevitt)
 
 Marketing at dbt Labs
 
@@ -98,7 +98,7 @@ As you can imagine, this gets super painful when we want to add a new column wit
 
 ## Enter the union_relations dbt macro
 
-dbt allows you to write [macro functions in Jinja](../docs/build/jinja-macros.md) to automate away this chore.
+dbt allows you to write [macro functions in Jinja](https://docs.getdbt.com/docs/build/jinja-macros) to automate away this chore.
 
 The [union_relations](https://github.com/dbt-labs/dbt-utils#union_relations-source) macro in the [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) package completely frees us from propagating null or 0 values for each column that doesn’t exist in the other tables that we’re UNIONing.
 
@@ -130,7 +130,7 @@ If you’re interested in going deeper on how dbt macros work, the `union_relati
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2021-11-15-sql-dateadd.md)
 

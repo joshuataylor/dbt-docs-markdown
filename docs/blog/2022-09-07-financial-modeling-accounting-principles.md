@@ -4,9 +4,9 @@ On this page
 
 September 7, 2022 · 16 min read
 
-[![Joe Markiewicz](/img/blog/authors/joe-markiewicz.jpeg)](./authors/joe-markiewicz.md)
+[![Joe Markiewicz](/img/blog/authors/joe-markiewicz.jpeg)](https://docs.getdbt.com/blog/authors/joe-markiewicz)
 
-[Joe Markiewicz](./authors/joe-markiewicz.md)
+[Joe Markiewicz](https://docs.getdbt.com/blog/authors/joe-markiewicz)
 
 Analytics Engineering Manager (Fivetran dbt package maintainer) at Fivetran
 
@@ -198,7 +198,7 @@ In the end, these outlined core principles and packages are intended to be lever
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-09-08-marie-kondo-query-migration.md)
 

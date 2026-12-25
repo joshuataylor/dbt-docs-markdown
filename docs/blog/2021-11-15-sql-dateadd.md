@@ -4,9 +4,9 @@ On this page
 
 November 15, 2021 · 4 min read
 
-[![David Krevitt](/img/blog/authors/dkrevitt.jpg)](./authors/david-krevitt.md)
+[![David Krevitt](/img/blog/authors/dkrevitt.jpg)](https://docs.getdbt.com/blog/authors/david-krevitt)
 
-[David Krevitt](./authors/david-krevitt.md)
+[David Krevitt](https://docs.getdbt.com/blog/authors/david-krevitt)
 
 Marketing at dbt Labs
 
@@ -166,13 +166,13 @@ And it’s actually quite a simple 31-line macro ([source here](https://github.c
 
 Enjoy! FYI I've used dateadd macro in dbt-utils on BigQuery, Postgres, Redshift and Snowflake, but it likely works across most other warehouses.
 
-*Note: While `dbt_utils` doesn't support Databricks by default, you can use other packages that [implement overrides](../reference/dbt-jinja-functions/dispatch.md#overriding-package-macros) as a workaround.*
+*Note: While `dbt_utils` doesn't support Databricks by default, you can use other packages that [implement overrides](https://docs.getdbt.com/reference/dbt-jinja-functions/dispatch#overriding-package-macros) as a workaround.*
 
 *This [spark_utils package](https://github.com/dbt-labs/spark-utils/blob/0.3.0/macros/dbt_utils/cross_db_utils/dateadd.sql) can help you implement the override needed to add support for Databricks dateadd*
 
 **Tags:**
 
-* [sql magic](./tags/sql-magic.md)
+* [sql magic](https://docs.getdbt.com/blog/tags/sql-magic)
 
 [Newer post](./2021-11-29-on-the-importance-of-naming.md)
 

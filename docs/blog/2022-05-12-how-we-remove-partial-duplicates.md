@@ -4,9 +4,9 @@ On this page
 
 May 12, 2022 · 11 min read
 
-[![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](./authors/lauren-benezra.md)
+[![Lauren Benezra](/img/blog/authors/lauren-benezra.jpeg)](https://docs.getdbt.com/blog/authors/lauren-benezra)
 
-[Lauren Benezra](./authors/lauren-benezra.md)
+[Lauren Benezra](https://docs.getdbt.com/blog/authors/lauren-benezra)
 
 Analytics Engineer at dbt Labs
 
@@ -82,7 +82,7 @@ Remember, it’s important to only look for duplicate rows for the values that i
 
 To build our `grain_id` key, we use the pure gold of the *[dbt_utils package](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)*. If you’re unsure of what this package is, stop reading right now and make sure this is installed in your dbt project. It will bring joy to your life and ease to your struggling!
 
-`dbt_utils.get_filtered_columns_in_relation` is the star of the show here, which allows you to grab all the columns from a [relation](../reference/dbt-classes.md#relation) (reference/source), *except* the ones you specify, and put them into a list. If you only have a couple columns, it may be easier just to list them for the `cols` variable instead of using the this function.
+`dbt_utils.get_filtered_columns_in_relation` is the star of the show here, which allows you to grab all the columns from a [relation](https://docs.getdbt.com/reference/dbt-classes#relation) (reference/source), *except* the ones you specify, and put them into a list. If you only have a couple columns, it may be easier just to list them for the `cols` variable instead of using the this function.
 
 ```sql
 {%- macro build_key_from_columns(dbt_relation, exclude=[]) -%}
@@ -176,7 +176,7 @@ select * from filter_real_diffs
 
 > *What happens in this step? You check your data because you are thorough!*
 
-Good thing dbt has already built this for you. Add a [unique test](../docs/build/data-tests.md#generic-data-tests) to your YAML model block for your `grain_id` in this de-duped staging model, and give it a dbt test!
+Good thing dbt has already built this for you. Add a [unique test](https://docs.getdbt.com/docs/build/data-tests#generic-data-tests) to your YAML model block for your `grain_id` in this de-duped staging model, and give it a dbt test!
 
 ```yaml
 models:
@@ -220,7 +220,7 @@ You don’t have to be pigeon-holed by the grain of the source data or the massi
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-05-15-extract-sql-love-letter.md)
 

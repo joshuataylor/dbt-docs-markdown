@@ -4,9 +4,9 @@ On this page
 
 May 17, 2023 · 9 min read
 
-[![Mikael Thorup](/img/blog/authors/mikael-thorup.jpeg)](./authors/mikael-thorup.md)
+[![Mikael Thorup](/img/blog/authors/mikael-thorup.jpeg)](https://docs.getdbt.com/blog/authors/mikael-thorup)
 
-[Mikael Thorup](./authors/mikael-thorup.md)
+[Mikael Thorup](https://docs.getdbt.com/blog/authors/mikael-thorup)
 
 Senior Analytics Engineer at Lunar
 
@@ -523,7 +523,7 @@ Run `dbt docs generate`. If there are syntax errors, this will be found out at t
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2023-06-13-historical-user-segmentation.md)
 

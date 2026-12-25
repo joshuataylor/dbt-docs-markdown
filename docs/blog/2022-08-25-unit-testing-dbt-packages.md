@@ -4,9 +4,9 @@ On this page
 
 August 25, 2022 · 7 min read
 
-[![Yu Ishikawa](/img/blog/authors/yu-ishikawa.jpg)](./authors/yu-ishikawa.md)
+[![Yu Ishikawa](/img/blog/authors/yu-ishikawa.jpg)](https://docs.getdbt.com/blog/authors/yu-ishikawa)
 
-[Yu Ishikawa](./authors/yu-ishikawa.md)
+[Yu Ishikawa](https://docs.getdbt.com/blog/authors/yu-ishikawa)
 
 Senior Data Privacy Engineer at Ubie
 
@@ -315,7 +315,7 @@ Hopefully this is helpful to you in your dbt Package development journey.
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2022-08-31-dbt-product-update-2022-august.md)
 

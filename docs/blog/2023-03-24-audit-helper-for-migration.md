@@ -4,21 +4,21 @@ On this page
 
 March 24, 2023 · 15 min read
 
-[![Arthur Marcon](/img/blog/authors/arthur-marcon.png)](./authors/arthur-marcon.md)
+[![Arthur Marcon](/img/blog/authors/arthur-marcon.png)](https://docs.getdbt.com/blog/authors/arthur-marcon)
 
-[Arthur Marcon](./authors/arthur-marcon.md)
-
-Analytics Engineer at Indicium Tech
-
-[![Lucas Bergo Dias](/img/blog/authors/lucas-dias.jpg)](./authors/lucas-bergodias.md)
-
-[Lucas Bergo Dias](./authors/lucas-bergodias.md)
+[Arthur Marcon](https://docs.getdbt.com/blog/authors/arthur-marcon)
 
 Analytics Engineer at Indicium Tech
 
-[![Christian van Bellen](/img/blog/authors/christian-van-bellen.JPG)](./authors/christian-vanbellen.md)
+[![Lucas Bergo Dias](/img/blog/authors/lucas-dias.jpg)](https://docs.getdbt.com/blog/authors/lucas-bergodias)
 
-[Christian van Bellen](./authors/christian-vanbellen.md)
+[Lucas Bergo Dias](https://docs.getdbt.com/blog/authors/lucas-bergodias)
+
+Analytics Engineer at Indicium Tech
+
+[![Christian van Bellen](/img/blog/authors/christian-van-bellen.JPG)](https://docs.getdbt.com/blog/authors/christian-vanbellen)
+
+[Christian van Bellen](https://docs.getdbt.com/blog/authors/christian-vanbellen)
 
 Analytics Engineer at Indicium Tech
 
@@ -335,7 +335,7 @@ Below, we listed the main references we consulted while writing this article, an
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-03-29-guide-to-jinja-debug.md)
 

@@ -4,9 +4,9 @@ On this page
 
 December 6, 2021 · 16 min read
 
-[![Dave Connors](/img/blog/authors/dconnors.jpeg)](./authors/dave-connors.md)
+[![Dave Connors](/img/blog/authors/dconnors.jpeg)](https://docs.getdbt.com/blog/authors/dave-connors)
 
-[Dave Connors](./authors/dave-connors.md)
+[Dave Connors](https://docs.getdbt.com/blog/authors/dave-connors)
 
 Product Manager at dbt Labs
 
@@ -48,9 +48,9 @@ Let’s pretend that we are an analytics engineer at Seeq Wellness, a hypothetic
 
 **Key Outcomes**
 
-* Create your first [model](../docs/build/sql-models.md)
+* Create your first [model](https://docs.getdbt.com/docs/build/sql-models)
 
-* Execute your first [dbt run](../reference/commands/run.md)
+* Execute your first [dbt run](https://docs.getdbt.com/reference/commands/run)
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_1.png?v=2 "Image alt text")Image alt text
 
@@ -62,13 +62,13 @@ The goal here is to learn the very basics of interacting with a dbt project; fee
 
 In addition to learning the basic pieces of dbt, we're familiarizing ourselves with the modern, version-controlled analytics engineering workflow, and experimenting with how it feels to use it at our organization.
 
-If we decide not to do this, we end up missing out on what the dbt workflow has to offer. If you want to learn more about why we think analytics engineering with dbt is the way to go, I encourage you to read the [dbt Viewpoint](../community/resources/viewpoint.md#analytics-is-collaborative)!
+If we decide not to do this, we end up missing out on what the dbt workflow has to offer. If you want to learn more about why we think analytics engineering with dbt is the way to go, I encourage you to read the [dbt Viewpoint](https://docs.getdbt.com/community/resources/viewpoint#analytics-is-collaborative)!
 
-In order to learn the basics, we’re going to [port over the SQL file](../guides/refactoring-legacy-sql.md) that powers our existing "patient_claim_summary" report that we use in our KPI dashboard in parallel to our old transformation process. We’re not ripping out the old plumbing just yet. In doing so, we're going to try dbt on for size and get used to interfacing with a dbt project.
+In order to learn the basics, we’re going to [port over the SQL file](https://docs.getdbt.com/guides/refactoring-legacy-sql) that powers our existing "patient_claim_summary" report that we use in our KPI dashboard in parallel to our old transformation process. We’re not ripping out the old plumbing just yet. In doing so, we're going to try dbt on for size and get used to interfacing with a dbt project.
 
 **Project Appearance**
 
-We have one single SQL model in our models folder, and really, that's it. At this stage, the README and dbt_project.yml are just artifacts from the [dbt init command](../reference/commands/init.md), and don’t yet have specific documentation or configuration. At this stage of our journey, we just want to get up and running with a functional dbt project.
+We have one single SQL model in our models folder, and really, that's it. At this stage, the README and dbt_project.yml are just artifacts from the [dbt init command](https://docs.getdbt.com/reference/commands/init), and don’t yet have specific documentation or configuration. At this stage of our journey, we just want to get up and running with a functional dbt project.
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_2.png?v=2 "Image alt text")Image alt text
 
@@ -78,11 +78,11 @@ The most important thing we’re introducing when your project is an infant is t
 
 **Key Outcomes**
 
-* Configure your first [sources](../docs/build/sources.md)
+* Configure your first [sources](https://docs.getdbt.com/docs/build/sources)
 
-* Introduce modularity with [{{ ref() }}](../reference/dbt-jinja-functions/ref.md) and [{{ source() }}](../reference/dbt-jinja-functions/source.md)
+* Introduce modularity with [{{ ref() }}](https://docs.getdbt.com/reference/dbt-jinja-functions/ref) and [{{ source() }}](https://docs.getdbt.com/reference/dbt-jinja-functions/source)
 
-* [Document](../docs/build/documentation.md) and [test](../docs/build/data-tests.md) your first models
+* [Document](https://docs.getdbt.com/docs/build/documentation) and [test](https://docs.getdbt.com/docs/build/data-tests) your first models
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_3.png?v=2 "Image alt text")Image alt text
 
@@ -94,9 +94,9 @@ Specifically, now is when it's useful to introduce **_modularity_** to our proje
 
 We’re going to:
 
-* Break out reused code into separate models and use [{{ ref() }}](../reference/dbt-jinja-functions/ref.md) to build dependencies
+* Break out reused code into separate models and use [{{ ref() }}](https://docs.getdbt.com/reference/dbt-jinja-functions/ref) to build dependencies
 
-* Use the[ {{ source() }}](../reference/commands/source.md) macro to declare our raw data dependencies
+* Use the[ {{ source() }}](https://docs.getdbt.com/reference/commands/source) macro to declare our raw data dependencies
 
 * Dip our toes into testing and documenting our models
 
@@ -120,7 +120,7 @@ Leveling up from infant to toddler is a huge jump in terms of feature completene
 
 * Create a PR template to ensure quality and consistency
 
-* [Deploy your project](../docs/deploy/deployments.md)!
+* [Deploy your project](https://docs.getdbt.com/docs/deploy/deployments)!
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_5.png?v=2 "Image alt text")Image alt text
 
@@ -148,11 +148,11 @@ Even though we haven't changed the function of a lot of our features *codifying 
 
 **Key Outcomes**
 
-* Leverage code from dbt [packages](../docs/build/packages.md)
+* Leverage code from dbt [packages](https://docs.getdbt.com/docs/build/packages)
 
 * Increase model flexibility and scope of project
 
-* Reduce dbt production build times with [advanced materializations](../docs/build/materializations.md)
+* Reduce dbt production build times with [advanced materializations](https://docs.getdbt.com/docs/build/materializations)
 
 ![Image alt text](/img/blog/building-a-mature-dbt-project-from-scratch/image_7.png?v=2 "Image alt text")Image alt text
 
@@ -176,7 +176,7 @@ We've spent this level focused on deepening and optimizing our feature set — w
 
 **Key Outcomes**
 
-* Formalize dbt’s relationship to BI with [exposures](../docs/build/exposures.md)!
+* Formalize dbt’s relationship to BI with [exposures](https://docs.getdbt.com/docs/build/exposures)!
 
 * Advanced use of metadata
 
@@ -208,7 +208,7 @@ Life is truly a highway. We’ve traced the growth of the Seeq Wellness dbt proj
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2022-02-03-measuring-business-hours-sql-time-on-task.md)
 

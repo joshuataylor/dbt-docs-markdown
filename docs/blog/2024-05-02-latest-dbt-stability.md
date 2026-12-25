@@ -4,33 +4,33 @@ On this page
 
 May 2, 2024 · 10 min read
 
-[![Michelle Ark](/img/blog/authors/michelle-ark.png)](./authors/michelle-ark.md)
+[![Michelle Ark](/img/blog/authors/michelle-ark.png)](https://docs.getdbt.com/blog/authors/michelle-ark)
 
-[Michelle Ark](./authors/michelle-ark.md)
-
-Staff Software Engineer at dbt Labs
-
-[![Chenyu Li](/img/blog/authors/chenyu-li.png)](./authors/chenyu-li.md)
-
-[Chenyu Li](./authors/chenyu-li.md)
+[Michelle Ark](https://docs.getdbt.com/blog/authors/michelle-ark)
 
 Staff Software Engineer at dbt Labs
 
-[![Colin Rogers](/img/blog/authors/colin-rogers.jpeg)](./authors/colin-rogers.md)
+[![Chenyu Li](/img/blog/authors/chenyu-li.png)](https://docs.getdbt.com/blog/authors/chenyu-li)
 
-[Colin Rogers](./authors/colin-rogers.md)
+[Chenyu Li](https://docs.getdbt.com/blog/authors/chenyu-li)
+
+Staff Software Engineer at dbt Labs
+
+[![Colin Rogers](/img/blog/authors/colin-rogers.jpeg)](https://docs.getdbt.com/blog/authors/colin-rogers)
+
+[Colin Rogers](https://docs.getdbt.com/blog/authors/colin-rogers)
 
 Senior Software Engineer at dbt Labs
 
 Versionless is now the "latest" release track
 
-This blog post was updated on December 04, 2024 to rename "versionless" to the "latest" release track allowing for the introduction of less-frequent release tracks. Learn more about [Release Tracks](../docs/dbt-versions/dbt-release-tracks.md) and how to use them.
+This blog post was updated on December 04, 2024 to rename "versionless" to the "latest" release track allowing for the introduction of less-frequent release tracks. Learn more about [Release Tracks](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks) and how to use them.
 
 As long as dbt Cloud has existed, it has required users to select a version of dbt Core to use under the hood in their jobs and environments. This made sense in the earliest days, when dbt Core minor versions often included breaking changes. It provided a clear way for everyone to know which version of the underlying runtime they were getting.
 
 However, this came at a cost. While bumping a project's dbt version *appeared* as simple as selecting from a dropdown, there was real effort required to test the compatibility of the new version against existing projects, package dependencies, and adapters. On the other hand, putting this off meant foregoing access to new features and bug fixes in dbt.
 
-But no more. Today, we're ready to announce the general availability of a new option in dbt Cloud: [**the "Latest" release track.**](../docs/dbt-versions/dbt-release-tracks.md)
+But no more. Today, we're ready to announce the general availability of a new option in dbt Cloud: [**the "Latest" release track.**](https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks)
 
 For customers, this means less maintenance overhead, faster access to bug fixes and features, and more time to focus on what matters most: building trusted data products. This will be our stable foundation for improvement and innovation in dbt Cloud.
 
@@ -136,7 +136,7 @@ As we continue to enhance dbt Cloud, our commitment remains firm: to provide a s
 
 **Tags:**
 
-* [dbt Cloud](./tags/dbt-cloud.md)
+* [dbt Cloud](https://docs.getdbt.com/blog/tags/dbt-cloud)
 
 [Newer post](./2024-05-02-semantic-layer-cortex.md)
 

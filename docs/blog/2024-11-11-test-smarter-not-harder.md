@@ -4,15 +4,15 @@ On this page
 
 November 11, 2024 · 12 min read
 
-[![Faith McKenna](/img/blog/authors/faith_pic.png)](./authors/faith-mckenna.md)
+[![Faith McKenna](/img/blog/authors/faith_pic.png)](https://docs.getdbt.com/blog/authors/faith-mckenna)
 
-[Faith McKenna](./authors/faith-mckenna.md)
+[Faith McKenna](https://docs.getdbt.com/blog/authors/faith-mckenna)
 
 Senior Technical Instructor at dbt Labs
 
-[![Jerrie Kumalah Kenney](/img/blog/authors/jerrie.jpg)](./authors/jerrie-kumalah-kenney.md)
+[![Jerrie Kumalah Kenney](/img/blog/authors/jerrie.jpg)](https://docs.getdbt.com/blog/authors/jerrie-kumalah-kenney)
 
-[Jerrie Kumalah Kenney](./authors/jerrie-kumalah-kenney.md)
+[Jerrie Kumalah Kenney](https://docs.getdbt.com/blog/authors/jerrie-kumalah-kenney)
 
 Resident Architect at dbt Labs
 
@@ -168,7 +168,7 @@ As you try these ideas out, come to the dbt Community Slack and let us know what
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2024-12-09-test-smarter-where-tests-should-go.md)
 

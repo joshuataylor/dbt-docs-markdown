@@ -4,9 +4,9 @@ On this page
 
 November 22, 2022 · 6 min read
 
-[![Wasila Quader](/img/blog/authors/wasila-quader.png)](./authors/wasila-quader.md)
+[![Wasila Quader](/img/blog/authors/wasila-quader.png)](https://docs.getdbt.com/blog/authors/wasila-quader)
 
-[Wasila Quader](./authors/wasila-quader.md)
+[Wasila Quader](https://docs.getdbt.com/blog/authors/wasila-quader)
 
 Associate Analytics Engineer at dbt Labs
 
@@ -50,7 +50,7 @@ If you’re looking for resources to help a hopeful analytics engineer (whether 
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-11-23-moving-spreadsheet-data.md)
 

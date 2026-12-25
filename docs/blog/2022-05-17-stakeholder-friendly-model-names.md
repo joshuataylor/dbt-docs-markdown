@@ -4,9 +4,9 @@ On this page
 
 May 17, 2022 · 14 min read
 
-[![Pat Kearns](/img/blog/authors/pkearns.png)](./authors/pat-kearns.md)
+[![Pat Kearns](/img/blog/authors/pkearns.png)](https://docs.getdbt.com/blog/authors/pat-kearns)
 
-[Pat Kearns](./authors/pat-kearns.md)
+[Pat Kearns](https://docs.getdbt.com/blog/authors/pat-kearns)
 
 Senior Analytics Engineer at dbt Labs
 
@@ -166,7 +166,7 @@ In this part of the series, we talked about why the model name is the center of 
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2022-05-19-redshift-configurations-dbt-model-optimizations.md)
 

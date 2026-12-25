@@ -4,9 +4,9 @@ On this page
 
 May 2, 2024 · 12 min read
 
-[![Doug Guthrie](/img/blog/authors/dguthrie.jpeg)](./authors/doug-guthrie.md)
+[![Doug Guthrie](/img/blog/authors/dguthrie.jpeg)](https://docs.getdbt.com/blog/authors/doug-guthrie)
 
-[Doug Guthrie](./authors/doug-guthrie.md)
+[Doug Guthrie](https://docs.getdbt.com/blog/authors/doug-guthrie)
 
 Senior Solutions Architect at dbt Labs
 
@@ -470,8 +470,8 @@ Finally, to see the entire code, from Snowflake to Streamlit, check out the repo
 
 **Tags:**
 
-* [llm](./tags/llm.md)
-* [semantic-layer](./tags/semantic-layer.md)
+* [llm](https://docs.getdbt.com/blog/tags/llm)
+* [semantic-layer](https://docs.getdbt.com/blog/tags/semantic-layer)
 
 [Newer post](./2024-05-07-announcing-unit-testing.md)
 

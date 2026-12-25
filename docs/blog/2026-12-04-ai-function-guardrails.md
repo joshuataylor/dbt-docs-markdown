@@ -4,21 +4,21 @@ On this page
 
 December 4, 2026 · 11 min read
 
-[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](./authors/benoit-perigaud.md)
+[![Benoit Perigaud](/img/blog/authors/benoit-perigaud.jpeg)](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
-[Benoit Perigaud](./authors/benoit-perigaud.md)
+[Benoit Perigaud](https://docs.getdbt.com/blog/authors/benoit-perigaud)
 
 Staff Developer Experience Advocate at dbt Labs
 
-[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
+[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](https://docs.getdbt.com/blog/authors/doug-beatty)
 
-[Doug Beatty](./authors/doug-beatty.md)
+[Doug Beatty](https://docs.getdbt.com/blog/authors/doug-beatty)
 
 Senior Developer Experience Advocate at dbt Labs
 
-[![Mirna Wong](/img/blog/authors/mwong.png)](./authors/mirna-wong.md)
+[![Mirna Wong](/img/blog/authors/mwong.png)](https://docs.getdbt.com/blog/authors/mirna-wong)
 
-[Mirna Wong](./authors/mirna-wong.md)
+[Mirna Wong](https://docs.getdbt.com/blog/authors/mirna-wong)
 
 Staff Technical Writer at dbt Labs
 
@@ -92,7 +92,7 @@ from {{ ref('stg_reviews') }}
 {% endif %}
 ```
 
-dbt platform [automatically sets](../docs/environment-variables.md#special-environment-variables) `DBT_CLOUD_ENVIRONMENT_TYPE`. You can choose a different environment variable or filter on `target.name` – anything that differentiates one environment from another is fine. Specifying a default value `''` prevents the dbt invocation from failing if it's not set.
+dbt platform [automatically sets](https://docs.getdbt.com/docs/environment-variables#special-environment-variables) `DBT_CLOUD_ENVIRONMENT_TYPE`. You can choose a different environment variable or filter on `target.name` – anything that differentiates one environment from another is fine. Specifying a default value `''` prevents the dbt invocation from failing if it's not set.
 
 ## 2. Check the price on a small sample first
 
@@ -352,7 +352,7 @@ This table shows what happens in each scenario:
 
 Using the `full-refresh` config
 
-The [`full_refresh` config](../reference/resource-configs/full_refresh.md) has three states. When set to true, it will force a refresh whether or not the `--full-refresh` flag is present. Passing `--vars '{"refresh_review_tags": null}'` as a YAML dictionary is safer because it evaluates to `none` and requires the `--full-refresh` flag to also be present.
+The [`full_refresh` config](https://docs.getdbt.com/reference/resource-configs/full_refresh) has three states. When set to true, it will force a refresh whether or not the `--full-refresh` flag is present. Passing `--vars '{"refresh_review_tags": null}'` as a YAML dictionary is safer because it evaluates to `none` and requires the `--full-refresh` flag to also be present.
 
 ## Summary
 
@@ -377,7 +377,7 @@ Launch week also brings a new mission: the support inbox is filling up and the t
 
 **Tags:**
 
-* [ai](./tags/ai.md)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
 
 [Newer post](./2026-12-09-dbt-lint.md)
 

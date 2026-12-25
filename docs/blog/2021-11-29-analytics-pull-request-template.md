@@ -4,9 +4,9 @@ On this page
 
 November 29, 2021 · 10 min read
 
-[![Jess Williams](/img/blog/authors/jess.png)](./authors/jess-williams.md)
+[![Jess Williams](/img/blog/authors/jess.png)](https://docs.getdbt.com/blog/authors/jess-williams)
 
-[Jess Williams](./authors/jess-williams.md)
+[Jess Williams](https://docs.getdbt.com/blog/authors/jess-williams)
 
 Head of Professional Services at dbt Labs
 
@@ -63,7 +63,7 @@ Checking for things like modularity and 1:1 relationships between sources and st
 
 #### Validation of models:
 
-This section should show something to confirm that your model is doing what you intended it to do. This could be a [dbt test](../docs/build/data-tests.md) like uniqueness or not null, or could be an ad-hoc query that you wrote to validate your data. Here is a screenshot from a test run on a local development branch:
+This section should show something to confirm that your model is doing what you intended it to do. This could be a [dbt test](https://docs.getdbt.com/docs/build/data-tests) like uniqueness or not null, or could be an ad-hoc query that you wrote to validate your data. Here is a screenshot from a test run on a local development branch:
 
 ![Test validation](/img/blog/pr-template-test-validation.png?v=2 "Test validation")Test validation
 
@@ -349,7 +349,7 @@ To dive deeper into how we use it as part of the analytics engineering workflow,
 
 **Tags:**
 
-* [data ecosystem](./tags/data-ecosystem.md)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2021-12-06-how-to-build-a-mature-dbt-project-from-scratch.md)
 

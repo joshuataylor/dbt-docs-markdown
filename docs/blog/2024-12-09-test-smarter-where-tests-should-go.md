@@ -4,15 +4,15 @@ On this page
 
 December 9, 2024 · 9 min read
 
-[![Faith McKenna](/img/blog/authors/faith_pic.png)](./authors/faith-mckenna.md)
+[![Faith McKenna](/img/blog/authors/faith_pic.png)](https://docs.getdbt.com/blog/authors/faith-mckenna)
 
-[Faith McKenna](./authors/faith-mckenna.md)
+[Faith McKenna](https://docs.getdbt.com/blog/authors/faith-mckenna)
 
 Senior Technical Instructor at dbt Labs
 
-[![Jerrie Kumalah Kenney](/img/blog/authors/jerrie.jpg)](./authors/jerrie-kumalah-kenney.md)
+[![Jerrie Kumalah Kenney](/img/blog/authors/jerrie.jpg)](https://docs.getdbt.com/blog/authors/jerrie-kumalah-kenney)
 
-[Jerrie Kumalah Kenney](./authors/jerrie-kumalah-kenney.md)
+[Jerrie Kumalah Kenney](https://docs.getdbt.com/blog/authors/jerrie-kumalah-kenney)
 
 Resident Architect at dbt Labs
 
@@ -20,7 +20,7 @@ Resident Architect at dbt Labs
 
 In [our first post](./2024-11-11-test-smarter-not-harder.md) on refining testing best practices, we developed a prioritized list of data quality concerns. We also documented first steps for debugging each concern. This post will guide you on where specific tests should go in your data pipeline.
 
-*Note that we are constructing this guidance based on how we [structure data at dbt Labs.](../best-practices/how-we-structure/1-guide-overview.md#guide-structure-overview)* You may use a different modeling approach—that’s okay! Translate our guidance to your data’s shape, and let us know in the comments section what modifications you made.
+*Note that we are constructing this guidance based on how we [structure data at dbt Labs.](https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview#guide-structure-overview)* You may use a different modeling approach—that’s okay! Translate our guidance to your data’s shape, and let us know in the comments section what modifications you made.
 
 First, here’s our opinions on where specific tests should go:
 
@@ -76,7 +76,7 @@ In the staging layer, your models should be cleaning up or mitigating data issue
 
 ### Intermediate (if applicable)
 
-In your intermediate layer, focus on data hygiene and anomaly tests for new columns. Don’t re-test passthrough columns from sources or staging. Here are some examples of tests you might put in your intermediate layer based on the use cases of intermediate models we [outline in this guide](../best-practices/how-we-structure/3-intermediate.md#intermediate-models).
+In your intermediate layer, focus on data hygiene and anomaly tests for new columns. Don’t re-test passthrough columns from sources or staging. Here are some examples of tests you might put in your intermediate layer based on the use cases of intermediate models we [outline in this guide](https://docs.getdbt.com/best-practices/how-we-structure/3-intermediate#intermediate-models).
 
 * Intermediate models often re-grain models to prepare them for marts.
 
@@ -87,14 +87,14 @@ In your intermediate layer, focus on data hygiene and anomaly tests for new colu
 
   * Add simple anomaly tests to verify the behavior of your sets of joins and aggregations. This may look like:
 
-    * An [accepted_values](../reference/resource-properties/data-tests.md#accepted_values) test on a newly calculated categorical column.
+    * An [accepted_values](https://docs.getdbt.com/reference/resource-properties/data-tests#accepted_values) test on a newly calculated categorical column.
     * A [mutually_exclusive_ranges](https://github.com/dbt-labs/dbt-utils#mutually_exclusive_ranges-source) test on two columns whose values behave in relation to one another (ex: asserting age ranges do not overlap).
     * A [not_constant](https://github.com/dbt-labs/dbt-utils#not_constant-source) test on a column whose value should be continually changing (ex: page view counts on website analytics).
 
 * Intermediate models may isolate complex operations.
 
   * The anomaly tests we list above may suffice here.
-  * You might also consider [unit testing](../docs/build/unit-tests.md) any particularly complex pieces of SQL logic.
+  * You might also consider [unit testing](https://docs.getdbt.com/docs/build/unit-tests) any particularly complex pieces of SQL logic.
 
 ### Marts
 
@@ -119,7 +119,7 @@ Marts layer testing will follow the same hygiene-or-anomaly pattern as staging a
 
 All of the testing you’ve applied in your different layers is the manual work of constructing your framework. CI/CD is where it gets automated.
 
-You should run a [slim CI](../best-practices/best-practice-workflows.md#run-only-modified-models-to-test-changes-slim-ci) to optimize your resource consumption.
+You should run a [slim CI](https://docs.getdbt.com/best-practices/best-practice-workflows#run-only-modified-models-to-test-changes-slim-ci) to optimize your resource consumption.
 
 With CI/CD and your regular production runs, your testing framework can be on autopilot. 😎
 
@@ -127,7 +127,7 @@ If and when you encounter failures, consult your trusty testing framework doc yo
 
 ### Advanced CI
 
-In the early stages of your smarter testing journey, start with dbt Cloud’s built-in flags for [advanced CI](../docs/deploy/advanced-ci.md). In PRs with advanced CI enabled, dbt Cloud will flag what has been modified, added, or removed in the “compare changes” section. These three flags offer confidence and evidence that your changes are what you expect. Then, hand them off for peer review. Advanced CI helps jump start your colleague’s review of your work by bringing all of the implications of the change into one place.
+In the early stages of your smarter testing journey, start with dbt Cloud’s built-in flags for [advanced CI](https://docs.getdbt.com/docs/deploy/advanced-ci). In PRs with advanced CI enabled, dbt Cloud will flag what has been modified, added, or removed in the “compare changes” section. These three flags offer confidence and evidence that your changes are what you expect. Then, hand them off for peer review. Advanced CI helps jump start your colleague’s review of your work by bringing all of the implications of the change into one place.
 
 We consider usage of Advanced CI beyond the modified, added, or changed gut checks to be an advanced (heh) testing strategy, and look forward to hearing how you use it.
 
@@ -143,7 +143,7 @@ Let us know your thoughts on these strategies in the comments section. Try them 
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2025-01-21-wish-i-had-a-control-plane-for-my-renovation.md)
 

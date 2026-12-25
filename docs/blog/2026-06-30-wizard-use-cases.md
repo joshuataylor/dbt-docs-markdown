@@ -4,13 +4,13 @@ On this page
 
 June 30, 2026 · 9 min read
 
-[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](./authors/alex-noonan.md)
+[![Alex Noonan](/img/blog/authors/alex-noonan.jpg)](https://docs.getdbt.com/blog/authors/alex-noonan)
 
-[Alex Noonan](./authors/alex-noonan.md)
+[Alex Noonan](https://docs.getdbt.com/blog/authors/alex-noonan)
 
 Senior Developer Experience Advocate
 
-We recently released [dbt Wizard](../docs/platform/wizard-overview.md), a CLI for doing agentic data work on dbt. This is a harness specifically built for data work and as such I was excited to spend an afternoon running dbt Wizard across a personal project with about 100 models or so that I've been maintaining for a while. You can use this project to see firsthand some of the differentiators for Wizard, particularly how the validation loop works.
+We recently released [dbt Wizard](https://docs.getdbt.com/docs/platform/wizard-overview), a CLI for doing agentic data work on dbt. This is a harness specifically built for data work and as such I was excited to spend an afternoon running dbt Wizard across a personal project with about 100 models or so that I've been maintaining for a while. You can use this project to see firsthand some of the differentiators for Wizard, particularly how the validation loop works.
 
 Data projects are never done and I had a few tasks I've been putting off:
 
@@ -33,13 +33,13 @@ The repo is public, so you can read the prs that Wizard authored:
 
 ## Project background
 
-The project is an economic data platform. The Federal Reserve, Bureau of Labor Statistics, Historical stock, ETF commodity prices, and Treasury data come in through Dagster assets, get transformed by dbt, and feed a set of analysis agents. DuckDB and MotherDuck worked fantastically, but I wanted to test out the developer ergonomics and cost of Iceberg, and the [dbt Fusion engine](../docs/introduction.md).
+The project is an economic data platform. The Federal Reserve, Bureau of Labor Statistics, Historical stock, ETF commodity prices, and Treasury data come in through Dagster assets, get transformed by dbt, and feed a set of analysis agents. DuckDB and MotherDuck worked fantastically, but I wanted to test out the developer ergonomics and cost of Iceberg, and the [dbt Fusion engine](https://docs.getdbt.com/docs/introduction).
 
-The primary interface that I use to consume this data is via a Claude plugin where I ask questions about market state, where we are in the economic cycle, running backtests, that type of thing. It helps me test new investment and trade ideas and going back and forth with an AI is pretty ergonomic for this type of thing. I had some issues with data quality in the [past](https://noonanlabs.substack.com/p/so-i-looked-at-the-data) so improving accuracy and repeatability is important. I also had Wizard build out the initial [Semantic Layer](../docs/use-dbt-semantic-layer/dbt-sl.md) and metrics.
+The primary interface that I use to consume this data is via a Claude plugin where I ask questions about market state, where we are in the economic cycle, running backtests, that type of thing. It helps me test new investment and trade ideas and going back and forth with an AI is pretty ergonomic for this type of thing. I had some issues with data quality in the [past](https://noonanlabs.substack.com/p/so-i-looked-at-the-data) so improving accuracy and repeatability is important. I also had Wizard build out the initial [Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl) and metrics.
 
 ## The Validation loop in practice
 
-Wizard has this built-in [validation loop](../docs/dbt-ai/wizard-how-it-works.md#validation-loop-mechanics) that starts with the intended change, implements the most reasonable version, checks to see if it works in the project, if validation fails or exposes a mismatch, Wizard adjusts the implementation.
+Wizard has this built-in [validation loop](https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works#validation-loop-mechanics) that starts with the intended change, implements the most reasonable version, checks to see if it works in the project, if validation fails or exposes a mismatch, Wizard adjusts the implementation.
 
 A common metric that I look at when thinking about the financial market is volatility or price variance. Being able to normalize across nominal prices is necessary so you can do a true apples to apples comparison. The calculation works like this:
 
@@ -112,7 +112,7 @@ For this process, I didn't have to look up any documentation and only had to go 
 
 Three things made that work, some of them can be replicated with other harnesses using skills, MCPs, hooks and other automation but these came out of the box.
 
-**It knew the graph before it started.** Wizard uses the [dbt Information Schema](../docs/build/dbt-information-schema.md), a structured view of lineage, models, tests, and metric definitions, built before the first prompt. When it wrote `std_diff_1yr` and `current_price` into that `expr`, it didn't have to grep through the sql files to find the right name it was able to quickly know what field was the right ones.
+**It knew the graph before it started.** Wizard uses the [dbt Information Schema](https://docs.getdbt.com/docs/build/dbt-information-schema), a structured view of lineage, models, tests, and metric definitions, built before the first prompt. When it wrote `std_diff_1yr` and `current_price` into that `expr`, it didn't have to grep through the sql files to find the right name it was able to quickly know what field was the right ones.
 
 **Validation was the default.** I never said "check that it compiles." The loop runs on write operations whether you ask or not. You can turn this feature off if it isn't interesting to you.
 
@@ -141,12 +141,12 @@ The [repo](https://github.com/C00ldudeNoonan/economic-data-project) is public if
 curl -fsSL https://public.cdn.getdbt.com/dbt-wizard/install/install-wizard.sh | sh
 ```
 
-The [Wizard docs](../docs/platform/wizard-overview.md) cover setup, and [how it works](../docs/dbt-ai/wizard-how-it-works.md) goes deeper on the validation loop. If you try it on a migration of your own, come tell me in `#dbt-wizard` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community).
+The [Wizard docs](https://docs.getdbt.com/docs/platform/wizard-overview) cover setup, and [how it works](https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works) goes deeper on the validation loop. If you try it on a migration of your own, come tell me in `#dbt-wizard` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community).
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [ai](./tags/ai.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [ai](https://docs.getdbt.com/blog/tags/ai)
 
 [Newer post](./2026-07-23-dbt-mcp-server-claude.md)
 

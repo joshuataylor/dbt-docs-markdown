@@ -4,15 +4,15 @@ On this page
 
 July 26, 2022 · 7 min read
 
-[![Jeremy Cohen](/img/blog/authors/jerco.png)](./authors/jeremy-cohen.md)
+[![Jeremy Cohen](/img/blog/authors/jerco.png)](https://docs.getdbt.com/blog/authors/jeremy-cohen)
 
-[Jeremy Cohen](./authors/jeremy-cohen.md)
+[Jeremy Cohen](https://docs.getdbt.com/blog/authors/jeremy-cohen)
 
 Principal Product Manager at dbt Labs
 
-[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](./authors/doug-beatty.md)
+[![Doug Beatty](/img/blog/authors/dbeatty.jpeg)](https://docs.getdbt.com/blog/authors/doug-beatty)
 
-[Doug Beatty](./authors/doug-beatty.md)
+[Doug Beatty](https://docs.getdbt.com/blog/authors/doug-beatty)
 
 Senior Developer Experience Advocate at dbt Labs
 
@@ -282,7 +282,7 @@ This is just a sample of the issues we've seen:
 
 **Tags:**
 
-* [dbt tutorials](./tags/dbt-tutorials.md)
+* [dbt tutorials](https://docs.getdbt.com/blog/tags/dbt-tutorials)
 
 [Newer post](./2022-08-03-enforcing-rules-pre-commit-dbt.md)
 

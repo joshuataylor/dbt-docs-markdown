@@ -4,9 +4,9 @@ On this page
 
 August 3, 2023 · 11 min read
 
-[![Amy Chen](/img/blog/authors/achen.png)](./authors/amy-chen.md)
+[![Amy Chen](/img/blog/authors/achen.png)](https://docs.getdbt.com/blog/authors/amy-chen)
 
-[Amy Chen](./authors/amy-chen.md)
+[Amy Chen](https://docs.getdbt.com/blog/authors/amy-chen)
 
 Product Manager at dbt Labs
 
@@ -26,13 +26,13 @@ Today we are announcing that we now support Materialized Views in dbt. So, what 
 
 Materialized views are now an out of the box materialization in your dbt project once you upgrade to the latest version of dbt v1.6 on these following adapters:
 
-* [dbt-postgres](../reference/resource-configs/postgres-configs.md#materialized-views)
-* [dbt-redshift](../reference/resource-configs/redshift-configs.md#materialized-views)
-* [dbt-snowflake](../reference/resource-configs/snowflake-dynamic-tables.md)
-* [dbt-databricks](../reference/resource-configs/databricks-materialized-views.md)
-* [dbt-materialize\*](../reference/resource-configs/materialize-configs.md#incremental-models-materialized-views)
-* [dbt-trino\*](../reference/resource-configs/trino-configs.md#materialized-view)
-* [dbt-bigquery (available on 1.7)](../reference/resource-configs/bigquery-materialized-views.md#materialized-views)
+* [dbt-postgres](https://docs.getdbt.com/reference/resource-configs/postgres-configs#materialized-views)
+* [dbt-redshift](https://docs.getdbt.com/reference/resource-configs/redshift-configs#materialized-views)
+* [dbt-snowflake](https://docs.getdbt.com/reference/resource-configs/snowflake-dynamic-tables)
+* [dbt-databricks](https://docs.getdbt.com/reference/resource-configs/databricks-materialized-views)
+* [dbt-materialize\*](https://docs.getdbt.com/reference/resource-configs/materialize-configs#incremental-models-materialized-views)
+* [dbt-trino\*](https://docs.getdbt.com/reference/resource-configs/trino-configs#materialized-view)
+* [dbt-bigquery (available on 1.7)](https://docs.getdbt.com/reference/resource-configs/bigquery-materialized-views#materialized-views)
 
 \*These adapters have supported materialized views in their adapter prior 1.6.
 
@@ -224,7 +224,7 @@ Now if you do need to more fully build out your development pipeline (making sur
 
 Now let’s dive into the second question: how do you test? In development and QA, this will look the same as any tests you might have while developing your batch pipelines. You can run `dbt build` or  `dbt test` and then have the tests run after execution as validation. But in production, what changes?
 
-I recommend that you update any tests applied to a materialized view/dynamic table with the [store_failures_as](../reference/resource-configs/store_failures_as.md) configuration set to true and materialized as a view. This allows you to create a view that will provide all the rows that failed your test at time of query. Please note that this does not provide a historical look. You can also create alerting onto the view if it fails your expectations.
+I recommend that you update any tests applied to a materialized view/dynamic table with the [store_failures_as](https://docs.getdbt.com/reference/resource-configs/store_failures_as) configuration set to true and materialized as a view. This allows you to create a view that will provide all the rows that failed your test at time of query. Please note that this does not provide a historical look. You can also create alerting onto the view if it fails your expectations.
 
 In order to promote materialized views into production, the process will look very much like it did with your incremental models. Use [CI jobs](https://docs.getdbt.com/docs/deploy/ci-jobs) with defer so you can build them into your QA environment. For existing MVs without changes, we can skip and defer to the production objects.
 
@@ -274,9 +274,9 @@ Well, I’m excited for everyone to remove the lines in your packages.yml that i
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
-* [dbt product updates](./tags/dbt-product-updates.md)
-* [data ecosystem](./tags/data-ecosystem.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
+* [dbt product updates](https://docs.getdbt.com/blog/tags/dbt-product-updates)
+* [data ecosystem](https://docs.getdbt.com/blog/tags/data-ecosystem)
 
 [Newer post](./2023-10-31-to-defer-or-to-clone.md)
 

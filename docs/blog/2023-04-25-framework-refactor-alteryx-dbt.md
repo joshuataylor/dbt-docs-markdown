@@ -4,21 +4,21 @@ On this page
 
 April 25, 2023 · 13 min read
 
-[![Arthur Marcon](/img/blog/authors/arthur-marcon.png)](./authors/arthur-marcon.md)
+[![Arthur Marcon](/img/blog/authors/arthur-marcon.png)](https://docs.getdbt.com/blog/authors/arthur-marcon)
 
-[Arthur Marcon](./authors/arthur-marcon.md)
-
-Analytics Engineer at Indicium Tech
-
-[![Lucas Bergo Dias](/img/blog/authors/lucas-dias.jpg)](./authors/lucas-bergodias.md)
-
-[Lucas Bergo Dias](./authors/lucas-bergodias.md)
+[Arthur Marcon](https://docs.getdbt.com/blog/authors/arthur-marcon)
 
 Analytics Engineer at Indicium Tech
 
-[![Christian van Bellen](/img/blog/authors/christian-van-bellen.JPG)](./authors/christian-vanbellen.md)
+[![Lucas Bergo Dias](/img/blog/authors/lucas-dias.jpg)](https://docs.getdbt.com/blog/authors/lucas-bergodias)
 
-[Christian van Bellen](./authors/christian-vanbellen.md)
+[Lucas Bergo Dias](https://docs.getdbt.com/blog/authors/lucas-bergodias)
+
+Analytics Engineer at Indicium Tech
+
+[![Christian van Bellen](/img/blog/authors/christian-van-bellen.JPG)](https://docs.getdbt.com/blog/authors/christian-vanbellen)
+
+[Christian van Bellen](https://docs.getdbt.com/blog/authors/christian-vanbellen)
 
 Analytics Engineer at Indicium Tech
 
@@ -109,7 +109,7 @@ It is essential to click on each data source (the green book icons on the leftmo
 
 For this step, we identified which operators were used in the data source (for example, joining data, order columns, group by, etc). Usually the Alteryx operators are pretty self-explanatory and all the information needed for understanding appears on the left side of the menu. We also checked the documentation to understand how each Alteryx operator works behind the scenes.
 
-We followed dbt Labs' guide on how to refactor legacy SQL queries in dbt and some [best practices](../guides/refactoring-legacy-sql.md). After we finished refactoring all the Alteryx workflows, we checked if the Alteryx output matched the output of the refactored model built on dbt.
+We followed dbt Labs' guide on how to refactor legacy SQL queries in dbt and some [best practices](https://docs.getdbt.com/guides/refactoring-legacy-sql). After we finished refactoring all the Alteryx workflows, we checked if the Alteryx output matched the output of the refactored model built on dbt.
 
 #### Step 3: Use the `audit_helper` package to audit refactored data models
 
@@ -145,11 +145,11 @@ As we can see, refactoring Alteryx to dbt was an important step in the direction
 >
 > [Audit_helper in dbt: Bringing data auditing to a higher level](https://docs.getdbt.com/blog/audit-helper-for-migration)
 >
-> [Refactoring legacy SQL to dbt](../guides/refactoring-legacy-sql.md)
+> [Refactoring legacy SQL to dbt](https://docs.getdbt.com/guides/refactoring-legacy-sql)
 
 **Tags:**
 
-* [analytics craft](./tags/analytics-craft.md)
+* [analytics craft](https://docs.getdbt.com/blog/tags/analytics-craft)
 
 [Newer post](./2023-04-26-deprecating-dbt-metrics.md)
 

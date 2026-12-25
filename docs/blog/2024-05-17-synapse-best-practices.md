@@ -4,9 +4,9 @@ On this page
 
 May 17, 2024 · 11 min read
 
-[![Anders Swanson](/img/blog/authors/anders-rain.jpg)](./authors/anders-swanson.md)
+[![Anders Swanson](/img/blog/authors/anders-rain.jpg)](https://docs.getdbt.com/blog/authors/anders-swanson)
 
-[Anders Swanson](./authors/anders-swanson.md)
+[Anders Swanson](https://docs.getdbt.com/blog/authors/anders-swanson)
 
 Senior Developer Experience Advocate at dbt Labs
 
@@ -188,11 +188,11 @@ As we look ahead, we're excited about the possibilities that Microsoft Fabric ho
 
 **Tags:**
 
-* [Synapse](./tags/synapse.md)
-* [Azure](./tags/azure.md)
-* [Microsoft](./tags/microsoft.md)
-* [dbt Core](./tags/dbt-core.md)
-* [dbt Cloud](./tags/dbt-cloud.md)
+* [Synapse](https://docs.getdbt.com/blog/tags/synapse)
+* [Azure](https://docs.getdbt.com/blog/tags/azure)
+* [Microsoft](https://docs.getdbt.com/blog/tags/microsoft)
+* [dbt Core](https://docs.getdbt.com/blog/tags/dbt-core)
+* [dbt Cloud](https://docs.getdbt.com/blog/tags/dbt-cloud)
 
 [Newer post](./2024-06-14-dag-on-the-internet.md)
 

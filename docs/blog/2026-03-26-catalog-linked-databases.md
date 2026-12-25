@@ -4,15 +4,15 @@ On this page
 
 March 26, 2026 · 8 min read
 
-[![Anna Lee](/img/blog/authors/anna-lee.png)](./authors/anna-lee.md)
+[![Anna Lee](/img/blog/authors/anna-lee.png)](https://docs.getdbt.com/blog/authors/anna-lee)
 
-[Anna Lee](./authors/anna-lee.md)
+[Anna Lee](https://docs.getdbt.com/blog/authors/anna-lee)
 
 Software Engineer at dbt Labs
 
-[![Mila Page](/img/blog/authors/mila-page.png)](./authors/mila-page.md)
+[![Mila Page](/img/blog/authors/mila-page.png)](https://docs.getdbt.com/blog/authors/mila-page)
 
-[Mila Page](./authors/mila-page.md)
+[Mila Page](https://docs.getdbt.com/blog/authors/mila-page)
 
 Senior Software Engineer at dbt Labs
 
@@ -91,8 +91,8 @@ And finally, we can’t close without giving a nod to the Unity Catalog team for
 
 **Tags:**
 
-* [iceberg](./tags/iceberg.md)
-* [catalogs](./tags/catalogs.md)
+* [iceberg](https://docs.getdbt.com/blog/tags/iceberg)
+* [catalogs](https://docs.getdbt.com/blog/tags/catalogs)
 
 [Newer post](./2026-04-07-semantic-layer-vs-text-to-sql-2026.md)
 
