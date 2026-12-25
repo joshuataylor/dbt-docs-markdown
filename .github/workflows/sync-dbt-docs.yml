@@ -12,12 +12,18 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    # Naming bash turns on pipefail, which the default shell leaves off. Without
+    # it a failed curl in "Patch Docusaurus" builds the docs unpatched.
+    shell: bash
+
 env:
   DOCS_REMOTE: https://github.com/dbt-labs/docs.getdbt.com.git
   DOCS_CLONE_DIR: ${{ github.workspace }}/docs.getdbt.com
   # Cache keys are immutable, so prepare saves under a per-run key and restores
   # the most recent one via the shared prefix.
-  GIT_CACHE_KEY: docs-getdbt-git-${{ github.run_id }}
+  GIT_CACHE_KEY: docs-getdbt-git-v2-${{ github.run_id }}
   # Also part of the node_modules cache key, so a bump doesn't restore stale modules
   NODE_VERSION: 26.15.0
 
@@ -25,6 +31,7 @@ jobs:
   prepare:
     name: Prepare
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       upstream_sha: ${{ steps.update.outputs.upstream_sha }}
@@ -37,7 +44,7 @@ jobs:
           # which keeps the cache small (no build artifacts or checked-out files).
           path: ${{ env.DOCS_CLONE_DIR }}/.git
           key: ${{ env.GIT_CACHE_KEY }}
-          restore-keys: docs-getdbt-git-
+          restore-keys: docs-getdbt-git-v2-
 
       - name: Clone or update docs.getdbt.com and record commit range
         id: update
@@ -63,6 +70,14 @@ jobs:
           # upstream moves while the matrix is running.
           echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
 
+          # If upstream rewrote its history, the old baseline isn't an ancestor and
+          # the range below would list every commit, over the 1 MiB output limit.
+          if [[ -n "$last_synced_sha" ]] \
+            && ! git merge-base --is-ancestor "$last_synced_sha" "$upstream_sha"; then
+            echo "::warning::Baseline $last_synced_sha is not an ancestor of $upstream_sha, ignoring it"
+            last_synced_sha=""
+          fi
+
           # Commit message body. Each line: short SHA + subject.
           changes=$(
             echo "Upstream docs.getdbt.com changes since last sync:"
@@ -73,7 +88,7 @@ jobs:
             elif [[ "$last_synced_sha" == "$upstream_sha" ]]; then
               echo "(no new upstream commits -- rebuild only)"
             else
-              git log --no-merges --pretty=format:'- %h %s' "${last_synced_sha}..${upstream_sha}"
+              git log --no-merges --max-count=500 --pretty=format:'- %h %s' "${last_synced_sha}..${upstream_sha}"
             fi
           )
           echo "Commit body preview:"
@@ -131,6 +146,7 @@ jobs:
     name: Build ${{ matrix.build.name }} ${{ matrix.build.version }}
     needs: prepare
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -147,7 +163,7 @@ jobs:
           path: ${{ env.DOCS_CLONE_DIR }}/.git
           # Exact hit on the cache prepare just saved for this run.
           key: ${{ env.GIT_CACHE_KEY }}
-          restore-keys: docs-getdbt-git-
+          restore-keys: docs-getdbt-git-v2-
 
       - name: Rebuild working tree at pinned SHA
         working-directory: ${{ env.DOCS_CLONE_DIR }}
@@ -340,6 +356,7 @@ jobs:
     name: Commit and push
     needs: [prepare, build]
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
