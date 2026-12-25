@@ -304,7 +304,8 @@ jobs:
             # img/ only holds static assets, one of which happens to be a .md file.
             src=build/
             dest="$MD_STAGE/$NAME/$VERSION"
-            filters=(--exclude='/img/' --include='/llms.txt' --include='/llms-full.txt')
+            # llms-full.txt is left out: over 11 MB per version, on every sync.
+            filters=(--exclude='/img/' --include='/llms.txt')
           fi
           mkdir -p "$dest"
           rsync -a -m "${filters[@]}" --include='*/' --include='*.md' --exclude='*' "$src" "$dest/"

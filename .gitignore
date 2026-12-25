@@ -4,4 +4,5 @@
 docs/**
 !docs/**/
 !docs/**/*.md
+!docs/**/llms.txt
 !docs/**/.gitkeep
