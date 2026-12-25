@@ -453,3 +453,15 @@ For Azure refer to [Fallback to internet for Azure Private DNS zones](https://le
 * [Install dbt v2](../docs/local/install-dbt.md)
 * [Upgrade guide](../docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md)
 * [dbt v2 license agreement](https://www.getdbt.com/dbt-fusion-engine-license-agreement)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[Learning path](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+### [dbt Fundamentals](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[Learn how to build, test, document, and deploy a dbt project.](https://learn.getdbt.com/learning-paths/dbt-fundamentals)

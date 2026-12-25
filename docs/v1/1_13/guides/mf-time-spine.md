@@ -492,3 +492,15 @@ Here are some additional resources to help you continue your journey:
 * [Semantic Layer](../docs/use-dbt-semantic-layer/dbt-sl.md)
 * [Build metrics](../docs/build/metrics-overview.md)
 * [Quickstart with Semantic Layer](./sl-qs.md?step=1)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/semantic-layer)
+
+[Course](https://learn.getdbt.com/courses/semantic-layer)
+
+### [Semantic Layer](https://learn.getdbt.com/courses/semantic-layer)
+
+[Learn how to define and query metrics with the dbt Semantic Layer.](https://learn.getdbt.com/courses/semantic-layer)

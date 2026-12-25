@@ -514,3 +514,15 @@ Check out the following docs to learn more about how to use dbt Wizard:
 * [About dbt Wizard](../docs/platform/wizard-platform.md)
 * [dbt Wizard in Studio IDE](../docs/dbt-ai/wizard-ide.md)
 * [Generate resources](../docs/dbt-ai/wizard-ide.md#generate-resources)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-wizard)
+
+[Course](https://learn.getdbt.com/courses/dbt-wizard)
+
+### [dbt Wizard - Accelerate Development](https://learn.getdbt.com/courses/dbt-wizard)
+
+[Learn how dbt Wizard brings an AI coding agent to your dbt workflow.](https://learn.getdbt.com/courses/dbt-wizard)

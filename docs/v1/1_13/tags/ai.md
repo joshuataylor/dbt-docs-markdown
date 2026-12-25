@@ -36,6 +36,8 @@ Reference for dbt evals: agents, eval and case config, assertion types, properti
 
 ## [Connect dbt MCP to dbt platform](../guides/qs-mcp-oauth.md)
 
+Learn more
+
 ## [dbt Copilot](../docs/dbt-ai/copilot-overview.md)
 
 dbt Copilot is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models.
@@ -109,6 +111,8 @@ Invite business users to dbt Wizard with read-only licenses so they can ask ques
 The AI models dbt Wizard supports in the dbt platform and CLI, plus how model pricing works.
 
 ## [Run dbt MCP locally](../guides/qs-mcp-local.md)
+
+Learn more
 
 ## [Testing agents with dbt evals](../docs/dbt-ai/dbt-evals/overview.md)
 

@@ -58,7 +58,7 @@ Let’s [create a Databricks SQL warehouse](https://docs.databricks.com/sql/admi
 6. Click **Create**.
 7. Configure warehouse permissions to ensure our service principal and developer have the right access.
 
-We are not covering python in this post but if you want to learn more, check out these [docs](../docs/build/python-models.md#specific-data-platforms). Depending on your workload, you may wish to create a larger SQL Warehouse for production workflows while having a smaller development SQL Warehouse (if you’re not using Serverless SQL Warehouses). As your project grows, you might want to apply [compute per model configurations](../reference/resource-configs/databricks-configs.md#specifying-the-compute-for-models).
+We are not covering python in this post but if you want to learn more, check out these [docs](../docs/build/python-models.md#specific-data-platforms). Depending on your workload, you may wish to create a larger SQL Warehouse for production workflows while having a smaller development SQL Warehouse (if you’re not using Serverless SQL Warehouses). As your project grows, you might want to apply [compute per model configurations](../reference/resource-configs/databricks-compute.md#specifying-the-compute-for-models).
 
 ## Configure your dbt project
 
@@ -109,3 +109,15 @@ Next, you’ll need somewhere to store and version control your code that allows
 ### Next steps
 
 Now that your project is configured, you can start transforming your Databricks data with dbt. To help you scale efficiently, we recommend you follow our best practices, starting with the [Unity Catalog best practices](../best-practices/dbt-unity-catalog-best-practices.md), then you can [Optimize dbt models on Databricks](./optimize-dbt-models-on-databricks.md).
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-admins)
+
+[Course](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-admins)
+
+### [dbt and Databricks for Admins](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-admins)
+
+[Set up Databricks, dbt, and GitHub, and add new developers to dbt projects.](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-admins)

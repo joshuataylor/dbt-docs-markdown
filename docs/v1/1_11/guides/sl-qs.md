@@ -1975,3 +1975,15 @@ Here are some additional resources to help you continue your journey:
 * [Available integrations](../docs/platform-integrations/avail-sl-integrations.md)
 * Demo on [how to define and query metrics with MetricFlow](https://www.loom.com/share/60a76f6034b0441788d73638808e92ac?sid=861a94ac-25eb-4fd8-a310-58e159950f5a)
 * [Join our live demos](https://www.getdbt.com/resources/webinars/dbt-cloud-demos-with-experts)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/semantic-layer)
+
+[Course](https://learn.getdbt.com/courses/semantic-layer)
+
+### [Semantic Layer](https://learn.getdbt.com/courses/semantic-layer)
+
+[Learn how to define and query metrics with the dbt Semantic Layer.](https://learn.getdbt.com/courses/semantic-layer)

@@ -12,31 +12,31 @@ osi-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [Apache Ossie semantic layer documents](../../docs/build/ossie-semantic-models.md) are located.
+Use the optional `osi-paths` config to tell dbt which directories contain your [Apache Ossie semantic layer documents](../../docs/build/ossie-semantic-models.md). This is useful when those documents live outside the default `osi` and `OSI` directories, or in more than one directory.
 
 ## Default
 
-By default, dbt will search for Ossie documents in the `OSI` directory, for example, `osi-paths: ["OSI"]`.
+By default, dbt searches for Ossie documents in the `osi` and `OSI` directories, for example, `osi-paths: ["osi", "OSI"]`.
 
-Paths specified in `osi-paths` must be relative to the location of your `dbt_project.yml` file. Avoid using absolute paths like `/Users/username/project/OSI`, as it will lead to unexpected behavior and outcomes.
+Paths specified in `osi-paths` must be relative to the location of your `dbt_project.yml` file. Avoid using absolute paths like `/Users/username/project/osi`, as it will lead to unexpected behavior and outcomes.
 
 * ✅ **Do**
 
   * Use relative path:
     ```yml
-    osi-paths: ["OSI"]
+    osi-paths: ["osi"]
     ```
 
 * ❌ **Don't:**
 
   * Avoid absolute paths:
     ```yml
-    osi-paths: ["/Users/username/project/OSI"]
+    osi-paths: ["/Users/username/project/osi"]
     ```
 
 ## Examples
 
-Use a subdirectory named `semantic_interchange` instead of `OSI`:
+Use a subdirectory named `semantic_interchange` instead of `osi`:
 
 dbt_project.yml
 
@@ -49,5 +49,5 @@ Use multiple directories to organize your Ossie documents:
 dbt_project.yml
 
 ```yml
-osi-paths: ["OSI", "external_osi"]
+osi-paths: ["osi", "external_osi"]
 ```

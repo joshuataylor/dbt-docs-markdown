@@ -8,7 +8,7 @@ skill-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [agent skills](../../docs/dbt-ai/package-skills.md) are located.
+Use the optional `skill-paths` config to tell dbt which directories contain your [agent skills](../../docs/dbt-ai/package-skills.md). This is useful when skills live outside the default `skills` directory, or in more than one directory.
 
 Every subdirectory containing a `SKILL.md` file is treated as one skill. dbt scans `skill-paths` in your root project and in each installed package when it installs packages.
 
@@ -33,6 +33,8 @@ Paths specified in `skill-paths` must be relative to the location of your `dbt_p
     ```
 
 ## Examples
+
+The following examples show how to use `skill-paths`:
 
 ### Use a subdirectory named `agent-skills` for skills
 

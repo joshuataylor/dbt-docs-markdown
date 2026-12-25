@@ -265,11 +265,11 @@ Some adapters require additional configurations for the microbatch strategy. Thi
 
 The following table lists the required configurations for the specific adapters, in addition to the standard microbatch configs:
 
-| Adapter                                                                                                                         | `unique_key` config | `partition_by` config |
-| ------------------------------------------------------------------------------------------------------------------------------- | ------------------- | --------------------- |
-| [`dbt-postgres`](../../reference/resource-configs/postgres-configs.md#incremental-materialization-strategies) | ✅ Required         | N/A                   |
-| [`dbt-spark`](../../reference/resource-configs/spark-configs.md#incremental-models)                           | N/A                 | ✅ Required           |
-| [`dbt-bigquery`](../../reference/resource-configs/bigquery-configs.md#merge-behavior-incremental-models)      | N/A                 | ✅ Required           |
+| Adapter                                                                                                                           | `unique_key` config | `partition_by` config |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------- | --------------------- |
+| [`dbt-postgres`](../../reference/resource-configs/postgres-configs.md#incremental-materialization-strategies)   | ✅ Required         | N/A                   |
+| [`dbt-spark`](../../reference/resource-configs/spark-configs.md#incremental-models)                             | N/A                 | ✅ Required           |
+| [`dbt-bigquery`](../../reference/resource-configs/bigquery-merge-behavior.md#merge-behavior-incremental-models) | N/A                 | ✅ Required           |
 
 For example, if you're using `dbt-postgres`, configure `unique_key` as follows:
 

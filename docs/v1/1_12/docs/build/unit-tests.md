@@ -564,7 +564,7 @@ Only supported in BigQuery
 
 Pseudocolumn support in unit tests is only available for BigQuery projects in dbt v2 and later, or in the dbt platform ([v1 Latest or any v2 release track](../dbt-versions/dbt-release-tracks.md)). This will be supported in `dbt-bigquery` in a future release.
 
-Pseudocolumns are columns that you can query but don't appear in the information schema (for example, BigQuery's [`_FILE_NAME` column](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#query_the_file_name_pseudo-column) on external tables). You can include pseudocolumns directly in `dict` or `csv` fixture rows without using `format: sql`. Refer to [BigQuery configurations](../../reference/resource-configs/bigquery-configs.md#pseudocolumns) for examples and details.
+Pseudocolumns are columns that you can query but don't appear in the information schema (for example, BigQuery's [`_FILE_NAME` column](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#query_the_file_name_pseudo-column) on external tables). You can include pseudocolumns directly in `dict` or `csv` fixture rows without using `format: sql`. Refer to [BigQuery configurations](../../reference/resource-configs/bigquery-unit-tests.md#pseudocolumns) for examples and details.
 
 ## Unit test exit codes
 

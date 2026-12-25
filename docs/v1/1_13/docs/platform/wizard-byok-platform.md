@@ -13,7 +13,7 @@ If you'd rather skip that upkeep, the [dbt managed option](./manage-dbt-ai.md#co
 ## Prerequisites
 
 * A [dbt platform account](https://www.getdbt.com/pricing) on a Starter, Enterprise, or Enterprise+ plan
-* Permission to edit the AI providers page (Account Admin on Enterprise, Owner or Member on Starter).
+* Permission to edit the **AI settings** page (Account Admin on Enterprise, Owner or Member on Starter).
 * An API key or credentials for your supported AI provider
 
  See the full list of supported AI providers
@@ -59,7 +59,7 @@ You can also connect a personal OpenAI ChatGPT subscription instead of a key.
 ## Connect your provider
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI providers**.
+2. Click **AI settings**, then click **Edit**.
 3. Under **Key management**, select **Your own keys**.
 4. Follow the steps for your provider:
 

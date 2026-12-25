@@ -41,9 +41,7 @@ dbt ls -s config.materialized:incremental,config.on_schema_change:sync_all_colum
 
   This ensures your incremental models can safely handle schema changes while maintaining required collation settings.
 
-## [Snowflake Iceberg support](../../docs/build/iceberg/adapters/snowflake-iceberg-support.md)
-
-[Understand Snowflake support for Apache Iceberg.](../../docs/build/iceberg/adapters/snowflake-iceberg-support.md)
+Snowflake Iceberg tables are covered on their own page, [Snowflake and Apache Iceberg](../../docs/build/iceberg/adapters/snowflake-iceberg-support.md).
 
 ## [Dynamic tables](./snowflake-dynamic-tables.md)
 

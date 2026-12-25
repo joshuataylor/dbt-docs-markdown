@@ -54,9 +54,9 @@ dbt system update --version 2.0.0     # Install a specific version
 
 #### Nightly
 
-[`v2.1.0.dev20261221`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261221 "View this version in the dbt v2 changelog")
+[`v2.1.0.dev20261224`](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261224 "View this version in the dbt v2 changelog")
 
-2026-12-21
+2026-12-24
 
 #### Stable
 
@@ -306,9 +306,27 @@ Released by: **dataders**Dec 21, 2026, 06:38 PM
 
 Automated promotion
 
-[v2.0.20](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stable
+[v2.1.0.dev20261223](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261223 "View this release in the dbt v2 changelog")GoodDevNightly
 
-Released by: **johnchappelledbt**Dec 21, 2026, 06:16 PM
+Released by: **sadboy**Dec 23, 2026, 07:34 AM
+
+Automated promotion
+
+[v2.1.0.dev20261224](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#210dev20261224 "View this release in the dbt v2 changelog")GoodDevNightly
+
+Released by: **github-merge-queue**Dec 24, 2026, 08:38 AM
+
+Automated promotion
+
+[v2.0.21](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2021 "View this release in the dbt v2 changelog")Known BadDevCanary
+
+Released by: **kczimm**Dec 23, 2026, 06:32 PM
+
+planned patch release
+
+[v2.0.20](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+
+Released by: **ddk-dbt**Dec 24, 2026, 10:04 PM
 
 Automated ST snapshot
 
@@ -350,7 +368,7 @@ Automated ST snapshot
 
 [v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extendedST Wednesdayst-wednesday-stablest-wednesday-extendedST Thursdayst-thursday-stablest-thursday-extended
 
-Released by: **johnchappelledbt**Dec 21, 2026, 06:16 PM
+Released by: **ddk-dbt**Dec 24, 2026, 10:04 PM
 
 Automated ST snapshot
 
@@ -482,7 +500,7 @@ planned
 
 [v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#200-preview212 "View this release in the dbt v2 changelog")GoodDevNightlyCanaryStablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-Released by: **johnchappelledbt**Dec 21, 2026, 06:16 PM
+Released by: **ddk-dbt**Dec 24, 2026, 10:04 PM
 
 Automated ST snapshot
 

@@ -25,6 +25,7 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 ##### Wizard
 
+* **New:** When you connect Jira Cloud from **Settings**, dbt Wizard, or Studio chat, you now see a note that your Jira organization admin may need to allow the dbt sign-in URL. You can copy that URL with one click.
 * **New:** dbt Wizard in dbt platform has a new **Bypass approvals** agent mode. In this mode, dbt Wizard edits files, runs dbt and Git commands, and uses MCP tools automatically. Select it from the **Agent mode** button in the Studio IDE or the home tab. Refer to [Agent modes](../dbt-ai/wizard-ide.md#agent-modes).
 * **New:** GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5 are now available in the dbt Wizard model picker. When you choose **Auto**, dbt Wizard now uses GPT-6.2 Sol if it's available to your account. The models you see depend on your account's AI providers and the model families your admin turned on. Learn more about [choosing a model](../dbt-ai/pricing-billing/overview.md#choose-a-model).
 * **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the dbt Wizard home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](../platform/wizard-home.md#debug-job-failures).
@@ -38,20 +39,35 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **Fix:** If you're an admin, the button in the dbt Wizard panel now takes you to the dbt Wizard usage page in **Account settings** when your trial hasn't started, your trial has expired, or you've reached your spend limit.
 * **Behavior change:** The dbt Wizard [home tab](../platform/wizard-home.md) no longer starts a Studio IDE development session for developers. Instead, each chat gets its own copy of your project, and dbt Wizard edits files, runs dbt commands, and uses git there.
 
+#### Studio IDE
+
+* **Fix:** Switching branches in Studio IDE no longer shows a file not found error when you have files open. Studio IDE now closes those open tabs when you switch branches.
+
 #### dbt State
 
 * **Enhancement:** Decision details for each resource in the [**Explain** tab](../deploy/dbt-state-interface.md#explain-tab) are now retained for 35 days instead of 7.
+* **Behavior change:** The [`ignore_external_modifications`](../../reference/resource-configs/ignore-external-modifications.md) config now defaults to `true` in dbt v2.
 * **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](./dbt-upgrade/upgrading-to-v1.9.md) to keep using dbt State.
 
 #### Catalog
 
 * **Preview:** dbt Wizard summarizes top matches above the full keyword search results in Catalog. Use the **Continue asking about** topic buttons to follow up in dbt Wizard with your search context. Refer to [Wizard summary](../explore/explore-projects.md#wizard-summary).
 * **New:** [Catalog lineage](../explore/explore-multiple-projects.md) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+* **Enhancement:** Catalog now uses **Last built** instead of **Last run** for models, seeds, and snapshots. That date only changes when the resource is actually built. Tests and sources still show **Last run**.
+* **Enhancement:** In the All models, Model, and Seed tables in Catalog, the **Last executed** column is now called **Last built**.
+* **Fix:** Catalog now correctly identifies singular data tests. Filters for those tests used to return no results.
 * **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
 #### Orchestration and run status
 
+* **New:** If a running job is waiting on another run, the run list now shows a **Waiting on run #N** badge with a link to that run. The badge usually appears within about 30 seconds and goes away when the job continues. You'll only see this on the v2 Nightly release track until v2.1 is the stable release.
 * **New:** The official dbt platform app for Slack job notifications is now listed in the [Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform). Review the app and its permissions and then connect your workspace to dbt platform. Refer to [dbt job notifications for Slack](../deploy/slack-job-notifications.md).
+* **Fix:** If a run fails because the Git clone URL is missing, the run status and clone log now show the specific error from the Git provider.
+
+#### Semantic Layer
+
+* **Fix:** Date filters in the query builder now use a year-month-day format, such as 2026-12-23. This fixes BigQuery errors and dates that were one day off for people in timezones ahead of UTC.
+* **Fix:** The Semantic Layer now checks filter and name values before it runs a query. If a value isn't valid, you get an error instead of a broken query.
 
 #### APIs, Identity, and Administration
 
@@ -59,8 +75,15 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **New:** dbt platform emails the token owners seven days before a [personal access token (PAT)](../dbt-apis/user-tokens.md) or [service token](../dbt-apis/service-tokens.md) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
 * **New:** The [audit logs API](../platform/manage-access/audit-log.md#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 * **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](../platform/git/connect-github.md#custom-github-application) with the [Administrative API](../dbt-apis/admin-api.md) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+* **Fix:** When you download the audit log as a comma-separated values (CSV) file, you now get every matching event. Downloads used to stop after 100 events.
+* **Fix:** If GitHub blocks a sign-in (for example, because of an IP allow list), dbt platform now shows a readable error instead of a generic server error.
+* **Fix:** On the Update Project API, setting `connection_id` also updates the connection for every environment in that project, and for their profiles. If you leave the field out, or send `null`, those connections stay as they are.
 * **Fix:** A v2 or v3 API request with a body dbt can't read now returns HTTP 400 and points to each field that failed. It used to return a server error (HTTP 500). The response lists the field and the error, and it no longer repeats the values you sent.
 * **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
+#### Cost Insights
+
+* **New:** Select **Month to date** in the Cost Insights time period menu to see costs from the start of the month through yesterday in UTC and compare them with your monthly bill.
 
 #### Integrations
 
@@ -71,6 +94,10 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * `dbt build` and `dbt run` now write the [dbt Information Schema](../build/dbt-information-schema.md) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 
 * **Enhancement:** You can use the `--limit` flag with [`dbt check`](../../reference/commands/check.md#--limit-) to control how many violation rows are shown per check.
+
+* **Fix:** If a download fails briefly while dbt v2 is updating, dbt tries again and records why each attempt failed.
+
+* **Fix:** `state:modified` and `state:modified.macros` now select a model when the only change is the `default__` version of a macro that model uses through `adapter.dispatch`. Previously, that change did not select the model.
 
 * **Fix:** dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
 
@@ -83,7 +110,10 @@ This is a first version and we're still shaping it. Tell us what works and what 
 
 #### dbt platform
 
-* **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](../../reference/resource-configs/bigquery-configs.md#pseudocolumns) for more information.
+* **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](../../reference/resource-configs/bigquery-unit-tests.md#pseudocolumns) for more information.
+* **Behavior change:** The end-of-support date for multi-tenant legacy region URLs, such as `cloud.getdbt.com`, `emea.dbt.com`, and `au.dbt.com`, moved from February 3, 2027 to April 20, 2027. Update your integrations to use your account-specific access URL before then. Refer to [Migrating to account-specific access URLs](../platform/about-platform/account-url-migration.md#migration-timeline).
+* **Fix:** The **Models built chart** on **Billing** → **Overview** now includes usage for the current month. It used to show no data for that month.
+* **Fix:** Clicking the description, or a documentation link in it, no longer turns the setting on or off. Previously, that click used to change System Cross-domain Identity Management (SCIM), dbt State card billing, and email notifications for models.
 
 ## November 2026
 
@@ -213,13 +243,13 @@ This is a first version and we're still shaping it. Tell us what works and what 
 * **Fix:** Snowflake private keys saved with Windows line endings now decode correctly.
 * **Fix:** More Snowflake functions now run correctly when dbt runs the SQL on your machine, including `ILIKE`, `LIKE ALL`, `INSERT`, `CORR`, `APPROX_PERCENTILE`, `RATIO_TO_REPORT`, and Base64 functions.
 * **Fix:** BigQuery [incremental models](../build/incremental-models.md) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
-* **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](../../reference/resource-configs/bigquery-configs.md#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
+* **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](../../reference/resource-configs/bigquery-partitioning-and-clustering.md#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
 * **Fix:** BigQuery Iceberg tables that use a [lakehouse catalog](../build/iceberg/adapters/bigquery-iceberg-support.md#lakehouse-runtime-catalog-lrc-) no longer fail to build.
 * **Fix:** Incremental and [snapshot](../build/snapshots.md) builds no longer overwrite an existing BigQuery table when dbt thinks the table is missing.
 * **Fix:** BigQuery [source freshness](../deploy/source-freshness.md) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
-* **Fix:** Updating [column tags](../../reference/resource-configs/databricks-configs.md#configuring-columns) on Databricks now changes only the tags you edited.
+* **Fix:** Updating [column tags](../../reference/resource-configs/databricks-columns.md) on Databricks now changes only the tags you edited.
 * **Fix:** Databricks views and metric views under an Iceberg catalog no longer fail with a materialization error when catalogs v2 is enabled.
-* **Fix:** A semicolon inside a Databricks [metric view](../../reference/resource-configs/databricks-configs.md#metric-views) comment no longer cuts off the model.
+* **Fix:** A semicolon inside a Databricks [metric view](../../reference/resource-configs/databricks-metric-views.md) comment no longer cuts off the model.
 * **Fix:** Databricks now recognizes `WITH RECURSIVE` as valid SQL in `dbt lint` and `dbt compile`.
 * **Fix:** A missing Databricks `hive_metastore` table no longer causes an error.
 * **Fix:** Databricks [Python models](../build/python-models.md) wait until the cluster is running before they start, and a cluster failure shows a clearer error.

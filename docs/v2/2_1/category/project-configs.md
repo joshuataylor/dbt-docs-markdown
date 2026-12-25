@@ -3,7 +3,7 @@
 
 # Project configs
 
-The list of project configs available in dbt.
+Project configs tell dbt how to operate your project. You set them in \`dbt_project.yml\`.
 
 ## [dbt_project.yml](../reference/dbt_project.yml.md)
 

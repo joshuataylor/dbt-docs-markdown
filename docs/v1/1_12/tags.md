@@ -17,7 +17,7 @@
 * [Beginner2](./tags/beginner.md)
 * [Best practices2](./tags/best-practices.md)
 * [BigFrames1](./tags/big-frames.md)
-* [BigQuery4](./tags/big-query.md)
+* [BigQuery15](./tags/big-query.md)
 * [billing2](./tags/billing.md)
 
 ***
@@ -40,15 +40,15 @@
 
 ## D
 
-* [Databricks6](./tags/databricks.md)
+* [Databricks15](./tags/databricks.md)
 * [dbt2](./tags/dbt.md)
 * [dbt Charts1](./tags/dbt-charts.md)
 * [dbt Insights2](./tags/dbt-insights.md)
 * [dbt MCP2](./tags/dbt-mcp.md)
 * [dbt platform25](./tags/dbt-platform.md)
 * [dbt State21](./tags/dbt-state.md)
-* [dbt v122](./tags/dbt-v-1.md)
-* [dbt v228](./tags/dbt-v-2.md)
+* [dbt v142](./tags/dbt-v-1.md)
+* [dbt v248](./tags/dbt-v-2.md)
 * [dbt Wizard5](./tags/dbt-wizard.md)
 * [Dremio1](./tags/dremio.md)
 * [DuckDB2](./tags/duck-db.md)

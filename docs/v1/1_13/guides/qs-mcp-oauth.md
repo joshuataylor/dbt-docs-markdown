@@ -583,3 +583,15 @@ For all troubleshooting topics, see [dbt MCP FAQs and troubleshooting](../docs/d
 * Run dbt commands locally: see [Run self-hosted dbt](../docs/dbt-ai/mcp-quickstart-cli.md)
 * Configure specific toolsets: see the [Environment variables reference](../docs/dbt-ai/mcp-environment-variables.md)
 * Understand toolset requirements: see [Set up self-hosted MCP](../docs/dbt-ai/setup-local-mcp.md#tool-requirements-at-a-glance)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-mcp-server)
+
+[Course](https://learn.getdbt.com/courses/dbt-mcp-server)
+
+### [dbt MCP Server – Connect AI](https://learn.getdbt.com/courses/dbt-mcp-server)
+
+[Install and configure the dbt MCP server.](https://learn.getdbt.com/courses/dbt-mcp-server)

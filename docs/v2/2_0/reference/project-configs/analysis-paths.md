@@ -8,13 +8,15 @@ analysis-paths: [directorypath]
 
 ## Definition
 
-Specify a custom list of directories where [analyses](../../docs/build/analyses.md) are located.
+`analysis-paths` tells dbt which directories contain your [analyses](../../docs/build/analyses.md). dbt compiles the `.sql` files in these directories as analyses. Use this config if your analyses live outside the default directories.
 
 ## Default
 
-Without specifying this config, dbt will not compile any `.sql` files as analyses.
+(Applies to dbt v2.0 and later)
 
-However, the [`dbt init` command](../commands/init.md) populates this value as `analyses` ([source](https://github.com/dbt-labs/dbt-starter-project/blob/HEAD/dbt_project.yml#L15)).
+Without specifying this config, dbt looks for analyses in the `analyses` and `analysis` directories. Setting `analysis-paths: []` is treated as unset, so dbt still uses these defaults.
+
+The [`dbt init` command](../commands/init.md) also sets this value to `analyses` in the starter project ([source](https://github.com/dbt-labs/dbt-starter-project/blob/HEAD/dbt_project.yml#L15)).
 
 Paths specified in `analysis-paths` must be relative to the location of your `dbt_project.yml` file. Avoid using absolute paths like `/Users/username/project/analyses`, as it will lead to unexpected behavior and outcomes.
 
@@ -33,6 +35,8 @@ Paths specified in `analysis-paths` must be relative to the location of your `db
     ```
 
 ## Examples
+
+The following examples show how to use `analysis-paths`:
 
 ### Use a subdirectory named `analyses`
 

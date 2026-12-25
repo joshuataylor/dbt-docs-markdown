@@ -10,7 +10,7 @@ check-paths: [directorypath]
 
 ## Definition
 
-Specify custom directories where dbt looks for [checks](../../docs/build/checks.md).
+`check-paths` tells dbt which directories contain your [checks](../../docs/build/checks.md). Use this when checks live outside the default `checks` directory, or in more than one directory.
 
 ## Default
 

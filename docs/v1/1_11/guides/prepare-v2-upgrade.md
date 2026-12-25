@@ -592,3 +592,15 @@ Congratulations! You have validated dbt v2 eligibility for your jobs.
 With limitations identified and addressed, you've completed all the preparation steps. Your project is now ready to upgrade to dbt v2!
 
 Check out [Part 2: Making the move](./upgrade-to-v2.md)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Course](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+### [Upgrading to dbt v2](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade.](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)

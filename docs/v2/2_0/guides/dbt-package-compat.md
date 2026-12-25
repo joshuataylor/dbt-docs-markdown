@@ -166,3 +166,15 @@ You want to do this to ensure any changes to your package remain compatible with
 Users can identify your package as dbt v2-compatible by checking for 2.0.0 or higher in the `require-dbt-version` range config.
 
 dbt v2-compatible packages also display a badge in the dbt package hub. This is automatically determined based on your package’s metadata and version requirements.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Course](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+### [Upgrading to dbt v2](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade.](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)

@@ -8,7 +8,7 @@ profile: string
 
 ## Definition
 
-The profile your dbt project should use to connect to your data warehouse.
+`profile` names the profile your dbt project uses to connect to your data warehouse. Use this in local development so dbt knows which connection settings to load.
 
 * If you are developing in dbt: This configuration is not applicable
 * If you are developing locally: This configuration is required, unless a command-line option like [`--profile`](../../docs/local/profiles.yml.md#overriding-profiles-and-targets) is supplied. The `--profile` flag overrides the profile set in `dbt_project.yml`.

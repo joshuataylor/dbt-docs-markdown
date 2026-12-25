@@ -176,3 +176,15 @@ These are recommendations on how to evolve a Semantic Layer integration and not 
 * [Use the Semantic Layer](../docs/use-dbt-semantic-layer/dbt-sl.md) to learn about the product.
 * [Build your metrics](../docs/build/build-metrics-intro.md) for more info about MetricFlow and its components.
 * [Semantic Layer integrations page](https://www.getdbt.com/product/semantic-layer-integrations) for information about the available partner integrations.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/querying-the-semantic-layer-saved-queries-exports)
+
+[Course](https://learn.getdbt.com/courses/querying-the-semantic-layer-saved-queries-exports)
+
+### [Querying the Semantic Layer: Saved Queries and Exports](https://learn.getdbt.com/courses/querying-the-semantic-layer-saved-queries-exports)
+
+[Query the dbt Semantic Layer in BI tools.](https://learn.getdbt.com/courses/querying-the-semantic-layer-saved-queries-exports)

@@ -10,17 +10,19 @@ on-run-end: sql-statement | [sql-statement]
 
 ## Definition
 
-A SQL statement (or list of SQL statements) to be run at the start or end of the following commands:
+`on-run-start` and `on-run-end` are SQL statements, or lists of SQL statements, that dbt runs at the start or end of these commands:
 
 `dbt build`, `dbt compile`, `dbt docs generate`, `dbt run`, `dbt seed`, `dbt snapshot`, or `dbt test`.
 
-`on-run-start` and `on-run-end` hooks can also [call macros](#call-a-macro-to-grant-privileges) that return SQL statements.
+Use these hooks to run setup or teardown SQL around a dbt invocation, such as granting privileges. The hooks can also [call macros](#call-a-macro-to-grant-privileges) that return SQL statements.
 
 ## Usage notes
 
 * The `on-run-end` hook has additional Jinja variables available in the context — check out the [docs](../dbt-jinja-functions/on-run-end-context.md).
 
 ## Examples
+
+The following examples show how to use `on-run-start` and `on-run-end`:
 
 ### Grant privileges on all schemas that dbt uses at the end of a run
 

@@ -8,9 +8,7 @@ name: string
 
 ## Definition
 
-**Required configuration**
-
-The name of a dbt project. Must be letters, digits and underscores only, and cannot start with a digit.
+`name` is a required configuration, which sets the name of your dbt project. Use only letters, digits, and underscores, and don't start the name with a digit.
 
 ## Recommendation
 

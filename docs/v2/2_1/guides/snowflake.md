@@ -1384,3 +1384,15 @@ If you're using dbt, we recommend setting up email and Slack notifications (`Acc
 Connect your AI to this project
 
 Now that your project is up and running, connect to your AI tool (like Claude or ChatGPT) through the [dbt MCP server](../docs/dbt-ai/about-mcp.md?section=qs-connect-ai), so you can ask questions about your models in plain language. Descriptions, tests, and semantic models make its answers even better.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-cloud-and-snowflake-for-admins)
+
+[Course](https://learn.getdbt.com/courses/dbt-cloud-and-snowflake-for-admins)
+
+### [dbt and Snowflake for Admins](https://learn.getdbt.com/courses/dbt-cloud-and-snowflake-for-admins)
+
+[Set up Snowflake, dbt, and GitHub, and add new developers to dbt projects.](https://learn.getdbt.com/courses/dbt-cloud-and-snowflake-for-admins)

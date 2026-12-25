@@ -8,7 +8,7 @@ model-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [models](../../docs/build/models.md), [sources](../../docs/build/sources.md), and [unit tests](../../docs/build/unit-tests.md) are located.
+Use the optional `model-paths` config to tell dbt which directories contain your [models](../../docs/build/models.md), [sources](../../docs/build/sources.md), and [unit tests](../../docs/build/unit-tests.md). This is useful when those files live outside the default `models` directory.
 
 ## Default
 
@@ -30,7 +30,9 @@ Paths specified in `model-paths` must be relative to the location of your `dbt_p
     model-paths: ["/Users/username/project/models"]
     ```
 
-## Examples
+## Example
+
+The following example shows how to use `model-paths`:
 
 ### Use a subdirectory named `transformations` instead of `models`
 

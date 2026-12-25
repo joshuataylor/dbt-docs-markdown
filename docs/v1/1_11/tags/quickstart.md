@@ -4,6 +4,8 @@
 
 ## [Connect dbt MCP to dbt platform](../guides/qs-mcp-oauth.md)
 
+Learn more
+
 ## [Quickstart for dbt and Amazon Athena](../guides/athena.md)
 
 Introduction
@@ -69,6 +71,8 @@ Introduction
 Introduction
 
 ## [Run dbt MCP locally](../guides/qs-mcp-local.md)
+
+Learn more
 
 ## [Using BigQuery DataFrames with dbt Python models](../guides/dbt-python-bigframes.md)
 

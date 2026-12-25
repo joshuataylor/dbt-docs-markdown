@@ -28,7 +28,7 @@ Choose a platform for configs such as:
 
 ## [BigQuery](./resource-configs/bigquery-configs.md)
 
-[Reference guide for BigQuery configurations in dbt.](./resource-configs/bigquery-configs.md)
+[11 items](./resource-configs/bigquery-configs.md)
 
 ## [BigQuery functions in dbt v2](./resource-configs/bigquery-function-support.md)
 
@@ -44,7 +44,7 @@ Choose a platform for configs such as:
 
 ## [Databricks](./resource-configs/databricks-configs.md)
 
-[Configure Databricks-specific settings for models in dbt, including file formats, table properties, and materializations.](./resource-configs/databricks-configs.md)
+[9 items](./resource-configs/databricks-configs.md)
 
 ## [DeltaStream](./resource-configs/deltastream-configs.md)
 
@@ -124,7 +124,7 @@ Choose a platform for configs such as:
 
 ## [Snowflake](./resource-configs/snowflake-configs.md)
 
-[17 items](./resource-configs/snowflake-configs.md)
+[16 items](./resource-configs/snowflake-configs.md)
 
 ## [Snowflake functions in dbt v2](./resource-configs/snowflake-function-support.md)
 

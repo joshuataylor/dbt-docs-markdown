@@ -26,9 +26,9 @@ Click the name of the adapter in the following table for more information about 
 | ----------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | --------------- | ------------------ | ------------ |
 | [dbt-postgres](../../reference/resource-configs/postgres-configs.md#incremental-materialization-strategies)             | ✅       | ✅      | ✅              |                    | ✅           |
 | [dbt-redshift](../../reference/resource-configs/redshift-configs.md#incremental-materialization-strategies)             | ✅       | ✅      | ✅              |                    | ✅           |
-| [dbt-bigquery](../../reference/resource-configs/bigquery-configs.md#merge-behavior-incremental-models)                  |          | ✅      |                 | ✅                 | ✅           |
+| [dbt-bigquery](../../reference/resource-configs/bigquery-merge-behavior.md#merge-behavior-incremental-models)           |          | ✅      |                 | ✅                 | ✅           |
 | [dbt-spark](../../reference/resource-configs/spark-configs.md#incremental-models)                                       | ✅       | ✅      |                 | ✅                 | ✅           |
-| [dbt-databricks](../../reference/resource-configs/databricks-configs.md#incremental-models)                             | ✅       | ✅      | ✅              | ✅                 | ✅           |
+| [dbt-databricks](../../reference/resource-configs/databricks-incremental-models.md)                                     | ✅       | ✅      | ✅              | ✅                 | ✅           |
 | [dbt-snowflake](../../reference/resource-configs/snowflake-merge-behavior.md)                                           | ✅       | ✅      | ✅              | ✅                 | ✅           |
 | [dbt-trino](../../reference/resource-configs/trino-configs.md#incremental)                                              | ✅       | ✅      | ✅              |                    | ✅           |
 | [dbt-fabric](../../reference/resource-configs/fabric-configs.md#incremental-models)                                     | ✅       | ✅      | ✅              |                    | ✅           |

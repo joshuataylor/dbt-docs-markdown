@@ -232,13 +232,13 @@ Refer to the following **required** parameters to configure your profile for eac
 
 The following profile fields are optional to set up. They help you configure how your cluster's session and dbt work for your connection.
 
-| Profile field        | Description                                                                                                                                                                                                  | Example                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
-| `threads`            | The number of threads dbt should use (default is `1`)                                                                                                                                                        | `8`                       |
-| `connect_retries`    | The number of times dbt should retry the connection to Databricks (default is `1`)                                                                                                                           | `3`                       |
-| `connect_timeout`    | How many seconds before the connection to Databricks should timeout (default behavior is no timeouts)                                                                                                        | `1000`                    |
-| `session_properties` | This sets the Databricks session properties used in the connection. Execute `SET -v` to see available options                                                                                                | `ansi_mode: true`         |
-| `query_tags`         | JSON string of key-value pairs to attach as [query tags](../../../reference/resource-configs/databricks-configs.md#query-tags) for tracking and auditing. (Available in dbt-databricks 1.11+) | `'{"team": "analytics"}'` |
+| Profile field        | Description                                                                                                                                                                                          | Example                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `threads`            | The number of threads dbt should use (default is `1`)                                                                                                                                                | `8`                       |
+| `connect_retries`    | The number of times dbt should retry the connection to Databricks (default is `1`)                                                                                                                   | `3`                       |
+| `connect_timeout`    | How many seconds before the connection to Databricks should timeout (default behavior is no timeouts)                                                                                                | `1000`                    |
+| `session_properties` | This sets the Databricks session properties used in the connection. Execute `SET -v` to see available options                                                                                        | `ansi_mode: true`         |
+| `query_tags`         | JSON string of key-value pairs to attach as [query tags](../../../reference/resource-configs/databricks-query-tags.md) for tracking and auditing. (Available in dbt-databricks 1.11+) | `'{"team": "analytics"}'` |
 
 ## Supported Functionality
 
@@ -248,7 +248,7 @@ Most dbt v1 functionality is supported, but some features are only available on 
 
 Delta-only features:
 
-1. Incremental model updates by `unique_key` instead of `partition_by` (see [`merge` strategy](../../../reference/resource-configs/databricks-configs.md#the-merge-strategy))
+1. Incremental model updates by `unique_key` instead of `partition_by` (see [`merge` strategy](../../../reference/resource-configs/databricks-incremental-models.md#the-merge-strategy))
 2. [Snapshots](../../build/snapshots.md)
 
 ### Unity Catalog

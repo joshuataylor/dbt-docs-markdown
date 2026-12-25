@@ -84,6 +84,60 @@ Documentation by product
 
 [dbt Mesh is a framework that helps organizations scale their teams and data assets effectively.](./docs/mesh/about-mesh.md)
 
+dbt Learn
+
+## Get hands on with our learning courses
+
+Start with one of these courses or learning paths, or [browse the full catalog ↗](https://learn.getdbt.com/catalog).
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/analytics-engineering-and-dbt)
+
+[Course](https://learn.getdbt.com/courses/analytics-engineering-and-dbt)
+
+### [Analytics Engineering and dbt](https://learn.getdbt.com/courses/analytics-engineering-and-dbt)
+
+[Explore analytics engineering and dbt’s role in the analytics development lifecycle.](https://learn.getdbt.com/courses/analytics-engineering-and-dbt)
+
+[![](/img/icons/settings.svg)](https://learn.getdbt.com/courses/setup-a-dbt-project)
+
+[Course](https://learn.getdbt.com/courses/setup-a-dbt-project)
+
+### [Setup a dbt Project](https://learn.getdbt.com/courses/setup-a-dbt-project)
+
+[Prepare your dbt account, data platform connection, and starter project.](https://learn.getdbt.com/courses/setup-a-dbt-project)
+
+[![](/img/icons/zap.svg)](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[Learning path](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+### [dbt Fundamentals](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[Learn how to build, test, document, and deploy a dbt project with hands-on practice.](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[![](/img/icons/star.svg)](https://learn.getdbt.com/learning-paths/dbt-certified-developer)
+
+[Learning path](https://learn.getdbt.com/learning-paths/dbt-certified-developer)
+
+### [dbt Certified Developer Path](https://learn.getdbt.com/learning-paths/dbt-certified-developer)
+
+[Prove your skills and stand out by becoming a dbt Certified Developer.](https://learn.getdbt.com/learning-paths/dbt-certified-developer)
+
+[![](/img/icons/dbt-copilot.svg)](https://learn.getdbt.com/courses/ai-basics)
+
+[MicroCourse](https://learn.getdbt.com/courses/ai-basics)
+
+### [AI Basics](https://learn.getdbt.com/courses/ai-basics)
+
+[Get a short introduction to the basics of AI.](https://learn.getdbt.com/courses/ai-basics)
+
+[![](/img/icons/forward.svg)](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Course](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+### [Upgrading to dbt v2](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade.](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
 Docs highlights
 
 ## Dive deeper into dbt
@@ -147,12 +201,6 @@ Connect with thousands of developers solving real data problems every day.
 ### [Events](https://www.getdbt.com/events)
 
 [Meetups, conferences, and community gatherings.](https://www.getdbt.com/events)
-
-[![](/img/icons/forward.svg)](https://learn.getdbt.com/catalog)
-
-### [Courses & Tutorials](https://learn.getdbt.com/catalog)
-
-[Learn dbt with hands-on guidance.](https://learn.getdbt.com/catalog)
 
 From the team
 

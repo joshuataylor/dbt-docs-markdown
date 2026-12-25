@@ -295,3 +295,15 @@ Sure, we could write our own query manually to audit these models, but using the
 Head to the free on-demand course, [Refactoring from Procedural SQL to dbt](https://learn.getdbt.com/courses/refactoring-sql-for-modularity) for a more in-depth refactoring example + a practice refactoring problem to test your skills.
 
 Questions on this guide or the course? Drop a note in #learn-on-demand in [dbt Community Slack](https://getdbt.com/community).
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)
+
+[Course](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)
+
+### [Refactoring SQL for Modularity](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)
+
+[Migrate legacy code into modular dbt data models.](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)

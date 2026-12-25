@@ -8,7 +8,7 @@ function-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [user-defined functions (UDFs)](../../docs/build/udfs.md) are located.
+Use the optional `function-paths` config to tell dbt which directories contain your [user-defined functions (UDFs)](../../docs/build/udfs.md). This is useful when functions live outside the default `functions` directory, or in more than one directory.
 
 ## Default
 

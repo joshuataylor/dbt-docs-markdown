@@ -189,3 +189,15 @@ The release notes should contain an overview of the changes introduced in the ne
 ## Add the package to hub.getdbt.com
 
 Our package registry, [hub.getdbt.com](https://hub.getdbt.com/), gets updated by the [hubcap script](https://github.com/dbt-labs/hubcap). To add your package to hub.getdbt.com, create a PR on the [hubcap repository](https://github.com/dbt-labs/hubcap) to include it in the `hub.json` file.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/jinja-macros-and-packages)
+
+[Course](https://learn.getdbt.com/courses/jinja-macros-and-packages)
+
+### [Jinja, Macros, and Packages](https://learn.getdbt.com/courses/jinja-macros-and-packages)
+
+[Extend the functionality of dbt with Jinja, macros, and packages.](https://learn.getdbt.com/courses/jinja-macros-and-packages)

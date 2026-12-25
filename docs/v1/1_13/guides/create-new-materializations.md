@@ -209,3 +209,15 @@ In each of the stated search spaces, a materialization can only be defined once.
 Specific materializations can be selected by using the dot-notation when selecting a materialization from the context.
 
 We recommend *not* overriding materialization names directly, and instead using a prefix or suffix to denote that the materialization changes the behavior of the default implementation (eg. my_project_incremental).
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/materializations-fundamentals)
+
+[Course](https://learn.getdbt.com/courses/materializations-fundamentals)
+
+### [Materialization Fundamentals](https://learn.getdbt.com/courses/materializations-fundamentals)
+
+[Learn about the main materializations built into dbt.](https://learn.getdbt.com/courses/materializations-fundamentals)

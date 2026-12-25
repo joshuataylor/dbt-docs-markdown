@@ -48,8 +48,6 @@ models/\<filename>.sql
 
 ## Definition
 
-(Applies to dbt v1.99 and earlier)
-
 By default, dbt State reuses a node even if it was changed outside of dbt since the last run (for example, by a direct change to the table in your warehouse).
 
 `ignore_external_modifications` controls what dbt State does when the target table (the table or view a node builds) is changed outside of dbt. dbt State detects those changes by comparing the target table's last-modified timestamp in your warehouse against the timestamp it recorded on the previous run.

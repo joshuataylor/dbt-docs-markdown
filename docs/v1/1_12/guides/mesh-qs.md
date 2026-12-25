@@ -886,3 +886,15 @@ Here are some additional resources to help you continue your journey:
 * [Cross-project references](../docs/mesh/govern/project-dependencies.md#how-to-write-cross-project-ref)
 * [Catalog](../docs/explore/explore-projects.md)
 * [Hybrid development with dbt platform and dbt v2](./dbt-platform-local-workflow.md) — keep your local and platform environments in sync across credentials, env vars, and dbt v2 versions
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-mesh)
+
+[Course](https://learn.getdbt.com/courses/dbt-mesh)
+
+### [dbt Mesh](https://learn.getdbt.com/courses/dbt-mesh)
+
+[Learn how to use dbt Mesh to boost data product reliability.](https://learn.getdbt.com/courses/dbt-mesh)

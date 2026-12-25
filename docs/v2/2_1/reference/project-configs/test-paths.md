@@ -8,11 +8,11 @@ test-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [singular tests](../../docs/build/data-tests.md#singular-data-tests) and [custom generic tests](../../docs/build/data-tests.md#generic-data-tests) are located.
+Use the optional `test-paths` config to tell dbt which directories contain your [singular tests](../../docs/build/data-tests.md#singular-data-tests) and [custom generic tests](../../docs/build/data-tests.md#generic-data-tests). This is useful when tests live outside the default `tests` directory.
 
 ## Default
 
-Without specifying this config, dbt will search for tests in the `tests` directory, i.e. `test-paths: ["tests"]`. Specifically, it will look for `.sql` files containing:
+Without specifying this config, dbt will search for tests in the `tests` directory, that is, `test-paths: ["tests"]`. Specifically, it will look for `.sql` files containing:
 
 * Generic test definitions in the `tests/generic` subdirectory
 * Singular tests (all other files)
@@ -33,7 +33,9 @@ Paths specified in `test-paths` must be relative to the location of your `dbt_pr
     test-paths: ["/Users/username/project/test"]
     ```
 
-## Examples
+## Example
+
+The following example shows how to use `test-paths`:
 
 ### Use a subdirectory named `custom_tests` instead of `tests` for data tests
 

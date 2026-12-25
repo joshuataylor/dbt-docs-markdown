@@ -1430,3 +1430,15 @@ If you want to try this out, you can refer to the [Starburst Galaxy docs](https:
 Connect your AI to this project
 
 Now that your project is up and running, connect to your AI tool (like Claude or ChatGPT) through the [dbt MCP server](../docs/dbt-ai/about-mcp.md?section=qs-connect-ai), so you can ask questions about your models in plain language. Descriptions, tests, and semantic models make its answers even better.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[Learning path](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+### [dbt Fundamentals](https://learn.getdbt.com/learning-paths/dbt-fundamentals)
+
+[Learn how to build, test, document, and deploy a dbt project.](https://learn.getdbt.com/learning-paths/dbt-fundamentals)

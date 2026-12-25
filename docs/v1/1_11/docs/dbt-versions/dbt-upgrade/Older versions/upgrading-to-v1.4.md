@@ -59,7 +59,7 @@ For more detailed information and to ask any questions, please visit [dbt v1/dis
 ### Advanced configurations for incremental models
 
 * [**`incremental_predicates`** config](../../../build/incremental-strategy.md#about-incremental_predicates) is now supported on the most popular adapters, enabling greater flexibility when tuning performance in `merge` and `delete` statements against large datasets.
-* **BigQuery:** The `insert_overwrite` incremental strategy supports a new (old) mechanism, [`time_ingestion_partitioning`](../../../../reference/resource-configs/bigquery-configs.md#partitioning-by-an-ingestion-date-or-timestamp) + [`copy_partitions`](#copying-ingestion-time-partitions), that can yield significant savings in cost + time for large datasets.
+* **BigQuery:** The `insert_overwrite` incremental strategy supports a new (old) mechanism, [`time_ingestion_partitioning`](../../../../reference/resource-configs/bigquery-partitioning-and-clustering.md#partitioning-by-an-ingestion-date-or-timestamp) + [`copy_partitions`](../../../../reference/resource-configs/bigquery-merge-behavior.md#copying-partitions), that can yield significant savings in cost + time for large datasets.
 
 ### Updates to Python models
 

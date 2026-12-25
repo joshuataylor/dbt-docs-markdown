@@ -198,3 +198,15 @@ To get the most out of both tools, you can use the [persist docs config](../refe
 * [Trigger a dbt Job in your automated workflow with Python](https://discourse.getdbt.com/t/triggering-a-dbt-cloud-job-in-your-automated-workflow-with-python/2573)
 * [Databricks + dbt Quickstart Guide](./databricks.md)
 * Reach out to your Databricks account team to get access to preview features on Databricks.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/deploy-your-dbt-project)
+
+[Course](https://learn.getdbt.com/courses/deploy-your-dbt-project)
+
+### [Deploy your dbt Project](https://learn.getdbt.com/courses/deploy-your-dbt-project)
+
+[Configure deployment, schedule a job, and review results.](https://learn.getdbt.com/courses/deploy-your-dbt-project)

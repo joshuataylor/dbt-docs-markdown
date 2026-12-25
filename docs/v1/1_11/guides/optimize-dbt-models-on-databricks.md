@@ -196,3 +196,15 @@ With the [dbt Admin API](../docs/dbt-apis/admin-api.md), you can  pull the dbt
 This builds on the content in [Set up your dbt project with Databricks](./set-up-your-databricks-dbt-project.md).
 
 We welcome you to try these strategies on our example open source TPC-H implementation and to provide us with thoughts/feedback as you start to incorporate these features into production. Looking forward to your feedback on [#db-databricks-and-spark](https://getdbt.slack.com/archives/CNGCW8HKL) Slack channel!
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-developers)
+
+[Course](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-developers)
+
+### [dbt and Databricks for Developers](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-developers)
+
+[Configure a Databricks connection in the dbt platform and run a model.](https://learn.getdbt.com/courses/dbt-cloud-and-databricks-for-developers)

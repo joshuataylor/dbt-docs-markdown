@@ -52,7 +52,7 @@ Configure whether pre- and post-hooks run when dbt State skips a node because it
 
 ## [ignore_external_modifications](../reference/resource-configs/ignore-external-modifications.md)
 
-Configure whether dbt State forces a rebuild when it detects that a model was changed outside of dbt.
+Configure whether dbt State reuses or rebuilds a node when it detects that a model was changed outside of dbt.
 
 ## [lag_tolerance](../reference/resource-configs/lag-tolerance.md)
 

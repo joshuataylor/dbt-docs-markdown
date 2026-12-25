@@ -33,7 +33,7 @@ Refer to [dbt AI usage](../platform/billing/dbt-ai-usage.md) for what counts as 
 
 ## Configure AI provider for dbt Copilot
 
-You need dbt admin permissions to change account settings and configure providers. dbt Copilot is configured separately from dbt Wizard — for dbt Wizard providers, refer to [Manage AI features](../platform/manage-dbt-ai.md#configure-ai-provider).
+You need dbt admin permissions to change account settings and configure providers. dbt Copilot and dbt Wizard share the same **AI settings** page — for the full set of dbt Wizard options, refer to [Manage AI features](../platform/manage-dbt-ai.md#configure-ai-provider).
 
 dbt Copilot supports fewer providers than dbt Wizard, including bring your own key (BYOK) on Starter, Enterprise, and Enterprise+ plans:
 
@@ -43,14 +43,13 @@ dbt Copilot supports fewer providers than dbt Wizard, including bring your own k
 
 Snowflake Cortex, AWS Bedrock, Azure AI Foundry, and Anthropic aren't supported for dbt Copilot.
 
-dbt Copilot is available for inline assistance in Studio IDE. Configure it separately from dbt Wizard if your team uses this inline AI experience.
+dbt Copilot is available for inline assistance in Studio IDE. It uses the provider you set on the **AI settings** page, the same page that controls dbt Wizard.
 
 **To configure a provider:**
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Under **Settings**, click **Copilot**.
-3. Under **AI providers**, click **Edit** to configure the AI integration.
-4. Select your **Key management** option from the dropdown, then follow the steps for your provider below.
+2. Click **AI settings** and then **Edit**.
+3. Select your **Key management** option from the dropdown, then follow the steps for your provider below.
 
 ### dbt Labs OpenAI
 

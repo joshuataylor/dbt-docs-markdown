@@ -51,7 +51,7 @@ For more details and a more comprehensive list, refer to [Snowflake configuratio
 | `notebook_access_control_list` | `<list>`       | `[]`                  | Permissions on the Databricks notebook that dbt creates from this Python model on each run. Each entry grants a user, group, or service principal a permission level: `CAN_READ`, `CAN_RUN`, `CAN_EDIT`, or `CAN_MANAGE`. |
 | `python_job_config`            | `<dictionary>` | `{}`                  | Extra job and workflow settings.                                                                                                                                                                                          |
 
-Not every parameter works with every submission method. For more details and a more comprehensive list, refer to [Databricks configurations](./databricks-configs.md#python-submission-methods).
+Not every parameter works with every submission method. For more details and a more comprehensive list, refer to [Databricks configurations](./databricks-python-model-configuration.md#python-submission-methods).
 
 ### BigQuery
 
@@ -68,4 +68,4 @@ Not every parameter works with every submission method. For more details and a m
 | `enable_list_inference` | `<boolean>` | `True`    | Let PySpark read multiple records in one operation.          |
 | `intermediate_format`   | `<string>`  | `parquet` | File format for intermediate writes: `parquet` or `orc`.     |
 
-For more details and a more comprehensive list, refer to [BigQuery configurations](./bigquery-configs.md#additional-parameters).
+For more details and a more comprehensive list, refer to [BigQuery configurations](./bigquery-python-model-configuration.md#additional-parameters).

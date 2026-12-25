@@ -482,3 +482,15 @@ For your next steps:
 Share your success
 
 We'd love to hear about your dbt v2 upgrade experience! Share feedback with your account team or join the [dbt Community Slack](https://www.getdbt.com/community/join-the-community/) to discuss dbt v2 with other users.
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Course](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+### [Upgrading to dbt v2](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)
+
+[Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade.](https://learn.getdbt.com/courses/upgrading-to-dbt-v2)

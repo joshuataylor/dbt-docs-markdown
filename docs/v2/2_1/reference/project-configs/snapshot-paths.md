@@ -8,7 +8,7 @@ snapshot-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [snapshots](../../docs/build/snapshots.md) are located.
+Use the optional `snapshot-paths` config to tell dbt which directories contain your [snapshots](../../docs/build/snapshots.md). This is useful when snapshots live outside the default `snapshots` directory.
 
 In dbt v1.9+, you can co-locate your snapshots with models if they are [defined using the latest YAML syntax](../../docs/build/snapshots.md).
 
@@ -32,7 +32,9 @@ Paths specified in `snapshot-paths` must be relative to the location of your `db
     snapshot-paths: ["/Users/username/project/snapshots"]
     ```
 
-## Examples
+## Example
+
+The following example shows how to use `snapshot-paths`:
 
 ### Use a subdirectory named `archives` instead of `snapshots`
 

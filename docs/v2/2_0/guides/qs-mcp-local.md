@@ -256,3 +256,15 @@ For all troubleshooting topics, see [dbt MCP FAQs and troubleshooting](../docs/d
 
 * Add dbt platform features: see [Connect to dbt platform](../docs/dbt-ai/mcp-quickstart-oauth.md)
 * Configure toolsets or disable specific tools: see the [Environment variables reference](../docs/dbt-ai/mcp-environment-variables.md)
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-mcp-server)
+
+[Course](https://learn.getdbt.com/courses/dbt-mcp-server)
+
+### [dbt MCP Server – Connect AI](https://learn.getdbt.com/courses/dbt-mcp-server)
+
+[Install and configure the dbt MCP server.](https://learn.getdbt.com/courses/dbt-mcp-server)

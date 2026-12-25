@@ -71,3 +71,15 @@ Going forward, Kimiko is able to return to her project in Catalog and run the mo
 * Manually run the model, which also runs tests and is versioned so Kimiko can track changes over time
 * Trigger a scheduled job to run the dbt model, like every Monday for her stakeholder report
 * Set up a Slack notification in case the job fails so she can rectify any problems
+
+## Learn more
+
+Get hands on with learn.getdbt.com
+
+[![](/img/icons/pencil-paper.svg)](https://learn.getdbt.com/courses/dbt-insights-fundamentals)
+
+[Course](https://learn.getdbt.com/courses/dbt-insights-fundamentals)
+
+### [dbt Insights Fundamentals](https://learn.getdbt.com/courses/dbt-insights-fundamentals)
+
+[Bring your exploratory analysis into one governed workspace.](https://learn.getdbt.com/courses/dbt-insights-fundamentals)

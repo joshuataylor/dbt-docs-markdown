@@ -139,13 +139,13 @@ Here are some resources for each warehouse:
 
 #### BigQuery
 
-* [dbt developer docs: BigQuery materialized views](../../reference/resource-configs/bigquery-configs.md#materialized-views)
+* [dbt developer docs: BigQuery materialized views](../../reference/resource-configs/bigquery-materialized-views.md#materialized-views)
 * [BigQuery docs: Materialized views intro](https://cloud.google.com/bigquery/docs/materialized-views-intro)
 * [BigQuery docs: Streaming API](https://docs.cloud.google.com/bigquery/docs/write-api)
 
 #### Databricks
 
-* [dbt developer docs: Databricks materialized views and streaming tables](../../reference/resource-configs/databricks-configs.md#materialized-views-and-streaming-tables)
+* [dbt developer docs: Databricks materialized views and streaming tables](../../reference/resource-configs/databricks-materialized-views.md)
 * [Databricks docs: Materialized views](https://docs.databricks.com/en/views/materialized.html)
 
 #### Postgres
