@@ -2,7 +2,8 @@ name: Sync dbt docs
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    # Off the hour, because GitHub delays scheduled runs when load is highest
+    - cron: '23 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,15 +16,15 @@ concurrency:
 defaults:
   run:
     # Naming bash turns on pipefail, which the default shell leaves off. Without
-    # it a failed curl in "Patch Docusaurus" builds the docs unpatched.
+    # it a failed command at the start of a pipeline goes unnoticed.
     shell: bash
 
 env:
   DOCS_REMOTE: https://github.com/dbt-labs/docs.getdbt.com.git
+  # Fork branch holding the Markdown fixes that aren't upstream yet
+  PATCH_REMOTE: https://github.com/joshuataylor/docs.getdbt.com.git
+  PATCH_BRANCH: feature/fix-markdown
   DOCS_CLONE_DIR: ${{ github.workspace }}/docs.getdbt.com
-  # Cache keys are immutable, so prepare saves under a per-run key and restores
-  # the most recent one via the shared prefix.
-  GIT_CACHE_KEY: docs-getdbt-git-v2-${{ github.run_id }}
   # Also part of the node_modules cache key, so a bump doesn't restore stale modules
   NODE_VERSION: 26.15.0
 
@@ -33,48 +34,93 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
+      # A scheduled run skips the build when nothing that feeds it has changed.
+      # A manual run always builds.
+      build: ${{ github.event_name != 'schedule' || steps.built.outputs.cache-hit != 'true' }}
+      fingerprint: ${{ steps.fingerprint.outputs.fingerprint }}
       matrix: ${{ steps.matrix.outputs.matrix }}
-      upstream_sha: ${{ steps.update.outputs.upstream_sha }}
-      changes: ${{ steps.update.outputs.changes }}
+      upstream_sha: ${{ steps.source.outputs.upstream_sha }}
+      changes: ${{ steps.changes.outputs.changes }}
     steps:
-      - name: Restore docs.getdbt.com git cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          # Cache only .git -- the working tree is rebuilt from it via reset --hard,
-          # which keeps the cache small (no build artifacts or checked-out files).
-          path: ${{ env.DOCS_CLONE_DIR }}/.git
-          key: ${{ env.GIT_CACHE_KEY }}
-          restore-keys: docs-getdbt-git-v2-
-
-      - name: Clone or update docs.getdbt.com and record commit range
-        id: update
+      # Patch once here, so a conflict fails a single job straight away and every
+      # shard builds the same source.
+      - name: Fetch docs.getdbt.com and apply the fork patch
+        id: source
         run: |
-          if [[ -d "$DOCS_CLONE_DIR/.git" ]]; then
-            # Cache hit: only .git was restored. Its HEAD is the last sync baseline.
-            cd "$DOCS_CLONE_DIR"
-            last_synced_sha=$(git rev-parse HEAD)
-            git fetch --quiet origin
-            # reset --hard rebuilds the working tree from the cached .git, then advances to upstream.
-            git reset --hard --quiet '@{u}'
-            git clean -fdq
-          else
-            # Cold cache / first run: full clone, no baseline to diff against.
-            git clone --quiet "$DOCS_REMOTE" "$DOCS_CLONE_DIR"
-            cd "$DOCS_CLONE_DIR"
-            last_synced_sha=""
-          fi
+          git clone --quiet --filter=blob:none --single-branch --branch current \
+            "$DOCS_REMOTE" "$DOCS_CLONE_DIR"
+          cd "$DOCS_CLONE_DIR"
           upstream_sha=$(git rev-parse HEAD)
-          echo "Last synced upstream SHA: ${last_synced_sha:-<none>}"
-          echo "Current upstream SHA:     $upstream_sha"
-          # Pin the SHA so every build shard resets to the same commit even if
-          # upstream moves while the matrix is running.
+          git fetch --quiet "$PATCH_REMOTE" "$PATCH_BRANCH"
+          patch_sha=$(git rev-parse FETCH_HEAD)
+          echo "Upstream SHA: $upstream_sha"
+          echo "Patch SHA:    $patch_sha"
           echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
 
+          if ! base=$(git merge-base "$upstream_sha" "$patch_sha"); then
+            echo "::error title=Patch branch has no common history::$PATCH_BRANCH shares no commits with upstream current. Was upstream's history rewritten?"
+            exit 1
+          fi
+
+          # --allow-empty: the diff is legitimately empty when everything on the
+          # branch has been merged upstream.
+          git diff --binary "$base" "$patch_sha" > "$RUNNER_TEMP/fork.patch"
+          if ! git apply --3way --index --allow-empty "$RUNNER_TEMP/fork.patch"; then
+            conflicts=$(git diff --name-only --diff-filter=U | paste -sd ' ')
+            echo "::error title=Patch conflict::Rebase $PATCH_BRANCH on upstream current. Conflicts: ${conflicts:-see the log}"
+            exit 1
+          fi
+          git diff --cached --stat
+
+      # Everything the output depends on: the patched source, the feeds the build
+      # downloads, and this workflow. The date forces one build a day, in case the
+      # build starts to depend on something that isn't listed here.
+      - name: Fingerprint the build inputs
+        id: fingerprint
+        working-directory: ${{ env.DOCS_CLONE_DIR }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source_tree=$(git rev-parse "$(git write-tree):website")
+          feeds=$(curl -fsSL --fail-early --retry 3 \
+            https://public.cdn.getdbt.com/fs/releases.json \
+            https://public.cdn.getdbt.com/fs/versions.json \
+            https://raw.githubusercontent.com/dbt-labs/dbt-mcp/main/README.md | sha256sum)
+          workflow=$(gh api --jq .sha \
+            "repos/$GITHUB_REPOSITORY/contents/.github/workflows/sync-dbt-docs.yml?ref=$GITHUB_SHA")
+          fingerprint=$(printf '%s\n' "$source_tree" "$feeds" "$workflow" "$(date -u +%F)" \
+            | sha256sum | cut -d ' ' -f 1)
+          echo "source=$source_tree feeds=${feeds%% *} workflow=$workflow"
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
+
+      # The commit job saves this key once the output is pushed, so a failed run
+      # is built again next time.
+      - name: Check whether these inputs were already built
+        id: built
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .docs-built
+          key: docs-built-${{ steps.fingerprint.outputs.fingerprint }}
+          lookup-only: true
+
+      - name: List upstream commits since the last sync
+        id: changes
+        working-directory: ${{ env.DOCS_CLONE_DIR }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHA: ${{ steps.source.outputs.upstream_sha }}
+        run: |
+          # The baseline is the trailer on the last sync commit, so commits from a
+          # failed or skipped run still make it into the next list.
+          last_synced_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&per_page=100" \
+            --jq '[.[].commit.message | split("\n")[] | select(startswith("Upstream-SHA: ")) | ltrimstr("Upstream-SHA: ")][0] // ""')
+          echo "Last synced upstream SHA: ${last_synced_sha:-<none>}"
+
           # If upstream rewrote its history, the old baseline isn't an ancestor and
-          # the range below would list every commit, over the 1 MiB output limit.
+          # the range would list every commit, over the 1 MiB output limit.
           if [[ -n "$last_synced_sha" ]] \
-            && ! git merge-base --is-ancestor "$last_synced_sha" "$upstream_sha"; then
-            echo "::warning::Baseline $last_synced_sha is not an ancestor of $upstream_sha, ignoring it"
+            && ! git merge-base --is-ancestor "$last_synced_sha" "$UPSTREAM_SHA" 2>/dev/null; then
+            echo "::warning::Baseline $last_synced_sha is not an ancestor of $UPSTREAM_SHA, ignoring it"
             last_synced_sha=""
           fi
 
@@ -84,26 +130,19 @@ jobs:
             echo
             if [[ -z "$last_synced_sha" ]]; then
               echo "(no recorded baseline -- listing latest 20 upstream commits)"
-              git log --no-merges --max-count=20 --pretty=format:'- %h %s' "$upstream_sha"
-            elif [[ "$last_synced_sha" == "$upstream_sha" ]]; then
+              git log --no-merges --max-count=20 --pretty=format:'- %h %s' "$UPSTREAM_SHA"
+            elif [[ "$last_synced_sha" == "$UPSTREAM_SHA" ]]; then
               echo "(no new upstream commits -- rebuild only)"
             else
-              git log --no-merges --max-count=500 --pretty=format:'- %h %s' "${last_synced_sha}..${upstream_sha}"
+              git log --no-merges --max-count=500 --pretty=format:'- %h %s' "${last_synced_sha}..${UPSTREAM_SHA}"
             fi
           )
-          echo "Commit body preview:"
           echo "$changes"
           {
             echo "changes<<CHANGES_EOF"
             echo "$changes"
             echo "CHANGES_EOF"
           } >> "$GITHUB_OUTPUT"
-
-      - name: Save docs.getdbt.com git cache
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ env.DOCS_CLONE_DIR }}/.git
-          key: ${{ env.GIT_CACHE_KEY }}
 
       - name: Derive build matrix
         id: matrix
@@ -139,12 +178,25 @@ jobs:
           echo "Build matrix: $matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
-  # One shard per (product, version), plus the blog. Each rebuilds the working
-  # tree from the shared .git cache at the pinned SHA, then runs a single
-  # Docusaurus build.
+      # About 7 MB without .git, which the build doesn't need
+      - name: Pack the patched source
+        run: tar --zstd --exclude=./.git -cf "$RUNNER_TEMP/source.tar.zst" -C "$DOCS_CLONE_DIR" .
+
+      - name: Upload the patched source
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source
+          path: ${{ runner.temp }}/source.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  # One shard per (product, version), plus the blog. Each unpacks the source
+  # that prepare patched, then runs a single Docusaurus build.
   build:
     name: Build ${{ matrix.build.name }} ${{ matrix.build.version }}
     needs: prepare
+    if: needs.prepare.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -157,27 +209,16 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Restore docs.getdbt.com git cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Download the patched source
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: ${{ env.DOCS_CLONE_DIR }}/.git
-          # Exact hit on the cache prepare just saved for this run.
-          key: ${{ env.GIT_CACHE_KEY }}
-          restore-keys: docs-getdbt-git-v2-
+          name: source
+          path: ${{ runner.temp }}
 
-      - name: Rebuild working tree at pinned SHA
-        working-directory: ${{ env.DOCS_CLONE_DIR }}
-        env:
-          UPSTREAM_SHA: ${{ needs.prepare.outputs.upstream_sha }}
+      - name: Unpack the patched source
         run: |
-          # Normally an exact cache hit already has the pinned commit. On a
-          # re-run, prepare can't overwrite this run's key, so the restored
-          # .git may predate the pinned SHA. Fetch it before resetting.
-          if ! git reset --hard --quiet "$UPSTREAM_SHA" 2>/dev/null; then
-            git fetch --quiet origin
-            git reset --hard --quiet "$UPSTREAM_SHA"
-          fi
-          git clean -fdq
+          mkdir -p "$DOCS_CLONE_DIR"
+          tar --zstd -xf "$RUNNER_TEMP/source.tar.zst" -C "$DOCS_CLONE_DIR"
 
       - name: Cache docs.getdbt.com node_modules
         id: cache-node-modules
@@ -195,15 +236,6 @@ jobs:
           # Skip the husky `prepare` hook, nothing commits from this clone
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
-
-      - name: Patch Docusaurus
-        working-directory: ${{ env.DOCS_CLONE_DIR }}
-        run: |
-          # --allow-empty: the compare diff is legitimately empty whenever the
-          # branch has nothing on top of upstream current (everything merged).
-          curl -fsSL \
-            "https://github.com/joshuataylor/docs.getdbt.com/compare/dbt-labs:current...feature/fix-markdown.diff" \
-            | git apply --3way --allow-empty
 
       - name: Build docs
         working-directory: ${{ env.DOCS_CLONE_DIR }}/website
@@ -240,13 +272,27 @@ jobs:
           )
           print('Patched VersionContext for', subproduct)
 
+          # The dates come from git history, which isn't in the source archive.
+          # They only appear in the HTML, so the markdown doesn't change.
+          replace_once('docusaurus.config.js', 'showLastUpdateTime: true,', 'showLastUpdateTime: false,')
+
           if os.environ['BUILD_BLOG'] == 'true':
+              # Without the docs pages the build is quicker, and links to them
+              # become site URLs instead of paths this repo doesn't have.
               replace_once('docusaurus.config.js', 'includeBlog: false,', 'includeBlog: true,')
+              replace_once('docusaurus.config.js', 'includeDocs: true,', 'includeDocs: false,')
               print('Enabled blog markdown')
           PYEOF
 
           npm exec -- docusaurus clear
-          npm run build -- --no-minify
+          npm run build -- --no-minify 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+          # The plugin only warns when this feed is down, then builds an empty
+          # releases page.
+          if grep -qF '[buildFusionReleases] Could not fetch' "$RUNNER_TEMP/build.log"; then
+            echo "::error::The dbt releases feed failed to download"
+            exit 1
+          fi
 
           if [[ "$BUILD_BLOG" == "true" ]]; then
             # Posts only: the list, pagination, tag, author and archive pages are chrome.
@@ -283,7 +329,8 @@ jobs:
           BLOG_DIR: ${{ runner.temp }}/md/blog
         run: |
           # Rename each post to YYYY-MM-DD-<slug>.md so they sort chronologically,
-          # and point post-to-post links at the new names. The date comes from the
+          # and point post-to-post links at the new names. Links to pages that
+          # aren't kept (authors, tags) go to the site. The date comes from the
           # metadata Docusaurus writes per post, which has already resolved front
           # matter vs filename dates (they differ for some posts).
           python3 - <<'PYEOF'
@@ -314,7 +361,7 @@ jobs:
           if not renames:
               sys.exit('No blog post dates found in .docusaurus')
 
-          link = re.compile(r'\]\(([^)\s#]+\.md)(?=[)#\s])')
+          link = re.compile(r'\]\(([^)\s#?]+\.md)(?=[)#?\s])')
           for path in posts:
               here = os.path.dirname(path)
               new_here = os.path.dirname(renames.get(path, path))
@@ -325,7 +372,10 @@ jobs:
                       return m[0]
                   resolved = os.path.normpath(os.path.join(here, target))
                   if resolved not in renames:
-                      return m[0]
+                      if os.path.exists(resolved):
+                          return m[0]
+                      page = os.path.relpath(resolved, os.path.dirname(blog_dir))
+                      return f'](https://docs.getdbt.com/{page.removesuffix(".md")}'
                   new = os.path.relpath(renames[resolved], new_here)
                   if target.startswith('./') and not new.startswith('.'):
                       new = './' + new
@@ -354,6 +404,7 @@ jobs:
   # Merge every shard's markdown into docs/ and push a single commit.
   commit:
     name: Commit and push
+    # Skipped along with build when nothing changed
     needs: [prepare, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -380,6 +431,7 @@ jobs:
       - name: Commit and push to main
         env:
           UPSTREAM_CHANGES: ${{ needs.prepare.outputs.changes }}
+          UPSTREAM_SHA: ${{ needs.prepare.outputs.upstream_sha }}
         run: |
           touch docs/.gitkeep
           git config user.name "github-actions[bot]"
@@ -390,7 +442,20 @@ jobs:
             echo "No changes to commit"
           else
             timestamp=$(date -u +'%Y_%m_%d__%H_%M_%S')
-            printf 'Regenerate dbt documentation as of %s\n\n%s\n' "$timestamp" "$UPSTREAM_CHANGES" \
+            # prepare reads the Upstream-SHA trailer back as the next baseline
+            printf 'Regenerate dbt documentation as of %s\n\n%s\n\nUpstream-SHA: %s\n' \
+              "$timestamp" "$UPSTREAM_CHANGES" "$UPSTREAM_SHA" \
               | git commit -F -
             git push origin main
           fi
+
+      - name: Record the inputs as built
+        env:
+          FINGERPRINT: ${{ needs.prepare.outputs.fingerprint }}
+        run: echo "$FINGERPRINT" > .docs-built
+
+      - name: Save the built marker
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .docs-built
+          key: docs-built-${{ needs.prepare.outputs.fingerprint }}
