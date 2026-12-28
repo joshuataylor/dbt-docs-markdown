@@ -338,7 +338,7 @@ planned patch release
 
 [v2.0.20](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2020 "View this release in the dbt v2 changelog")GoodDevCanaryStableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
-Released by: **ddk-dbt**Dec 24, 2026, 10:04 PM
+Released by: **johnchappelledbt**Dec 28, 2026, 06:16 PM
 
 Automated ST snapshot
 
@@ -380,7 +380,7 @@ Automated ST snapshot
 
 [v2.0.13](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#2013 "View this release in the dbt v2 changelog")GoodDevCanaryStableextendedLatestST Mondayst-monday-stablest-monday-extendedST Wednesdayst-wednesday-stablest-wednesday-extendedST Thursdayst-thursday-stablest-thursday-extended
 
-Released by: **ddk-dbt**Dec 24, 2026, 10:04 PM
+Released by: **johnchappelledbt**Dec 28, 2026, 06:16 PM
 
 Automated ST snapshot
 
@@ -512,7 +512,7 @@ planned
 
 [v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-dbt.md#200-preview212 "View this release in the dbt v2 changelog")GoodDevNightlyCanaryStablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-Released by: **ddk-dbt**Dec 24, 2026, 10:04 PM
+Released by: **johnchappelledbt**Dec 28, 2026, 06:16 PM
 
 Automated ST snapshot
 
